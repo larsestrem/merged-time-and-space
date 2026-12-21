@@ -174,7 +174,7 @@ Other scripts (not in the default build):
   has left the sitemap — retired URLs are announced once, then dropped from the
   state. Nothing is written to the state unless IndexNow answered 200/202, and
   only for the URLs in that payload, so a submission that didn't happen can
-  never be recorded as if it had. The hourly freshness rebuild never triggers a
+  never be recorded as if it had. The scheduled freshness rebuild never triggers a
   submission. Ownership is proved by the public key file at the site root
   (`<key>.txt`, key also in `site.json`) — don't redirect or gate root `.txt`
   files. Runs from `.github/workflows/indexnow.yml` on a push to `main` that
@@ -575,7 +575,7 @@ every 15s to 2 min, every 30s to 10 min, every minute to 30 min, every 5 min to
   byte-identical across their families. Same technique for the moon-face sprite
   (`/assets/img/moon-face.<hash>.svg`, referenced by `<use>`). The hash is what
   makes the one-year `_headers` cache safe, and the files do not change when the
-  hourly rebuild re-bakes today's times.
+  scheduled rebuild re-bakes today's times.
 - **Moon Lab state is a string contract.** `/moon-simulator/?state=<name>` and
   concept-page `data-state="<name>"` must use an enum in
   `concepts.schema.json`, not an unvalidated free-form value. A new state must

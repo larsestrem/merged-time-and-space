@@ -14,7 +14,7 @@
 #
 # The build rewrites the generated HTML in the working tree; nothing here
 # commits or pushes, so a drift between committed HTML and regenerated HTML
-# is not an error (the hourly rebuild.yml owns freshness).
+# is not an error (the scheduled rebuild.yml owns freshness).
 name: CI
 on:
   push:

@@ -1,7 +1,7 @@
-# Cloudflare Pages deploy — on every main push, plus hourly for freshness.
+# Cloudflare Pages deploy — on every main push, plus four times a day.
 #
 # Every push to main triggers the Cloudflare deploy hook so "pushed" and
-# "deployed" are one workflow. The hourly trigger still rebuilds the whole site
+# "deployed" are one workflow. The scheduled trigger rebuilds the whole site
 # so baked "today" values (sun times, tide charts/tables, countdowns) stay
 # current even when the source has not changed. _headers serves s-maxage=300,
 # so an edge copy is at most 5 minutes behind the origin.
@@ -10,21 +10,24 @@
 # Settings -> Builds & deployments -> Deploy hooks). If the secret is missing
 # the run emits a warning instead of silently doing nothing.
 #
-# Build budget: ~24 rebuilds/day ~= 720/month. This EXCEEDS Cloudflare Pages'
-# free 500/month, so it requires the Workers Paid plan ($5/month, 5,000 builds/
-# month). NOTE: GitHub's scheduler can delay or skip a run under load, so an
-# occasional hour may be missed — acceptable for freshness. A failure of the
-# Cloudflare BUILD itself is reported by Cloudflare Pages deployment
-# notifications (dashboard -> Notifications).
+# Build budget: 4 scheduled rebuilds/day ~= 120/month, plus one per push to main
+# and maintenance.yml's daily one (~30/month). That fits Cloudflare Pages' free
+# 500 builds/month. It was hourly until December 2026, which needed the paid
+# plan. NOTE: GitHub's scheduler can delay a run by hours or skip it under
+# load. A green run here only means the build was REQUESTED: a failure of the
+# Cloudflare BUILD itself shows on the commit's "Cloudflare Pages" check and in
+# the Cloudflare dashboard, not in this workflow.
 
 name: Deploy to Cloudflare Pages
 on:
   push:
     branches: [main]
   schedule:
-    # Every hour at :20 (off-the-hour minute dodges GitHub's top-of-hour
-    # scheduling backlog). maintenance.yml also rebuilds once at 11:20.
-    - cron: "20 * * * *"
+    # Every six hours at :20 (off-the-hour minute dodges GitHub's top-of-hour
+    # scheduling backlog). 08:20 UTC is just past midnight on the US west coast,
+    # so the baked "today" values turn over early in the American day.
+    # maintenance.yml also rebuilds once at 11:20.
+    - cron: "20 2,8,14,20 * * *"
   workflow_dispatch: {}
 
 concurrency:

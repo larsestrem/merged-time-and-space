@@ -12749,3 +12749,13 @@ Full build + both gates + `npm run check` green; no JS errors on any page.
 - Consolidated six Q&A pages into named sections on Saturn, Mars, Neptune, Pluto, the asteroid belt and the clock converter; updated destinations and permanent redirects.
 - 22 standalone Q&A pages remain. Renamed the question index to avoid promising an experiment for every topic.
 - Verified glossary destinations and six unique section anchors. All 4,202 pages passed page and retired-link checks; reciprocal link checks passed.
+
+## 2026-12-21 — Scheduled deploys cut to four a day; why the live site froze
+
+- rebuild.yml now runs at 02:20, 08:20, 14:20 and 20:20 UTC instead of hourly, at the owner's request after the Cloudflare downgrade. About 120 builds a month plus pushes and the daily maintenance run.
+- Found, NOT fixed: the live site has been frozen on its Oct 12 build. `check-dates --gate` aborts every Cloudflare build on six passed entries (Canadian Thanksgiving first, then Election Day x2, Melbourne Cup, Geminids x2). The deploy workflow stays green because it only requests a build.
+- Maintenance has failed daily: the report webhook answers 422 and that step blocks the rebuild step after it.
+- Verified the live design is all in main: starfield.webp is byte-identical and the CSS matched on 17 pages. The two codex/* branches are already merged. claude/codebase-review-slider-bugs-qgy14m holds one unmerged commit (slider fixes, Aug 30); its generated files conflict, so port the source edits only.
+- With the six dates patched in a scratch copy, the full build passed every gate (4,202 pages).
+- Files: .github/workflows/rebuild.yml, .github/workflows/ci.yml (comment), CLAUDE.md (two words), this log.
+- Open: the date fixes, exact solstice/equinox instants, the webhook, and whether one stale row should block the whole site.
