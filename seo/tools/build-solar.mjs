@@ -1742,6 +1742,7 @@ ${missionRows}
     <p class="hint">Cassini is the clearest case: four flybys, nearly seven years, and it still could not have gone direct — the speed change for a straight minimum-energy run to Saturn is about ${num(wins[2].c.injection, 1)} km/s from a low Earth orbit, and that is before anything is left over for slowing down at the far end. Voyager 2 is the opposite case: Jupiter threw it at Saturn, and it arrived in less than two thirds of the time the cheapest route would have taken.</p>
   </div>
 `
+    + launchesCard()
     + `  <div class="card sim-teach" id="learn">
     <h2>Why a flyby speeds a spacecraft up</h2>
     <p>Seen from the planet, a flyby changes nothing: the ship comes in at some speed, swings round, and leaves at exactly that speed in a new direction. Nothing is gained. Seen from the <em>sun</em>, though, the planet is moving — Jupiter at about 13 km/s — and the ship's new direction is measured against a target that has been dragging it along. Turn the ship so it leaves pointing the way Jupiter is already going and it keeps some of Jupiter's motion. The energy is real and it is conserved: the planet loses exactly as much, slowed in its orbit by an amount too small ever to measure.</p>
@@ -1781,6 +1782,37 @@ ${missionRows}
 
   LAUNCH_DESTS.forEach((d) => buildLaunchDest(d, wins.find((w) => w.idx === d.idx), faq));
 }
+
+/* REAL LAUNCHES, from the committed launches.json (update-launches.mjs). A date
+ * is printed only as finely as its source knows it, and only a date known to
+ * the day gets a countdown. The list drops out by itself when it has not been
+ * checked for 45 days: an old launch schedule is worse than none. */
+const launchesCard = () => {
+  const d = JSON.parse(readFileSync(join(root, "seo/_data/launches.json"), "utf8"));
+  if (+NOW - Date.parse(d.checked) > 45 * 86400000) return "";
+  const list = d.launches.filter((l) => Date.parse(l.net) > +NOW);
+  if (!list.length) return "";
+  const f = (l, o) => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...o }).format(new Date(l.net));
+  const when = (l) => l.precision === "quarter" ? `${["January to March", "April to June", "July to September", "October to December"][Math.floor(new Date(l.net).getUTCMonth() / 3)]} ${f(l, { year: "numeric" })}`
+    : l.precision === "month" ? f(l, { month: "long", year: "numeric" })
+    : f(l, { month: "long", day: "numeric", year: "numeric" }) + (l.precision === "time" ? `, ${f(l, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })} UTC` : "");
+  const exact = (l) => l.precision === "time" || l.precision === "day";
+  return `  <div class="card" id="launches">
+    <h2>Upcoming science and crewed launches</h2>
+    <p>Real missions on the schedule. Launch dates move often, so each is shown only as exactly as it is known.</p>
+    <div class="mn-tablewrap">
+      <table class="mn-table sol-table">
+        <thead><tr><th>Mission</th><th>Date</th><th>Countdown</th><th>Rocket</th><th>Launch site</th></tr></thead>
+        <tbody>
+${list.map((l) => `          <tr${exact(l) ? ` data-net="${esc(l.net)}"` : ""}><th>${esc(l.name)}</th><td>${esc(when(l))}${exact(l) && !l.confirmed ? " (not confirmed)" : ""}</td><td class="lc-in">${exact(l) ? `${Math.ceil((Date.parse(l.net) - +NOW) / 86400000)} days` : "No exact date yet"}</td><td>${esc(l.rocket)}</td><td>${esc(l.from)}</td></tr>`).join("\n")}
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Schedule from <a href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">${esc(d.source)}</a>, checked ${f({ net: d.checked }, { month: "long", day: "numeric", year: "numeric" })}. Check the launch provider before you make plans.</p>
+    <script>(function(){var r=document.querySelectorAll('#launches [data-net]');function t(){for(var i=0;i<r.length;i++){var ms=new Date(r[i].getAttribute('data-net'))-Date.now(),c=r[i].querySelector('.lc-in');if(ms<=0){c.textContent='Launch time has passed';continue;}var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);c.textContent=d>1?d+' days':d+' d '+h+' h '+m+' m';}}t();setInterval(t,30000);})();</script>
+  </div>
+`;
+};
 
 /* the row of children, on the hub — one link per destination */
 const destLinksCard = () => `  <div class="card">

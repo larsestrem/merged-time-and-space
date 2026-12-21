@@ -49,9 +49,4 @@ const pc = JSON.parse(readFileSync(pcPath, "utf8"));
 for (const c of pc.categories) { rollLinks(c.links, c.recur); rollLinks(c.more, c.recur); }
 writeFileSync(pcPath, JSON.stringify(pc, null, 2) + "\n");
 
-const cjPath = join(root, "seo/_data/countries.json");
-const cj = JSON.parse(readFileSync(cjPath, "utf8"));
-for (const c of cj.countries) rollLinks(c.events, false);
-writeFileSync(cjPath, JSON.stringify(cj, null, 2) + "\n");
-
 console.log(`Rolled ${rolled} passed recurring date(s) forward.`);

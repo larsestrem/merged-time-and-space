@@ -63,6 +63,11 @@ for (const e of events) {
   if (e.once && e.once < today) {
     flag("one-off passed", id, `was ${e.once}; needs the next real date (and likely updated copy)`);
   }
+  if (Array.isArray(e.instants)) {
+    const future = e.instants.filter((t) => Date.parse(t) > Date.now());
+    if (future.length === 0) flag("date table exhausted", id, `last instant ${e.instants[e.instants.length - 1]}; append future years from ${e.instantsSource}`);
+    else if (future.length < 2) flag("date table thin", id, `only ${future.length} future instant left; append more years from ${e.instantsSource}`);
+  }
   if (Array.isArray(e.dates)) {
     const future = e.dates.filter((d) => d >= today);
     if (future.length === 0) flag("date table exhausted", id, `last date ${e.dates[e.dates.length - 1]}; append future years`);
@@ -90,7 +95,7 @@ for (const e of events) {
   }
 }
 
-/* ---- curated links (popular + countries) ---- */
+/* ---- curated links ---- */
 function checkLinks(owner, links, cat) {
   for (const l of links || []) {
     const path = l.path || cat.path;
@@ -109,8 +114,11 @@ function checkLinks(owner, links, cat) {
 }
 const pc = JSON.parse(readFileSync(join(root, "seo/_data/popular-countdowns.json"), "utf8"));
 for (const c of pc.categories) { checkLinks(c.hub, c.links, c); checkLinks(c.hub, c.more, c); }
-const cj = JSON.parse(readFileSync(join(root, "seo/_data/countries.json"), "utf8"));
-for (const c of cj.countries) checkLinks("countries/" + c.code, c.events, { recur: false });
+
+/* ---- launch schedule age (advisory; the page drops the list at 45 days) ---- */
+const lj = JSON.parse(readFileSync(join(root, "seo/_data/launches.json"), "utf8"));
+const lage = Math.floor((Date.now() - Date.parse(lj.checked)) / 86400000);
+if (lage > 14) flag("launch list ageing", "launches.json", `last checked ${lj.checked}; run node seo/tools/update-launches.mjs`);
 
 /* ---- output ---- */
 /* the two kinds that mean "the site is currently showing a date that is gone" */

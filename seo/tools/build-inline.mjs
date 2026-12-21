@@ -30,13 +30,11 @@ import { POPOUT_JS, SUN_ICON_DEFS } from "./lib.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 const popular = JSON.parse(await readFile(path.join(root, "seo/_data/popular-countdowns.json"), "utf8"));
-const { countries } = JSON.parse(await readFile(path.join(root, "seo/_data/countries.json"), "utf8"));
 const { readFileSync } = await import("node:fs");
 const { loadEvents, GA_SNIPPET, timerSlug, alarmTimes } = await import("./lib.mjs");
 const { composeCss, SECTIONS, sectionsNeeded, PARTS } = await import("./css-parts.mjs");
 const timers = JSON.parse(await readFile(path.join(root, "seo/_data/timers.json"), "utf8"));
 const timerSlugs = [...timers.durations.map(timerSlug), ...timers.useCases.map((u) => u.slug)];
-const { flag } = await import("./flags.mjs");
 const { moonFaceSprite } = await import("./moon-face.mjs");
 const events = loadEvents(readFileSync, path.join, root);
 /* Single source of truth for the production origin (used in canonical/og:url,
@@ -52,11 +50,10 @@ const setHtmlOrigin = (html) => html
 
 /* Every HTML file gets the stylesheet inlined. */
 const HTML = [
-  "index.html", "countdown/index.html", "c.html", "terms.html", "privacy.html", "404.html", "not-found.html",
+  "index.html", "c.html", "terms.html", "privacy.html", "404.html", "not-found.html",
   "time/index.html", "earth/index.html", "space/index.html",
   "how-it-works/index.html", "about/index.html", "about/work-with-us/index.html", "sponsors/index.html", "browser-limitations/index.html", "report/index.html", "wrong-date/index.html",
-  "suggest-event/index.html",
-  "calendar/index.html", "popular/index.html", "trending/index.html", "widget/index.html",
+  "widget/index.html",
   "classroom/index.html", "classroom/submit-a-lesson/index.html",
   /* the two worked-example lessons kept when the catalog retired — static,
      hand-frozen pages now (their generator is archived), labelled on-page as
@@ -119,9 +116,6 @@ const HTML = [
   ...alarmTimes().map((t) => `alarm-clock/${t.slug}/index.html`),
   ...timerSlugs.map((s) => `timer/${s}/index.html`),
   ...popular.categories.map((c) => `${c.hub}/index.html`),
-  ...popular.categories.map((c) => `${c.hub}/popular/index.html`),
-  "countries/index.html",
-  ...countries.map((c) => `countries/${c.code}/index.html`),
   ...events.map((e) => `${e.urlPath.replace(/^\//, "")}index.html`),
 ];
 
@@ -329,10 +323,7 @@ const PAGEVIEW_IDS = {
   "timer/index.html": "pgtimer",
   "stopwatch/index.html": "pgstopwatch",
   "world-clock/index.html": "pgworldclock",
-  "countdown/index.html": "pgcountdown",
-  "calendar/index.html": "pgcalendar",
-  "popular/index.html": "pgpopular",
-  "trending/index.html": "pgtrending",
+  "astronomy-countdowns/index.html": "pgcountdown",
   /* both simulator hubs. They were the only main pages with no beacon, so
      /admin/stats/ was blind to the two newest families' traffic. */
   "sun-moon-earth-movement-simulator/index.html": "pgsimulator",
@@ -651,7 +642,7 @@ function injectReportLink(html, rel) {
  * pitch, retired with the rest of the site's commerce; its link is stripped
  * here as well so a stale footer in a committed page cannot survive a rebuild. */
 function injectFooterLinks(html, rel) {
-  const sug = (MESSAGE_FORMS_PAUSED || rel.startsWith("suggest-event/")) ? "" : ` · <a href="/suggest-event/">Suggest an event</a>`;
+  const sug = "";
   const pro = "";
   return html.replace(/(<p class="footer">)([\s\S]*?)(<\/p>)/, (m, a, b, c) => {
     b = b.replace(/ · <a (?:href|data-paused-href)="\/suggest-event\/">Suggest an event<\/a>/, "")
@@ -690,9 +681,8 @@ function injectCopyright(html) {
  * gets built — with an example short enough to fit in a footer.
  *
  * The countdown hub keeps a link, but only from the pages that ARE countdowns.
- * Same for the trademark line: it exists because event pages name trademarks
- * descriptively (Super Bowl, WrestleMania), and a page about sunrise in
- * Portland has never needed it. Both idempotent: stripped and re-added each
+ * The trademark line went with the sports and entertainment pages it was for;
+ * it is still stripped below so none survives a rebuild. Idempotent: stripped and re-added each
  * build, so a change here reaches every page that already exists.
  * ------------------------------------------------------------------------- */
 const TOPIC_LINKS = [
@@ -706,11 +696,9 @@ const TOPIC_LINKS = [
   ["/moon/", "moon phases"],
   ["/world-clock/", "time zones"],
 ].map(([u, t]) => `<a href="${u}">${t}</a>`).join(" · ");
-/* the countdown family: the hubs, the calendar, the ranking pages, the country
-   pages, and every /<something>-countdown[s]/ page */
-const EVENT_PAGE = /^(countdown\/|calendar\/|popular\/|trending\/|countries\/|[a-z0-9-]+-countdowns?\/)/;
-const HUB_LINK = ` · <a href="/countdown/">event countdowns</a>`;
-const TRADEMARK = `\n  <p class="footer trademark">Event names and trademarks are the property of their respective owners. Time and Space Science is not affiliated with or endorsed by any event, league, team, or rights holder.</p>`;
+/* the sky, season and clock-change countdowns */
+const EVENT_PAGE = /^astronomy-countdowns\//;
+const HUB_LINK = ` · <a href="/astronomy-countdowns/">sky countdowns</a>`;
 const siteLinks = (rel) =>
   `\n  <p class="footer sitelinks">Gravity, motion, time and space — one set of rules, seen from different sides: ${TOPIC_LINKS}${EVENT_PAGE.test(rel) ? HUB_LINK : ""}</p>`
   + (CLASSROOM_PAUSED
@@ -726,7 +714,7 @@ function injectSiteLinks(html, rel) {
      instead of shipping. */
   html = html.replace(/\n?\s*<p class="footer sitelinks">[\s\S]*?<\/p>/g, "");
   html = html.replace(/\n?\s*<p class="footer trademark">[\s\S]*?<\/p>/g, "");
-  return html.replace(/(<p class="footer">[\s\S]*?<\/p>)/, `$1${siteLinks(rel)}${EVENT_PAGE.test(rel) ? TRADEMARK : ""}`);
+  return html.replace(/(<p class="footer">[\s\S]*?<\/p>)/, `$1${siteLinks(rel)}`);
 }
 
 /* Site-wide "share an idea" box, injected just above the footer on content

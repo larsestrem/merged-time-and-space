@@ -5,7 +5,7 @@ description: Full maintenance pass - verify dates, fix broken links, refresh, de
 Run a full maintenance pass on timeandspace.science. Work carefully; accuracy beats volume.
 
 1. Run `node seo/tools/check-dates.mjs` and `node seo/tools/check-links.mjs` and collect the FINDING lines.
-2. For every date finding, research the real current date with web search against official sources (league, organizer, retailer sites). Update `seo/_data/events.json` (and `popular-countdowns.json` / `countries.json` where the same event appears):
+2. For every date finding, research the real current date with web search against official sources (U.S. Naval Observatory, NASA). Update `seo/_data/events.json`:
    - one-off events (`once`): set the next confirmed date/time/tz and refresh any year-specific copy.
    - date tables (`dates`): append future years. Estimates are fine only if the page copy already says dates are estimates; otherwise add that caveat.
    - if an official date is not yet announced, use a documented typical-pattern estimate plus "dates are estimates until announced" wording. Never guess silently.

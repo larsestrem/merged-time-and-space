@@ -341,7 +341,7 @@ ${cards}
   <div class="card tool-about">
     <h2>About this clock</h2>
     <p>Each card shows the live local time, the day, the UTC offset, how far it is from <strong>your</strong> time, and today's <strong>sunrise ↑ and sunset ↓</strong>. A ☀️ or 🌙 shows whether the sun is up there right now. Everything updates once a minute and follows each region's daylight-saving rules automatically.</p>
-    <p>Counting down to a moment across zones? Make a <a href="/countdown/">countdown</a> — it ends at the same instant for everyone. Or set a quick <a href="/timer/">timer</a>. Need the gap between two clock times instead — "how many hours between 9 AM and 5:30 PM"? Try the <a href="/time-difference-calculator/">time difference calculator</a>. Reading a timetable or a boarding pass that says 18:40? The <a href="/24-hour-clock-converter/">12/24-hour clock converter</a> turns it into AM/PM and back.</p>
+    <p>Set a quick <a href="/timer/">timer</a>. Need the gap between two clock times instead — "how many hours between 9 AM and 5:30 PM"? Try the <a href="/time-difference-calculator/">time difference calculator</a>. Reading a timetable or a boarding pass that says 18:40? The <a href="/24-hour-clock-converter/">12/24-hour clock converter</a> turns it into AM/PM and back.</p>
     <p>This site never stores a fixed time difference for any city. Each zone is worked out by your own device, from the standard world time-zone database it keeps up to date — so when a country changes its clock rules, this page follows automatically. <a href="/methodology/time-zones/">How time zones and daylight saving are handled</a>.</p>
   </div>
 
@@ -584,7 +584,7 @@ ${GA_SNIPPET}
 ${astroCard}${placeQuestionsCard(["what-is-daylight-saving-time"], "/world-clock/")}  <div class="card tool-about">
     <h2>About ${esc(c.city)} time</h2>
     <p>This page shows the local time in ${esc(label)} — the same clock people there are reading. ${esc(dstShort)}</p>
-    <p>Comparing several places at once? The <a href="/world-clock/">world clock</a> lists every major UTC offset side by side and marks your own. Waiting for a moment that lands at the same instant everywhere, whatever the zone? Follow a <a href="/countdown/">countdown</a>, or set a <a href="/timer/">timer</a> or an <a href="/alarm-clock/">alarm</a>. <a href="/methodology/time-zones/">How this page knows the offset and the daylight-saving state</a>.</p>
+    <p>Comparing several places at once? The <a href="/world-clock/">world clock</a> lists every major UTC offset side by side and marks your own. A <a href="/astronomy-countdowns/">solstice or equinox</a> happens at one instant everywhere, whatever the zone. You can also set a <a href="/timer/">timer</a> or an <a href="/alarm-clock/">alarm</a>. <a href="/methodology/time-zones/">How this page knows the offset and the daylight-saving state</a>.</p>
   </div>
   <div class="card tool-about">
     <h2>${esc(c.city)} time FAQ</h2>

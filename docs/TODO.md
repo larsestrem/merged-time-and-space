@@ -33,7 +33,7 @@ Sunday, WrestleMania, Tour de France, Wimbledon, Monaco Grand Prix.
   superlatives (e.g. tallest Christmas tree, largest Halloween
   gathering).
 
-## 3. Remaining celebrities (`people.json`, 63 entries + `birthday-countdowns/`)
+## 3. (Obsolete: these pages were removed December 2026) Remaining celebrities (`people.json`, 63 entries + `birthday-countdowns/`)
 
 - Most already have about/facts/2-3 sections + a `timeline`; none
   currently use the `records` field. Decide which deserve it (athletes

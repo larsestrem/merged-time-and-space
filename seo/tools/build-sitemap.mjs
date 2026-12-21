@@ -96,7 +96,6 @@ function gitDate(...paths) {
 }
 const SITE = JSON.parse(readFileSync(join(root, "seo/_data/site.json"), "utf8")).origin;
 const popular = JSON.parse(readFileSync(join(root, "seo/_data/popular-countdowns.json"), "utf8"));
-const { countries } = JSON.parse(readFileSync(join(root, "seo/_data/countries.json"), "utf8"));
 const events = (await import("./lib.mjs")).loadEvents(readFileSync, join, root);
 const { timerSlug, alarmTimes } = await import("./lib.mjs");
 const timers = JSON.parse(readFileSync(join(root, "seo/_data/timers.json"), "utf8"));
@@ -119,11 +118,9 @@ const homeSrc = srcOf("seo/tools/build-home.mjs", "seo/_data/popular-countdowns.
 const tideSrc = srcOf("seo/tools/build-tides.mjs", "assets/js/tides.js", "seo/_data/tide-predictions.json");
 const sunSrc = srcOf("seo/tools/build-sun.mjs", "seo/_data/us-cities.json");
 const eventsSrc = srcOf("seo/tools/build-events.mjs", "seo/_data/events.json");
-const peopleSrc = srcOf("seo/tools/build-events.mjs", "seo/_data/people.json");
 const timerSrc = srcOf("seo/tools/build-timers.mjs", "seo/_data/timers.json");
 const alarmSrc = [...new Set([...deps("seo/tools/build-alarm.mjs"), ...deps("seo/tools/build-alarm-times.mjs")])];
 const catSrc = srcOf("seo/tools/build-category-pages.mjs", "seo/_data/popular-countdowns.json");
-const countrySrc = srcOf("seo/tools/build-countries.mjs", "seo/_data/countries.json");
 
 const TIDE_STATIONS = (await import("./tide-stations.mjs")).TIDE_STATIONS;
 const tideStatePages = (await import("./tide-stations.mjs")).tideStatePages;
@@ -151,7 +148,6 @@ const families = {
     ...group([["/", "1.0"]], ...homeSrc),
     /* the section pages the tabbed home split into */
     ...group([["/time/", "0.8"], ["/earth/", "0.8"], ["/space/", "0.8"]], ...homeSrc),
-    ...group([["/countdown/", "0.9"]], "seo/tools/build-home.mjs"),
     ...group([["/stopwatch/", "0.8"]], "stopwatch/index.html"),
     ...group([["/classroom/", "0.7"], ["/classroom/submit-a-lesson/", "0.7"]], ...deps("seo/tools/build-classroom.mjs")),
     /* the two worked-example lessons are static files now (see build-inline),
@@ -172,7 +168,7 @@ const families = {
              ...deps("seo/tools/build-planets.mjs"), "seo/_data/solar-facts.json"),
     ...group((await import("./build-solar.mjs")).SOLAR_URLS.map((u) =>
                [u, (u === "/solar-system-simulator/" || u === "/rocket-launch-simulator/") ? "0.7" : "0.6"]),
-             ...deps("seo/tools/build-solar.mjs"), "seo/_data/solar-facts.json"),
+             ...deps("seo/tools/build-solar.mjs"), "seo/_data/solar-facts.json", "seo/_data/launches.json"),
     /* the focused day/night map and its three-view seasons lesson */
     ...group([["/day-night-map/", "0.7"], ["/earth-tilt-sun-seasons/", "0.75"]], ...deps("seo/tools/build-daynight.mjs")),
     /* the orbital-velocity pair. Its own generator, but every figure on it is
@@ -196,8 +192,6 @@ const families = {
     ...group([["/time-difference-calculator/", "0.7"]], ...tdiffSrc),
     ...group([["/24-hour-clock-converter/", "0.7"]], ...convSrc),
     ...group(CONV_SLUGS.map((s) => [`/24-hour-clock-converter/${s}/`, "0.6"]), ...convSrc),
-    ...group([["/countries/", "0.6"]], ...countrySrc),
-    ...group(countries.map((c) => [`/countries/${c.code}/`, "0.6"]), ...countrySrc),
     ...group([["/how-it-works/", "0.5"]], "how-it-works/index.html"),
     ...group([["/about/", "0.5"]], "about/index.html"),
     ...group([["/about/work-with-us/", "0.5"]], "about/work-with-us/index.html"),
@@ -208,7 +202,6 @@ const families = {
     ...group((await import("./concepts.mjs")).CONCEPT_SLUGS().map((s) => [`/concepts/${s}/`, "0.8"]),
              ...deps("seo/tools/build-concepts.mjs"), "seo/_data/concepts.json"),
     ...group([["/browser-limitations/", "0.5"]], "browser-limitations/index.html"),
-    ...group([["/suggest-event/", "0.4"]], "suggest-event/index.html"),
     ...group([["/terms", "0.3"]], "terms.html"),
     ...group([["/privacy", "0.3"]], "privacy.html"),
   ],
@@ -252,13 +245,8 @@ const families = {
     ...group(SUN_STATES.map((st) => [`/moon/state/${st.slug}/`, "0.55"]), ...moonSrc),
   ],
   countdowns: [
-    ...group([["/popular/", "0.8"]], "seo/tools/build-popular.mjs"),
-    ...group([["/trending/", "0.8"]], "seo/tools/build-trending.mjs"),
-    ...group([["/calendar/", "0.8"]], "seo/tools/build-calendar.mjs", ...eventsSrc),
-    ...group(events.filter((e) => e.urlPath.startsWith("/birthday-countdowns/")).map((e) => [e.urlPath, "0.8"]), ...peopleSrc),
-    ...group(events.filter((e) => !e.urlPath.startsWith("/birthday-countdowns/")).map((e) => [e.urlPath, "0.8"]), ...eventsSrc),
+    ...group(events.map((e) => [e.urlPath, "0.8"]), ...eventsSrc),
     ...group(popular.categories.map((c) => [`/${c.hub}/`, "0.7"]), ...catSrc),
-    ...group(popular.categories.map((c) => [`/${c.hub}/popular/`, "0.6"]), ...catSrc),
   ],
 };
 
@@ -309,15 +297,14 @@ const FAMILIES = [
   ["/rocket-launch-simulator/", "Rocket launch simulator", "When the next launch window to Mars, Jupiter and Saturn opens, what it costs, and how the real missions compare."],
   ["/concepts/", "Questions & concepts", "One question per URL, answered in the first paragraph: why we have seasons, what causes tides, why the moon changes shape, what a time zone is — each with a computed drawing."],
   ["/glossary/", "Glossary", "Every term on the site, A to Z, each linking to the question page that explains it."],
-  ["/countdown/", "Countdowns", "Countdown pages for holidays, celebrity birthdays, sports and anniversaries."],
-  ["/calendar/", "Events calendar", "Every countdown by month. Also published as a subscribable feed at /calendar/events.ics."],
+  ["/astronomy-countdowns/", "Sky, season and clock-change countdowns", "Solstices, equinoxes, eclipses, meteor showers and daylight saving changes."],
   ["/methodology/", "Methodology", "How each figure on the site is worked out, and where it stops being reliable."],
   ["/classroom/", "Classroom", "The invitation to teachers: bring a lesson you're proud of, we develop it together — on our tools or tools we build for it — and publish it free for every teacher."],
 ];
 const under = (prefix) => rows.filter(([u]) => u.startsWith(prefix)).length;
 const llms = `# Time and Space Science
 
-> Free, no-sign-up clock tools and countdowns that run entirely in the browser.
+> Free, no-sign-up clock tools and astronomy simulators that run entirely in the browser.
 > Static pages on Cloudflare Pages; no accounts, no tracking beyond analytics,
 > nothing to install. ${rows.length} pages in all.
 

@@ -44,16 +44,13 @@ const FS_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" str
  *     discarded, the OS reclaims it, the laptop sleeps, the phone locks. The
  *     measured background-throttle figures behind /methodology/browser-timing/
  *     are about MINUTES of drift, not days.
- *   - a countdown longer than a day is a countdown to a DATE, and the site
- *     already has the right tool for that (/countdown/), which is static, needs
- *     no open tab, and survives a reboot.
  *
  * So the ceiling is the honest edge of "a stretch of time you sit through",
  * and the refusal points at the tool that does work. Anything longer, silently
  * accepted, is a promise the page cannot keep. */
 const MAX_SEC = 24 * 3600;
-const LIMIT_TEXT = "Sorry — the timer is meant for stretches of up to 24 hours. For anything longer, make a countdown to a date instead.";
-const LIMIT_HTML = `Sorry — the timer is meant for stretches of up to 24 hours. For anything longer, <a href="/countdown/">make a countdown to a date</a> instead.`;
+const LIMIT_TEXT = "Sorry — the timer is meant for stretches of up to 24 hours. For a set time of day, use the alarm clock instead.";
+const LIMIT_HTML = `Sorry — the timer is meant for stretches of up to 24 hours. For a set time of day, use the <a href="/alarm-clock/">alarm clock</a> instead.`;
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
@@ -821,7 +818,7 @@ function pageHtml({ title, desc, canonicalPath, h1, sub, presetSeconds, browse, 
   const aboutCard = `  <div class="card tool-about">
     <h2>${aboutTitle || "How it works"}</h2>
     ${illus}${about || `<p>Type hours, minutes and seconds — or tap a preset — and press <strong>Start</strong>. The timer keeps counting while you use another tab, and the tab title shows the time remaining. When it reaches zero it sounds an alarm, as long as the page is still open and your browser allows audio. Browser power-saving and background-tab restrictions may delay updates or prevent the alarm, so keep the page visible for anything important — see <a href="/browser-limitations/">browser timing limitations</a> for why. <strong>Pause</strong> and resume anytime, or <strong>Reset</strong> to start over. <kbd>Space</kbd> starts/pauses. On a computer, <strong>Pop out</strong> puts the countdown into a small window that floats above your other apps, so you can watch it while you work in something else (Chrome and Edge).</p>
-    <p>Counting down to a date or event instead? Make a <a href="/countdown/">countdown</a>. Need to time how long something takes? Use the <a href="/stopwatch/">online stopwatch with lap times</a>.</p>
+    <p>Need to time how long something takes? Use the <a href="/stopwatch/">online stopwatch with lap times</a>.</p>
     <p>Teaching? Full screen fills a projector, <strong>Projector mode</strong> in the menu raises the contrast for the back row, and <kbd>Space</kbd> starts and pauses without hunting for a button. If you have built a lesson around a timed activity, <a href="/classroom/">we develop lesson plans with teachers</a> and publish them free.</p>`}
   </div>`;
 
@@ -931,7 +928,7 @@ write("timer", pageHtml({
     <p><strong>Hide</strong> clears everything but the timers themselves — this text, the buttons beside it and every panel down the page — and grows the read-out to fill the space it frees. It is the view for a kitchen counter or a desk you glance at, and unlike full screen it survives a scroll. Press <strong>Show</strong> to bring it all back. With one timer running the digits take the whole width, so turning a phone sideways makes them bigger again with nothing to switch.</p>
     <p>The timers keep counting while you use another tab in most modern browsers, and the tab title shows the least time left; the alarm sounds when the page is still active and your browser permits audio. Background-tab power saving can delay updates or prevent the alarm, so keep the page visible for anything that matters — <a href="/browser-limitations/">why that happens</a>, and <a href="/methodology/browser-timing/">what a browser timer actually does, measured</a>.</p>
     <p>The arrows button goes full screen (<kbd>Esc</kbd> leaves it). On a computer, <strong>Pop out</strong> floats the whole board above your other apps (Chrome and Edge). There are no other keyboard shortcuts on this page — the single-length timers, like the <a href="/timer/5-minutes/">5-minute timer</a>, add <kbd>Space</kbd> to start and pause.</p>
-    <p>Counting down to a date or event instead? Make a <a href="/countdown/">countdown</a>. Timing how long something takes? Use the <a href="/stopwatch/">online stopwatch with lap times</a>, or <a href="/stopwatch/multiple/">up to six stopwatches at once</a>. Already know the start and end times and just need the gap between them? Try the <a href="/time-difference-calculator/">time difference calculator</a> — it can set a timer for the result.</p>
+    <p>Timing how long something takes? Use the <a href="/stopwatch/">online stopwatch with lap times</a>, or <a href="/stopwatch/multiple/">up to six stopwatches at once</a>. Already know the start and end times and just need the gap between them? Try the <a href="/time-difference-calculator/">time difference calculator</a> — it can set a timer for the result.</p>
     <p>Teaching? Full screen fills a projector, <strong>Projector mode</strong> in the menu raises the contrast for the back row, and <kbd>Space</kbd> starts and pauses without hunting for a button. If you have built a lesson around a timed activity, <a href="/classroom/">we develop lesson plans with teachers</a> and publish them free.</p>`,
   browse: `<div class="card"><h2>Popular timer lengths</h2><div class="timer-presets" style="margin-top:6px">${hubPresetLinks}</div></div>
 
@@ -988,8 +985,8 @@ for (const t of all) {
     <p>The cook times assume roughly sea level — add a little time the higher your elevation (tap <em>More instructions</em> above). Running behind? Tap <strong>Reset</strong> to start over.</p>
     <p>Want a plain countdown timer instead? Use the <a href="/timer/">timer</a>, or time something with the <a href="/stopwatch/">stopwatch</a>.</p>`
     : t.isDuration ? `<p>Once it's running, the countdown continues in most modern browsers if you switch tabs — the tab title shows the time remaining — then sounds your chosen alarm when it reaches zero, provided the page stays active and your browser permits audio (see <a href="/browser-limitations/">browser timing limitations</a>). <kbd>Space</kbd> starts and pauses, and <kbd>R</kbd> resets.</p>
-    <p>The arrows button fills the screen with the countdown, for a phone propped on the counter or a timer at the back of a room. While it's full screen the page asks your browser to keep the screen awake; most phones allow this, and the line along the bottom tells you whether yours did. The longest timer you can set is 24 hours — for anything beyond that, count down to a date with a <a href="/countdown/">countdown</a>.</p>
-    <p>Need a different length? Try the ${nearProse}, or set any hours, minutes and seconds above. Counting down to a date instead? Make a <a href="/countdown/">countdown</a>; to time how long something takes, use the <a href="/stopwatch/">stopwatch</a>.</p>` : undefined;
+    <p>The arrows button fills the screen with the countdown, for a phone propped on the counter or a timer at the back of a room. While it's full screen the page asks your browser to keep the screen awake; most phones allow this, and the line along the bottom tells you whether yours did. The longest timer you can set is 24 hours.</p>
+    <p>Need a different length? Try the ${nearProse}, or set any hours, minutes and seconds above. To time how long something takes, use the <a href="/stopwatch/">stopwatch</a>.</p>` : undefined;
   /* per-page structured data: breadcrumb (SERP shows Timer › <label>), a
    * SoftwareApplication card, and an FAQ — the FAQ can earn expandable rich
    * results, the highest-leverage CTR win for these near-identical pages.

@@ -1,0 +1,223 @@
+{
+  "source": "Launch Library 2, The Space Devs",
+  "sourceUrl": "https://thespacedevs.com/llapi",
+  "checked": "2026-12-21",
+  "launches": [
+    {
+      "name": "Starliner-1",
+      "rocket": "Atlas V N22",
+      "type": "Human Exploration",
+      "from": "Cape Canaveral SFS, FL, USA",
+      "net": "2027-01-19T19:35:00Z",
+      "precision": "time",
+      "confirmed": false
+    },
+    {
+      "name": "Aspera",
+      "rocket": "Electron",
+      "type": "Astrophysics",
+      "from": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+      "net": "2027-01-29T00:00:00Z",
+      "precision": "day",
+      "confirmed": false
+    },
+    {
+      "name": "Griffin Mission One",
+      "rocket": "Falcon Heavy",
+      "type": "Lunar Exploration",
+      "from": "Kennedy Space Center, FL, USA",
+      "net": "2027-01-31T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    },
+    {
+      "name": "PLATO",
+      "rocket": "Ariane 62 Block 2",
+      "type": "Astrophysics",
+      "from": "Guiana Space Centre, French Guiana",
+      "net": "2027-03-31T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    },
+    {
+      "name": "Crew-14",
+      "rocket": "Falcon 9 Block 5",
+      "type": "Human Exploration",
+      "from": "Cape Canaveral SFS, FL, USA",
+      "net": "2027-03-31T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    },
+    {
+      "name": "Soyuz MS-30",
+      "rocket": "Soyuz 2.1a",
+      "type": "Human Exploration",
+      "from": "Baikonur Cosmodrome, Republic of Kazakhstan",
+      "net": "2027-03-31T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    },
+    {
+      "name": "TSIS-2",
+      "rocket": "Electron",
+      "type": "Astrophysics",
+      "from": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+      "net": "2027-03-31T00:00:00Z",
+      "precision": "quarter",
+      "confirmed": false
+    },
+    {
+      "name": "Haven-1",
+      "rocket": "Falcon 9 Block 5",
+      "type": "Human Exploration",
+      "from": "Cape Canaveral SFS, FL, USA",
+      "net": "2027-03-31T00:00:00Z",
+      "precision": "quarter",
+      "confirmed": false
+    },
+    {
+      "name": "Nova-C IM-3",
+      "rocket": "Falcon 9 Block 5",
+      "type": "Lunar Exploration",
+      "from": "Cape Canaveral SFS, FL, USA",
+      "net": "2027-03-31T00:00:00Z",
+      "precision": "quarter",
+      "confirmed": false
+    },
+    {
+      "name": "Blue Moon Pathfinder",
+      "rocket": "New Glenn",
+      "type": "Robotic Exploration",
+      "from": "Cape Canaveral SFS, FL, USA",
+      "net": "2027-03-31T00:00:00Z",
+      "precision": "quarter",
+      "confirmed": false
+    },
+    {
+      "name": "Turkish Lunar Mission-1 (TLM-1)",
+      "rocket": "Falcon 9 Block 5",
+      "type": "Planetary Science",
+      "from": "Cape Canaveral SFS, FL, USA",
+      "net": "2027-04-30T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    },
+    {
+      "name": "Blue Origin HLS LEO Demo",
+      "rocket": "New Glenn",
+      "type": "Human Exploration",
+      "from": "Cape Canaveral SFS, FL, USA",
+      "net": "2027-06-30T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    },
+    {
+      "name": "Artemis III",
+      "rocket": "Space Launch System Block 1",
+      "type": "Human Exploration",
+      "from": "Kennedy Space Center, FL, USA",
+      "net": "2027-06-30T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    },
+    {
+      "name": "SpaceX HLS LEO Demo",
+      "rocket": "Starship",
+      "type": "Human Exploration",
+      "from": "Kennedy Space Center, FL, USA",
+      "net": "2027-06-30T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    },
+    {
+      "name": "Haven-1 Crew-1",
+      "rocket": "Falcon 9 Block 5",
+      "type": "Human Exploration",
+      "from": "Cape Canaveral SFS, FL, USA",
+      "net": "2027-07-31T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    },
+    {
+      "name": "COSI (Compton Spectrometer and Imager)",
+      "rocket": "Falcon 9 Block 5",
+      "type": "Astrophysics",
+      "from": "Cape Canaveral SFS, FL, USA",
+      "net": "2027-08-31T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    },
+    {
+      "name": "MUSE (Multi-slit Solar Explorer)",
+      "rocket": "Falcon 9 Block 5",
+      "type": "Heliophysics",
+      "from": "Vandenberg SFB, CA, USA",
+      "net": "2027-12-31T00:00:00Z",
+      "precision": "quarter",
+      "confirmed": false
+    },
+    {
+      "name": "Blue Moon Pathfinder Mission 2 & VIPER",
+      "rocket": "New Glenn",
+      "type": "Robotic Exploration",
+      "from": "Cape Canaveral SFS, FL, USA",
+      "net": "2027-12-31T00:00:00Z",
+      "precision": "quarter",
+      "confirmed": false
+    },
+    {
+      "name": "MBR Explorer",
+      "rocket": "H3",
+      "type": "Planetary Science",
+      "from": "Tanegashima Space Center, Japan",
+      "net": "2028-03-03T00:00:00Z",
+      "precision": "day",
+      "confirmed": false
+    },
+    {
+      "name": "DESTINY+ & RAMSES",
+      "rocket": "H3-24",
+      "type": "Planetary Science",
+      "from": "Tanegashima Space Center, Japan",
+      "net": "2028-04-20T00:00:00Z",
+      "precision": "day",
+      "confirmed": false
+    },
+    {
+      "name": "Dragonfly",
+      "rocket": "Falcon Heavy",
+      "type": "Planetary Science",
+      "from": "Kennedy Space Center, FL, USA",
+      "net": "2028-07-05T00:00:00Z",
+      "precision": "day",
+      "confirmed": false
+    },
+    {
+      "name": "Comet Interceptor",
+      "rocket": "Ariane 64",
+      "type": "Planetary Science",
+      "from": "Guiana Space Centre, French Guiana",
+      "net": "2028-08-31T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    },
+    {
+      "name": "ExoMars 2028 Rosalind Franklin Rover",
+      "rocket": "Falcon Heavy",
+      "type": "Robotic Exploration",
+      "from": "Kennedy Space Center, FL, USA",
+      "net": "2028-10-31T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    },
+    {
+      "name": "SOLAR-C",
+      "rocket": "Epsilon S",
+      "type": "Heliophysics",
+      "from": "Uchinoura Space Center, Japan",
+      "net": "2028-11-30T00:00:00Z",
+      "precision": "month",
+      "confirmed": false
+    }
+  ]
+}

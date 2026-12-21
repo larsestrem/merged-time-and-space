@@ -9,38 +9,6 @@ export const esc = (s) => String(s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
   .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-/* Streaming-service row for an artist's songs — same visual language as the
- * 420 page's "soundtrack" card (small vinyl-disc glyph, then Spotify/Apple
- * Music/YouTube Music icons), reused on musician birthday pages so a fan
- * lands on something to actually listen to rather than a product to buy.
- * `url`, when given, is a genuine page on the artist's own official site
- * (never a guessed/invented URL) — the song title links there first, then
- * the three streaming icons. Spotify needs a real track ID (its /search/
- * deep link doesn't resolve reliably logged-out); Apple Music and YouTube
- * Music use search deep links, which resolve fine without an ID and can
- * never go stale. */
-const songDiscIco = (acc) =>
-  `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#15151c"/>` +
-  `<circle cx="12" cy="12" r="7" fill="none" stroke="#2c2c37" stroke-width="1.2"/>` +
-  `<circle cx="12" cy="12" r="3.4" fill="${acc}"/><circle cx="12" cy="12" r=".9" fill="#15151c"/></svg>`;
-export const SONG_SVC = {
-  spotify: `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1DB954"/><path d="M6.9 9.8c3.3-1 7.4-.8 10.2 1" stroke="#0e0e14" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M7.4 12.7c2.7-.8 6-.6 8.5.9" stroke="#0e0e14" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M7.9 15.5c2.2-.6 4.8-.4 6.7.7" stroke="#0e0e14" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`,
-  apple: `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect width="24" height="24" rx="5.5" fill="#fa2d48"/><path d="M15.9 5.7l-5.5 1.2c-.3.1-.5.3-.5.6v6.7a2.6 2.6 0 1 0 1.1 2.1V9.7l4-.9v3.9a2.6 2.6 0 1 0 1.1 2.1V6.3c0-.4-.3-.7-.7-.6z" fill="#fff"/></svg>`,
-  yt: `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f00"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M10.3 9.4l4.8 2.6-4.8 2.6z" fill="#fff"/></svg>`,
-};
-export function songRow({ title, artist, url, spotifyId, acc }) {
-  const q = encodeURIComponent(artist ? `${title} ${artist}` : title);
-  const name = url
-    ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}</a>`
-    : esc(title);
-  return `<div class="song-row">${songDiscIco(acc)}<span class="song-name">${name}</span><span class="song-links">` +
-    /* no id -> no Spotify link at all; it used to emit /track/undefined */
-    (spotifyId ? `<a href="https://open.spotify.com/track/${esc(spotifyId)}" target="_blank" rel="noopener nofollow" title="Spotify" aria-label="${esc(title)} on Spotify">${SONG_SVC.spotify}</a>` : "") +
-    `<a href="https://music.apple.com/us/search?term=${q}" target="_blank" rel="noopener nofollow" title="Apple Music" aria-label="${esc(title)} on Apple Music">${SONG_SVC.apple}</a>` +
-    `<a href="https://music.youtube.com/search?q=${q}" target="_blank" rel="noopener nofollow" title="YouTube Music" aria-label="${esc(title)} on YouTube Music">${SONG_SVC.yt}</a>` +
-    `</span></div>`;
-}
-
 /* Conservative minify for the large hand-written inline widget scripts
  * (alarm/timer/stopwatch controllers): drop /* *\/ block comments and blank
  * lines, trim each line's indentation. Mirrors build-inline.mjs's minifyCss —
@@ -149,6 +117,11 @@ function startOfTodayUTC() {
  * {once} a one-off date (null once it is past); {month, day} fixed date;
  * {month, nth, weekday} nth weekday (nth -1 = last);
  * {dates:[...]} an explicit table (for movable feasts) — picks the next one. */
+export const nextInstant = (e, now = Date.now()) => {
+  const t = e.instants.map((s) => Date.parse(s)).sort((a, b) => a - b).find((x) => x > now);
+  return t ? new Date(t) : null;
+};
+const isoIn = (tz, d) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 export function nextOccurrence(e, from = startOfTodayUTC()) {
   /* One-off events have a date like any other; without this branch they fell
    * through to the nth-weekday arm, produced an Invalid Date and vanished from
@@ -161,6 +134,12 @@ export function nextOccurrence(e, from = startOfTodayUTC()) {
     const d = e.dates.map((s) => new Date(s + "T00:00:00Z")).sort((a, b) => a - b)
       .find((x) => x.getTime() > from.getTime());
     return d || null;
+  }
+  /* exact UTC instants (solstices, equinoxes): the next one still to come, as
+   * its calendar date in US Eastern, the zone the page's prose names */
+  if (Array.isArray(e.instants)) {
+    const t = nextInstant(e);
+    return t ? new Date(isoIn("America/New_York", t) + "T00:00:00Z") : null;
   }
   const y = from.getUTCFullYear();
   for (const year of [y, y + 1]) {
@@ -193,30 +172,6 @@ function observedShift(d) {
   if (dow === 6) return new Date(d.getTime() - 86400000);
   if (dow === 0) return new Date(d.getTime() + 86400000);
   return d;
-}
-
-/* Upcoming occurrences of every entry in seo/_data/federal-holidays.json
- * (nextOccurrence()-shaped rules + `observed:true` for Sat/Sun shifting),
- * `count` per holiday, soonest first. `longWeekend` flags a holiday whose
- * (observed) date falls on Monday or Friday — or is Thanksgiving, which is
- * always Thursday but culturally always a long weekend too. Baking in
- * multiple years per holiday means the two pages that consume this
- * (/next-federal-holiday/, /next-long-weekend/) stay correct for years even
- * without a rebuild, not just until the next daily maintenance run. */
-export function upcomingFederalHolidays(holidays, from = new Date(), count = 3) {
-  const out = [];
-  for (const h of holidays) {
-    let cursor = from;
-    for (let i = 0; i < count; i++) {
-      const raw = nextOccurrence(h, cursor);
-      if (!raw) break;
-      const observed = h.observed ? observedShift(raw) : raw;
-      const dow = observed.getUTCDay();
-      out.push({ name: h.name, date: iso(observed), longWeekend: dow === 1 || dow === 5 || h.name === "Thanksgiving Day" });
-      cursor = raw;
-    }
-  }
-  return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 }
 
 /* Stable short id (<=16 chars, [a-z0-9]) per page, keyed on the URL — the id
@@ -253,13 +208,9 @@ export function epochFor(dateStr, timeStr, tz) {
   return utc;
 }
 
-const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-
-/* Load all rich events: hand-written entries (events.json) plus celebrity
- * profiles (people.json) expanded into birthday-page entries. */
+/* Load all rich events (events.json), each with its hub and nested URL. */
 export function loadEvents(readFileSync, join, root) {
   const { events } = JSON.parse(readFileSync(join(root, "seo/_data/events.json"), "utf8"));
-  const { people } = JSON.parse(readFileSync(join(root, "seo/_data/people.json"), "utf8"));
   const { categories } = JSON.parse(readFileSync(join(root, "seo/_data/popular-countdowns.json"), "utf8"));
   /* richKey ("type[/slug]") -> the owning category, from the curated lists, so
    * each event knows which hub folder it nests under. */
@@ -270,63 +221,14 @@ export function loadEvents(readFileSync, join, root) {
       const k = l.slug ? `${p}/${l.slug}` : p;
       if (!keyToCat[k]) keyToCat[k] = c;
     }
-  const byId = Object.fromEntries(categories.map((c) => [c.id, c]));
-  const fromPeople = people.map((p) => {
-    const poss = p.label + (p.label.endsWith("s") ? "'" : "'s");
-    const md = `${MONTHS[p.month - 1]} ${p.day}`;
-    const links = [];
-    if (p.official) links.push(p.official);
-    if (p.extraLinks) links.push(...p.extraLinks);
-    if (p.wiki) links.push({ label: "Wikipedia", url: "https://en.wikipedia.org/wiki/" + p.wiki });
-    /* Age-aware copy: with a birth year, the build resolves {NTH}/{DATE} to
-     * e.g. "80th" / "June 14, 2026" — concrete, refreshed on every rebuild.
-     * `late` switches to "what would be her Nth birthday" for those no longer
-     * with us. */
-    const nthBday = p.late ? `what would be ${poss} {NTH} birthday` : `${poss} {NTH} birthday`;
-    /* swap the intro's generic closing sentence for the concrete one */
-    const intro = p.born
-      ? p.intro.replace(/[\s,—–-]*[Tt]h(?:is|e)\s+countdown[^.]*\.\s*$/, "").replace(/([^.!?])\s*$/, "$1.")
-        + ` Countdown to ${nthBday} on {DATE}, live to the second.`
-      : p.intro;
-    return {
-      type: "birthday-countdown", slug: p.slug, label: p.label,
-      profile: p.profile,
-      related: p.related,
-      name: `${poss} Birthday`,
-      month: p.month, day: p.day, time: "08:00", born: p.born,
-      /* A memorial page is not a party. `late` pages already say "what would be
-         …" in their own H1, and shipping them confetti, a fanfare and a share
-         message reading "🎂 Happy Birthday, Martin Luther King Jr.!" was the
-         one place the site's warm voice landed badly. */
-      theme: "birthday", art: "birthday",
-      effect: p.late ? "none" : "confetti", sound: p.late ? "none" : "fanfare",
-      title: `How Many Days Until ${poss} Birthday? Live Countdown`,
-      desc: p.born
-        ? `Live countdown to ${nthBday} on {DATE}, with fun facts about ${p.label} and links to official sites.`
-        : `Live countdown to ${poss} birthday on ${md}, with fun facts about ${p.label} and links to official sites.`,
-      h1: p.born ? `Countdown to ${nthBday}` : `Countdown to ${poss} birthday`,
-      intro,
-      message: p.late ? `Remembering ${p.label}` : `🎂 Happy Birthday, ${p.label}!`,
-      /* rich profiles add story sections after the About paragraph */
-      sections: [{ h: `About ${p.label}`, p: p.about }, ...(p.sections || [])],
-      facts: p.facts,
-      works: p.works, worksLabel: p.worksLabel,
-      songs: p.songs, songsLabel: p.songsLabel,
-      music: p.music,
-      timeline: p.timeline, timelineLabel: p.timelineLabel,
-      records: p.records, recordsLabel: p.recordsLabel,
-      linkify: p.linkify,
-      give: p.give,
-      links,
-    };
-  });
-  const all = [...events, ...fromPeople];
+  const all = events;
   /* Assign each event its category + nested URL: /<hub-folder>/<slug>/, where
-   * the leaf slug drops the "-countdown" suffix. Unmapped events fall back to
-   * birthdays (people) or holidays. */
+   * the leaf slug drops the "-countdown" suffix. Every event must be listed in
+   * popular-countdowns.json; an unlisted one stops the build. */
   for (const e of all) {
     const key = e.slug ? `${e.type}/${e.slug}` : e.type;
-    const c = keyToCat[key] || (e.type === "birthday-countdown" ? byId.birthdays : byId.holidays);
+    const c = keyToCat[key];
+    if (!c) throw new Error(`loadEvents: ${key} is not listed in popular-countdowns.json`);
     const slug = e.slug || e.type.replace(/-countdown$/, "");
     e.category = { id: c.id, hub: c.hub, nav: c.nav };
     e.urlSlug = slug;

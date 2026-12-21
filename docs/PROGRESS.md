@@ -10,6 +10,23 @@ output. See `CLAUDE.md` for the architecture and working rules. Deploy = push to
 `main` (Cloudflare auto-publishes).
 
 ---
+### 2026-12-21 (later): countdowns cut to sky and clock events
+
+- Owner's call: removed birthdays, holidays, sports, politics, graduations,
+  countries, calendar, popular, trending, `/countdown/` and `/suggest-event/`.
+  Every deleted URL 301s to `/` (owner's call, not the sky hub).
+- Kept nine under `/astronomy-countdowns/`; six moved from
+  `/holiday-countdowns/` with page-to-page 301s.
+- Solstice and equinox pages count to U.S. Naval Observatory instants (to 2035).
+  Clock, prose, FAQ and calendar links share one timestamp; a stale page corrects
+  its own date. Meteor peaks: IMO solar longitudes (262.2, 140.0). Eclipse 10:07 UTC.
+- NEW upcoming-launches list on `/rocket-launch-simulator/` from
+  `launches.json` (`update-launches.mjs`), and `/sky-updates` for a weekly agent.
+- Deploys: 04:10, 09:10, 15:10, 22:10 UTC (4 a.m. Eastern to 6 p.m. Hawaii).
+  `maintenance.yml` no longer rebuilds the site.
+- Open: the report webhook still answers 422, cause not found; `/api/popular`
+  and `/api/trending` are gone, `/api/views` stays for `/admin/stats/`.
+
 ### 2026-08-30 — One Moon engine, ten testable questions
 
 - NEW `/moon-simulator/?state=<name>`: ten stable string states choose a distinct

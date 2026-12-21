@@ -18,7 +18,7 @@ Formerly **alarm-clock.org** — same site, new domain.
   [stopwatch](https://timeandspace.science/stopwatch/) and
   [up to six at once](https://timeandspace.science/stopwatch/multiple/),
   [world clock](https://timeandspace.science/world-clock/),
-  [countdowns](https://timeandspace.science/countdown/).
+  [sky countdowns](https://timeandspace.science/astronomy-countdowns/).
 - **Earth** — [sunrise & sunset](https://timeandspace.science/sun/) for ~1,100 cities,
   [moon phases and moonrise](https://timeandspace.science/moon/),
   [NOAA tide charts](https://timeandspace.science/tides/).

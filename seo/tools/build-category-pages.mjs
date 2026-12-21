@@ -37,33 +37,12 @@ function page(cat) {
     const label = syncLabelYear(l.label, dt);
     return `      <li data-name="${esc(label.toLowerCase())}" data-date="${esc(dt)}"><a href="${esc(hrefFor(cat, l, rich))}">${esc(label)}</a><span class="when">${when(dt)}</span></li>`;
   }).join("\n");
-  const others = popular.categories.filter((c) => c.id !== cat.id)
-    .map((c) => `<a href="/${c.hub}/">${esc(c.nav)}</a>`).join("\n      ");
-
-  /* Live "most-watched in this category" strip — same component as the home
-   * page, but the id->event map holds only this category's rich pages, so the
-   * shared /api/popular leaderboard is auto-filtered to this category. */
-  const catEvents = events.filter((e) => e.urlPath.startsWith(`/${cat.hub}/`));
-  const viewsMap = {};
-  for (const e of catEvents) viewsMap[viewHash(e.urlPath)] = { l: e.label || e.name, u: e.urlPath };
-  const mwCard = catEvents.length ? `
-  <div class="card mw-card" id="mw-card" hidden>
-    <h2>🔥 Most-watched ${esc(cat.nav.toLowerCase())}</h2>
-    <ul class="toplist rank-list" id="mw-list"></ul>
-    <a class="more-cta" href="/${cat.hub}/popular/">See all most-watched ${esc(cat.nav.toLowerCase())} →</a>
-  </div>
-` : "";
-  const mwScript = catEvents.length ? `
-<script>
-window.AC_VIEWS=${JSON.stringify(viewsMap)};
-(function(){var card=document.getElementById('mw-card'),list=document.getElementById('mw-list'),map=window.AC_VIEWS||{};if(!card||!list)return;fetch('/api/popular?n=200').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.ok||!d.ranked)return;var rank=1,added=0;for(var i=0;i<d.ranked.length&&added<6;i++){var it=d.ranked[i],ev=map[it.id];if(!ev)continue;var li=document.createElement('li'),rk=document.createElement('span'),a=document.createElement('a'),v=document.createElement('span');rk.className='rank';rk.textContent=rank++;a.href=ev.u;a.textContent=ev.l;v.className='when';v.textContent=it.count.toLocaleString()+(it.count===1?' view':' views');li.appendChild(rk);li.appendChild(a);li.appendChild(v);list.appendChild(li);added++;}if(added)card.hidden=false;})['catch'](function(){});})();
-</script>` : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(cat.hubTitle)} | Time and Space Science</title>
+<title>${esc(cat.hubTitle)}</title>
 <meta name="description" content="${esc(cat.hubDesc)}">
 <link rel="canonical" href="${SITE}/${cat.hub}/">
 <meta property="og:title" content="${esc(cat.hubTitle)}">
@@ -84,7 +63,6 @@ ${GA_SNIPPET}
 ${items}
     </ul>
   </div>
-${mwCard}
   <script>(function(){var L=document.getElementById("cat-list");if(!L)return;var items=[].slice.call(L.children);var st={k:"date",d:1};
     Array.prototype.forEach.call(document.querySelectorAll(".sortbtn"),function(b){b.addEventListener("click",function(){
       var k=b.getAttribute("data-k");st.d=(st.k===k)?-st.d:1;st.k=k;
@@ -94,20 +72,19 @@ ${mwCard}
       items.forEach(function(li){L.appendChild(li);});});});})();</script>
 
   <div class="more">
-    <div class="more-label">More categories</div>
+    <div class="more-label">More to look forward to, and why dates move</div>
     <div class="more-links">
-      ${others}
-      <!-- /countries/ was in the sitemap but linked from exactly one page on
-           the site (/countdown/), which is a near-orphan section however good
-           the pages are. -->
-      <a href="/countries/">By country</a>
-      <a href="/calendar/">Full calendar</a>
+      <a href="/earth-tilt-sun-seasons/">Earth’s tilt and the seasons</a>
+      <a href="/day-night-map/">Day and night map</a>
+      <a href="/rocket-launch-simulator/#launches">Upcoming space launches</a>
+      <a href="/moon/eclipses/">Lunar eclipses</a>
+      <a href="/moon/full-moon-calendar/">Full moon calendar</a>
+      <a href="/concepts/what-is-a-solstice/">What is a solstice?</a>
     </div>
   </div>
 
   <p class="footer"><a href="/wrong-date/?url=${encodeURIComponent(`${SITE}/${cat.hub}/`)}">Wrong date?</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
 </div>
-${mwScript}
 </body>
 </html>
 `;

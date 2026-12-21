@@ -48,12 +48,6 @@ If you only kept those, `npm run build` regenerates the entire public site.
 - **Never use emoji as UI icons.** (The existing emoji nav/card icons predate
   this rule and are slated for replacement with a real icon set in the design
   round — don't add new emoji icons in the meantime.)
-- **When a sports countdown rolls to its next edition, carry the last one
-  forward** — who played and who won, in the page's own prose, not just in the
-  champions table. The page people land on the day after a final is the one
-  counting down to the next one, and "who won?" is what they came for. The
-  champions/records lists are the record; a short "How the 20XX … finished"
-  section is what a reader actually reads.
 - **If a task needs something you don't have** — an API key, a hosting setting,
   a scheduler — stop and ask instead of stubbing it silently.
 
@@ -80,9 +74,12 @@ offering browser-based clock tools and shareable countdowns:
 - **World clock** (`/world-clock/`).
 - **12/24-hour clock converter** (`/24-hour-clock-converter/`) — both directions,
   a full 24-hour chart, and a page per half hour ("14:30 in 12-hour time").
-- **Countdowns** (`/countdown/`) — curated rich landing pages live under
-  `/<category>-countdowns/<slug>/` (birthdays, holidays, anniversaries, etc.),
-  each a real static page built from `events.json`/`people.json`. Custom,
+- **Sky countdowns** (`/astronomy-countdowns/`) — nine pages, and only events in
+  the sky or changes to the clock: solstices, equinoxes, an eclipse, meteor
+  showers, daylight saving. Built from `events.json`. **Holidays, birthdays,
+  celebrities, sports, politics, graduations, country pages, the calendar and the
+  popularity rankings were removed in December 2026 at the owner's request**;
+  their URLs 301 to `/`. Do not add them back. Custom,
   user-created countdown links (the old `/c.html?...` share-link product and
   the `/widget/` embed builder) were retired; both URLs now serve a static
   "no longer available" notice instead of rendering anything dynamic.
@@ -129,13 +126,9 @@ steps consume files/markers written by earlier ones; `build-sitemap` then
 | 3 | `build-waf.mjs` | edge-moderation WAF rule expression from `cloudflare/blocklist.txt` |
 | 4 | `build-themes.mjs` | writes `html.t-<id>` palette + motif rules into `assets/css/parts/01-themes.css` between `THEMES-START/END` markers |
 | 4b | `build-css.mjs` | assembles `assets/css/parts/*.css` (in numeric order) into `assets/css/style.css` — the `<link>` fallback and the social-card generators still read that one file |
-| 5 | `build-events.mjs` | rich evergreen event landing pages from `events.json` + `people.json` → `/<category>-countdowns/<slug>/` |
+| 5 | `build-events.mjs` | rich evergreen event landing pages from `events.json` → `/astronomy-countdowns/<slug>/`. Solstices and equinoxes carry `instants`: exact UTC times from the U.S. Naval Observatory, never a typed local time. The clock, prose, FAQ and calendar links all read that one instant |
 | 6 | `build-category-pages.mjs` | category hub pages ("Popular … Countdowns") |
-| 7 | `build-countries.mjs` | per-country pages from `countries.json` |
-| 8 | `build-home.mjs` | **`/` (landing) + the three section pages + `/countdown/`.** The tabbed portal became pages: `/time/`, `/earth/` and `/space/` each carry the old tab's lede and cards on the same board grid, with a switcher row (the old tab row as real links, aria-current where you stand) and their own keyword titles/beacons. The LANDING page demonstrates rather than describes: the live day/night map as hero (via `WK`, shared with the world-clock card), one line of pitch, a "start with a question" strip into concept pages and the glossary, one block per section (narrative line + three `pc-card` links, ACTION-voiced — never "for students"/"for teachers"), and a three-row "how this site works". Its `<title>` is the DOMAIN, `TimeAndSpace.Science` (owner's call — the one page where the address is the name); the section pages carry the keyword titles instead. Old `?tab=` URLs redirect via an inline script at the top of the landing body. The classroom tab's nine idea cards moved to `/classroom/` (data in `class-ideas.mjs`) |
-| 9 | `build-calendar.mjs` | `/calendar/` filterable event calendar |
-| 10 | `build-popular.mjs` | `/popular/` most-watched (reads `/api/popular`) |
-| 11 | `build-trending.mjs` | `/trending/` hottest now (reads `/api/trending`) |
+| 8 | `build-home.mjs` | **`/` (landing) + the three section pages.** The tabbed portal became pages: `/time/`, `/earth/` and `/space/` each carry the old tab's lede and cards on the same board grid, with a switcher row (the old tab row as real links, aria-current where you stand) and their own keyword titles/beacons. The LANDING page demonstrates rather than describes: the live day/night map as hero (via `WK`, shared with the world-clock card), one line of pitch, a "start with a question" strip into concept pages and the glossary, one block per section (narrative line + three `pc-card` links, ACTION-voiced — never "for students"/"for teachers"), and a three-row "how this site works". Its `<title>` is the DOMAIN, `TimeAndSpace.Science` (owner's call — the one page where the address is the name); the section pages carry the keyword titles instead. Old `?tab=` URLs redirect via an inline script at the top of the landing body. The classroom tab's nine idea cards moved to `/classroom/` (data in `class-ideas.mjs`) |
 | 12 | `build-timers.mjs` | `/timer/` hub + preset-duration + use-case pages |
 | 12b | `build-classroom.mjs` | `/classroom/` — the teacher's guide to the timer and stopwatch (projector, keyboard shortcuts, lap timing, CSV/image export, limits). A guide, not a tool page: it's the thing a teacher-resource site can link to |
 | 12b2 | `build-stopwatch-multi.mjs` | `/stopwatch/multiple/` — up to **three** independent stopwatches, each with its own name, colour, laps and Start. A separate page, NOT a rewrite of `/stopwatch/`: that page ranks, persists sessions and builds share images, and restructuring it into an N-instance model would risk all of it. Reuses the timer hub's `.mt-board`/`.mt-timer` CSS. Three, not four: three cards side by side still leave a read-out big enough to read across a room, and the fourth narrowed every card for the person who only wanted two. **Telling the cards apart is the job** — a palette button LEFT of each name opens that card's name + colour (8 presets, a custom picker, No colour), because three identical dark cards do not say which one is lane 3 and a colour is read from across a room where a 17px label is not. The colour is a background TINT mixed against `--bg-solid` (never a flood: the read-out is a lit LED panel on a dark screen), and the tinted border yields to the accent border while a watch runs — which one is RUNNING outranks which one is orange. Names and colours persist with the session and survive Reset all; the count matters to copy on `/stopwatch/`, `/timer/`, `/classroom/` and the home page, all of which name it. **The bar is Share · CSV · Add/Max · Start all · Reset all · full screen**, the same row `/stopwatch/` carries (where Add links here and there is no Start all — one watch, and its own Start already is it). Share draws the board on a canvas, a COLUMN PER WATCH in that watch's colour (mixed by hand: a canvas has no `color-mix`), because on screen the watches sit side by side and that is how the comparison was read |
@@ -163,6 +156,9 @@ steps consume files/markers written by earlier ones; `build-sitemap` then
 | 22 | `check-pages.mjs` | **fail-safe gate, runs last**: scans every emitted page for a non-empty title, real body content, **no unresolved merge-conflict markers** (ten hand-maintained pages once shipped an empty `<<<<<<< HEAD` block in their `<head>`, which the parser treats as body text — every visitor to /about/, /privacy and eight others read conflict markers above the logo, and nothing else here could catch it), (where indexable) a description + H1, **and that every internal `href` resolves to something actually published** (on-disk page, asset, or a `_redirects` source); exits non-zero so Cloudflare aborts the deploy and the last good version keeps serving. The link check exists because 18 country-page links went on pointing at the retired share-link product long after it was retired |
 
 Other scripts (not in the default build):
+- `update-launches.mjs` — refreshes `seo/_data/launches.json` (upcoming science and
+  crewed launches, Launch Library 2) for the list on `/rocket-launch-simulator/`.
+  Run weekly by `/sky-updates`; the list hides itself when unchecked for 45 days.
 - `check-dates.mjs` / `check-links.mjs` — `npm run check` audit (stale dates, broken links).
 - `check-planets.mjs` / `check-solar-data.mjs` — `npm run check:solar`: proves the
   orbital elements, the moon systems, the comets, the belt and the transfer solver
@@ -492,9 +488,7 @@ Inline SVG occasion artwork and country-flag glyphs (no external assets).
 | `site.json` | `origin` (domain), `indexnowKey` |
 | `timers.json` | `durations` (array of seconds → preset pages) + `useCases` (egg, meditation, study, etc.) |
 | `events.json` | hand-written rich event landing pages |
-| `people.json` | celebrity birthday profiles → birthday-countdown pages |
-| `popular-countdowns.json` | curated category lists + hub structure (`categories[]` with `links`/`more`) |
-| `countries.json` | per-country countdown pages |
+| `popular-countdowns.json` | the one hub (`categories[0]`) and the events on it; an event missing here stops the build |
 | `us-cities.json` | census top-1000 US cities (slug/state/lat/lon/tz/pop) for the /sun/ pages, state hubs and search index; generated by `make-us-cities.mjs` from `us-cities-top-1k.csv` |
 | `solar-facts.json` | the solar-system pages' prose, including the `overview` pair of paragraphs each body shows on `/planets/`: per body a tagline, axial tilt, temperature, atmosphere, facts, **open questions** and dated **recent findings**. Deliberately holds NOTHING derivable — diameter, mass, gravity, year, moon counts and belt positions are all computed, so this file cannot disagree with the drawing |
 | `coastal-links.json` | tide↔sun coastal mapping (station→nearest sun city ≤35 mi, same state); generated by `make-coastal-map.mjs`, read by build-tides + build-sun via `coastal.mjs` for reciprocal links |
@@ -602,7 +596,7 @@ every 15s to 2 min, every 30s to 10 min, every minute to 30 min, every 5 min to
   the dashboards prompt for it and keep it in `localStorage`.
 - `functions/api/og.js` — 1200×630 social preview PNG via `workers-og` (only npm dep),
   used by curated event pages.
-- `functions/api/views.js` — KV view counter; `popular.js`/`trending.js` — rankings.
+- `functions/api/views.js` — KV view counter.
 - `functions/api/geo.js` — echoes the visitor's coarse edge lat/lon/city (Cloudflare IP
   geo, no external call). Currently unused (was used by the homepage tide card, removed).
 - `functions/api/purpose.js` — KV tally endpoint for a since-removed tide-search purpose
@@ -660,7 +654,7 @@ Two places carry that framing, and they are the two to keep in step:
   system, the planets, gravity & orbits, sunrise, moon phases, time zones), and
   the classroom invitation with the credit promise in it. It replaced a row of
   countdown categories that sat under 4,000 pages mostly about the sky. The
-  countdown hub link and the trademark line now appear ONLY on countdown-family
+  countdown hub link now appears ONLY on countdown-family
   pages (`EVENT_PAGE`), which are the pages that need them.
 
 ## Who the site is for
@@ -735,6 +729,8 @@ finding it in a browser history?** In particular —
 ## Slash-command skills (`.claude/commands/`)
 
 - `/deploy` — build and fast-forward `main` so Cloudflare publishes.
+- `/sky-updates` — research and refresh meteor showers, eclipses, solstices,
+  clock changes and launches from primary sources. Science only.
 - `/maintain` — full maintenance pass (verify dates, fix links, refresh, deploy).
 - `/check` — audit only (stale dates, broken links), change nothing.
 - `/add-event` — add a permanent event page.

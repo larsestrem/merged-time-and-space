@@ -1,18 +1,14 @@
 #!/usr/bin/env node
-/* build-home.mjs — generates TWO pages from the same countdown data:
- *   /            a portal: hero + three section cards (Countdowns · Timer ·
- *                Stopwatch) + search + "happening soon" + live trending.
- *   /countdown/  the countdown hub: the curated "popular countdowns" lists per
- *                category (what the home page used to be).
- * Keeping the bulk of the countdown content on /countdown/ (self-canonical) and
- * a lighter, distinct portal on / avoids duplicate content between them.
+/* build-home.mjs — generates the landing page (/) and the three section pages,
+ * /time/, /earth/ and /space/. The /countdown/ hub it used to write went with
+ * the event countdowns in December 2026.
  *
  *   node seo/tools/build-home.mjs   (run before build-inline)
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { esc, GA_SNIPPET, brand, breadcrumbLD, faqLd, hrefFor, when, richMap, loadEvents, nextOccurrence, iso, viewHash, webSiteLd, appLd, segMarkup, syncLabelYear, upcomingFederalHolidays, nSunCalc, sunHm, sunDialSvg } from "./lib.mjs";
+import { esc, GA_SNIPPET, brand, breadcrumbLD, faqLd, hrefFor, when, richMap, loadEvents, nextOccurrence, iso, webSiteLd, appLd, segMarkup, syncLabelYear, nSunCalc, sunHm, sunDialSvg } from "./lib.mjs";
 import { PANEL_HTML, HOME_CLOCK_JS, HOME_COLOR_JS, FS_ICON } from "./alarm-widget.mjs";
 import { ico } from "./icons.mjs";
 import { moonIllum, moonName, moonGlyph, moonSnap, nextPhase, remainLabel, MOON_CORE } from "./moon.mjs";
@@ -91,39 +87,12 @@ const events = loadEvents(readFileSync, join, root);
 const rich = richMap(events);
 const N = popular.homeCount || 10;
 
-/* For the "Next Federal Holiday" home card's live mini-countdown — same
- * small multi-year candidate list the /next-federal-holiday/ page itself
- * bakes in (see build-microevents.mjs), computed independently here rather
- * than imported from it, since that module's top level writes its own pages
- * as a side effect and re-running that on every build-home.mjs invocation
- * would be wasteful. */
-const { holidays: federalHolidays } = JSON.parse(readFileSync(join(root, "seo/_data/federal-holidays.json"), "utf8"));
-const FEDERAL_HOLIDAYS_MINI = upcomingFederalHolidays(federalHolidays);
-
 const richDate = new Map();
 for (const e of events) {
   const d = e.once || (nextOccurrence(e) ? iso(nextOccurrence(e)) : null);
   if (d) richDate.set(e.slug ? `${e.type}/${e.slug}` : e.type, d);
 }
 const dateFor = (l, cat) => richDate.get(l.slug ? `${l.path || cat.path}/${l.slug}` : (l.path || cat.path)) || l.date;
-
-const sections = popular.categories.map((cat) => {
-  const ordered = cat.links.slice().sort((a, b) =>
-    (dateFor(a, cat) || "9999") < (dateFor(b, cat) || "9999") ? -1 : (dateFor(a, cat) || "9999") > (dateFor(b, cat) || "9999") ? 1 : 0);
-  const top = ordered.slice(0, N);
-  const total = cat.links.length + (cat.more || []).length;
-  const items = top.map((l) =>
-    `      <li><a href="${esc(hrefFor(cat, l, rich))}">${esc(syncLabelYear(l.label, dateFor(l, cat)))}</a><span class="when">${when(dateFor(l, cat))}</span></li>`
-  ).join("\n");
-  const seeAll = total > top.length
-    ? `\n    <a class="more-cta" href="/${cat.hub}/">See all ${total} ${cat.nav.toLowerCase()} →</a>` : "";
-  return `  <div class="card" id="${cat.id}">
-    <h2><a class="cat-link" href="/${cat.hub}/">${esc(cat.title)}</a></h2>
-    <ul class="toplist">
-${items}
-    </ul>${seeAll}
-  </div>`;
-}).join("\n\n");
 
 const seenUrl = new Set();
 const searchIndex = [];
@@ -141,7 +110,6 @@ addIdx("Timer", "/timer/");
 addIdx("Stopwatch", "/stopwatch/");
 addIdx("World Clock", "/world-clock/");
 addIdx("Tide Charts & Times", "/tides/");
-addIdx("Event Calendar", "/calendar/");
 addIdx("Sunrise & Sunset Times", "/sun/");
 /* the classroom guide, under the words a teacher would actually type */
 addIdx("Classroom timer & stopwatch guide", "/classroom/");
@@ -160,80 +128,27 @@ addIdx("How accurate is a browser timer?", "/methodology/browser-timing/");
   const { timerSlug, timerLabel } = await import("./lib.mjs");
   const { durations } = JSON.parse(readFileSync(join(root, "seo/_data/timers.json"), "utf8"));
   for (const sec of durations) addIdx(timerLabel(sec), `/timer/${timerSlug(sec)}/`);
-  /* graduation-page aliases (CSU Chico, Cal State Chico, …) point at the same
-   * page so the search finds a school by any of its common names */
-  const { events: allEvents } = JSON.parse(readFileSync(join(root, "seo/_data/events.json"), "utf8"));
-  for (const e of allEvents)
-    if (e.type === "graduation-countdown" && e.slug && e.aliases)
-      for (const a of e.aliases) addIdx(`${a} graduation`, `/graduation-countdowns/${e.slug}/`);
 }
 
-/* Search index + the site-wide view-id->label map used by the trending card
- * are each 10+ KB — too big to keep inlining into every / and /countdown/
- * load when most visits never touch search and the trending card only needs
- * whatever handful of ids /api/trending happens to rank. Written as static
- * JSON and fetched lazily (search: on first focus/keystroke; views: in
- * parallel with the trending fetch) instead of baked into the HTML. */
+/* The search index is 10+ KB, so it is static JSON fetched on first use
+ * rather than baked into the page. */
 mkdirSync(join(root, "assets/data"), { recursive: true });
 writeFileSync(join(root, "assets/data/search-index.json"), JSON.stringify(searchIndex));
 
-const soon = events
-  .map((e) => { const d = nextOccurrence(e); return d ? { label: e.label || e.name, url: e.urlPath, date: d, iso: iso(d) } : null; })
-  .filter(Boolean)
-  .sort((a, b) => a.date - b.date)
-  .slice(0, 8);
-const soonRail = soon.length
-  ? `  <div class="rail-head">⏳ Happening soon</div>
-  <div class="soon-rail">
-${soon.map((s) => `    <a class="soon-card" href="${esc(s.url)}" data-date="${s.iso}"><span class="soon-days"></span><span class="soon-label">${esc(s.label)}</span><span class="soon-date">${esc(when(s.iso))}</span></a>`).join("\n")}
-  </div>`
-  : "";
-
-const viewsMap = {};
-for (const e of events) viewsMap[viewHash(e.urlPath)] = { l: e.label || e.name, u: e.urlPath };
-writeFileSync(join(root, "assets/data/home-views.json"), JSON.stringify(viewsMap));
-
 const SEARCH = `  <div class="home-search">
-    <label class="hs-label" for="hs-input">Search popular birthdays, sports events, holidays &amp; more</label>
+    <label class="hs-label" for="hs-input">Search tools, timers and tide charts</label>
     <div class="hs-row">
-      <input id="hs-input" type="search" autocomplete="off" placeholder="Try a celebrity, holiday or event…">
+      <input id="hs-input" type="search" autocomplete="off" placeholder="Try a city, a timer or a tool…">
       <button type="button" class="btn hs-btn" id="hs-go">Search</button>
     </div>
     <ul id="hs-results" class="hs-results" hidden></ul>
   </div>`;
 
-const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const upcoming = events
-  .map((e) => { const d = nextOccurrence(e); if (!d) return null; let label = e.label || e.name; if (/^\/birthday-countdowns\//.test(e.urlPath) && !/birthday/i.test(label)) label += " Birthday"; return { label, url: e.urlPath, date: d, day: d.getUTCDate(), mon: MON3[d.getUTCMonth()] }; })
-  .filter(Boolean).sort((a, b) => a.date - b.date).slice(0, 6);
-/* Read as "Month Day — Event" (e.g. "Jul 22  Selena Gomez Birthday"): the date
- * leads, in natural order, instead of a bare day on the left and the month
- * stranded on the right. */
-const upcomingRows = upcoming.map((r) => `      <li><a href="${esc(r.url)}"><span class="cal-md">${esc(r.mon)} ${r.day}</span>${esc(r.label)}</a></li>`).join("\n");
-
-/* The "Upcoming events" card renders first (static, from build-time data) and
- * the async "Trending" card second — it starts hidden and un-hides once
- * /api/trending resolves, so whatever it pushes down when it appears is
- * content below it (not the already-visible Upcoming events card above),
- * keeping that late reveal out of the CLS-tracked viewport. */
-const UPCOMING_CARD = `  <div class="card">
-    <h2>${ico("calendar")} Upcoming events</h2>
-    <ul class="toplist">
-${upcomingRows}
-    </ul>
-    <a class="more-cta" href="/calendar/">See the full calendar →</a>
-  </div>`;
-
-const TRENDING_CARD = `  <div class="card mw-card" id="tr-card" hidden>
-    <h2>${ico("flame")} Trending Events &amp; Birthdays</h2>
-    <p class="trend-sub">The most-viewed countdowns over the last 7 days.</p>
-    <ul class="toplist rank-list" id="tr-list"></ul>
-    <a class="more-cta" href="/trending/">See all the hottest countdowns →</a>
-  </div>`;
-
-/* /countdown/ keeps both rank cards; the home portal drops the calendar,
- * trending, popular-events and federal-holiday cards (below) per request. */
-const RANK_CARDS = `${UPCOMING_CARD}\n\n${TRENDING_CARD}`;
+/* the next sky event or clock change, soonest first: the card on /time/ */
+const upcomingRows = events
+  .map((e) => { const d = nextOccurrence(e); return d ? { label: e.label || e.name, url: e.urlPath, date: d } : null; })
+  .filter(Boolean).sort((a, b) => a.date - b.date).slice(0, 5)
+  .map((r) => `      <li><a href="${esc(r.url)}">${esc(r.label)}</a><span class="when">${when(iso(r.date))}</span></li>`).join("\n");
 
 /* ONE shared, hoisted script — see the note above styleTagFor's DEFER_CSS in
  * build-inline.mjs for why "hoisted, not inlined" matters here: this body is
@@ -245,9 +160,7 @@ const RANK_CARDS = `${UPCOMING_CARD}\n\n${TRENDING_CARD}`;
  * fold waits on it either way — the only thing that changes is that a repeat
  * visit to either page can skip fetching it at all. */
 const SCRIPTS = `<script data-ac="shared" data-name="home-search">
-(function(){var data=null,pending=null,loading=false,input=document.getElementById('hs-input'),box=document.getElementById('hs-results');if(!input||!box)return;var active=-1;function close(){box.hidden=true;box.innerHTML='';active=-1;}function renderNow(q){q=q.trim().toLowerCase();if(!q){close();return;}var out=[];for(var i=0;i<data.length&&out.length<8;i++){if(data[i].l.toLowerCase().indexOf(q)>-1)out.push(data[i]);}box.innerHTML='';active=-1;if(!out.length){var li=document.createElement('li');li.className='hs-empty';li.textContent='No match yet — try another name, or browse Popular Countdowns in the menu.';box.appendChild(li);box.hidden=false;return;}out.forEach(function(it){var li=document.createElement('li'),a=document.createElement('a');a.href=it.u;a.textContent=it.l;li.appendChild(a);box.appendChild(li);});box.hidden=false;}function render(q){if(data){renderNow(q);return;}pending=q;if(loading)return;loading=true;fetch('/assets/data/search-index.json').then(function(r){return r.ok?r.json():[];}).then(function(d){data=d||[];if(pending!==null)renderNow(pending);})['catch'](function(){data=[];});}function move(d){var links=box.querySelectorAll('a');if(!links.length)return;active=(active+d+links.length)%links.length;links.forEach(function(a,i){a.classList.toggle('active',i===active);});}input.addEventListener('focus',function(){if(!data&&!loading)render('');},{once:true});input.addEventListener('input',function(){render(input.value);});input.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();move(1);}else if(e.key==='ArrowUp'){e.preventDefault();move(-1);}else if(e.key==='Enter'){var links=box.querySelectorAll('a'),t=active>-1?links[active]:links[0];if(t){e.preventDefault();window.location.href=t.href;}}else if(e.key==='Escape'){close();}});var btn=document.getElementById('hs-go');if(btn)btn.addEventListener('click',function(){function nav(){renderNow(input.value);var a=box.querySelector('a');if(a)window.location.href=a.href;}var links=box.querySelectorAll('a'),t=active>-1?links[active]:null;if(t){window.location.href=t.href;return;}if(data){nav();return;}if(!input.value.trim()){input.focus();return;}loading=true;fetch('/assets/data/search-index.json').then(function(r){return r.ok?r.json():[];}).then(function(d){data=d||[];nav();})['catch'](function(){data=[];});});document.addEventListener('click',function(e){if(!e.target.closest('.home-search'))close();});})();
-(function(){var cards=[].slice.call(document.querySelectorAll('.soon-card[data-date]'));if(!cards.length)return;var t=new Date();t=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate());cards.forEach(function(c){var p=c.getAttribute('data-date').split('-');var d=Date.UTC(+p[0],+p[1]-1,+p[2]);var n=Math.round((d-t)/86400000);var el=c.querySelector('.soon-days');if(el)el.textContent=n<=0?'Today':n===1?'Tomorrow':'in '+n+' days';});})();
-(function(){function fill(endpoint,cardId,listId,unit){var card=document.getElementById(cardId),list=document.getElementById(listId);if(!card||!list)return;Promise.all([fetch(endpoint).then(function(r){return r.ok?r.json():null;}),fetch('/assets/data/home-views.json').then(function(r){return r.ok?r.json():{};})['catch'](function(){return{};})]).then(function(res){var d=res[0],map=res[1]||{};if(!d||!d.ok||!d.ranked||!d.ranked.length)return;var rank=1,added=0;d.ranked.forEach(function(it){var ev=map[it.id];if(!ev)return;var li=document.createElement('li'),rk=document.createElement('span'),a=document.createElement('a'),v=document.createElement('span');rk.className='rank';rk.textContent=rank++;a.href=ev.u;a.textContent=ev.l;v.className='when';v.textContent=it.count.toLocaleString()+' '+(it.count===1?unit[0]:unit[1]);li.appendChild(rk);li.appendChild(a);li.appendChild(v);list.appendChild(li);added++;});if(added)card.hidden=false;})['catch'](function(){});}fill('/api/trending?n=6','tr-card','tr-list',['view this week','views this week']);})();
+(function(){var data=null,pending=null,loading=false,input=document.getElementById('hs-input'),box=document.getElementById('hs-results');if(!input||!box)return;var active=-1;function close(){box.hidden=true;box.innerHTML='';active=-1;}function renderNow(q){q=q.trim().toLowerCase();if(!q){close();return;}var out=[];for(var i=0;i<data.length&&out.length<8;i++){if(data[i].l.toLowerCase().indexOf(q)>-1)out.push(data[i]);}box.innerHTML='';active=-1;if(!out.length){var li=document.createElement('li');li.className='hs-empty';li.textContent='No match yet — try another name, or open the menu to browse by section.';box.appendChild(li);box.hidden=false;return;}out.forEach(function(it){var li=document.createElement('li'),a=document.createElement('a');a.href=it.u;a.textContent=it.l;li.appendChild(a);box.appendChild(li);});box.hidden=false;}function render(q){if(data){renderNow(q);return;}pending=q;if(loading)return;loading=true;fetch('/assets/data/search-index.json').then(function(r){return r.ok?r.json():[];}).then(function(d){data=d||[];if(pending!==null)renderNow(pending);})['catch'](function(){data=[];});}function move(d){var links=box.querySelectorAll('a');if(!links.length)return;active=(active+d+links.length)%links.length;links.forEach(function(a,i){a.classList.toggle('active',i===active);});}input.addEventListener('focus',function(){if(!data&&!loading)render('');},{once:true});input.addEventListener('input',function(){render(input.value);});input.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();move(1);}else if(e.key==='ArrowUp'){e.preventDefault();move(-1);}else if(e.key==='Enter'){var links=box.querySelectorAll('a'),t=active>-1?links[active]:links[0];if(t){e.preventDefault();window.location.href=t.href;}}else if(e.key==='Escape'){close();}});var btn=document.getElementById('hs-go');if(btn)btn.addEventListener('click',function(){function nav(){renderNow(input.value);var a=box.querySelector('a');if(a)window.location.href=a.href;}var links=box.querySelectorAll('a'),t=active>-1?links[active]:null;if(t){window.location.href=t.href;return;}if(data){nav();return;}if(!input.value.trim()){input.focus();return;}loading=true;fetch('/assets/data/search-index.json').then(function(r){return r.ok?r.json():[];}).then(function(d){data=d||[];nav();})['catch'](function(){data=[];});});document.addEventListener('click',function(e){if(!e.target.closest('.home-search'))close();});})();
 </script>`;
 
 function doc({ title, desc, canon, ogTitle, body, tail = "", extraJs = "", ld = "" }) {
@@ -402,38 +315,11 @@ ${_homeTideCharts.join("\n")}
  * HOME_MASONRY_JS at the writeFileSync call below (see the note on SCRIPTS
  * above for why hoisting instead of inlining is worth doing here). */
 const HOME_WIDGETS_JS = `
-window.AC_FEDHOL=${JSON.stringify(FEDERAL_HOLIDAYS_MINI)};
 (function(){
   [].slice.call(document.querySelectorAll('.tc[data-href]')).forEach(function(c){ c.addEventListener('click',function(e){ if(e.target.closest('a,button')) return; location.href=c.getAttribute('data-href'); }); });
   /* Sunrise & Sunset card: the dials AND the rise/set times are baked at
      build time (static SVG, see homeDial/homeSunTimes), so there's nothing
      to draw here on load — the home card needs no JS for sun. */
-  /* "Countdown to Friday" / "Next Federal Holiday" mini cards — a coarse
-   * days+hours readout updated once a minute (these are just a teaser for
-   * the full live-ticking page, so second-level precision isn't needed
-   * here). Same target-computation rules as microevent-widget.mjs's daily/
-   * weekly/dates types, kept as a small standalone version since the full
-   * widget also drives fullscreen/wake-lock/burn-in this card doesn't need. */
-  function fmtRemain(ms){ if(ms<=0) return 'now!'; var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor((s%86400)/3600),m=Math.floor((s%3600)/60);
-    if(d>0) return d+'d '+h+'h'; if(h>0) return h+'h '+m+'m'; return m+'m'; }
-  function nextFriday5pm(){ var now=new Date(), t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),17,0,0,0);
-    var diff=(5-t.getDay()+7)%7; t.setDate(t.getDate()+diff); if(t.getTime()<=now.getTime()) t.setDate(t.getDate()+7); return t; }
-  function nextDateItem(items,longWeekendOnly,startOfWeekend){ var now=new Date(), best=null;
-    for(var i=0;i<items.length;i++){ if(longWeekendOnly&&!items[i].longWeekend) continue;
-      var p=items[i].date.split('-'), d=new Date(+p[0],+p[1]-1,+p[2],8,0,0,0);
-      if(startOfWeekend){ var dow=d.getDay(), back=dow===1?2:0; d.setDate(d.getDate()-back); d.setHours(9,0,0,0); }
-      if(d.getTime()>now.getTime() && (!best||d.getTime()<best.date.getTime())) best={name:items[i].name,date:d}; }
-    return best; }
-  function mcTick(){
-    var items=window.AC_FEDHOL||[];
-    var fEl=document.getElementById('home-wk-friday');
-    if(fEl) fEl.textContent=fmtRemain(nextFriday5pm().getTime()-Date.now());
-    var hEl=document.getElementById('home-wk-holiday'), nh=nextDateItem(items,false,false);
-    if(hEl&&nh) hEl.textContent=fmtRemain(nh.date.getTime()-Date.now());
-    var wEl=document.getElementById('home-wk-longweekend'), nw=nextDateItem(items,true,true);
-    if(wEl&&nw) wEl.textContent=fmtRemain(nw.date.getTime()-Date.now());
-  }
-  if(document.getElementById('home-wk-friday')){ mcTick(); setInterval(mcTick,60000); }
   var t=new Date(); t=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate());
   [].slice.call(document.querySelectorAll('.cd-days[data-date]')).forEach(function(c){ var p=c.getAttribute('data-date').split('-'); var d=Date.UTC(+p[0],+p[1]-1,+p[2]); var n=Math.round((d-t)/86400000); c.textContent=n<=0?'today':n===1?'tomorrow':'in '+n+'d'; });
 })();
@@ -1278,21 +1164,18 @@ ${(() => {
 const TOOL_NAV = `  <nav class="home-nav" aria-label="Tools">
     <a href="/alarm-clock/">Alarm clock</a><a href="/timer/">Timer</a><a href="/stopwatch/">Stopwatch</a
     ><a href="/sun/">Sunrise &amp; sunset</a><a href="/moon/">Moon phase</a><a href="/tides/">Tide charts</a
-    ><a href="/world-clock/">World clock</a><a href="/countdown/">Countdowns</a>
+    ><a href="/world-clock/">World clock</a><a href="/astronomy-countdowns/">Sky countdowns</a>
   </nav>`;
 
-/* ONE compact countdown section, not four cards competing with the tools.
- * Countdowns are still a real part of the site — the search stays, and so do
- * the three biggest categories — but they no longer take the middle of the
- * homepage away from what the domain is now positioned as. */
+/* What is left of the countdowns: the sky and the clock. */
 const COUNTDOWN_BLOCK = `  <div class="card home-cd-block">
-    <h2>${ico("confetti")} Event countdowns</h2>
-    <p class="sub">Live countdowns to birthdays, holidays, sports and the days you're waiting for.</p>
+    <h2>Sky, season and clock-change countdowns</h2>
+    <p class="sub">The next solstice, equinox, eclipse, meteor shower or clock change.</p>
+    <ul class="toplist">
+${upcomingRows}
+    </ul>
+    <a class="more-cta" href="/astronomy-countdowns/">See all sky countdowns →</a>
 ${SEARCH}
-    <div class="timer-presets home-cd-links">
-      <a class="chip" href="/birthday-countdowns/">Celebrity birthdays</a><a class="chip" href="/holiday-countdowns/">Holidays</a><a class="chip" href="/sports-countdowns/">Sports</a><a class="chip" href="/graduation-countdowns/">Graduations</a><a class="chip" href="/calendar/">Event calendar</a>
-    </div>
-    <a class="more-cta" href="/countdown/">Browse all event countdowns →</a>
   </div>`;
 
 /* Order (owner's call, from the SEO review): alarm first, then the tool nav,
@@ -1317,7 +1200,7 @@ ${SEARCH}
  */
 const LEDE = {
   all: `Explore day and night, seasons, Moon phases, tides and planetary orbits. Change a date or setting to see what happens and discover why.`,
-  time: `Set an alarm, start a timer, record lap times or check the time around the world. You can also convert between 12-hour and 24-hour time or find a countdown to an upcoming event.`,
+  time: `Set an alarm, start a timer, record lap times or check the time around the world. You can also convert between 12-hour and 24-hour time or see how long until the next solstice, eclipse or clock change.`,
   earth: `See how Earth’s motion shapes day and night and the seasons. Explore the Moon’s phases and tides, or choose a location to check sunrise, sunset and Moon times.`,
   space: `Explore the solar system, from the planets and their moons to asteroids and comets. Compare their sizes and orbits, change an object’s speed, or follow a model journey to another planet.`,
   class: `<strong>Made to go on a projector.</strong> A timer big enough to read from the back, <a href="/stopwatch/multiple/">six stopwatches at once</a>, and simulators you can drag through a day, a month or a century. And if you teach with any of it, <a href="/classroom/">bring us the lesson</a> — we build lesson plans with teachers and publish them free.`,
@@ -1434,7 +1317,7 @@ const PORTAL_SECTIONS = [
     cards: [
       ["alarm", "Alarm, timer &amp; stopwatch", "Set an alarm, run a countdown, time every lap — digits big enough for the back row.", "/time/"],
       ["globe", "World clock", "What time it is anywhere on Earth, and why the line between day and night leans.", "/world-clock/"],
-      ["confetti", "Countdowns", "How long until the day you are waiting for — holidays, launches, eclipses, the last day of school.", "/countdown/"],
+      ["confetti", "Sky countdowns", "How long until the next solstice, equinox, eclipse or meteor shower.", "/astronomy-countdowns/"],
     ] },
   { slug: "earth", name: "Earth", ico: "sunrise",
     line: `Your own sky, worked out for your own town — computed from the real motions, never looked up in a table.`,
@@ -1849,7 +1732,7 @@ ${ALL_LEARNING_PANELS}
     <div class="dir-grid">
       <a class="card" href="/earth/"><h2>Earth</h2><p>Explore day and night, seasons, Moon phases and tides.</p></a>
       <a class="card" href="/space/"><h2>Space</h2><p>Explore the solar system, planets and moons, gravity and orbits.</p></a>
-      <a class="card" href="/time/"><h2>Time</h2><p>Use alarms, timers, stopwatches, countdowns and world clocks.</p></a>
+      <a class="card" href="/time/"><h2>Time</h2><p>Use alarms, timers, stopwatches and world clocks.</p></a>
 ${CLASSROOM_PAUSED ? "" : `      <a class="card" href="/classroom/"><h2>Classroom</h2><p>Projector mode, questions written for ten-year-olds first, and a way to send the lesson you already run.</p></a>
 `}    </div>
   </div>
@@ -2004,7 +1887,7 @@ const SECTION_PAGES = [
   {
     slug: "time", h1: "Time",
     title: "Time — Online Alarm Clock, Timer, Stopwatch, World Clock & Countdowns",
-    desc: "Free, full-screen clock tools that run in your browser: an alarm clock, a countdown timer, a stopwatch with laps, every time zone at once, a time-difference calculator, a 12/24-hour converter and countdowns to the days you are waiting for.",
+    desc: "Free, full-screen clock tools that run in your browser: an alarm clock, a countdown timer, a stopwatch with laps, every time zone at once, a time-difference calculator, a 12/24-hour converter and the next solstice, eclipse and clock change.",
     lede: LEDE.time,
     board: [
       [ALARM_CARD, 4], [TIMER_CARD, 4], [STOPWATCH_CARD, 4],
@@ -2094,62 +1977,8 @@ writeFileSync(join(root, "index.html"), doc({
   canon: "/",
   ogTitle: "TimeAndSpace.Science — Track, Record & Understand the Universe",
   body: portalBody,
-  ld: webSiteLd(SITE) + appLd({ name: "Time and Space Science", url: SITE + "/", description: "Free online alarm clock, timer, stopwatch and shareable countdowns — no sign-up.", category: "UtilitiesApplication" }),
+  ld: webSiteLd(SITE) + appLd({ name: "Time and Space Science", url: SITE + "/", description: "Free online alarm clock, timer, stopwatch, sky pages and astronomy simulators. No sign-up.", category: "UtilitiesApplication" }),
   extraJs: `<script data-ac="shared" data-name="home-landing">${WORLD_MAP_JS}${HOME_HERO_JS}${LIVE_TILES_JS}</script>${ALL_ORBIT_JS}${ALL_LEARNING_JS}`,
 }));
 
-/* ---- countdown hub (/countdown/) ---- */
-/* Category directory. The top nav carries one "Countdowns" entry (the seven
- * tools plus this), so /countdown/ is now the single doorway to every countdown
- * category — it has to link to ALL of them, not just the ones with a card
- * further down this page. Two rows: the curated categories from
- * popular-countdowns.json (with their link counts, so the sizes are honest),
- * then the countdown pages that aren't a category — the calendar, the two
- * ranked lists and the country pages. Plain chips, so no new
- * CSS: .timer-presets/.chip are core parts every page already ships. */
-const catCount = (c) => c.links.length + (c.more || []).length;
-const dirChips = popular.categories.map((c) =>
-  `      <a class="chip" href="/${c.hub}/">${esc(c.nav)} · ${catCount(c)}</a>`).join("\n");
-const MORE_COUNTDOWNS = [
-  ["/calendar/", "Event calendar"],
-  ["/popular/", "Most watched"],
-  ["/trending/", "Trending now"],
-  ["/countries/", "By country"],
-];
-const CATEGORY_DIR = `  <div class="card" id="all-categories">
-    <h2>${ico("confetti")} All countdown categories</h2>
-    <p class="sub">Every countdown on the site lives in one of these — pick a category to see its full list.</p>
-    <div class="timer-presets">
-${dirChips}
-    </div>
-    <p class="sub">More countdowns</p>
-    <div class="timer-presets">
-${MORE_COUNTDOWNS.map(([u, l]) => `      <a class="chip" href="${u}">${esc(l)}</a>`).join("\n")}
-    </div>
-  </div>`;
-
-const countdownBody = `  ${brand({ crumb: { slug: "countdown", url: "/countdown/" } })}
-  <h1>Popular Event Countdowns</h1>
-  <p class="sub">Live countdowns to holidays, birthdays, sports, elections, graduations and what the sky is about to do. Free, no sign-up.</p>
-${SEARCH}
-
-${CATEGORY_DIR}
-
-${soonRail}
-
-${RANK_CARDS}
-
-${sections}`;
-
-mkdirSync(join(root, "countdown"), { recursive: true });
-writeFileSync(join(root, "countdown/index.html"), doc({
-  title: "Event Countdowns — Live Countdowns to Every Occasion",
-  desc: "Live countdowns to popular birthdays, holidays, sports, weddings and graduations. No sign-up.",
-  canon: "/countdown/",
-  ogTitle: "Countdowns to everything worth waiting for",
-  body: countdownBody,
-  ld: `<script type="application/ld+json">${breadcrumbLD(SITE, [{ name: "Time and Space Science", url: "/" }, { name: "Countdowns", url: "/countdown/" }])}</script>`,
-}));
-
-const total = popular.categories.reduce((a, c) => a + c.links.length + (c.more || []).length, 0);
-console.log(`Generated / portal + /countdown/ hub (${popular.categories.length} categories, ${total} curated links).`);
+console.log("Generated the landing page and /time/, /earth/, /space/.");

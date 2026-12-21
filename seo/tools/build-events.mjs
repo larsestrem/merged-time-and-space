@@ -11,15 +11,11 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { esc, GA_SNIPPET, brand, breadcrumbLD, nextOccurrence, iso, loadEvents, epochFor, songRow } from "./lib.mjs";
-import { artistMusicModule, APPLE_REGION_JS } from "./artist-music.mjs";
+import { esc, GA_SNIPPET, brand, breadcrumbLD, nextOccurrence, iso, loadEvents, nextInstant, epochFor } from "./lib.mjs";
 import { ART } from "./art.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
-// The 2026 kickoff was archived after its date passed; do not retain stale output.
-rmSync(join(root, "sports-countdowns", "nfl-kickoff"), { recursive: true, force: true });
-
 /* ---- the hero illustration ------------------------------------------------
  * These are the LCP element on the seven pages that have one, so they carry
  * fetchpriority and are eager-loaded. Two things about them were wrong.
@@ -96,29 +92,9 @@ function heroImg(src, alt) {
 }
 const SITE = JSON.parse(readFileSync(join(root, "seo/_data/site.json"), "utf8")).origin;
 
-/* An event page never linked the country pages: Diwali did not link
- * /countries/india/, Bastille Day did not link France, and the whole
- * /countries/ family's only inbound link from anywhere was /countdown/.
- * countries.json already says which events belong to which country, so the
- * map is derived rather than hand-kept — and an event in several countries
- * (Christmas) links all of them. */
-const COUNTRY_OF = new Map();
-{
-  const { countries } = JSON.parse(readFileSync(join(root, "seo/_data/countries.json"), "utf8"));
-  for (const c of countries)
-    for (const l of c.events || []) {
-      const key = l.slug ? `${l.path}/${l.slug}` : l.path;
-      if (!COUNTRY_OF.has(key)) COUNTRY_OF.set(key, []);
-      COUNTRY_OF.get(key).push({ code: c.code, name: c.name });
-    }
-}
-
 const events = loadEvents(readFileSync, join, root);
 /* type[/slug] -> nested URL, for resolving cross-links between events. */
 const urlByKey = new Map(events.map((e) => [e.slug ? `${e.type}/${e.slug}` : e.type, e.urlPath]));
-/* slug -> {label,url} for celebrity birthdays, to render "frequently works with" cross-links. */
-const peopleBySlug = new Map(events.filter((e) => e.type === "birthday-countdown" && e.slug).map((e) => [e.slug, { label: e.label, url: e.urlPath }]));
-
 /* stable short id (<=16 chars, [a-z0-9]) per page, keyed on the URL so the
  * count accumulates across years — used by the /api/views counter. */
 function viewHash(s) {
@@ -137,6 +113,7 @@ function page(e) {
    * local time. */
   const once = !!e.once;
   const table = Array.isArray(e.dates); /* movable feast: explicit date table */
+  const inst = Array.isArray(e.instants) ? nextInstant(e) : null; /* a sourced UTC moment */
   const tz = e.tz || "America/New_York";
   const next = once ? null : nextOccurrence(e);
   /* A date table whose last entry is in the past leaves nextOccurrence with
@@ -185,7 +162,8 @@ function page(e) {
   };
   e.title = sub(e.title); e.desc = sub(e.desc); e.h1 = flipH1(sub(e.h1)); e.intro = sub(e.intro); e.name = sub(e.name);
   if (e.message) e.message = sub(e.message);
-  e.sections = e.sections.map((s) => ({ ...s, h: sub(s.h), p: sub(s.p) }));
+  /* a section about one year's sky only shows in that year */
+  e.sections = e.sections.filter((s) => !s.year || s.year === +year).map((s) => ({ ...s, h: sub(s.h), p: sub(s.p) }));
   e.facts = e.facts.map(sub);
 
   /* Static "how many days until" answer, baked at build time so crawlers and
@@ -196,24 +174,25 @@ function page(e) {
   const daysAway = Math.max(0, Math.round((Date.UTC(+dateISO.slice(0, 4), +dateISO.slice(5, 7) - 1, +dateISO.slice(8, 10)) - Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate())) / MS));
   const weekday = new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "UTC" }).format(new Date(dateISO + "T00:00:00Z"));
   const dayWord = daysAway === 1 ? "day" : "days";
+  const atTime = inst
+    ? ` at ${new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).format(inst)} Eastern (${inst.toISOString().slice(11, 16)} UTC${inst.toISOString().slice(0, 10) === dateISO ? "" : " the next day"})`
+    : "";
   /* "CALENDAR days": this is a date-to-date count, while the clock above counts
      elapsed time to a moment later in the day — so the two legitimately differ
      by one, and saying which kind of day this is costs a word and removes an
      apparent contradiction. */
   const answer = daysAway === 0
-    ? `${e.name} is today, ${weekday}, ${dateLong}.`
-    : `${e.name} is on ${weekday}, ${dateLong}, which is ${daysAway} calendar ${dayWord} away. The live countdown above ticks down to the exact moment, to the second.`;
+    ? `${e.name} is today, ${weekday}, ${dateLong}${atTime}.`
+    : `${e.name} is on ${weekday}, ${dateLong}${atTime}. That is ${daysAway} calendar ${dayWord} away.`;
   /* The FAQ answers the same question as the card above it. Repeating the card
      verbatim a screen later reads like a glitch, so the FAQ leads with the
      number instead of the date. */
   const answerFaq = daysAway === 0
-    ? `${e.name} is today — ${weekday}, ${dateLong}.`
+    ? `${e.name} is today — ${weekday}, ${dateLong}${atTime}.`
     : `${daysAway} calendar ${dayWord}, counting from today: ${e.name} falls on ${weekday}, ${dateLong}. The clock at the top of the page counts down to the exact second.`;
   /* Page version: wrap the day count in a span so the client can correct it
    * (see the hydration script). JSON-LD keeps the plain `answer` string. */
-  const answerHtml = daysAway === 0
-    ? esc(answer)
-    : `${esc(e.name)} is on ${weekday}, ${dateLong}. From today’s calendar that is <span id="cd-days-away">${daysAway} calendar ${dayWord}</span>. The clock above is elapsed time to that moment — currently <span id="cd-elapsed"></span>.`;
+  const answerHtml = `${esc(e.name)} is <span id="cd-date">${daysAway === 0 ? "today, " : "on "}${weekday}, ${dateLong}${atTime}</span>. From today’s calendar that is <span id="cd-days-away">${daysAway} calendar ${dayWord}</span>. The clock above shows the time left — currently <span id="cd-elapsed"></span>.`;
 
   /* SEO snippet: lead the meta description with the fresh "N days until" count
    * (baked at build, refreshed every rebuild) so the search result shows the
@@ -235,7 +214,7 @@ function page(e) {
    * all funnel through it above), so one epochFor() call covers all three
    * modes; tick() overwrites this within the same second the page loads, so
    * real visitors see no behavior change. */
-  const snapDiff = Math.max(0, epochFor(dateISO, e.time || "08:00", tz) - Date.now());
+  const snapDiff = Math.max(0, (inst ? inst.getTime() : epochFor(dateISO, e.time || "08:00", tz)) - Date.now());
   const snapS = Math.floor(snapDiff / 1000);
   const pad2 = (n) => String(n).padStart(2, "0");
   const snap = { d: Math.floor(snapS / 86400), h: pad2(Math.floor(snapS % 86400 / 3600)), m: pad2(Math.floor(snapS % 3600 / 60)), s: pad2(snapS % 60) };
@@ -286,10 +265,13 @@ function page(e) {
     ? `${SITE}${e.hero}`
     : `${SITE}/api/og?${new URLSearchParams({ name: e.name, date: dateISO, time: e.time || "", tz, theme: e.theme, art: e.art }).toString()}`;
   const [hh, mm] = (e.time || "08:00").split(":").map(Number);
-  const recur = (once || table) ? null : (e.day
+  const recur = (once || table || inst) ? null : (e.day
     ? `{m:${e.month},d:${e.day}}`
     : `{m:${e.month},nth:${e.nth},dow:${e.weekday}}`);
-  const clockScript = once
+  const clockScript = inst
+    ? `var IN=${JSON.stringify(e.instants)};
+  var target=(function(){for(var i=0;i<IN.length;i++){var t=new Date(IN[i]);if(t>new Date())return t;}return new Date(IN[IN.length-1]);})();`
+    : once
     ? `var target=new Date(${epochFor(e.once, e.time, tz)});`
     : table
     ? `var hh=${hh},mm=${mm};var DT=${JSON.stringify(e.dates)};
@@ -309,7 +291,9 @@ function page(e) {
   /* "is the event happening today?" — used to fire the themed celebration the
    * moment someone opens the page on the day itself (e.g. a star's birthday),
    * regardless of whether the countdown's target time has already passed. */
-  const todayCheck = once
+  const todayCheck = inst
+    ? `(target.toDateString()===n.toDateString())`
+    : once
     ? `(function(){var o=${JSON.stringify(e.once)}.split('-');return n.getFullYear()==+o[0]&&n.getMonth()+1==+o[1]&&n.getDate()==+o[2];})()`
     : table
     ? `(function(){var z=function(x){return x<10?'0'+x:''+x;};var ti=n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate());return DT.indexOf(ti)>=0;})()`
@@ -330,13 +314,17 @@ function page(e) {
     const p2 = (n) => String(n).padStart(2, "0");
     return `${d.getUTCFullYear()}${p2(d.getUTCMonth() + 1)}${p2(d.getUTCDate())}T${p2(d.getUTCHours())}${p2(mm)}00`;
   };
+  /* A sourced instant is written in UTC (the trailing Z), so every calendar
+     app places it at the right local time. */
+  const zs = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const calStart = inst ? zs(inst.getTime()) : stamp(hh), calEnd = inst ? zs(inst.getTime() + 3600000) : stamp(hh + 1);
   const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encName}` +
-    `&dates=${stamp(hh)}/${stamp(hh + 1)}&details=${encodeURIComponent("Countdown: " + canonical)}&ctz=${encodeURIComponent(tz)}`;
+    `&dates=${calStart}/${calEnd}&details=${encodeURIComponent("Countdown: " + canonical)}${inst ? "" : `&ctz=${encodeURIComponent(tz)}`}`;
   /* Apple/Outlook .ics as a no-JS data URI (downloads and imports anywhere). */
   const ics = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//timeandspace.science//EN", "BEGIN:VEVENT",
     "UID:" + e.type + (e.slug ? "-" + e.slug : "") + "@timeandspace.science",
-    "DTSTAMP:" + stamp(0), "DTSTART:" + stamp(hh), "DTEND:" + stamp(hh + 1),
+    "DTSTAMP:" + stamp(0), "DTSTART:" + calStart, "DTEND:" + calEnd,
     "SUMMARY:" + e.name.replace(/[,;\\\n]/g, " "), "URL:" + canonical,
     "END:VEVENT", "END:VCALENDAR",
   ].join("\\r\\n").replace(/\\r\\n/g, "\r\n");
@@ -366,8 +354,6 @@ function page(e) {
    * visible <details> accordion, so structured data always matches what's on
    * the page. Two universal questions, plus birthday-specific ones (age this
    * year, day of the week), plus any hand-written `faqExtra` from the data. */
-  const age = e.born ? +year - e.born : null;
-  const turnsVerb = e.late ? "would have turned" : "turns";
   /* `faqCustom` fully replaces the auto date/birthday questions (for pages where
    * the countdown + answer block already cover "when/how many days" and a
    * subject-specific FAQ is more useful). `faqExtra` just appends to the auto
@@ -376,25 +362,14 @@ function page(e) {
      a title reads wrong mid-sentence. It is kept for plural-surname couples
      ("The Beckhams' Anniversary"), where the article belongs to the name. */
   const midName = (n) => (/^The [A-Z][a-z]+s['\u2019]/.test(n) ? n : n.replace(/^The /, "the "));
-  /* "More holidays in India →" — see COUNTRY_OF at the top of this file. */
-  const inCountries = COUNTRY_OF.get(e.slug ? `${e.type}/${e.slug}` : e.type) || [];
-  const countryLinks = inCountries.length
-    ? `${inCountries.map((c) => `<a href="/countries/${c.code}/">More holidays in ${esc(c.name)}</a>`).join(" · ")} · `
-    : "";
   let faqItems;
   if (e.faqCustom && e.faqCustom.length) {
     faqItems = e.faqCustom.map((f) => ({ q: sub(f.q), a: sub(f.a) }));
   } else {
     faqItems = [
-      { q: `When is ${e.name}?`, a: `${e.name} is on ${weekday}, ${dateLong}.` },
+      { q: `When is ${e.name}?`, a: `${e.name} is on ${weekday}, ${dateLong}${atTime}.` },
       { q: `How many days until ${midName(e.name)}?`, a: answerFaq },
     ];
-    if (e.type === "birthday-countdown" && age != null) {
-      faqItems.push({ q: `How old is ${e.label} turning in ${year}?`,
-        a: `${e.label} ${turnsVerb} ${age} on ${weekday}, ${dateLong}${e.born ? ` (born in ${e.born})` : ""}.` });
-      faqItems.push({ q: `What day of the week is ${e.label}'s birthday in ${year}?`,
-        a: `In ${year}, ${e.label}'s birthday (${dateLong}) falls on a ${weekday}.` });
-    }
     for (const f of e.faqExtra || []) faqItems.push({ q: sub(f.q), a: sub(f.a) });
   }
 
@@ -435,14 +410,6 @@ function page(e) {
     addP(core, l.url, !l.url.startsWith("/"));
   }
   for (const x of e.linkify || []) addP(x.text, x.url, !x.url.startsWith("/"));
-  /* The shopping-sale entries (Black Friday, Prime Day, Singles' Day…) went
-   * with the rest of the site's commerce: nothing here sends a reader to a
-   * sale. */
-  const CROSS = [
-    ["Thanksgiving", "thanksgiving-countdown"],
-    ["Halloween", "halloween-countdown"], ["Easter", "easter-countdown"],
-  ];
-  for (const [text, type] of CROSS) { const url = urlByKey.get(type); if (url && type !== e.type) addP(text, url, false); }
   phrases.sort((a, b) => b.text.length - a.text.length);
 
   function replaceOutsideAnchors(html, rx, build) {
@@ -526,24 +493,6 @@ function page(e) {
     </div>` : ""}
   </div>
 ` : "";
-  /* Federal holidays used to cross-link to /work/holiday/ and
-   * /work/long-weekend/. Those pages were written for an office worker
-   * counting down to time off, and went with the rest of that family in
-   * August 2026 — so this card now points at the calendar, which is where a
-   * class would look up the term's holidays anyway. */
-  const fedCard = e.federal ? `
-  <div class="card">
-    <h2>A U.S. federal holiday</h2>
-    <p>${esc(e.name)} is one of the 11 official U.S. federal holidays. The <a href="/calendar/">event calendar</a> lists them all, month by month, alongside everything else the site counts down to.</p>
-  </div>` : "";
-  /* "celebrate by giving" callout — one verified, actionable way fans can
-   * support a cause the person champions (birthday pages) */
-  const give = e.give && e.give.text ? `
-  <div class="more give-cta">
-    <div class="more-label">Celebrate by giving</div>
-    <p class="give-line">🎁 ${esc(e.give.text)}${e.give.url ? ` <a href="${esc(e.give.url)}" target="_blank" rel="noopener">${esc(e.give.url.replace(/^https:\/\/(www\.)?/, "").replace(/\/.*$/, ""))}</a>` : ""}</p>
-  </div>
-` : "";
   const links = (e.links || []).length ? `
   <div class="more">
     <div class="more-label">Learn more</div>
@@ -564,29 +513,6 @@ function page(e) {
     </div>
   </div>
 ` : "";
-  /* musician birthday pages: songs to actually listen to instead of a shop
-   * card. `e.music` (artist-music.mjs's richer module — press-play strip,
-   * latest release, curated songs with direct service links, discography
-   * link) takes priority; `e.songs` (the older, simpler song-list-only
-   * shape from lib.mjs songRow()) is the fallback for artists not yet
-   * migrated to the richer module. Search-fallback links inside `e.music`
-   * are logged so they don't ship silently — see artist-music.mjs. */
-  const SONG_ACCENTS = ["#f2c94c", "#fda4af", "#a78bfa", "#6ee7b7", "#93c5fd", "#fcd34d"];
-  let songs = "";
-  if (e.music) {
-    const mod = artistMusicModule(e.label, daysAway, e.music);
-    songs = mod.html;
-    for (const w of mod.warnings) console.warn(`! ${w}`);
-  } else if ((e.songs || []).length) {
-    songs = `
-  <div class="card">
-    <h2>${esc(e.songsLabel || `${e.label}'s songs`)}</h2>
-    <div class="song-list">
-      ${e.songs.map((s, i) => songRow({ title: s.title, artist: e.label, url: s.url, spotifyId: s.spotifyId, acc: SONG_ACCENTS[i % SONG_ACCENTS.length] })).join("\n      ")}
-    </div>
-  </div>
-`;
-  }
   /* optional extra link card (e.g. the election page's per-state voter
    * registration grid) — heading + short pitch + a wall of compact links */
   const extra = e.extra ? `
@@ -598,17 +524,6 @@ function page(e) {
     </div>
   </div>
 ` : "";
-  /* internal cross-links to frequent collaborators' own birthday pages */
-  const relatedList = (e.related || []).map((sl) => peopleBySlug.get(sl)).filter(Boolean);
-  const relatedCard = relatedList.length ? `
-  <div class="card">
-    <h2>${e.type === "birthday-countdown" ? "Frequently works with" : "Fans also count down to"}</h2>
-    <div class="more-links works-links">
-      ${relatedList.map((r) => `<a href="${esc(r.url)}">${esc(r.label)}</a>`).join("\n      ")}
-    </div>
-  </div>
-` : "";
-
   /* Optional "How <fans> celebrate" section (Phase 4), data-driven via
    * e.celebrate = { h, p, items:[...] }. Each item is either a plain string or
    * an object { t, link:{label,url} } so a tradition can carry an inline link
@@ -703,7 +618,7 @@ ${e.profile ? `
   <div class="card cd-answer">
     <h2>How many days until ${esc(midName(e.name))}?</h2>
     <p>${answerHtml}</p>
-    <p class="hint">${countryLinks}See where this falls among everything else — <a href="/calendar/">the event calendar</a>.</p>
+    <p class="hint">See the other <a href="/${e.category.hub}/">sky, season and clock-change countdowns</a>.</p>
   </div>
   <div class="share-row">
     <span class="share-label">Share:</span>
@@ -717,10 +632,9 @@ ${e.profile ? `
   </div>
   <div class="cal-row">
     <span class="share-label">Add to calendar:</span>
-    <a class="btn small secondary" href="${gcal}" target="_blank" rel="noopener">📅 Google</a>
-    <a class="btn small secondary" href="${icsHref}" download="${(e.slug || e.type).replace(/[^a-z0-9-]/g, "")}.ics">📅 Apple / Outlook</a>
+    <a class="btn small secondary" id="cal-g" href="${gcal}" target="_blank" rel="noopener">📅 Google</a>
+    <a class="btn small secondary" id="cal-i" href="${icsHref}" download="${(e.slug || e.type).replace(/[^a-z0-9-]/g, "")}.ics">📅 Apple / Outlook</a>
   </div>
-${songs}
 ${timeline}
 ${records}
 ${champions}
@@ -732,9 +646,9 @@ ${celebrate}
     <ul class="facts">
 ${facts}
     </ul>
-  </div>${fedCard}
+  </div>
 ${howToWatch}
-${relatedCard}${give}${works}${links}
+${works}${links}
 ${faqSection}
   <p class="updated">${e.verified ? `Fact-checked ${new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(e.verified + "T00:00:00Z"))} · ` : ""}Updated ${new Date().toLocaleDateString("en-US",{month:"long",year:"numeric"})} · Time and Space Science</p>
   <p class="footer"><a href="/wrong-date/?url=${canonical}">Wrong date?</a> · <a href="/browser-limitations/">Browser limitations</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
@@ -751,6 +665,18 @@ ${faqSection}
     var n=new Date(),td=new Date(n.getFullYear(),n.getMonth(),n.getDate());
     var d=Math.max(0,Math.round((t-td)/86400000));
     A.textContent=d+' calendar '+(d===1?'day':'days');})();
+  /* If the page is older than the event, the clock has moved on to the next one.
+   * Move the written date and both calendar links with it, so the page never
+   * gives two answers. */
+  (function(){if(Math.abs(target-new Date(${inst ? inst.getTime() : epochFor(dateISO, e.time || "08:00", tz)}))<172800000)return;
+    var D=document.getElementById('cd-date');
+    if(D)D.textContent='on '+new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(target);
+    var z=function(t){return new Date(t).toISOString().replace(/[-:]/g,'').replace(/\\.\\d+Z$/,'Z');},a=z(+target),b=z(+target+3600000);
+    var G=document.getElementById('cal-g'),I=document.getElementById('cal-i');
+    if(G)G.href=G.href.replace(/dates=[^&]+/,'dates='+a+'/'+b).replace(/&ctz=[^&]+/,'');
+    if(I)I.href=I.href.replace(/DTSTART%3A[0-9TZ]+/,'DTSTART%3A'+a).replace(/DTEND%3A[0-9TZ]+/,'DTEND%3A'+b);
+    var F=document.querySelector('.faq-card');if(F)F.hidden=true;
+    document.title=document.title.replace(/20\\d\\d/,target.getFullYear());})();
   /* show the exact target moment in the visitor's own timezone, so they know
    * when it goes off for them (their local time + their tz abbreviation) */
   (function(){var W2=document.getElementById('when2');if(!W2)return;
@@ -772,7 +698,6 @@ ${faqSection}
     var vid;try{vid=localStorage.getItem('ac_vid');if(!vid){vid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('ac_vid',vid);}}catch(_){vid='';}
     fetch('/api/views?id=${viewId}'+(vid?'&v='+encodeURIComponent(vid):''),{method:'POST'}).then(function(r){return r.ok?r.json():null;})
       .then(function(d){if(d&&typeof d.count==='number'){V.textContent='\\uD83D\\uDC41 '+d.count.toLocaleString()+' view'+(d.count===1?'':'s');}}).catch(function(){});})();
-  ${e.music ? `/* nudge Apple Music links to the visitor's own storefront */\n  ${APPLE_REGION_JS}` : ""}
   /* fire the themed celebration if the page is opened on the day itself */
   try{var n=new Date();if(${todayCheck}&&window.AC_FX)AC_FX.burst(${JSON.stringify(e.effect || "confetti")});}catch(_){}
 })();

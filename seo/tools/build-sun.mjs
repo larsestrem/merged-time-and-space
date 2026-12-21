@@ -2303,7 +2303,7 @@ ${head({
   </div>
   <div class="card">
     <h2>More sun &amp; time tools</h2>
-    <p>The <a href="/world-clock/">world clock</a> shows live times and today's sunrise/sunset around the globe at a glance. Counting down to a season? Try the <a href="/holiday-countdowns/summer-solstice/">summer solstice countdown</a>. Want the maths? <a href="/methodology/sunrise-sunset/">How sunrise and sunset are calculated</a>.</p>
+    <p>The <a href="/world-clock/">world clock</a> shows live times and today's sunrise/sunset around the globe at a glance. Counting down to a season? Try the <a href="/astronomy-countdowns/summer-solstice/">summer solstice countdown</a>. Want the maths? <a href="/methodology/sunrise-sunset/">How sunrise and sunset are calculated</a>.</p>
   </div>
 ${hubQuestionsCard("/sun/")}
   <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>

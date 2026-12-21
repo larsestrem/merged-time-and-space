@@ -155,14 +155,6 @@
 /alarm-clock/sw.js
   Cache-Control: no-cache
 
-# The subscribable calendar feed. Calendar clients poll it on their own
-# schedule (X-PUBLISHED-TTL says daily), so it wants the same freshness rule as
-# a page rather than the images' week: a date that rolls to next year has to
-# reach a subscriber's calendar.
-/calendar/events.ics
-  Content-Type: text/calendar; charset=utf-8
-  Cache-Control: public, max-age=3600, s-maxage=3600
-
 # Admin pages: never index (robots.txt also disallows /admin)
 /admin/*
   X-Robots-Tag: noindex, nofollow
