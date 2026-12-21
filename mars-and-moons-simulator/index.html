@@ -10,13 +10,13 @@
 <meta property="og:description" content="Watch Mars on its real orbit, zoom in on its 2 largest moons, and see its size, mass, day, year and temperature worked out rather than copied — plus the questions about Mars that science has not answered.">
 <meta property="og:type" content="website">
 <style data-ac="css">:root{
---bg:linear-gradient(#0b0e1c,#0b0e1c);
---bg-solid:#0b0e1c;
+--bg:url("/assets/img/starfield.webp");
+--bg-solid:#000;
 --accent:#fcd34d; --text:#f8fafc;
---card: rgba(255,255,255,.08); --border: rgba(255,255,255,.16);
+--card: #141618; --border: rgba(255,255,255,.16);
 --muted: rgba(255,255,255,.65);
---accent-text:#1e1b4b;
---menu-bg:#141a3a; --menu-text:#f8fafc;
+--accent-text:#17150b;
+--menu-bg:#151719; --menu-text:#f8fafc;
 }
 html.pj{
 --bg:linear-gradient(#000,#000);
@@ -98,9 +98,11 @@ background:var(--accent);color:var(--accent-text);font-weight:700;text-decoratio
 html,body{margin:0;padding:0}
 body{
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background-color:#000;
 background-image:var(--motif,none),var(--bg);
 background-size:var(--motif-size,200px),cover;
 background-repeat:repeat,no-repeat; background-attachment:fixed;
+background-position:center, right bottom;
 color:var(--text); min-height:100vh; line-height:1.5; -webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent)}
@@ -379,6 +381,9 @@ a{color:#111;text-decoration:underline}
 .lp-blank,.lp-blank-wide{border-color:#111}
 .lp-blank-wide{background:repeating-linear-gradient(to bottom,transparent,transparent 1.5em,#777 1.55em)}
 }
+a.brand-dd .logo{width:48px;height:48px;border-radius:50%;object-fit:contain}
+a.brand-dd:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.pj body{background-image:none;background-color:#000}
 .celebrate-list li{margin:7px 0}
 .faq-card summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;position:relative;padding-right:26px}
 .faq-card summary::-webkit-details-marker{display:none}
@@ -1202,6 +1207,8 @@ border:1px solid var(--border);background:rgba(0,0,0,.18)}
 .dn-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px}
 .dn-tools .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);
 background:rgba(252,211,77,.14)}
+.dn-eclipse-buttons{justify-content:flex-start}
+.dn-eclipse-buttons .chip{max-width:100%;white-space:normal;text-align:left;line-height:1.35}
 .dn-tools-main{margin:4px 0 12px}
 .dn-tools-side{margin:12px 0 4px}
 .dn-tools-year{margin:12px 0 8px}
@@ -1224,44 +1231,98 @@ margin:8px 0 10px;font-size:13px;line-height:1.45}
 .dn-system-meta b{font-variant-numeric:tabular-nums}
 .dn-system-meta span{color:var(--muted)}
 .dn-system-note{margin:8px 0 0;line-height:1.5}
-.dn-lite .dn-page-intro{display:none}
-.dn-view-compact .dn-tabs{display:none}
+.dn-lesson-page .dn-tabs{font-size:13px;margin-bottom:12px}
+.dn-view-compact .dn-tabs,.dn-view-compact .dn-page-intro{display:none}
 .dn-compact-sections{display:contents}
 .dn-view-compact .dn-lesson-sections{display:none}
 .dn-view-normal .dn-lesson-sections>:not(.dn-compact-sections){display:none}
-.dn-view-compact .dn-side-card .dn-timeline,.dn-view-compact .dn-year-card .dn-timeline,
-.dn-view-compact .dn-tools-side,.dn-view-compact .dn-tools-year{display:none}
-.dn-view-compact .dn-controls{margin:0 0 6px}
-.dn-view-compact .dn-controls .dn-timeline{margin:6px 0 2px}
-.dn-view-compact .dn-controls .dn-tools-main{margin:2px 0 0}
-.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
-.dn-view-compact .dn-sim-pair>.card{background:none;border:0;border-radius:0;padding:0;box-shadow:none;backdrop-filter:none}
-.dn-view-compact .dn-sim-pair>.card>h2,.dn-view-compact .dn-sim-pair .dn-anchor-target{display:none}
-.dn-view-compact .dn-figwrap,.dn-view-compact .dn-side-card .dns-wrap,.dn-view-compact .dn-system-wrap{margin:0}
-.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-align-items:start;gap:14px}
-.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0}
-@media(min-width:901px){
-.dn-lesson-page .dn-sim-pair.dn-mas{grid-auto-rows:7px;row-gap:0}
-.dn-view-compact .dn-sim-pair{grid-template-columns:1.4fr 1fr}
-.dn-view-compact .dn-sim-pair.dn-mas{grid-auto-rows:3px}
-}
 .dn-lite .dn-side-intro,.dn-lite .dn-side-support,.dn-lite .dn-map-note{display:none}
-.dn-lite .dn-sunline,.dn-lite .dn-me-line,.dn-lite #dn-loc-msg,.dn-lite .dns-cap,
-.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none!important}
-.dn-view-toggle{margin-left:auto}
+.dn-lite .dn-sunline,.dn-lite .dns-cap,.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none}
+.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:1fr;align-items:start;gap:14px}
+.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0;padding:14px;background:var(--card);backdrop-filter:none}
+.dn-lesson-page .dn-sim-pair h2{margin:0 0 10px;font-size:18px}
+.dn-cue{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.dn-back-controls{display:inline-block;font-size:13px;margin-top:8px}
+.dn-shared-controls{position:sticky;top:0;top:env(safe-area-inset-top,0px);padding:4px 0;margin:6px 0;background:transparent;z-index:30;scroll-margin-top:8px}
+.dn-control-options{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px}
+.dn-control-options time{font-size:14px;font-variant-numeric:tabular-nums}
+.dn-control-options .dn-view-pick{margin:0 0 0 auto;font-size:14px}
+.dn-control-options select{font-size:14px}
+.dn-shared-controls .dn-timeline{margin:0}
+.dn-shared-controls .dn-slider-row{grid-template-columns:40px 40px minmax(0,1fr) 40px;gap:6px;margin:0}
+.dn-shared-controls .chip{background:var(--card);color:var(--text)}
+.dn-shared-controls .dn-step,.dn-shared-controls .dn-play{display:inline-flex;align-items:center;justify-content:center;width:100%;height:40px;min-height:40px;padding:0}
+.dn-shared-controls .dn-play{background:var(--accent);color:var(--accent-text)}
+.dn-pause-icon,.dn-play[aria-pressed="true"] .dn-play-icon{display:none}
+.dn-play[aria-pressed="true"] .dn-pause-icon{display:block}
+.dn-year-track{min-width:0}
+.dn-year-track .orr-slider{display:block;width:100%;height:32px;margin:0;accent-color:var(--accent)}
+.dn-season-row{margin-top:4px}
+.dn-season-row .dn-tools{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:4px;margin:0}
+.dn-season-row .chip{width:auto;min-width:0;min-height:40px;font-size:14px;line-height:1.15;padding:6px 10px;white-space:nowrap}
+.dn-season-row .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--card)}
+.dn-date-settings{font-size:14px}
+.dn-date-settings[open]{flex-basis:100%}
+.dn-date-settings summary{cursor:pointer;color:var(--accent);min-height:28px;padding:4px 0}
+.dn-lesson-page [id],.dn-lesson-page :is(#day-night-map,#sun-angle,#earth-sun-moon-year,#things-to-try,#questions-answered){scroll-margin-top:110px}
+.dn-back-controls{display:none}
+.dn-view-compact .dn-sim-pair>.card>h2,
+.dn-view-compact .dn-cue,
+.dn-view-compact #dn-loc-msg,
+.dn-view-compact .dn-me-line,
+.dn-view-compact .dn-season-comparison,
+.dn-view-compact .dn-evidence{display:none}
+.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
+.dn-lesson-page.dn-view-compact .dn-sim-pair>.card{padding:6px}
+.dn-date-fields{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.dn-date-fields label{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0;font-size:13px}
+.dn-date-fields input,.dn-date-fields select{font:inherit;min-height:44px;background:#1b1e21;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;color-scheme:dark;max-width:100%}
+#dn-date-error:empty{display:none}
+.dn-season-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin:14px 0}
+.dn-season-comparison>div{border-left:2px solid var(--accent);padding-left:10px}
+.dn-season-comparison span{display:block;font-size:12px;color:var(--muted)}
+.dn-season-comparison strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.dn-season-comparison p{grid-column:1/-1;margin:4px 0;font-size:14px}
+.dn-evidence h2{margin-top:0}
+.dn-evidence-table{overflow-x:auto}
+.dn-evidence table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+.dn-evidence th,.dn-evidence td{padding:10px;border-bottom:1px solid var(--border)}
+.dn-evidence th{font-size:13px}
+.dn-evidence td{color:var(--accent);font-weight:700}
+.dn-evidence summary{cursor:pointer;color:var(--accent);padding:8px 0}
 .dn-more-lesson{text-align:center;margin:14px 0 0;font-weight:700}
 .dn-faq{border-top:1px solid var(--border);padding:10px 0}
 .dn-faq:first-of-type{border-top:0}
 .dn-faq summary{cursor:pointer;font-weight:750}
 .dn-faq p{margin:8px 0 0;color:var(--muted)}
-@media(max-width:900px){
-.dn-lesson-page .dn-sim-pair{grid-template-columns:1fr}
+@media(min-width:901px){
+.dn-lesson-page .dn-sim-pair{grid-template-columns:1.15fr 1fr 1fr}
 }
+@media(max-width:900px){
+.dn-shared-controls{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px}
+.dn-lesson-page .dn-tabs{display:flex}
+.dn-lesson-page .dn-tabs .dn-sim-tab{display:none}
+}
+@media(max-width:760px){
+.dn-season-row .dn-tools{display:grid;grid-template-columns:minmax(40px,.65fr) repeat(4,minmax(0,1fr))}
+.dn-season-row .chip{padding:4px 2px;min-height:40px}
+.dn-season-name,.dn-season-kind{display:block}
+.dn-season-kind{font-size:12px}
+}
+@media(max-width:380px){
+.dn-season-name{font-size:13px}
+}
+@media(max-width:600px){
+.dn-season-comparison{gap:8px}
+.dn-season-comparison strong{font-size:16px}
+.dn-season-comparison span{font-size:11px}
+.dn-evidence th,.dn-evidence td{padding:8px 5px}
+.dn-date-fields label{flex:1 1 125px}
+}
+html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 @media(max-width:520px){
-.dn-slider-row,.dn-slider-row.has-view{grid-template-columns:auto minmax(0,1fr) auto}
-.dn-slider-row .dn-play{grid-column:1/-1;width:100%}
-.dn-slider-row>.dn-view-pick{grid-column:1/-1;justify-content:center}
+.dn-map-page .dn-slider-row{grid-template-columns:auto minmax(0,1fr) auto}
+.dn-map-page .dn-slider-row .dn-play{grid-column:1/-1;width:100%}
 }
 .dn-me-line{margin:4px 0 10px;font-size:14.5px}
 .dns-wrap{margin:14px 0 4px;border:1px solid var(--border);border-radius:12px;
@@ -1313,6 +1374,59 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .dns-svg{min-width:520px}
 .dns-lab{font-size:13px}
 }
+.dn-learning-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.dn-learning-actions[hidden],.dn-learning-panel[hidden]{display:none}
+.dn-learning-actions .chip{min-height:44px;cursor:pointer}
+.dn-learning-panel{margin:12px 0}
+.dn-learning-panel h3{margin-top:18px}
+.dn-learning-panel section{scroll-margin-top:24px}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 16px;font-size:15px}
+.lesson-nav a{padding:5px 0;text-underline-offset:4px}
+.lesson-copy{font-size:17px;line-height:1.6}
+.lesson-copy p{max-width:65ch;margin:10px 0}
+.lesson-copy h2{margin-top:0}
+.lesson-copy h3{font-size:18px;line-height:1.35;margin:0 0 8px}
+.lesson-activities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lesson-activities article{min-width:0;padding:8px 0}
+.lesson-activities .chip{min-height:44px;white-space:normal;text-align:left;margin:5px 0;font-size:16px}
+.lesson-copy summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650;line-height:1.45}
+.lesson-question{border-top:1px solid var(--border, #444);padding:4px 0}
+.lesson-question p{margin:0 0 16px}
+.lesson-deeper{margin-top:14px}
+.lesson-related{padding-left:22px;max-width:70ch}
+.lesson-related li{padding:7px 0}
+.lesson-related span{display:block;color:var(--muted)}
+.lesson-status:empty{display:none}
+.lesson-status{border-left:3px solid var(--accent);padding-left:12px}
+.lesson-focus{scroll-margin-top:16px}
+.lesson-focus:focus-visible, .lesson-copy summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sim-figwrap,.sys-figwrap{position:relative}
+.lesson-model{position:absolute;top:8px;right:8px;z-index:8;line-height:1.5;font-size:16px}
+.lesson-model>summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border, #555);border-radius:50%;background:var(--bg-solid,#151719);color:var(--text);font:bold 23px/1 system-ui;cursor:pointer;list-style:none;box-shadow:0 2px 8px #0005}
+.lesson-model>summary::-webkit-details-marker{display:none}
+.lesson-model[open]>summary{border-color:var(--accent)}
+.lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
+.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
+.lesson-model-body li{margin:8px 0}
+.lesson-model-body ul{padding-left:20px}
+.lesson-model-body a{color:var(--accent)}
+.lesson-model-body .wc-frow{font-size:14px}
+.lesson-model-body .wc-frow b{text-align:left}
+.sys-playrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:620px;margin:12px auto}
+.sys-playrow input{flex:1;min-width:100px}
+.sys-playrow .chip{min-height:44px}
+.lesson-small-note{font-size:15px;line-height:1.5;max-width:65ch}
+.lesson-readings{margin-top:12px}
+.lesson-readings summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box}
+@media(max-width:760px){
+.lesson-activities{grid-template-columns:1fr;gap:12px}
+.lesson-activities article+article{border-top:1px solid var(--border,#444);padding-top:20px}
+.lesson-copy{font-size:16px}
+.lesson-nav{gap:6px 14px;font-size:14px}
+.lesson-model-body{max-height:55vh}
+}
+.sol-fields>.lesson-readings{grid-column:1/-1}
 * contexts — same fix as the tides admin card) */
 .card:has(#sun-mypanel:not([hidden])),.card:has(#sun-results:not([hidden])){position:relative;z-index:40}
 .hs-results{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:30;background:var(--menu-bg);border:1px solid var(--border);border-radius:12px;max-height:340px;overflow:auto;box-shadow:0 14px 34px rgba(0,0,0,.45)}
@@ -1359,174 +1473,6 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 @media (min-width:560px){ h1{font-size:32px} }
 .pl-facts .wc-frow>span{flex:0 0 42%}
 @media(max-width:520px){.pl-facts .wc-frow>span{flex:0 0 46%}}
-.kicker {
-text-transform: uppercase;
-letter-spacing: 0.12em;
-font-size: 0.72rem;
-color: var(--muted);
-margin: 0 0 8px;
-font-weight: 600;
-}
-.answer {
-font-size: 1.125rem;
-line-height: 1.55;
-}
-.answer a {
-font-weight: 600;
-color: var(--accent);
-text-decoration: none;
-}
-.answer a:hover { text-decoration: underline; }
-.concept section, .hub-teasers, .see-live, .related { margin-top: 8px; }
-.band-deeper h2::after {
-content: " Further down";
-font-size: 0.7rem;
-letter-spacing: 0.08em;
-text-transform: uppercase;
-color: var(--muted);
-margin-left: 8px;
-font-weight: 600;
-}
-.hub-teaser, .related p, .see-live p {
-margin: 0 0 16px;
-color: var(--muted);
-}
-.hub-teaser a, .related p a, .glossary-item a {
-font-weight: 600;
-color: var(--accent);
-text-decoration: none;
-}
-.hub-teaser a:hover, .related p a:hover, .glossary-item a:hover { text-decoration: underline; }
-.hub-teaser a.hub-more, .related p a.hub-more, .glossary-item a.hub-more {
-font-weight: 600;
-color: var(--accent);
-text-decoration: none;
-white-space: nowrap;
-margin-left: 0.35em;
-}
-.see-live ul, .related ul {
-list-style: none;
-padding: 0;
-margin: 0;
-display: grid;
-gap: 12px;
-}
-.graphic-block {
-margin: 24px 0;
-width: 100%;
-}
-.graphic-block > svg,
-.graphic-block .dns-svg,
-.graphic-block .dn-svg,
-.graphic-block .ol-fig,
-.graphic-block .orr-fig,
-.graphic-block .so-wrap,
-.graphic-block .dns-wrap {
-display: block;
-width: 100%;
-max-width: none;
-}
-.graphic-block:has(.sys-figwrap) {
-max-width: 620px;
-margin-left: auto;
-margin-right: auto;
-}
-.graphic-block .sys-figwrap,
-.graphic-block .sys-tiltrow,
-.graphic-block .sys-tiltnote {
-max-width: 620px;
-}
-.graphic-block figcaption, figcaption {
-margin-top: 10px;
-color: var(--muted);
-font-size: 0.9rem;
-}
-.more-info {
-margin: 24px 0;
-border: 1px solid var(--border);
-border-radius: 12px;
-background: var(--card);
-padding: 4px 16px 16px;
-}
-.more-info > summary {
-cursor: pointer;
-font-weight: 650;
-padding: 14px 0;
-list-style: none;
-color: var(--text);
-}
-.more-info > summary::-webkit-details-marker { display: none; }
-.more-info > summary::after {
-content: " +";
-color: var(--accent);
-font-weight: 700;
-}
-.more-info[open] > summary::after { content: " −"; }
-.search {
-width: 100%;
-height: 48px;
-border-radius: 10px;
-border: 1px solid var(--border);
-background: var(--card);
-color: var(--text);
-padding: 0 14px;
-font-size: 1rem;
-margin: 16px 0 28px;
-font-variant-numeric: tabular-nums;
-}
-.search:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-.glossary-list {
-list-style: none;
-padding: 0;
-margin: 0;
-}
-.glossary-item {
-padding: 16px 0;
-border-bottom: 1px solid var(--border);
-}
-.glossary-item h2 {
-font-size: 1.05rem;
-margin: 0 0 6px;
-letter-spacing: 0;
-font-weight: 650;
-}
-.glossary-item p { margin: 0; color: var(--muted); }
-.letter {
-font-size: 1.5rem;
-margin: 28px 0 0;
-color: var(--muted);
-}
-.glossary-item[hidden], .letter[hidden] { display: none; }
-.hub-qs { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
-.hub-qs p, .hub-qs li { margin: 0; color: var(--muted); }
-.hub-qs a { font-weight: 600; color: var(--accent); text-decoration: none; }
-.hub-qs a:hover { text-decoration: underline; }
-.hub-kicker {
-margin: 0 0 4px;
-font-size: 0.72rem;
-letter-spacing: 0.12em;
-text-transform: uppercase;
-color: var(--muted);
-font-weight: 700;
-}
-.hub-blurb { margin: 0 0 14px; color: var(--muted); }
-.ol-lesson { margin: 0; }
-.ol-fig { display: block; width: 100%; height: auto; border-radius: 16px; background: #080d1a; }
-.ol-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 0; font-size: 12px; color: var(--muted); }
-.ol-k { display: inline-flex; align-items: center; gap: 6px; }
-.ol-k::before { content: ""; width: 14px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
-.ol-k-v::before { background: #4ade80; }
-.ol-k-g::before { background: #fbbf24; }
-.ol-ink-v { color: #4ade80; font-weight: 700; }
-.ol-ink-g { color: #fbbf24; font-weight: 700; }
-.ol-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
-.ol-btns .chip { width: auto; }
-#ol-play { min-width: 7ch; justify-content: center; }
-.ol-status { margin: 10px 0 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.ol-status.is-good { color: #4ade80; }
-.ol-status.is-warn { color: #fbbf24; }
-.ol-status.is-bad { color: #f87171; }
-.ol-note { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); min-height: 3.2em; font-variant-numeric: tabular-nums; }
 .mn-hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .mn-hero-art{flex:0 0 auto;line-height:0;filter:drop-shadow(0 6px 20px rgba(0,0,0,.5))}
 .mn-hero-art svg{width:136px;height:136px}
@@ -1649,9 +1595,9 @@ font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Planets","item":"https://timeandspace.science/planets/"},{"@type":"ListItem","position":3,"name":"Mars","item":"https://timeandspace.science/mars-and-moons-simulator/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Did life ever start there?","acceptedAnswer":{"@type":"Answer","text":"Mars had standing water, a thicker atmosphere and a magnetic field at the same time that life was getting going on Earth. Perseverance has found organic molecules and mineral textures in Jezero Crater that could be biological or could be ordinary chemistry — a 2025 paper describing 'leopard spot' features in the Cheyava Falls rock set out the case for both. Nothing yet is a confirmed biosignature, and settling it probably requires the samples to come back to a laboratory."}},{"@type":"Question","name":"Where did the atmosphere go?","acceptedAnswer":{"@type":"Answer","text":"Some was stripped away by the solar wind, which MAVEN has watched happening. Some is thought to be locked in carbonate rock and in the polar caps. The books do not balance yet — and how much is still stored in the crust decides whether the loss was inevitable or reversible."}},{"@type":"Question","name":"Why are the two hemispheres so different?","acceptedAnswer":{"@type":"Answer","text":"The northern third is low, smooth and thin-crusted; the south is high, ancient and cratered. One enormous impact, several large ones, or convection inside the young planet — the Martian dichotomy is one of the oldest unexplained features in the solar system."}},{"@type":"Question","name":"Where did Phobos and Deimos come from?","acceptedAnswer":{"@type":"Answer","text":"They look like captured asteroids and are made of similar stuff. But both sit on nearly circular orbits right over the equator, which is very hard to achieve by capture and very natural for moons that formed from a debris disc after an impact. Japan's MMX mission is designed to bring a piece of Phobos back and end the argument."}}]}</script>
 
-<!-- build 25aeb555a1d8 · generated 2026-09-02T18:00:36.598Z -->
+<!-- build 3d988faa1f07 · generated 2026-12-21T23:57:04.924Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon/solar.svg"><link rel="icon" type="image/png" sizes="512x512" href="/assets/img/logo-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
 
 <meta property="og:image" content="https://timeandspace.science/api/og?name=Mars%20%26%20Its%20Moons%20Simulator&amp;theme=generic">
@@ -1662,7 +1608,7 @@ font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap wrap-wide" id="main" role="main">
-  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><svg class="logo" viewBox="0 0 200 200" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#2A3B4C" stroke-width="6" stroke-linecap="round"/><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#D6AF5C" stroke-width="2" stroke-linecap="round"/><path d="M 97 40 V 30 H 90 C 88 30, 88 22, 90 22 H 110 C 112 22, 112 30, 110 30 H 103 V 40 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 60 160 L 50 185 L 60 185 L 75 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 140 160 L 150 185 L 140 185 L 125 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="105" r="65" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/><circle cx="100" cy="105" r="57" fill="#F4EED1" stroke="#2A3B4C" stroke-width="2.5"/><g transform="translate(54.5, 54.5) rotate(-42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g transform="translate(145.5, 54.5) rotate(42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g fill="#2A3B4C"><circle cx="100" cy="63" r="3.4"/><circle cx="121" cy="69" r="3"/><circle cx="136.4" cy="84" r="3"/><circle cx="142" cy="105" r="3"/><circle cx="136.4" cy="126" r="3"/><circle cx="121" cy="141" r="3"/><circle cx="100" cy="147" r="3"/><circle cx="79" cy="141" r="3"/><circle cx="63.6" cy="126" r="3"/><circle cx="58" cy="105" r="3"/><circle cx="63.6" cy="84" r="3"/><circle cx="79" cy="69" r="3"/></g><line x1="100" y1="105" x2="130" y2="75" stroke="#C04A41" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="105" x2="73" y2="90" stroke="#C04A41" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="105" r="5" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/></svg><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--><nav class="brand-crumbs" aria-label="Breadcrumb"><a class="brand-cat" href="/solar-system-simulator/">/solar</a></nav></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
+  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><img class="logo" src="/assets/img/earth-home.webp" width="48" height="48" alt="" decoding="async"><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
 function sync(){var on=document.documentElement.classList.contains("pj");b.setAttribute("aria-pressed",on?"true":"false");}
 sync();b.addEventListener("click",function(){var on=document.documentElement.classList.toggle("pj");
 try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(e){}sync();});})();</script><script>(function(){
@@ -1792,14 +1738,13 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   document.addEventListener('ac:units',function(){ apply(get()); });
 })();</script></div>
   <h1>Mars</h1>
-  <nav class="sol-crumbs" aria-label="Breadcrumb"><a class="sol-crumb" href="/">Home</a><span class="sol-crumb-sep" aria-hidden="true">/</span><a class="sol-crumb" href="/planets/">Planets</a><span class="sol-crumb-sep" aria-hidden="true">/</span><span class="sol-crumb-here" aria-current="page">Mars</span></nav>
-  <p class="sub">The planet we have looked at hardest, and still cannot answer the main question about. Where it is right now, how big and how heavy, what goes round it, and what is still unexplained.</p>
+  <p class="sub">Explore Mars’s surface and watch its two small moons, Phobos and Deimos. Compare the planet’s size, day and year with Earth’s.</p>
 
   <div class="card sol-globecard">
     <h2>Mars on its axis</h2>
     <div class="sol-globewrap">
       <div class="sol-globe" id="pl-globe" data-hours="24.6229" data-retro="0" data-name="Mars" data-sec="12">
-        <svg viewBox="0 0 400 400" width="100%" aria-hidden="true"><rect width="400" height="400" rx="16" fill="#080d1a"/><defs><radialGradient id="gMarsf0"><stop offset="0" stop-color="#7d5a45" stop-opacity="1"/><stop offset=".55" stop-color="#7d5a45" stop-opacity=".85"/><stop offset="1" stop-color="#7d5a45" stop-opacity="0"/></radialGradient><radialGradient id="gMarsf1"><stop offset="0" stop-color="#6d4c3a" stop-opacity="1"/><stop offset=".55" stop-color="#6d4c3a" stop-opacity=".85"/><stop offset="1" stop-color="#6d4c3a" stop-opacity="0"/></radialGradient><radialGradient id="gMarsf2"><stop offset="0" stop-color="#e0a878" stop-opacity="1"/><stop offset=".55" stop-color="#e0a878" stop-opacity=".85"/><stop offset="1" stop-color="#e0a878" stop-opacity="0"/></radialGradient><radialGradient id="gMarsf3"><stop offset="0" stop-color="#f4efe8" stop-opacity="1"/><stop offset=".55" stop-color="#f4efe8" stop-opacity=".85"/><stop offset="1" stop-color="#f4efe8" stop-opacity="0"/></radialGradient><radialGradient id="gMarsf4"><stop offset="0" stop-color="#a86a44" stop-opacity="1"/><stop offset=".55" stop-color="#a86a44" stop-opacity=".85"/><stop offset="1" stop-color="#a86a44" stop-opacity="0"/></radialGradient><radialGradient id="gMarsl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bc7746"/><stop offset=".62" stop-color="#bc7746"/><stop offset=".88" stop-color="#87502f"/><stop offset="1" stop-color="#87502f"/></radialGradient><linearGradient id="gMarsn" gradientUnits="objectBoundingBox" x1="0.19" y1="0.89" x2="0.81" y2="0.11"><stop offset=".3" stop-color="#000000" stop-opacity="0"/><stop offset=".72" stop-color="#04060e" stop-opacity=".2"/><stop offset="1" stop-color="#04060e" stop-opacity=".5"/></linearGradient><radialGradient id="gMarss" cx="0.34" cy="0.7" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><clipPath id="gMarsc"><ellipse cx="0" cy="0" rx="157.38" ry="157.38"/></clipPath></defs><g transform="translate(200 200) rotate(-25.19)"><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="url(#gMarsl)"/><g clip-path="url(#gMarsc)"><path d="M1.01 -157.37L0.79 -157.38L0.54 -157.38L0.46 -157.38L0.57 -157.38L0.7 -157.38L0.65 -157.38L0.32 -157.38L-0.18 -157.38L-0.63 -157.37L-0.84 -157.37L-0.76 -157.37L-0.52 -157.37L-0.28 -157.38L-0.15 -157.38L-0.14 -157.38L-0.14 -157.38L-0.1 -157.38L-0.02 -157.38L0.03 -157.38L0 -157.37L-0.1 -157.37L-0.2 -157.37L-0.21 -157.37L-0.13 -157.38L-0.05 -157.38L-0.03 -157.38L-0.07 -157.38L-0.07 -157.38L0.09 -157.38L0.43 -157.38L0.84 -157.37L1.1 -157.37L1.06 -157.37L0.71 -157.38L0.23 -157.38L-0.13 -157.38L-0.25 -157.38L-0.19 -157.38L-0.16 -157.38L-0.33 -157.38L2.75 -157.35L5.49 -157.28L8.24 -157.16L10.98 -156.99L13.72 -156.78L16.45 -156.51L19.18 -156.2L21.9 -155.85L24.62 -155.44L27.22 -155.01L26.57 -155.1L26.05 -155.15L25.69 -155.14L25.34 -155.1L24.79 -155.07L23.89 -155.08L22.72 -155.11L21.45 -155.13L20.24 -155.11L19.13 -155.03L17.98 -154.92L16.6 -154.82L14.89 -154.78L12.89 -154.79L10.75 -154.85L8.59 -154.9L6.46 -154.92L4.34 -154.91L2.19 -154.89L0 -154.91L-2.15 -154.98L-4.19 -155.08L-6.13 -155.17L-8.04 -155.21L-10.02 -155.18L-12.07 -155.12L-14.1 -155.05L-15.98 -155.01L-17.66 -155.01L-19.18 -155.02L-20.68 -155.01L-22.28 -154.95L-23.92 -154.86L-25.41 -154.77L-26.5 -154.74L-27.07 -154.78L-27.21 -154.87L-27.15 -154.96L-27.11 -155.01L-27.15 -155.02L-24.62 -155.44L-21.9 -155.85L-19.18 -156.2L-16.45 -156.51L-13.72 -156.78L-10.98 -156.99L-8.24 -157.16L-5.49 -157.28L-2.75 -157.35Z" fill="#f6f2ec" fill-opacity="0.82"/><path d="M-1.41 157.37L-1.1 157.37L-0.76 157.38L-0.65 157.38L-0.8 157.37L-0.98 157.37L-0.91 157.37L-0.45 157.38L0.25 157.38L0.88 157.37L1.18 157.37L1.07 157.37L0.73 157.37L0.39 157.38L0.21 157.38L0.19 157.38L0.2 157.38L0.14 157.38L0.02 157.38L-0.05 157.38L0 157.37L0.15 157.37L0.28 157.37L0.29 157.37L0.18 157.38L0.07 157.38L0.04 157.38L0.1 157.38L0.1 157.38L-0.12 157.38L-0.6 157.37L-1.18 157.37L-1.55 157.37L-1.48 157.37L-0.99 157.37L-0.32 157.38L0.18 157.38L0.35 157.38L0.27 157.38L0.23 157.38L0.46 157.38L4.39 157.32L8.79 157.13L13.17 156.83L17.54 156.4L21.9 155.85L26.25 155.17L30.57 154.38L34.87 153.47L39.14 152.43L43.53 151.24L44.16 151.01L44.13 150.9L43.39 150.92L42.14 151.01L40.71 151.08L39.28 151.08L37.78 151.01L36 150.96L33.72 151L30.94 151.17L27.86 151.42L24.77 151.63L21.83 151.73L19.03 151.69L16.2 151.57L13.21 151.46L10.01 151.42L6.69 151.45L3.35 151.49L0 151.44L-3.4 151.29L-6.91 151.06L-10.47 150.85L-13.96 150.76L-17.2 150.82L-20.16 150.98L-22.91 151.14L-25.61 151.23L-28.3 151.23L-30.88 151.2L-33.12 151.23L-34.86 151.36L-36.14 151.56L-37.21 151.74L-38.37 151.8L-39.78 151.72L-41.31 151.53L-42.63 151.34L-43.43 151.23L-43.63 151.21L-39.14 152.43L-34.87 153.47L-30.57 154.38L-26.25 155.17L-21.9 155.85L-17.54 156.4L-13.17 156.83L-8.79 157.13L-4.39 157.32Z" fill="#f2ece2" fill-opacity="0.75"/><ellipse cx="0" cy="0" rx="24.84" ry="30.18" fill="url(#gMarsf1)" opacity="0.82" transform="translate(-85.09 -27.33) rotate(-162.2)"/><ellipse cx="0" cy="0" rx="18.21" ry="20.89" fill="url(#gMarsf1)" opacity="0.74" transform="translate(-76.97 -5.49) rotate(-175.92)"/><ellipse cx="0" cy="0" rx="14.05" ry="18.57" fill="url(#gMarsf0)" opacity="0.68" transform="translate(-90.7 -48.63) rotate(-151.8)"/><ellipse cx="0" cy="0" rx="12.56" ry="13.93" fill="url(#gMarsf0)" opacity="0.6" transform="translate(-67.1 10.98) rotate(170.71)"/><ellipse cx="0" cy="0" rx="26.2" ry="44.1" fill="url(#gMarsf0)" opacity="0.62" transform="translate(99.19 78.69) rotate(38.43)"/><ellipse cx="0" cy="0" rx="11.78" ry="30.18" fill="url(#gMarsf0)" opacity="0.52" transform="translate(129.98 64.01) rotate(26.22)"/><ellipse cx="0" cy="0" rx="24.03" ry="25.53" fill="url(#gMarsf0)" opacity="0.55" transform="translate(-21.61 48.63) rotate(113.96)"/><ellipse cx="0" cy="0" rx="33.16" ry="53.39" fill="url(#gMarsf2)" opacity="0.6" transform="translate(-64.21 105.31) rotate(121.37)"/><ellipse cx="0" cy="0" rx="16.96" ry="32.5" fill="url(#gMarsf2)" opacity="0.4" transform="translate(-72.16 113.21) rotate(122.51)"/><ellipse cx="0" cy="0" rx="6.61" ry="60.35" fill="url(#gMarsf2)" opacity="0.11" transform="translate(-146.88 -53.83) rotate(-159.87)"/><ellipse cx="0" cy="0" rx="2.07" ry="16.15" fill="url(#gMarsf0)" opacity="0.05" transform="translate(13.31 -155.5) rotate(-85.11)"/><ellipse cx="0" cy="0" rx="3.63" ry="5.22" fill="url(#gMarsf0)" opacity="0.14" transform="translate(100.69 -51.69) rotate(-27.18)"/><ellipse cx="0" cy="0" rx="1.45" ry="5.22" fill="url(#gMarsf0)" opacity="0.1" transform="translate(42.39 -145.13) rotate(-73.72)"/><ellipse cx="0" cy="0" rx="6.15" ry="7.09" fill="url(#gMarsf0)" opacity="0.14" transform="translate(37.35 68.55) rotate(61.41)"/><ellipse cx="0" cy="0" rx="1.2" ry="6.57" fill="url(#gMarsf0)" opacity="0.07" transform="translate(89.23 -126.42) rotate(-54.79)"/><ellipse cx="0" cy="0" rx="3.64" ry="14.28" fill="url(#gMarsf0)" opacity="0.09" transform="translate(13.68 -151.56) rotate(-84.84)"/><ellipse cx="0" cy="0" rx="5.52" ry="7.73" fill="url(#gMarsf0)" opacity="0.14" transform="translate(12.84 -109.4) rotate(-83.31)"/><ellipse cx="0" cy="0" rx="0.3" ry="7.3" fill="url(#gMarsf0)" opacity="0.01" transform="translate(3.99 157.21) rotate(88.55)"/><ellipse cx="0" cy="0" rx="2.57" ry="6.24" fill="url(#gMarsf0)" opacity="0.14" transform="translate(19.51 -142.09) rotate(-82.18)"/><ellipse cx="0" cy="0" rx="4.9" ry="5.7" fill="url(#gMarsf0)" opacity="0.14" transform="translate(28.75 -75.18) rotate(-69.07)"/><ellipse cx="0" cy="0" rx="2.29" ry="4.9" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-25.07 -136.9) rotate(-100.38)"/><ellipse cx="0" cy="0" rx="10.17" ry="11.44" fill="url(#gMarsf0)" opacity="0.14" transform="translate(44 -57.19) rotate(-52.43)"/><ellipse cx="0" cy="0" rx="2.3" ry="15.63" fill="url(#gMarsf0)" opacity="0.05" transform="translate(-94.81 123.46) rotate(127.52)"/><ellipse cx="0" cy="0" rx="2.54" ry="5.08" fill="url(#gMarsf0)" opacity="0.14" transform="translate(87.64 104.32) rotate(49.97)"/><ellipse cx="0" cy="0" rx="1.56" ry="5.34" fill="url(#gMarsf0)" opacity="0.11" transform="translate(-82.12 -126.16) rotate(-123.06)"/><ellipse cx="0" cy="0" rx="12.69" ry="15.9" fill="url(#gMarsf0)" opacity="0.14" transform="translate(26.89 90.98) rotate(73.53)"/><ellipse cx="0" cy="0" rx="7.88" ry="11.09" fill="url(#gMarsf0)" opacity="0.14" transform="translate(62.09 -91.67) rotate(-55.89)"/><ellipse cx="0" cy="0" rx="5.29" ry="12.29" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-10.83 141.67) rotate(94.37)"/><ellipse cx="0" cy="0" rx="0.43" ry="7.74" fill="url(#gMarsf0)" opacity="0.02" transform="translate(-1.24 -157.13) rotate(-90.45)"/><ellipse cx="0" cy="0" rx="2.32" ry="14.18" fill="url(#gMarsf0)" opacity="0.06" transform="translate(-26.58 152.96) rotate(99.86)"/><ellipse cx="0" cy="0" rx="2.85" ry="16.43" fill="url(#gMarsf0)" opacity="0.06" transform="translate(-141.68 62.84) rotate(156.08)"/><ellipse cx="0" cy="0" rx="1.41" ry="4.87" fill="url(#gMarsf0)" opacity="0.11" transform="translate(136.99 -62.58) rotate(-24.55)"/><ellipse cx="0" cy="0" rx="5.02" ry="8.78" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-114.1 60.47) rotate(152.08)"/><ellipse cx="0" cy="0" rx="2.61" ry="13.84" fill="url(#gMarsf0)" opacity="0.07" transform="translate(97.75 -119.71) rotate(-50.77)"/><ellipse cx="0" cy="0" rx="3.29" ry="4.65" fill="url(#gMarsf0)" opacity="0.14" transform="translate(14.13 -110.37) rotate(-82.7)"/><ellipse cx="0" cy="0" rx="7.1" ry="8.94" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-11.35 -94.88) rotate(-96.82)"/><ellipse cx="0" cy="0" rx="6.57" ry="11.34" fill="url(#gMarsf0)" opacity="0.14" transform="translate(57.82 114.49) rotate(63.21)"/><ellipse cx="0" cy="0" rx="5.48" ry="13.47" fill="url(#gMarsf0)" opacity="0.14" transform="translate(134.64 50.51) rotate(20.56)"/><ellipse cx="0" cy="0" rx="0.3" ry="5.36" fill="url(#gMarsf0)" opacity="0.01" transform="translate(10.87 156.87) rotate(86.04)"/><ellipse cx="0" cy="0" rx="0.52" ry="6.44" fill="url(#gMarsf0)" opacity="0.03" transform="translate(-11.92 -156.41) rotate(-94.36)"/><ellipse cx="0" cy="0" rx="0.43" ry="6.04" fill="url(#gMarsf0)" opacity="0.03" transform="translate(-28.97 -154.28) rotate(-100.63)"/><ellipse cx="0" cy="0" rx="3.24" ry="7.94" fill="url(#gMarsf0)" opacity="0.14" transform="translate(103.74 -99.37) rotate(-43.77)"/><ellipse cx="0" cy="0" rx="9.77" ry="13.85" fill="url(#gMarsf0)" opacity="0.14" transform="translate(89.69 -66.32) rotate(-36.48)"/><ellipse cx="0" cy="0" rx="7.2" ry="8.37" fill="url(#gMarsf0)" opacity="0.14" transform="translate(21.93 -77.17) rotate(-74.14)"/><ellipse cx="0" cy="0" rx="1.63" ry="13.39" fill="url(#gMarsf0)" opacity="0.04" transform="translate(105.72 114.99) rotate(47.4)"/><ellipse cx="0" cy="0" rx="3.3" ry="6.72" fill="url(#gMarsf0)" opacity="0.14" transform="translate(101.36 -92.28) rotate(-42.31)"/><ellipse cx="0" cy="0" rx="0.3" ry="5.31" fill="url(#gMarsf0)" opacity="0.01" transform="translate(110.46 -111.96) rotate(-45.39)"/><ellipse cx="0" cy="0" rx="7.49" ry="10.41" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-11.95 108.62) rotate(96.28)"/><ellipse cx="0" cy="0" rx="2.49" ry="10.89" fill="url(#gMarsf0)" opacity="0.08" transform="translate(38.47 -148.3) rotate(-75.46)"/><ellipse cx="0" cy="0" rx="1.59" ry="14.48" fill="url(#gMarsf0)" opacity="0.04" transform="translate(-27.82 -153.93) rotate(-100.24)"/><ellipse cx="0" cy="0" rx="6.07" ry="10.82" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-75.75 -106.01) rotate(-125.55)"/><ellipse cx="0" cy="0" rx="0.8" ry="6.69" fill="url(#gMarsf0)" opacity="0.04" transform="translate(136.28 76.45) rotate(29.29)"/><ellipse cx="0" cy="0" rx="0.99" ry="6.22" fill="url(#gMarsf0)" opacity="0.06" transform="translate(29.03 -152.62) rotate(-79.23)"/><ellipse cx="0" cy="0" rx="0.74" ry="5.36" fill="url(#gMarsf0)" opacity="0.05" transform="translate(-153.7 -25.92) rotate(-170.43)"/><ellipse cx="0" cy="0" rx="0.31" ry="7.3" fill="url(#gMarsf0)" opacity="0.02" transform="translate(-68.73 -141.42) rotate(-115.92)"/><ellipse cx="0" cy="0" rx="3.43" ry="15.84" fill="url(#gMarsf0)" opacity="0.08" transform="translate(94.62 121.06) rotate(51.99)"/><ellipse cx="0" cy="0" rx="0.49" ry="9.79" fill="url(#gMarsf0)" opacity="0.02" transform="translate(-153.82 32.33) rotate(168.13)"/><ellipse cx="0" cy="0" rx="1.22" ry="15.93" fill="url(#gMarsf0)" opacity="0.03" transform="translate(-21.87 155.38) rotate(98.01)"/><ellipse cx="0" cy="0" rx="2.9" ry="17.31" fill="url(#gMarsf0)" opacity="0.06" transform="translate(-10.01 154.82) rotate(93.7)"/><ellipse cx="0" cy="0" rx="2.59" ry="4.9" fill="url(#gMarsf0)" opacity="0.14" transform="translate(73.59 111.43) rotate(56.56)"/><ellipse cx="0" cy="0" rx="7.21" ry="11.03" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-99.5 -65.4) rotate(-146.68)"/></g><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="url(#gMarss)"/><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="url(#gMarsn)"/><g stroke="#e2e8f0" stroke-opacity=".33" stroke-dasharray="4 5"><line x1="0" y1="-188.85" x2="0" y2="188.85"/></g><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="none" stroke="#0a1020" stroke-opacity=".4"/></g></svg>
+        <svg viewBox="0 0 400 400" width="100%" aria-hidden="true"><rect width="400" height="400" rx="16" fill="#080d1a"/><defs><radialGradient id="gMarsf0"><stop offset="0" stop-color="#7d5a45" stop-opacity="1"/><stop offset=".55" stop-color="#7d5a45" stop-opacity=".85"/><stop offset="1" stop-color="#7d5a45" stop-opacity="0"/></radialGradient><radialGradient id="gMarsf1"><stop offset="0" stop-color="#6d4c3a" stop-opacity="1"/><stop offset=".55" stop-color="#6d4c3a" stop-opacity=".85"/><stop offset="1" stop-color="#6d4c3a" stop-opacity="0"/></radialGradient><radialGradient id="gMarsf2"><stop offset="0" stop-color="#e0a878" stop-opacity="1"/><stop offset=".55" stop-color="#e0a878" stop-opacity=".85"/><stop offset="1" stop-color="#e0a878" stop-opacity="0"/></radialGradient><radialGradient id="gMarsf3"><stop offset="0" stop-color="#f4efe8" stop-opacity="1"/><stop offset=".55" stop-color="#f4efe8" stop-opacity=".85"/><stop offset="1" stop-color="#f4efe8" stop-opacity="0"/></radialGradient><radialGradient id="gMarsf4"><stop offset="0" stop-color="#a86a44" stop-opacity="1"/><stop offset=".55" stop-color="#a86a44" stop-opacity=".85"/><stop offset="1" stop-color="#a86a44" stop-opacity="0"/></radialGradient><radialGradient id="gMarsl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bc7746"/><stop offset=".62" stop-color="#bc7746"/><stop offset=".88" stop-color="#87502f"/><stop offset="1" stop-color="#87502f"/></radialGradient><linearGradient id="gMarsn" gradientUnits="objectBoundingBox" x1="0.19" y1="0.89" x2="0.81" y2="0.11"><stop offset=".3" stop-color="#000000" stop-opacity="0"/><stop offset=".72" stop-color="#04060e" stop-opacity=".2"/><stop offset="1" stop-color="#04060e" stop-opacity=".5"/></linearGradient><radialGradient id="gMarss" cx="0.34" cy="0.7" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><clipPath id="gMarsc"><ellipse cx="0" cy="0" rx="157.38" ry="157.38"/></clipPath></defs><g transform="translate(200 200) rotate(-25.19)"><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="url(#gMarsl)"/><g clip-path="url(#gMarsc)"><path d="M0.25 -157.38L0.23 -157.38L0.15 -157.38L0.24 -157.38L0.54 -157.38L0.92 -157.37L1.15 -157.37L1.06 -157.37L0.67 -157.37L0.17 -157.38L-0.22 -157.38L-0.36 -157.38L-0.32 -157.38L-0.22 -157.38L-0.19 -157.38L-0.23 -157.38L-0.29 -157.37L-0.27 -157.37L-0.17 -157.37L-0.05 -157.38L0 -157.38L-0.05 -157.38L-0.13 -157.37L-0.19 -157.37L-0.19 -157.38L-0.19 -157.38L-0.26 -157.38L-0.42 -157.38L-0.56 -157.37L-0.54 -157.37L-0.26 -157.38L0.21 -157.38L0.68 -157.37L0.94 -157.37L0.9 -157.37L0.68 -157.38L0.47 -157.38L0.44 -157.38L0.57 -157.38L0.68 -157.38L0.55 -157.38L2.75 -157.35L5.49 -157.28L8.24 -157.16L10.98 -156.99L13.72 -156.78L16.45 -156.51L19.18 -156.2L21.9 -155.85L24.62 -155.44L26.3 -155.16L25.92 -155.21L25.75 -155.2L25.74 -155.14L25.64 -155.05L25.23 -154.99L24.42 -154.97L23.32 -154.98L22.12 -154.98L20.94 -154.95L19.77 -154.87L18.46 -154.79L16.84 -154.75L14.9 -154.77L12.74 -154.85L10.52 -154.96L8.37 -155.03L6.29 -155.06L4.22 -155.05L2.12 -155.03L0 -155.05L-2.09 -155.11L-4.11 -155.17L-6.09 -155.2L-8.12 -155.17L-10.25 -155.08L-12.44 -154.97L-14.56 -154.89L-16.48 -154.86L-18.15 -154.88L-19.66 -154.9L-21.14 -154.9L-22.65 -154.87L-24.11 -154.82L-25.3 -154.8L-26.03 -154.83L-26.3 -154.93L-26.26 -155.04L-26.19 -155.13L-26.27 -155.15L-26.49 -155.13L-24.62 -155.44L-21.9 -155.85L-19.18 -156.2L-16.45 -156.51L-13.72 -156.78L-10.98 -156.99L-8.24 -157.16L-5.49 -157.28L-2.75 -157.35Z" fill="#f6f2ec" fill-opacity="0.82"/><path d="M-0.34 157.38L-0.32 157.38L-0.22 157.38L-0.33 157.38L-0.75 157.38L-1.28 157.37L-1.6 157.37L-1.48 157.37L-0.94 157.37L-0.24 157.38L0.3 157.38L0.51 157.38L0.45 157.38L0.31 157.38L0.26 157.38L0.33 157.37L0.41 157.37L0.38 157.37L0.23 157.37L0.07 157.37L0 157.38L0.06 157.37L0.19 157.37L0.27 157.37L0.27 157.37L0.26 157.38L0.37 157.37L0.58 157.37L0.78 157.37L0.76 157.37L0.37 157.38L-0.29 157.38L-0.95 157.37L-1.31 157.37L-1.26 157.37L-0.95 157.37L-0.65 157.38L-0.61 157.38L-0.8 157.37L-0.95 157.37L-0.77 157.38L4.39 157.32L8.79 157.13L13.17 156.83L17.54 156.4L21.9 155.85L26.25 155.17L30.57 154.38L34.87 153.47L39.14 152.43L44.78 150.87L45.05 150.75L44.53 150.78L43.32 150.94L41.73 151.14L40.1 151.27L38.55 151.31L36.96 151.29L35.08 151.29L32.76 151.36L30.06 151.53L27.2 151.7L24.43 151.79L21.81 151.74L19.23 151.57L16.51 151.35L13.51 151.18L10.26 151.12L6.86 151.15L3.43 151.17L0 151.13L-3.48 151L-7.01 150.86L-10.52 150.79L-13.85 150.86L-16.89 151.06L-19.65 151.31L-22.28 151.49L-24.93 151.56L-27.62 151.52L-30.21 151.47L-32.49 151.46L-34.35 151.54L-35.88 151.65L-37.36 151.69L-39 151.61L-40.84 151.41L-42.61 151.15L-43.94 150.96L-44.57 150.89L-44.53 150.95L-39.14 152.43L-34.87 153.47L-30.57 154.38L-26.25 155.17L-21.9 155.85L-17.54 156.4L-13.17 156.83L-8.79 157.13L-4.39 157.32Z" fill="#f2ece2" fill-opacity="0.75"/><ellipse cx="0" cy="0" rx="11.23" ry="55.71" fill="url(#gMarsf0)" opacity="0.35" transform="translate(96.05 -120.56) rotate(-51.45)"/><ellipse cx="0" cy="0" rx="3.98" ry="37.14" fill="url(#gMarsf0)" opacity="0.16" transform="translate(115.73 -105.31) rotate(-42.3)"/><ellipse cx="0" cy="0" rx="12.61" ry="32.5" fill="url(#gMarsf0)" opacity="0.52" transform="translate(93.03 -111.28) rotate(-50.11)"/><ellipse cx="0" cy="0" rx="14.97" ry="41.78" fill="url(#gMarsf0)" opacity="0.61" transform="translate(131.02 66.51) rotate(26.91)"/><ellipse cx="0" cy="0" rx="6.09" ry="27.85" fill="url(#gMarsf0)" opacity="0.31" transform="translate(145.67 48.63) rotate(18.46)"/><ellipse cx="0" cy="0" rx="14.3" ry="25.53" fill="url(#gMarsf0)" opacity="0.52" transform="translate(103.97 78.69) rotate(37.12)"/><ellipse cx="0" cy="0" rx="22.93" ry="46.42" fill="url(#gMarsf0)" opacity="0.64" transform="translate(-125.8 53.83) rotate(156.84)"/><ellipse cx="0" cy="0" rx="22.28" ry="32.5" fill="url(#gMarsf0)" opacity="0.55" transform="translate(-91.46 68.99) rotate(142.97)"/><ellipse cx="0" cy="0" rx="2.99" ry="20.89" fill="url(#gMarsf0)" opacity="0.18" transform="translate(154.88 16.45) rotate(6.06)"/><ellipse cx="0" cy="0" rx="65.87" ry="69.64" fill="url(#gMarsf2)" opacity="0.32" transform="translate(-49.18 -13.72) rotate(-164.42)"/><ellipse cx="0" cy="0" rx="9.8" ry="13.93" fill="url(#gMarsf4)" opacity="0.5" transform="translate(-100.7 -48.63) rotate(-154.22)"/><ellipse cx="0" cy="0" rx="8.46" ry="9.28" fill="url(#gMarsf4)" opacity="0.42" transform="translate(-55.88 -32.72) rotate(-149.65)"/><ellipse cx="0" cy="0" rx="8.64" ry="9.28" fill="url(#gMarsf4)" opacity="0.4" transform="translate(-57.05 -8.24) rotate(-171.78)"/><ellipse cx="0" cy="0" rx="8.6" ry="9.28" fill="url(#gMarsf4)" opacity="0.38" transform="translate(-53.88 24.62) rotate(155.44)"/><ellipse cx="0" cy="0" rx="10.98" ry="11.61" fill="url(#gMarsf1)" opacity="0.42" transform="translate(44.71 24.62) rotate(28.84)"/><ellipse cx="0" cy="0" rx="10.18" ry="11.61" fill="url(#gMarsf1)" opacity="0.42" transform="translate(69.45 30.03) rotate(23.38)"/><ellipse cx="0" cy="0" rx="9.1" ry="11.61" fill="url(#gMarsf1)" opacity="0.4" transform="translate(92.03 32.72) rotate(19.57)"/><ellipse cx="0" cy="0" rx="10.3" ry="10.45" fill="url(#gMarsf1)" opacity="0.38" transform="translate(18.27 19.18) rotate(46.39)"/><ellipse cx="0" cy="0" rx="10.59" ry="14.75" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-95.83 52.91) rotate(151.1)"/><ellipse cx="0" cy="0" rx="12.01" ry="15.81" fill="url(#gMarsf0)" opacity="0.14" transform="translate(96.49 34.11) rotate(19.47)"/><ellipse cx="0" cy="0" rx="4.69" ry="14.53" fill="url(#gMarsf0)" opacity="0.12" transform="translate(-147.53 20.57) rotate(172.06)"/><ellipse cx="0" cy="0" rx="2.15" ry="9.63" fill="url(#gMarsf0)" opacity="0.08" transform="translate(126.43 -86.91) rotate(-34.51)"/><ellipse cx="0" cy="0" rx="3.6" ry="7.05" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-49.17 126.09) rotate(111.31)"/><ellipse cx="0" cy="0" rx="1.53" ry="14.29" fill="url(#gMarsf0)" opacity="0.04" transform="translate(5.36 -156.38) rotate(-88.04)"/><ellipse cx="0" cy="0" rx="3.18" ry="10.74" fill="url(#gMarsf0)" opacity="0.11" transform="translate(39.68 -145) rotate(-74.7)"/><ellipse cx="0" cy="0" rx="10.55" ry="12.56" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-41.73 -74.49) rotate(-119.26)"/><ellipse cx="0" cy="0" rx="3.34" ry="13.28" fill="url(#gMarsf0)" opacity="0.09" transform="translate(87.41 -124.75) rotate(-54.98)"/><ellipse cx="0" cy="0" rx="0.91" ry="11.49" fill="url(#gMarsf0)" opacity="0.03" transform="translate(-1.53 -156.87) rotate(-90.56)"/><ellipse cx="0" cy="0" rx="1.87" ry="4.67" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-44.19 -137.28) rotate(-107.84)"/><ellipse cx="0" cy="0" rx="2.78" ry="6.01" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-52.84 129.17) rotate(112.25)"/><ellipse cx="0" cy="0" rx="1.6" ry="7.42" fill="url(#gMarsf0)" opacity="0.08" transform="translate(95.73 120.24) rotate(51.48)"/><ellipse cx="0" cy="0" rx="16.85" ry="16.99" fill="url(#gMarsf0)" opacity="0.14" transform="translate(19.93 2.83) rotate(8.07)"/><ellipse cx="0" cy="0" rx="6.66" ry="7.08" fill="url(#gMarsf0)" opacity="0.14" transform="translate(52.84 8.77) rotate(9.43)"/><ellipse cx="0" cy="0" rx="4.97" ry="13.48" fill="url(#gMarsf0)" opacity="0.13" transform="translate(-146.31 -0.18) rotate(-179.93)"/><ellipse cx="0" cy="0" rx="5.14" ry="5.94" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-19.19 -76.47) rotate(-104.09)"/><ellipse cx="0" cy="0" rx="9.53" ry="9.67" fill="url(#gMarsf0)" opacity="0.14" transform="translate(7.84 25.47) rotate(72.89)"/><ellipse cx="0" cy="0" rx="5.2" ry="8.95" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-87.91 -93.15) rotate(-133.34)"/><ellipse cx="0" cy="0" rx="3.2" ry="9.44" fill="url(#gMarsf0)" opacity="0.12" transform="translate(-138.46 -52.41) rotate(-159.27)"/><ellipse cx="0" cy="0" rx="4.49" ry="7.18" fill="url(#gMarsf0)" opacity="0.14" transform="translate(83.91 89.67) rotate(46.9)"/><ellipse cx="0" cy="0" rx="11.51" ry="13.43" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-38.61 -71.46) rotate(-118.38)"/><ellipse cx="0" cy="0" rx="2.03" ry="4.81" fill="url(#gMarsf0)" opacity="0.14" transform="translate(92.58 -108.55) rotate(-49.54)"/><ellipse cx="0" cy="0" rx="7.74" ry="11.63" fill="url(#gMarsf0)" opacity="0.14" transform="translate(116.05 18.23) rotate(8.93)"/><ellipse cx="0" cy="0" rx="13.14" ry="15.05" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-70.45 -30.2) rotate(-156.8)"/><ellipse cx="0" cy="0" rx="3.04" ry="4.84" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-79.32 -93.35) rotate(-130.35)"/><ellipse cx="0" cy="0" rx="0.3" ry="9.11" fill="url(#gMarsf0)" opacity="0.01" transform="translate(54.13 147.72) rotate(69.88)"/><ellipse cx="0" cy="0" rx="7.62" ry="10.32" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-95.86 45.38) rotate(154.67)"/><ellipse cx="0" cy="0" rx="4.67" ry="5.06" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-45.67 -39.62) rotate(-139.06)"/><ellipse cx="0" cy="0" rx="0.42" ry="5.32" fill="url(#gMarsf0)" opacity="0.03" transform="translate(43.53 150.72) rotate(73.89)"/><ellipse cx="0" cy="0" rx="0.89" ry="7.5" fill="url(#gMarsf0)" opacity="0.04" transform="translate(-46.19 -149.28) rotate(-107.19)"/><ellipse cx="0" cy="0" rx="3.26" ry="5.14" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-94.82 76.27) rotate(141.19)"/><ellipse cx="0" cy="0" rx="4.86" ry="12.03" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-43 -137.42) rotate(-107.38)"/><ellipse cx="0" cy="0" rx="3.39" ry="5.76" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-51.76 116.25) rotate(114)"/><ellipse cx="0" cy="0" rx="8.93" ry="9.11" fill="url(#gMarsf0)" opacity="0.14" transform="translate(18.24 24.81) rotate(53.68)"/><ellipse cx="0" cy="0" rx="0.75" ry="13.39" fill="url(#gMarsf0)" opacity="0.02" transform="translate(-107.08 114.99) rotate(132.96)"/><ellipse cx="0" cy="0" rx="3.64" ry="5.05" fill="url(#gMarsf0)" opacity="0.14" transform="translate(56.84 -93.36) rotate(-58.67)"/><ellipse cx="0" cy="0" rx="15.77" ry="17.1" fill="url(#gMarsf0)" opacity="0.14" transform="translate(29.7 53.11) rotate(60.79)"/><ellipse cx="0" cy="0" rx="10.72" ry="16.74" fill="url(#gMarsf0)" opacity="0.14" transform="translate(119.35 19.2) rotate(9.14)"/><ellipse cx="0" cy="0" rx="3.86" ry="8.41" fill="url(#gMarsf0)" opacity="0.14" transform="translate(100.11 97.57) rotate(44.26)"/><ellipse cx="0" cy="0" rx="0.78" ry="5.31" fill="url(#gMarsf0)" opacity="0.05" transform="translate(-108.17 -111.96) rotate(-134.01)"/><ellipse cx="0" cy="0" rx="4.71" ry="15.59" fill="url(#gMarsf0)" opacity="0.11" transform="translate(60.15 137.44) rotate(66.36)"/><ellipse cx="0" cy="0" rx="4.34" ry="4.65" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-56.07 -1.96) rotate(-178)"/><ellipse cx="0" cy="0" rx="3.98" ry="5.85" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-107.18 42.66) rotate(158.3)"/><ellipse cx="0" cy="0" rx="2.65" ry="5.18" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-130.96 33.52) rotate(165.64)"/><ellipse cx="0" cy="0" rx="0.56" ry="4.81" fill="url(#gMarsf0)" opacity="0.04" transform="translate(-51.45 -147.58) rotate(-109.22)"/><ellipse cx="0" cy="0" rx="10.65" ry="11.97" fill="url(#gMarsf0)" opacity="0.14" transform="translate(67.59 24.12) rotate(19.64)"/><ellipse cx="0" cy="0" rx="3.65" ry="17.31" fill="url(#gMarsf0)" opacity="0.08" transform="translate(132.55 78.09) rotate(30.5)"/><ellipse cx="0" cy="0" rx="2.88" ry="12.65" fill="url(#gMarsf0)" opacity="0.08" transform="translate(57.98 141.85) rotate(67.77)"/><ellipse cx="0" cy="0" rx="1.66" ry="4.83" fill="url(#gMarsf0)" opacity="0.13" transform="translate(100.32 -108.53) rotate(-47.25)"/><ellipse cx="0" cy="0" rx="0.73" ry="6.69" fill="url(#gMarsf0)" opacity="0.04" transform="translate(-136.48 76.45) rotate(150.75)"/><ellipse cx="0" cy="0" rx="2.81" ry="11.28" fill="url(#gMarsf0)" opacity="0.09" transform="translate(15.12 -151.67) rotate(-84.31)"/><ellipse cx="0" cy="0" rx="7.04" ry="15.36" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-22.53 138.05) rotate(99.27)"/><ellipse cx="0" cy="0" rx="2.53" ry="10.16" fill="url(#gMarsf0)" opacity="0.09" transform="translate(89.48 -123.42) rotate(-54.06)"/><ellipse cx="0" cy="0" rx="1.49" ry="5.61" fill="url(#gMarsf0)" opacity="0.1" transform="translate(-136.24 66.82) rotate(153.87)"/><ellipse cx="0" cy="0" rx="6.84" ry="7.61" fill="url(#gMarsf0)" opacity="0.14" transform="translate(8.37 -68.7) rotate(-83.06)"/><ellipse cx="0" cy="0" rx="1.81" ry="4.66" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-109.68 94.82) rotate(139.16)"/><ellipse cx="0" cy="0" rx="1.73" ry="9.35" fill="url(#gMarsf0)" opacity="0.07" transform="translate(115.26 -103.1) rotate(-41.81)"/><ellipse cx="0" cy="0" rx="3.65" ry="13.95" fill="url(#gMarsf0)" opacity="0.1" transform="translate(8.3 -151.67) rotate(-86.87)"/><ellipse cx="0" cy="0" rx="9.72" ry="12.79" fill="url(#gMarsf0)" opacity="0.14" transform="translate(-93.17 -42.26) rotate(-155.6)"/></g><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="url(#gMarss)"/><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="url(#gMarsn)"/><g stroke="#e2e8f0" stroke-opacity=".33" stroke-dasharray="4 5"><line x1="0" y1="-188.85" x2="0" y2="188.85"/></g><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="none" stroke="#0a1020" stroke-opacity=".4"/></g></svg>
       </div>
       <div class="sol-globefacts">
         <div class="sun-srow sun-main"><span>One turn takes</span><b>24.6 hours</b></div>
@@ -1810,11 +1755,12 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     </div>
     <p class="hint">Turning here at one rotation every 12 seconds, which is 7,387 times real speed. What is not sped up: which way it turns, how far the axis leans, and how its day compares with every other planet's. Every dark patch is a named albedo feature at its real place and size: Syrtis Major the dark wedge, Acidalia in the north, Mare Cimmerium and Mare Sirenum along the south. Hellas is the bright circle — it is a 2,300 km basin full of dust, not a dark plain. Olympus Mons and the three Tharsis Montes are in their real diagonal line.</p>
   </div>
-  <div class="card sol-card">
+  <div class="card sol-card lesson-focus" id="solar-model" tabindex="-1">
     <div class="sol-stage">
       <div class="sol-figwrap">
         <div class="sol-figbox">
-        <div class="sol-fig" id="sol-fig"><svg viewBox="0 0 900 900" width="100%" aria-hidden="true"><rect width="900" height="900" rx="16" fill="#080d1a"/><circle cx="450" cy="450" r="54.3" fill="#c86a4a"/><text x="450" y="522.3" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Mars</text><ellipse cx="450" cy="450" rx="150" ry="96.4" fill="none" stroke="#8fb3d9" stroke-opacity=".32" stroke-width="1"/><circle cx="383.2" cy="536.4" r="4.5" fill="#e8eef7"/><text x="383.2" y="524.9" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Phobos</text><ellipse cx="450" cy="450" rx="375.5" ry="241.3" fill="none" stroke="#8fb3d9" stroke-opacity=".32" stroke-width="1"/><circle cx="570.4" cy="221.4" r="2.5" fill="#e8eef7"/><text x="570.4" y="211.9" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Deimos</text><text x="26" y="60" font-size="12" fill="#94a3b8">Orbit sizes, orbit speeds and the planet’s own disc are to scale; the moons are drawn 25x oversize to be visible at all.</text><text x="26" y="76" font-size="12" fill="#94a3b8">Where each moon sits on its orbit is not solved for here — watch the motion, not the position.</text></svg></div>
+        <details class="lesson-model"><summary aria-label="About this model" title="About this model">?</summary><div class="lesson-model-body"><h3>About this model</h3><p id="sol-note">The picture is a model. Its scale and timing depend on the selected view.</p><p>Read the note above before comparing sizes, distances or positions. The model explains motion; it is not a spacecraft flight plan.</p></div></details>
+        <div class="sol-fig" id="sol-fig"><svg viewBox="0 0 900 900" width="100%" aria-hidden="true"><rect width="900" height="900" rx="16" fill="#080d1a"/><circle cx="450" cy="450" r="54.3" fill="#c86a4a"/><text x="450" y="522.3" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Mars</text><ellipse cx="450" cy="450" rx="150" ry="96.4" fill="none" stroke="#8fb3d9" stroke-opacity=".32" stroke-width="1"/><circle cx="342.1" cy="383" r="4.5" fill="#e8eef7"/><text x="342.1" y="371.5" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Phobos</text><ellipse cx="450" cy="450" rx="375.5" ry="241.3" fill="none" stroke="#8fb3d9" stroke-opacity=".32" stroke-width="1"/><circle cx="79.9" cy="490.6" r="2.5" fill="#e8eef7"/><text x="79.9" y="481.1" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Deimos</text><text x="26" y="60" font-size="12" fill="#94a3b8">Orbit sizes, orbit speeds and the planet’s own disc are to scale; the moons are drawn 25x oversize to be visible at all.</text><text x="26" y="76" font-size="12" fill="#94a3b8">Where each moon sits on its orbit is not solved for here — watch the motion, not the position.</text></svg></div>
         <div class="sol-ptip" id="sol-ptip" role="status" hidden></div>
 
         <div class="sol-overlay">
@@ -1823,7 +1769,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
           <button type="button" class="chip chip-alt" id="sol-play" aria-pressed="false" data-sol-inert disabled>Play</button>
         </div>
         </div>
-        <p class="sim-when" id="sol-when">Wed, September 2, 2026</p>
+        <p class="sim-when" id="sol-when">Mon, December 21, 2026</p>
         <p class="orr-scrub sol-scrub">
           
           <input type="range" class="orr-slider" id="sol-slider" min="0" max="525960" step="180" value="0" aria-label="Move through the span" data-sol-inert disabled>
@@ -1870,18 +1816,11 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
         </div>
         <div class="sim-rows sol-rows" id="sol-rows"></div>
         
-        <p class="sol-note" id="sol-note"></p>
+
         <p class="sim-jump sol-jump"><a class="chip" href="/solar-system-simulator/">The whole solar system &rarr;</a></p>
       </div>
     </div>
-    <p class="hint">Distances from the sun are in <strong>AU</strong> — one AU is the Earth’s average distance, <span data-u="km" data-v="149597870" data-s="6">149,597,870 km</span> — and the angle is where the body sits around its orbit, measured from the March equinox direction.</p>
-  </div>
-  <div class="card hub-teasers">
-    <h2>Questions this page answers</h2>
-    <p class="sub">The question is the link. A short answer sits here; tap through for the drawing and the deeper pass.</p>
-    <ul class="hub-qs">
-    <li id="why-is-mars-red"><p><a href="/concepts/why-is-mars-red/">Why is Mars red?</a> The dust is rust. Iron in Martian rock has oxidised, and that red-brown powder is blown across the whole planet, so even the sky looks butterscotch. The rocks underneath can be darker; the colour you see from Earth is a planet wearing its rust.</p></li>
-    </ul>
+    <p class="hint">Distances use AU: Earth’s average distance from the Sun, <span data-u="km" data-v="149597870" data-s="6">149,597,870 km</span>. Angles mark positions around an orbit.</p>
   </div>
   <div class="card">
     <h2>Mars by the numbers</h2>
@@ -1965,15 +1904,15 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   </div>
   <div class="card sol-mission-card">
     <h2>Flying to Mars: when to leave</h2>
-    <p>A rocket cannot point at Mars and fire. It has to leave Earth on an orbit around the <em>sun</em> whose far side touches Mars’s orbit — half an ellipse — and it has to leave at the moment when Mars will have arrived at that far side by the time the ship gets there. That is what a launch window is, and it is why they come round only every 25.0 months.</p>
+    <p>A rocket cannot point at Mars and fire. It has to leave Earth on an orbit around the <em>sun</em> whose far side touches Mars’s orbit — half an ellipse — and it has to leave at the moment when Mars will have arrived at that far side by the time the ship gets there. That is what a launch window is, and it is why they come round only every 25.3 months.</p>
     <div class="wc-facts">
-      <div class="wc-frow"><span>Next window opens</span><b><a href="/rocket-launch-simulator/?date=2026-11-04&to=3" data-sol-date="2026-11-04" data-sol-target="3">November 4, 2026</a></b></div>
-      <div class="wc-frow"><span>Arrives</span><b>July 27, 2027</b></div>
-      <div class="wc-frow"><span>Flight time</span><b>265 days — 0.7 years</b></div>
-      <div class="wc-frow"><span>Speed change to leave Earth’s orbit round the sun</span><b><span data-u="km/s" data-v="3.083189726319894" data-s="-2">3.08 km/s</span></b></div>
-      <div class="wc-frow"><span>The burn itself, from a low Earth orbit</span><b><span data-u="km/s" data-v="3.6268364195335785" data-s="-2">3.63 km/s</span></b></div>
-      <div class="wc-frow"><span>Slowing down to stay at Mars</span><b><span data-u="km/s" data-v="2.4875118353792978" data-s="-2">2.49 km/s</span></b></div>
-      <div class="wc-frow"><span>The window after that</span><b>December 6, 2028</b></div>
+      <div class="wc-frow"><span>Next window opens</span><b><a href="/rocket-launch-simulator/?date=2028-12-06&to=3" data-sol-date="2028-12-06" data-sol-target="3">December 6, 2028</a></b></div>
+      <div class="wc-frow"><span>Arrives</span><b>August 14, 2029</b></div>
+      <div class="wc-frow"><span>Flight time</span><b>252 days — 0.7 years</b></div>
+      <div class="wc-frow"><span>Speed change to leave Earth’s orbit round the sun</span><b><span data-u="km/s" data-v="2.703021549714535" data-s="-2">2.70 km/s</span></b></div>
+      <div class="wc-frow"><span>The burn itself, from a low Earth orbit</span><b><span data-u="km/s" data-v="3.5295377542833783" data-s="-2">3.53 km/s</span></b></div>
+      <div class="wc-frow"><span>Slowing down to stay at Mars</span><b><span data-u="km/s" data-v="2.8919748399089187" data-s="-2">2.89 km/s</span></b></div>
+      <div class="wc-frow"><span>The window after that</span><b>January 16, 2031</b></div>
     </div>
     <p class="hint">Set <strong>Launch to: Mars</strong> on <a href="/rocket-launch-simulator/">the rocket launches page</a> to see the ellipse, where Mars is on launch day, and where it will be on arrival. Click the date to fly it.</p>
   </div>
@@ -2052,12 +1991,15 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <p><strong>Why are the two hemispheres so different?</strong> The northern third is low, smooth and thin-crusted; the south is high, ancient and cratered. One enormous impact, several large ones, or convection inside the young planet — the Martian dichotomy is one of the oldest unexplained features in the solar system.</p>
     <p><strong>Where did Phobos and Deimos come from?</strong> They look like captured asteroids and are made of similar stuff. But both sit on nearly circular orbits right over the equator, which is very hard to achieve by capture and very natural for moons that formed from a debris disc after an impact. Japan&#39;s MMX mission is designed to bring a piece of Phobos back and end the argument.</p>
   </div>
-  <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+<section class="card" id="mars-color"><h2>Why is Mars red?</h2><p>Mars looks reddish because much of its dust contains iron oxides, often called rust. Winds spread this dust across the surface and sometimes lift it into the atmosphere.</p><p>Not every Martian rock is red. Darker rocks and volcanic areas can show through the dust. The red color tells us about surface minerals, but does not by itself explain exactly when or how all of those minerals formed.</p><p class="hint">Source: <a href="https://science.nasa.gov/mars/facts/">NASA Science</a></p></section>  <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
   <p class="footer copyright">© 2026 Time and Space Science. All rights reserved.</p>
   <p class="footer sitelinks">Gravity, motion, time and space — one set of rules, seen from different sides: <a href="/glossary/">the glossary</a> · <a href="/sun-moon-earth-movement-simulator/">the Sun, Earth &amp; Moon</a> · <a href="/day-night-map/">day &amp; night on Earth</a> · <a href="/solar-system-simulator/">the solar system</a> · <a href="/planets/">the planets</a> · <a href="/orbital-velocity-simulator/">gravity &amp; orbits</a> · <a href="/sun/">sunrise &amp; sunset</a> · <a href="/moon/">moon phases</a> · <a href="/world-clock/">time zones</a></p>
   <p class="footer sitelinks">Built to be taken apart in a classroom, and by anyone else who is curious. <a href="/about/">About this site</a>.</p>
 </div>
-<script defer src="/assets/js/sol-mars.8da131392e.js"></script>
+<script defer src="/assets/js/sol-mars.b900a23aa5.js"></script><script>(function(){
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var d=document.querySelector('.lesson-model[open]');if(d){d.open=false;d.querySelector('summary').focus();}});
+  document.addEventListener('click',function(e){document.querySelectorAll('.lesson-model[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});
+})();</script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
   try{if(localStorage.getItem("ac_consent"))return;}catch(_){}

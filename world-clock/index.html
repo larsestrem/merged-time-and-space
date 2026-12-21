@@ -10,13 +10,13 @@
 <meta property="og:description" content="Live world times with sunrise and sunset for each city.">
 <meta property="og:type" content="website">
 <style data-ac="css">:root{
---bg:linear-gradient(#0b0e1c,#0b0e1c);
---bg-solid:#0b0e1c;
+--bg:url("/assets/img/starfield.webp");
+--bg-solid:#000;
 --accent:#fcd34d; --text:#f8fafc;
---card: rgba(255,255,255,.08); --border: rgba(255,255,255,.16);
+--card: #141618; --border: rgba(255,255,255,.16);
 --muted: rgba(255,255,255,.65);
---accent-text:#1e1b4b;
---menu-bg:#141a3a; --menu-text:#f8fafc;
+--accent-text:#17150b;
+--menu-bg:#151719; --menu-text:#f8fafc;
 }
 html.pj{
 --bg:linear-gradient(#000,#000);
@@ -98,9 +98,11 @@ background:var(--accent);color:var(--accent-text);font-weight:700;text-decoratio
 html,body{margin:0;padding:0}
 body{
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background-color:#000;
 background-image:var(--motif,none),var(--bg);
 background-size:var(--motif-size,200px),cover;
 background-repeat:repeat,no-repeat; background-attachment:fixed;
+background-position:center, right bottom;
 color:var(--text); min-height:100vh; line-height:1.5; -webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent)}
@@ -379,6 +381,9 @@ a{color:#111;text-decoration:underline}
 .lp-blank,.lp-blank-wide{border-color:#111}
 .lp-blank-wide{background:repeating-linear-gradient(to bottom,transparent,transparent 1.5em,#777 1.55em)}
 }
+a.brand-dd .logo{width:48px;height:48px;border-radius:50%;object-fit:contain}
+a.brand-dd:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.pj body{background-image:none;background-color:#000}
 .celebrate-list li{margin:7px 0}
 .faq-card summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;position:relative;padding-right:26px}
 .faq-card summary::-webkit-details-marker{display:none}
@@ -940,9 +945,9 @@ font-weight: 700;
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"World Clock","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","url":"https://timeandspace.science/world-clock/","description":"Live current times around the world with sunrise and sunset for each city.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","isAccessibleForFree":true}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the world clock free?","acceptedAnswer":{"@type":"Answer","text":"Yes — free, with no sign-up. It shows live times worldwide right in your browser."}},{"@type":"Question","name":"Does it show my time zone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The list starts just west of your own zone and wraps around the globe, with your zone highlighted."}},{"@type":"Question","name":"Can I switch between 12- and 24-hour time?","acceptedAnswer":{"@type":"Answer","text":"Yes — tap the 24-hour / 12-hour button to switch the whole list."}}]}</script>
 
-<!-- build 25aeb555a1d8 · generated 2026-09-02T18:00:36.598Z -->
+<!-- build 3d988faa1f07 · generated 2026-12-21T23:57:04.924Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon/globe.svg"><link rel="icon" type="image/png" sizes="512x512" href="/assets/img/logo-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
 
 <meta property="og:image" content="https://timeandspace.science/api/og?name=World%20Clock&amp;theme=generic">
@@ -953,7 +958,7 @@ font-weight: 700;
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap" id="main" role="main">
-  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><svg class="logo" viewBox="0 0 200 200" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#2A3B4C" stroke-width="6" stroke-linecap="round"/><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#D6AF5C" stroke-width="2" stroke-linecap="round"/><path d="M 97 40 V 30 H 90 C 88 30, 88 22, 90 22 H 110 C 112 22, 112 30, 110 30 H 103 V 40 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 60 160 L 50 185 L 60 185 L 75 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 140 160 L 150 185 L 140 185 L 125 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="105" r="65" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/><circle cx="100" cy="105" r="57" fill="#F4EED1" stroke="#2A3B4C" stroke-width="2.5"/><g transform="translate(54.5, 54.5) rotate(-42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g transform="translate(145.5, 54.5) rotate(42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g fill="#2A3B4C"><circle cx="100" cy="63" r="3.4"/><circle cx="121" cy="69" r="3"/><circle cx="136.4" cy="84" r="3"/><circle cx="142" cy="105" r="3"/><circle cx="136.4" cy="126" r="3"/><circle cx="121" cy="141" r="3"/><circle cx="100" cy="147" r="3"/><circle cx="79" cy="141" r="3"/><circle cx="63.6" cy="126" r="3"/><circle cx="58" cy="105" r="3"/><circle cx="63.6" cy="84" r="3"/><circle cx="79" cy="69" r="3"/></g><line x1="100" y1="105" x2="130" y2="75" stroke="#C04A41" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="105" x2="73" y2="90" stroke="#C04A41" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="105" r="5" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/></svg><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--><nav class="brand-crumbs" aria-label="Breadcrumb"><a class="brand-cat" href="/world-clock/">/world-clock</a></nav></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
+  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><img class="logo" src="/assets/img/earth-home.webp" width="48" height="48" alt="" decoding="async"><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
 function sync(){var on=document.documentElement.classList.contains("pj");b.setAttribute("aria-pressed",on?"true":"false");}
 sync();b.addEventListener("click",function(){var on=document.documentElement.classList.toggle("pj");
 try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(e){}sync();});})();</script><script>(function(){
@@ -1083,7 +1088,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   document.addEventListener('ac:units',function(){ apply(get()); });
 })();</script></div>
   <h1>World Clock</h1>
-  <p class="sub">Live times around the world, with sunrise &amp; sunset for each city. The list starts just west of your own zone and wraps around the globe — your zone is highlighted. To see the same thing as a picture, open the <a href="/day-night-map/">day/night map</a>: which half of the planet is in sunlight, right now.</p>
+  <p class="sub">Compare the current time in cities around the world. Your time zone is highlighted, and each city also shows its sunrise and sunset times.</p>
   <div class="wc-search">
     <label class="wc-search-lab" for="wc-q">Find the time in any city</label>
     <div class="wc-search-row">
@@ -1098,153 +1103,153 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <div class="wc-grid" id="wc-grid">
     <div class="wc-card" data-tz="Pacific/Pago_Pago" data-city="Pago Pago" data-area="American Samoa" data-lat="-14.28" data-lon="-170.7">
       <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/pago-pago/">Pago Pago, American Samoa</a><span class="wc-tzname">American Samoa Standard Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT-11</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:28 AM   <span class="wc-sun-i">☼↓</span> 06:19 PM</div><div class="wc-astro"><a href="/sun/pago-pago/">Sun</a><a href="/moon/pago-pago/">Moon</a><a href="/tides/pago-pago-as/">Tides</a><a href="/sun-moon-earth-movement-simulator/pago-pago/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T06:59:59-11:00">06:59 AM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/pago-pago/">Pago Pago, American Samoa</a><span class="wc-tzname">American Samoa Standard Time</span></div><div class="wc-meta">Mon, Dec 21 &middot; GMT-11</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:53 AM   <span class="wc-sun-i">☼↓</span> 06:51 PM</div><div class="wc-astro"><a href="/sun/pago-pago/">Sun</a><a href="/moon/pago-pago/">Moon</a><a href="/tides/pago-pago-as/">Tides</a><a href="/sun-moon-earth-movement-simulator/pago-pago/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-21T12:56:26-11:00">12:56 PM</time></div>
     </div>
     <div class="wc-card" data-tz="Pacific/Honolulu" data-city="Honolulu" data-area="USA" data-lat="21.31" data-lon="-157.86">
       <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/honolulu/">Honolulu, HI - USA</a><span class="wc-tzname">Hawaii-Aleutian Standard Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT-10</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:16 AM   <span class="wc-sun-i">☼↓</span> 06:48 PM</div><div class="wc-astro"><a href="/sun/honolulu/">Sun</a><a href="/moon/honolulu/">Moon</a><a href="/tides/honolulu-hi/">Tides</a><a href="/sun-moon-earth-movement-simulator/honolulu/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T07:59:59-10:00">07:59 AM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/honolulu/">Honolulu, HI - USA</a><span class="wc-tzname">Hawaii-Aleutian Standard Time</span></div><div class="wc-meta">Mon, Dec 21 &middot; GMT-10</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:05 AM   <span class="wc-sun-i">☼↓</span> 05:55 PM</div><div class="wc-astro"><a href="/sun/honolulu/">Sun</a><a href="/moon/honolulu/">Moon</a><a href="/tides/honolulu-hi/">Tides</a><a href="/sun-moon-earth-movement-simulator/honolulu/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-21T13:56:26-10:00">01:56 PM</time></div>
     </div>
     <div class="wc-card" data-tz="America/Anchorage" data-city="Anchorage" data-area="USA" data-lat="61.22" data-lon="-149.9">
       <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/anchorage/">Anchorage, AK - USA</a><span class="wc-tzname">Alaska Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT-8</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:55 AM   <span class="wc-sun-i">☼↓</span> 09:05 PM</div><div class="wc-astro"><a href="/sun/anchorage/">Sun</a><a href="/moon/anchorage/">Moon</a><a href="/tides/anchorage-ak/">Tides</a><a href="/sun-moon-earth-movement-simulator/anchorage/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T09:59:59-08:00">09:59 AM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/anchorage/">Anchorage, AK - USA</a><span class="wc-tzname">Alaska Time</span></div><div class="wc-meta">Mon, Dec 21 &middot; GMT-9</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 10:15 AM   <span class="wc-sun-i">☼↓</span> 03:42 PM</div><div class="wc-astro"><a href="/sun/anchorage/">Sun</a><a href="/moon/anchorage/">Moon</a><a href="/tides/anchorage-ak/">Tides</a><a href="/sun-moon-earth-movement-simulator/anchorage/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-21T14:56:26-09:00">02:56 PM</time></div>
     </div>
     <div class="wc-card" data-tz="America/Los_Angeles" data-city="Los Angeles" data-area="USA" data-lat="34.05" data-lon="-118.24">
       <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/los-angeles/">Los Angeles, CA - USA</a><span class="wc-tzname">Pacific Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT-7</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:28 AM   <span class="wc-sun-i">☼↓</span> 07:19 PM</div><div class="wc-astro"><a href="/sun/los-angeles/">Sun</a><a href="/moon/los-angeles/">Moon</a><a href="/tides/santa-monica-ca/">Tides</a><a href="/sun-moon-earth-movement-simulator/los-angeles/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T10:59:59-07:00">10:59 AM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/los-angeles/">Los Angeles, CA - USA</a><span class="wc-tzname">Pacific Time</span></div><div class="wc-meta">Mon, Dec 21 &middot; GMT-8</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:55 AM   <span class="wc-sun-i">☼↓</span> 04:48 PM</div><div class="wc-astro"><a href="/sun/los-angeles/">Sun</a><a href="/moon/los-angeles/">Moon</a><a href="/tides/santa-monica-ca/">Tides</a><a href="/sun-moon-earth-movement-simulator/los-angeles/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-21T15:56:26-08:00">03:56 PM</time></div>
     </div>
     <div class="wc-card" data-tz="America/Denver" data-city="Denver" data-area="USA" data-lat="39.74" data-lon="-104.99">
-      <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/denver/">Denver, CO - USA</a><span class="wc-tzname">Mountain Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT-6</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:30 AM   <span class="wc-sun-i">☼↓</span> 07:31 PM</div><div class="wc-astro"><a href="/sun/denver/">Sun</a><a href="/moon/denver/">Moon</a><a href="/sun-moon-earth-movement-simulator/denver/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T11:59:59-06:00">11:59 AM</time></div>
+      <span class="wc-icon" aria-hidden="true">🌙</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/denver/">Denver, CO - USA</a><span class="wc-tzname">Mountain Time</span></div><div class="wc-meta">Mon, Dec 21 &middot; GMT-7</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:18 AM   <span class="wc-sun-i">☼↓</span> 04:39 PM</div><div class="wc-astro"><a href="/sun/denver/">Sun</a><a href="/moon/denver/">Moon</a><a href="/sun-moon-earth-movement-simulator/denver/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-21T16:56:26-07:00">04:56 PM</time></div>
     </div>
     <div class="wc-card" data-tz="America/Chicago" data-city="Chicago" data-area="USA" data-lat="41.88" data-lon="-87.63">
-      <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/chicago/">Chicago, IL - USA</a><span class="wc-tzname">Central Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT-5</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:18 AM   <span class="wc-sun-i">☼↓</span> 07:24 PM</div><div class="wc-astro"><a href="/sun/chicago/">Sun</a><a href="/moon/chicago/">Moon</a><a href="/sun-moon-earth-movement-simulator/chicago/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T12:59:59-05:00">12:59 PM</time></div>
+      <span class="wc-icon" aria-hidden="true">🌙</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/chicago/">Chicago, IL - USA</a><span class="wc-tzname">Central Time</span></div><div class="wc-meta">Mon, Dec 21 &middot; GMT-6</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:16 AM   <span class="wc-sun-i">☼↓</span> 04:23 PM</div><div class="wc-astro"><a href="/sun/chicago/">Sun</a><a href="/moon/chicago/">Moon</a><a href="/sun-moon-earth-movement-simulator/chicago/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-21T17:56:26-06:00">05:56 PM</time></div>
     </div>
     <div class="wc-card" data-tz="America/New_York" data-city="New York" data-area="USA" data-lat="40.71" data-lon="-74.01">
-      <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/new-york/">New York, NY - USA</a><span class="wc-tzname">Eastern Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT-4</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:25 AM   <span class="wc-sun-i">☼↓</span> 07:29 PM</div><div class="wc-astro"><a href="/sun/new-york/">Sun</a><a href="/moon/new-york/">Moon</a><a href="/tides/new-york-ny/">Tides</a><a href="/sun-moon-earth-movement-simulator/new-york/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T13:59:59-04:00">01:59 PM</time></div>
+      <span class="wc-icon" aria-hidden="true">🌙</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/new-york/">New York, NY - USA</a><span class="wc-tzname">Eastern Time</span></div><div class="wc-meta">Mon, Dec 21 &middot; GMT-5</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:17 AM   <span class="wc-sun-i">☼↓</span> 04:32 PM</div><div class="wc-astro"><a href="/sun/new-york/">Sun</a><a href="/moon/new-york/">Moon</a><a href="/tides/new-york-ny/">Tides</a><a href="/sun-moon-earth-movement-simulator/new-york/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-21T18:56:26-05:00">06:56 PM</time></div>
     </div>
     <div class="wc-card" data-tz="America/Halifax" data-city="Halifax" data-area="Canada" data-lat="44.65" data-lon="-63.57">
-      <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/halifax/">Halifax, NS - Canada</a><span class="wc-tzname">Atlantic Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT-3</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:39 AM   <span class="wc-sun-i">☼↓</span> 07:51 PM</div><div class="wc-astro"><a href="/sun/halifax/">Sun</a><a href="/moon/halifax/">Moon</a><a href="/sun-moon-earth-movement-simulator/halifax/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T14:59:59-03:00">02:59 PM</time></div>
+      <span class="wc-icon" aria-hidden="true">🌙</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/halifax/">Halifax, NS - Canada</a><span class="wc-tzname">Atlantic Time</span></div><div class="wc-meta">Mon, Dec 21 &middot; GMT-4</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:49 AM   <span class="wc-sun-i">☼↓</span> 04:37 PM</div><div class="wc-astro"><a href="/sun/halifax/">Sun</a><a href="/moon/halifax/">Moon</a><a href="/sun-moon-earth-movement-simulator/halifax/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-21T19:56:26-04:00">07:56 PM</time></div>
     </div>
     <div class="wc-card" data-tz="America/St_Johns" data-city="St. John&#39;s" data-area="Canada" data-lat="47.56" data-lon="-52.71">
-      <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/st-john-s/">St. John&#39;s, NL - Canada</a><span class="wc-tzname">Newfoundland Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT-2:30</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:22 AM   <span class="wc-sun-i">☼↓</span> 07:42 PM</div><div class="wc-astro"><a href="/sun/st-john-s/">Sun</a><a href="/moon/st-john-s/">Moon</a><a href="/sun-moon-earth-movement-simulator/st-john-s/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T15:29:59-02:30">03:29 PM</time></div>
+      <span class="wc-icon" aria-hidden="true">🌙</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/st-john-s/">St. John&#39;s, NL - Canada</a><span class="wc-tzname">Newfoundland Time</span></div><div class="wc-meta">Mon, Dec 21 &middot; GMT-3:30</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:47 AM   <span class="wc-sun-i">☼↓</span> 04:13 PM</div><div class="wc-astro"><a href="/sun/st-john-s/">Sun</a><a href="/moon/st-john-s/">Moon</a><a href="/sun-moon-earth-movement-simulator/st-john-s/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-21T20:26:26-03:30">08:26 PM</time></div>
     </div>
     <div class="wc-card" data-tz="America/Sao_Paulo" data-city="São Paulo" data-area="Brazil" data-lat="-23.55" data-lon="-46.63">
-      <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/sao-paulo/">São Paulo, SP - Brazil</a><span class="wc-tzname">Brasilia Standard Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT-3</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:18 AM   <span class="wc-sun-i">☼↓</span> 05:57 PM</div><div class="wc-astro"><a href="/sun/sao-paulo/">Sun</a><a href="/moon/sao-paulo/">Moon</a><a href="/sun-moon-earth-movement-simulator/sao-paulo/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T14:59:59-03:00">02:59 PM</time></div>
+      <span class="wc-icon" aria-hidden="true">🌙</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/sao-paulo/">São Paulo, SP - Brazil</a><span class="wc-tzname">Brasilia Standard Time</span></div><div class="wc-meta">Mon, Dec 21 &middot; GMT-3</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:18 AM   <span class="wc-sun-i">☼↓</span> 06:53 PM</div><div class="wc-astro"><a href="/sun/sao-paulo/">Sun</a><a href="/moon/sao-paulo/">Moon</a><a href="/sun-moon-earth-movement-simulator/sao-paulo/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-21T20:56:26-03:00">08:56 PM</time></div>
     </div>
     <div class="wc-card" data-tz="Atlantic/Azores" data-city="Azores" data-area="Portugal" data-lat="37.74" data-lon="-25.67">
-      <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/azores/">Azores, Portugal</a><span class="wc-tzname">Azores Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT+0</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:14 AM   <span class="wc-sun-i">☼↓</span> 08:13 PM</div><div class="wc-astro"><a href="/sun/azores/">Sun</a><a href="/moon/azores/">Moon</a><a href="/sun-moon-earth-movement-simulator/azores/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T17:59:59+00:00">05:59 PM</time></div>
+      <span class="wc-icon" aria-hidden="true">🌙</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/azores/">Azores, Portugal</a><span class="wc-tzname">Azores Time</span></div><div class="wc-meta">Mon, Dec 21 &middot; GMT-1</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:55 AM   <span class="wc-sun-i">☼↓</span> 05:28 PM</div><div class="wc-astro"><a href="/sun/azores/">Sun</a><a href="/moon/azores/">Moon</a><a href="/sun-moon-earth-movement-simulator/azores/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-21T22:56:26-01:00">10:56 PM</time></div>
     </div>
     <div class="wc-card" data-tz="Europe/London" data-city="London" data-area="UK" data-lat="51.51" data-lon="-0.13">
-      <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/london/">London, UK</a><span class="wc-tzname">United Kingdom Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT+1</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:15 AM   <span class="wc-sun-i">☼↓</span> 07:47 PM</div><div class="wc-astro"><a href="/sun/london/">Sun</a><a href="/moon/london/">Moon</a><a href="/sun-moon-earth-movement-simulator/london/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T18:59:59+01:00">06:59 PM</time></div>
+      <span class="wc-icon" aria-hidden="true">🌙</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/london/">London, UK</a><span class="wc-tzname">United Kingdom Time</span></div><div class="wc-meta">Mon, Dec 21 &middot; GMT+0</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 08:05 AM   <span class="wc-sun-i">☼↓</span> 03:54 PM</div><div class="wc-astro"><a href="/sun/london/">Sun</a><a href="/moon/london/">Moon</a><a href="/sun-moon-earth-movement-simulator/london/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-21T23:56:26+00:00">11:56 PM</time></div>
     </div>
     <div class="wc-card" data-tz="Europe/Paris" data-city="Paris" data-area="France" data-lat="48.85" data-lon="2.35">
-      <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/paris/">Paris, France</a><span class="wc-tzname">Central European Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT+2</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:09 AM   <span class="wc-sun-i">☼↓</span> 08:34 PM</div><div class="wc-astro"><a href="/sun/paris/">Sun</a><a href="/moon/paris/">Moon</a><a href="/sun-moon-earth-movement-simulator/paris/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T19:59:59+02:00">07:59 PM</time></div>
+      <span class="wc-icon" aria-hidden="true">🌙</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/paris/">Paris, France</a><span class="wc-tzname">Central European Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+1</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 08:42 AM   <span class="wc-sun-i">☼↓</span> 04:57 PM</div><div class="wc-astro"><a href="/sun/paris/">Sun</a><a href="/moon/paris/">Moon</a><a href="/sun-moon-earth-movement-simulator/paris/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T00:56:26+01:00">12:56 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Europe/Athens" data-city="Athens" data-area="Greece" data-lat="37.98" data-lon="23.73">
       <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/athens/">Athens, Greece</a><span class="wc-tzname">Eastern European Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT+3</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:56 AM   <span class="wc-sun-i">☼↓</span> 07:55 PM</div><div class="wc-astro"><a href="/sun/athens/">Sun</a><a href="/moon/athens/">Moon</a><a href="/sun-moon-earth-movement-simulator/athens/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T20:59:59+03:00">08:59 PM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/athens/">Athens, Greece</a><span class="wc-tzname">Eastern European Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+2</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:39 AM   <span class="wc-sun-i">☼↓</span> 05:10 PM</div><div class="wc-astro"><a href="/sun/athens/">Sun</a><a href="/moon/athens/">Moon</a><a href="/sun-moon-earth-movement-simulator/athens/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T01:56:26+02:00">01:56 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Europe/Moscow" data-city="Moscow" data-area="Russia" data-lat="55.76" data-lon="37.62">
       <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/moscow/">Moscow, Russia</a><span class="wc-tzname">Moscow Standard Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT+3</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:36 AM   <span class="wc-sun-i">☼↓</span> 07:24 PM</div><div class="wc-astro"><a href="/sun/moscow/">Sun</a><a href="/moon/moscow/">Moon</a><a href="/sun-moon-earth-movement-simulator/moscow/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T20:59:59+03:00">08:59 PM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/moscow/">Moscow, Russia</a><span class="wc-tzname">Moscow Standard Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+3</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 08:59 AM   <span class="wc-sun-i">☼↓</span> 03:59 PM</div><div class="wc-astro"><a href="/sun/moscow/">Sun</a><a href="/moon/moscow/">Moon</a><a href="/sun-moon-earth-movement-simulator/moscow/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T02:56:26+03:00">02:56 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Asia/Tehran" data-city="Tehran" data-area="Iran" data-lat="35.69" data-lon="51.39">
       <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/tehran/">Tehran, Iran</a><span class="wc-tzname">Iran Standard Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT+3:30</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:38 AM   <span class="wc-sun-i">☼↓</span> 06:33 PM</div><div class="wc-astro"><a href="/sun/tehran/">Sun</a><a href="/moon/tehran/">Moon</a><a href="/sun-moon-earth-movement-simulator/tehran/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T21:29:59+03:30">09:29 PM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/tehran/">Tehran, Iran</a><span class="wc-tzname">Iran Standard Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+3:30</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:11 AM   <span class="wc-sun-i">☼↓</span> 04:56 PM</div><div class="wc-astro"><a href="/sun/tehran/">Sun</a><a href="/moon/tehran/">Moon</a><a href="/sun-moon-earth-movement-simulator/tehran/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T03:26:26+03:30">03:26 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Asia/Dubai" data-city="Dubai" data-area="UAE" data-lat="25.2" data-lon="55.27">
       <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/dubai/">Dubai, UAE</a><span class="wc-tzname">Gulf Standard Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT+4</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:01 AM   <span class="wc-sun-i">☼↓</span> 06:39 PM</div><div class="wc-astro"><a href="/sun/dubai/">Sun</a><a href="/moon/dubai/">Moon</a><a href="/sun-moon-earth-movement-simulator/dubai/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T21:59:59+04:00">09:59 PM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/dubai/">Dubai, UAE</a><span class="wc-tzname">Gulf Standard Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+4</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:01 AM   <span class="wc-sun-i">☼↓</span> 05:35 PM</div><div class="wc-astro"><a href="/sun/dubai/">Sun</a><a href="/moon/dubai/">Moon</a><a href="/sun-moon-earth-movement-simulator/dubai/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T03:56:26+04:00">03:56 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Asia/Kabul" data-city="Kabul" data-area="Afghanistan" data-lat="34.53" data-lon="69.17">
       <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/kabul/">Kabul, Afghanistan</a><span class="wc-tzname">Afghanistan Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT+4:30</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:28 AM   <span class="wc-sun-i">☼↓</span> 06:21 PM</div><div class="wc-astro"><a href="/sun/kabul/">Sun</a><a href="/moon/kabul/">Moon</a><a href="/sun-moon-earth-movement-simulator/kabul/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T22:29:59+04:30">10:29 PM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/kabul/">Kabul, Afghanistan</a><span class="wc-tzname">Afghanistan Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+4:30</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:57 AM   <span class="wc-sun-i">☼↓</span> 04:48 PM</div><div class="wc-astro"><a href="/sun/kabul/">Sun</a><a href="/moon/kabul/">Moon</a><a href="/sun-moon-earth-movement-simulator/kabul/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T04:26:26+04:30">04:26 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Asia/Karachi" data-city="Karachi" data-area="Pakistan" data-lat="24.86" data-lon="67.01">
       <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/karachi/">Karachi, Pakistan</a><span class="wc-tzname">Pakistan Standard Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT+5</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:14 AM   <span class="wc-sun-i">☼↓</span> 06:52 PM</div><div class="wc-astro"><a href="/sun/karachi/">Sun</a><a href="/moon/karachi/">Moon</a><a href="/sun-moon-earth-movement-simulator/karachi/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T22:59:59+05:00">10:59 PM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/karachi/">Karachi, Pakistan</a><span class="wc-tzname">Pakistan Standard Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+5</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:13 AM   <span class="wc-sun-i">☼↓</span> 05:49 PM</div><div class="wc-astro"><a href="/sun/karachi/">Sun</a><a href="/moon/karachi/">Moon</a><a href="/sun-moon-earth-movement-simulator/karachi/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T04:56:26+05:00">04:56 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Asia/Kolkata" data-city="Mumbai" data-area="India" data-lat="19.08" data-lon="72.88">
       <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/mumbai/">Mumbai, India</a><span class="wc-tzname">India Standard Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT+5:30</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:25 AM   <span class="wc-sun-i">☼↓</span> 06:54 PM</div><div class="wc-astro"><a href="/sun/mumbai/">Sun</a><a href="/moon/mumbai/">Moon</a><a href="/sun-moon-earth-movement-simulator/mumbai/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T23:29:59+05:30">11:29 PM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/mumbai/">Mumbai, India</a><span class="wc-tzname">India Standard Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+5:30</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 07:08 AM   <span class="wc-sun-i">☼↓</span> 06:07 PM</div><div class="wc-astro"><a href="/sun/mumbai/">Sun</a><a href="/moon/mumbai/">Moon</a><a href="/sun-moon-earth-movement-simulator/mumbai/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T05:26:26+05:30">05:26 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Asia/Kathmandu" data-city="Kathmandu" data-area="Nepal" data-lat="27.7" data-lon="85.32">
       <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/kathmandu/">Kathmandu, Nepal</a><span class="wc-tzname">Nepal Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT+5:45</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:44 AM   <span class="wc-sun-i">☼↓</span> 06:25 PM</div><div class="wc-astro"><a href="/sun/kathmandu/">Sun</a><a href="/moon/kathmandu/">Moon</a><a href="/sun-moon-earth-movement-simulator/kathmandu/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T23:44:59+05:45">11:44 PM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/kathmandu/">Kathmandu, Nepal</a><span class="wc-tzname">Nepal Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+5:45</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:51 AM   <span class="wc-sun-i">☼↓</span> 05:14 PM</div><div class="wc-astro"><a href="/sun/kathmandu/">Sun</a><a href="/moon/kathmandu/">Moon</a><a href="/sun-moon-earth-movement-simulator/kathmandu/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T05:41:26+05:45">05:41 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Asia/Dhaka" data-city="Dhaka" data-area="Bangladesh" data-lat="23.81" data-lon="90.41">
       <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/dhaka/">Dhaka, Bangladesh</a><span class="wc-tzname">Bangladesh Standard Time</span></div><div class="wc-meta">Wed, Sep 2 &middot; GMT+6</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:42 AM   <span class="wc-sun-i">☼↓</span> 06:16 PM</div><div class="wc-astro"><a href="/sun/dhaka/">Sun</a><a href="/moon/dhaka/">Moon</a><a href="/sun-moon-earth-movement-simulator/dhaka/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-02T23:59:59+06:00">11:59 PM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/dhaka/">Dhaka, Bangladesh</a><span class="wc-tzname">Bangladesh Standard Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+6</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:38 AM   <span class="wc-sun-i">☼↓</span> 05:17 PM</div><div class="wc-astro"><a href="/sun/dhaka/">Sun</a><a href="/moon/dhaka/">Moon</a><a href="/sun-moon-earth-movement-simulator/dhaka/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T05:56:26+06:00">05:56 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Asia/Bangkok" data-city="Bangkok" data-area="Thailand" data-lat="13.76" data-lon="100.5">
-      <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/bangkok/">Bangkok, Thailand</a><span class="wc-tzname">Indochina Time</span></div><div class="wc-meta">Thu, Sep 3 &middot; GMT+7</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:08 AM   <span class="wc-sun-i">☼↓</span> 06:30 PM</div><div class="wc-astro"><a href="/sun/bangkok/">Sun</a><a href="/moon/bangkok/">Moon</a><a href="/sun-moon-earth-movement-simulator/bangkok/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-03T00:59:59+07:00">12:59 AM</time></div>
+      <span class="wc-icon" aria-hidden="true">☀️</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/bangkok/">Bangkok, Thailand</a><span class="wc-tzname">Indochina Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+7</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:38 AM   <span class="wc-sun-i">☼↓</span> 05:56 PM</div><div class="wc-astro"><a href="/sun/bangkok/">Sun</a><a href="/moon/bangkok/">Moon</a><a href="/sun-moon-earth-movement-simulator/bangkok/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T06:56:26+07:00">06:56 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Asia/Shanghai" data-city="Shanghai" data-area="China" data-lat="31.23" data-lon="121.47">
-      <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/shanghai/">Shanghai, China</a><span class="wc-tzname">China Standard Time</span></div><div class="wc-meta">Thu, Sep 3 &middot; GMT+8</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:32 AM   <span class="wc-sun-i">☼↓</span> 06:18 PM</div><div class="wc-astro"><a href="/sun/shanghai/">Sun</a><a href="/moon/shanghai/">Moon</a><a href="/sun-moon-earth-movement-simulator/shanghai/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-03T01:59:59+08:00">01:59 AM</time></div>
+      <span class="wc-icon" aria-hidden="true">☀️</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/shanghai/">Shanghai, China</a><span class="wc-tzname">China Standard Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+8</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:50 AM   <span class="wc-sun-i">☼↓</span> 04:57 PM</div><div class="wc-astro"><a href="/sun/shanghai/">Sun</a><a href="/moon/shanghai/">Moon</a><a href="/sun-moon-earth-movement-simulator/shanghai/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T07:56:26+08:00">07:56 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Asia/Tokyo" data-city="Tokyo" data-area="Japan" data-lat="35.68" data-lon="139.65">
-      <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/tokyo/">Tokyo, Japan</a><span class="wc-tzname">Japan Standard Time</span></div><div class="wc-meta">Thu, Sep 3 &middot; GMT+9</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:15 AM   <span class="wc-sun-i">☼↓</span> 06:09 PM</div><div class="wc-astro"><a href="/sun/tokyo/">Sun</a><a href="/moon/tokyo/">Moon</a><a href="/sun-moon-earth-movement-simulator/tokyo/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-03T02:59:59+09:00">02:59 AM</time></div>
+      <span class="wc-icon" aria-hidden="true">☀️</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/tokyo/">Tokyo, Japan</a><span class="wc-tzname">Japan Standard Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+9</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:48 AM   <span class="wc-sun-i">☼↓</span> 04:33 PM</div><div class="wc-astro"><a href="/sun/tokyo/">Sun</a><a href="/moon/tokyo/">Moon</a><a href="/sun-moon-earth-movement-simulator/tokyo/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T08:56:26+09:00">08:56 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Australia/Adelaide" data-city="Adelaide" data-area="Australia" data-lat="-34.93" data-lon="138.6">
-      <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/adelaide/">Adelaide, SA - Australia</a><span class="wc-tzname">Australian Central Time</span></div><div class="wc-meta">Thu, Sep 3 &middot; GMT+9:30</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:34 AM   <span class="wc-sun-i">☼↓</span> 05:59 PM</div><div class="wc-astro"><a href="/sun/adelaide/">Sun</a><a href="/moon/adelaide/">Moon</a><a href="/sun-moon-earth-movement-simulator/adelaide/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-03T03:29:59+09:30">03:29 AM</time></div>
+      <span class="wc-icon" aria-hidden="true">☀️</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/adelaide/">Adelaide, SA - Australia</a><span class="wc-tzname">Australian Central Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+10:30</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:59 AM   <span class="wc-sun-i">☼↓</span> 08:30 PM</div><div class="wc-astro"><a href="/sun/adelaide/">Sun</a><a href="/moon/adelaide/">Moon</a><a href="/sun-moon-earth-movement-simulator/adelaide/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T10:26:26+10:30">10:26 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Australia/Sydney" data-city="Sydney" data-area="Australia" data-lat="-33.87" data-lon="151.21">
-      <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/sydney/">Sydney, NSW - Australia</a><span class="wc-tzname">Australian Eastern Time</span></div><div class="wc-meta">Thu, Sep 3 &middot; GMT+10</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:13 AM   <span class="wc-sun-i">☼↓</span> 05:39 PM</div><div class="wc-astro"><a href="/sun/sydney/">Sun</a><a href="/moon/sydney/">Moon</a><a href="/sun-moon-earth-movement-simulator/sydney/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-03T03:59:59+10:00">03:59 AM</time></div>
+      <span class="wc-icon" aria-hidden="true">☀️</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/sydney/">Sydney, NSW - Australia</a><span class="wc-tzname">Australian Eastern Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+11</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:42 AM   <span class="wc-sun-i">☼↓</span> 08:06 PM</div><div class="wc-astro"><a href="/sun/sydney/">Sun</a><a href="/moon/sydney/">Moon</a><a href="/sun-moon-earth-movement-simulator/sydney/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T10:56:26+11:00">10:56 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Pacific/Noumea" data-city="Nouméa" data-area="New Caledonia" data-lat="-22.28" data-lon="166.46">
-      <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/noumea/">Nouméa, New Caledonia</a><span class="wc-tzname">New Caledonia Standard Time</span></div><div class="wc-meta">Thu, Sep 3 &middot; GMT+11</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:04 AM   <span class="wc-sun-i">☼↓</span> 05:46 PM</div><div class="wc-astro"><a href="/sun/noumea/">Sun</a><a href="/moon/noumea/">Moon</a><a href="/sun-moon-earth-movement-simulator/noumea/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-03T04:59:59+11:00">04:59 AM</time></div>
+      <span class="wc-icon" aria-hidden="true">☀️</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/noumea/">Nouméa, New Caledonia</a><span class="wc-tzname">New Caledonia Standard Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+11</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:08 AM   <span class="wc-sun-i">☼↓</span> 06:38 PM</div><div class="wc-astro"><a href="/sun/noumea/">Sun</a><a href="/moon/noumea/">Moon</a><a href="/sun-moon-earth-movement-simulator/noumea/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T10:56:26+11:00">10:56 AM</time></div>
     </div>
     <div class="wc-card" data-tz="Pacific/Auckland" data-city="Auckland" data-area="New Zealand" data-lat="-36.85" data-lon="174.76">
-      <span class="wc-icon" aria-hidden="true">🌙</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/auckland/">Auckland, New Zealand</a><span class="wc-tzname">New Zealand Time</span></div><div class="wc-meta">Thu, Sep 3 &middot; GMT+12</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:41 AM   <span class="wc-sun-i">☼↓</span> 06:02 PM</div><div class="wc-astro"><a href="/sun/auckland/">Sun</a><a href="/moon/auckland/">Moon</a><a href="/sun-moon-earth-movement-simulator/auckland/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-03T05:59:59+12:00">05:59 AM</time></div>
+      <span class="wc-icon" aria-hidden="true">☀️</span>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/auckland/">Auckland, New Zealand</a><span class="wc-tzname">New Zealand Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+13</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:59 AM   <span class="wc-sun-i">☼↓</span> 08:41 PM</div><div class="wc-astro"><a href="/sun/auckland/">Sun</a><a href="/moon/auckland/">Moon</a><a href="/sun-moon-earth-movement-simulator/auckland/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T12:56:26+13:00">12:56 PM</time></div>
     </div>
     <div class="wc-card" data-tz="Pacific/Apia" data-city="Apia" data-area="Samoa" data-lat="-13.83" data-lon="-171.77">
       <span class="wc-icon" aria-hidden="true">☀️</span>
-      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/apia/">Apia, Samoa</a><span class="wc-tzname">Samoa Standard Time</span></div><div class="wc-meta">Thu, Sep 3 &middot; GMT+13</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 06:32 AM   <span class="wc-sun-i">☼↓</span> 06:23 PM</div><div class="wc-astro"><a href="/sun/apia/">Sun</a><a href="/moon/apia/">Moon</a><a href="/sun-moon-earth-movement-simulator/apia/">Simulator</a></div></div>
-      <div class="wc-time"><time datetime="2026-09-03T06:59:59+13:00">06:59 AM</time></div>
+      <div class="wc-info"><div class="wc-city"><a class="wc-stretch" href="/world-clock/apia/">Apia, Samoa</a><span class="wc-tzname">Samoa Standard Time</span></div><div class="wc-meta">Tue, Dec 22 &middot; GMT+13</div><div class="wc-sun"><span class="wc-sun-i">☼↑</span> 05:58 AM   <span class="wc-sun-i">☼↓</span> 06:54 PM</div><div class="wc-astro"><a href="/sun/apia/">Sun</a><a href="/moon/apia/">Moon</a><a href="/sun-moon-earth-movement-simulator/apia/">Simulator</a></div></div>
+      <div class="wc-time"><time datetime="2026-12-22T12:56:26+13:00">12:56 PM</time></div>
     </div>
   </div>
   <div class="card">
@@ -1255,7 +1260,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <div class="card tool-about">
     <h2>About this clock</h2>
     <p>Each card shows the live local time, the day, the UTC offset, how far it is from <strong>your</strong> time, and today's <strong>sunrise ↑ and sunset ↓</strong>. A ☀️ or 🌙 shows whether the sun is up there right now. Everything updates once a minute and follows each region's daylight-saving rules automatically.</p>
-    <p>Counting down to a moment across zones? Make a <a href="/countdown/">countdown</a> — it ends at the same instant for everyone. Or set a quick <a href="/timer/">timer</a>. Need the gap between two clock times instead — "how many hours between 9 AM and 5:30 PM"? Try the <a href="/time-difference-calculator/">time difference calculator</a>. Reading a timetable or a boarding pass that says 18:40? The <a href="/24-hour-clock-converter/">12/24-hour clock converter</a> turns it into AM/PM and back.</p>
+    <p>Set a quick <a href="/timer/">timer</a>. Need the gap between two clock times instead — "how many hours between 9 AM and 5:30 PM"? Try the <a href="/time-difference-calculator/">time difference calculator</a>. Reading a timetable or a boarding pass that says 18:40? The <a href="/24-hour-clock-converter/">12/24-hour clock converter</a> turns it into AM/PM and back.</p>
     <p>This site never stores a fixed time difference for any city. Each zone is worked out by your own device, from the standard world time-zone database it keeps up to date — so when a country changes its clock rules, this page follows automatically. <a href="/methodology/time-zones/">How time zones and daylight saving are handled</a>.</p>
   </div>
 
@@ -1269,11 +1274,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <h2>Questions this page answers</h2>
     <p class="sub">The question is the link. A short answer sits here; tap through for the drawing and the deeper pass.</p>
     <ul class="hub-qs">
-    <li id="what-is-a-time-zone"><p><a href="/concepts/what-is-a-time-zone/">What is a time zone?</a> A political stripe painted on a rotating ball.</p></li>
-    <li id="what-is-utc"><p><a href="/concepts/what-is-utc/">What is UTC?</a> Coordinated Universal Time — the one clock the rest are offsets from.</p></li>
-    <li id="what-is-daylight-saving-time"><p><a href="/concepts/what-is-daylight-saving-time/">What is daylight saving time?</a> A twice-a-year decision to shift the clock one hour so evening daylight lasts longer in summer.</p></li>
-    <li id="what-is-the-international-date-line"><p><a href="/concepts/what-is-the-international-date-line/">What is the International Date Line?</a> The seam where the calendar jumps a day.</p></li>
-    <li id="who-invented-time"><p><a href="/concepts/who-invented-time/">Who invented time?</a> Nobody invented time — people read it off the sky.</p></li>
+    <li id="what-is-daylight-saving-time"><p><a href="/concepts/what-is-daylight-saving-time/">What is daylight saving time?</a> Daylight saving time moves clocks forward, usually by one hour, for part of the year.</p></li>
+    <li id="what-is-the-international-date-line"><p><a href="/concepts/what-is-the-international-date-line/">What is the International Date Line?</a> The International Date Line is an imaginary boundary, mostly through the Pacific Ocean, where the calendar date changes.</p></li>
     </ul>
   </div>
 

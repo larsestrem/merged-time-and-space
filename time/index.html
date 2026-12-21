@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Time — Online Alarm Clock, Timer, Stopwatch, World Clock &amp; Countdowns</title>
-<meta name="description" content="Free, full-screen clock tools that run in your browser: an alarm clock, a countdown timer, a stopwatch with laps, every time zone at once, a time-difference calculator, a 12/24-hour converter and countdowns to the days you are waiting for.">
+<meta name="description" content="Free, full-screen clock tools that run in your browser: an alarm clock, a countdown timer, a stopwatch with laps, every time zone at once, a time-difference calculator, a 12/24-hour converter and the next solstice, eclipse and clock change.">
 <link rel="canonical" href="https://timeandspace.science/time/">
 <meta property="og:title" content="Time — Online Alarm Clock, Timer, Stopwatch, World Clock &amp; Countdowns">
-<meta property="og:description" content="Free, full-screen clock tools that run in your browser: an alarm clock, a countdown timer, a stopwatch with laps, every time zone at once, a time-difference calculator, a 12/24-hour converter and countdowns to the days you are waiting for.">
+<meta property="og:description" content="Free, full-screen clock tools that run in your browser: an alarm clock, a countdown timer, a stopwatch with laps, every time zone at once, a time-difference calculator, a 12/24-hour converter and the next solstice, eclipse and clock change.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://timeandspace.science/api/og?name=Time&amp;theme=generic">
 <meta name="twitter:card" content="summary_large_image">
 <style data-ac="css">:root{
---bg:linear-gradient(#0b0e1c,#0b0e1c);
---bg-solid:#0b0e1c;
+--bg:url("/assets/img/starfield.webp");
+--bg-solid:#000;
 --accent:#fcd34d; --text:#f8fafc;
---card: rgba(255,255,255,.08); --border: rgba(255,255,255,.16);
+--card: #141618; --border: rgba(255,255,255,.16);
 --muted: rgba(255,255,255,.65);
---accent-text:#1e1b4b;
---menu-bg:#141a3a; --menu-text:#f8fafc;
+--accent-text:#17150b;
+--menu-bg:#151719; --menu-text:#f8fafc;
 }
 html.pj{
 --bg:linear-gradient(#000,#000);
@@ -100,9 +100,11 @@ background:var(--accent);color:var(--accent-text);font-weight:700;text-decoratio
 html,body{margin:0;padding:0}
 body{
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background-color:#000;
 background-image:var(--motif,none),var(--bg);
 background-size:var(--motif-size,200px),cover;
 background-repeat:repeat,no-repeat; background-attachment:fixed;
+background-position:center, right bottom;
 color:var(--text); min-height:100vh; line-height:1.5; -webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent)}
@@ -381,6 +383,9 @@ a{color:#111;text-decoration:underline}
 .lp-blank,.lp-blank-wide{border-color:#111}
 .lp-blank-wide{background:repeating-linear-gradient(to bottom,transparent,transparent 1.5em,#777 1.55em)}
 }
+a.brand-dd .logo{width:48px;height:48px;border-radius:50%;object-fit:contain}
+a.brand-dd:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.pj body{background-image:none;background-color:#000}
 .cd-hero{text-align:center;padding:8px 0 4px;min-height:132px;line-height:0}
 .cd-hero svg{width:120px;height:120px;filter:drop-shadow(0 6px 20px rgba(0,0,0,.4))}
 .cd-hero-pair{display:flex;justify-content:center;align-items:center;gap:8px}
@@ -966,6 +971,37 @@ background:rgba(2,6,23,.72);color:var(--text);font-size:12.5px;font-weight:700;b
 .dir-grid a.card:hover h2{color:var(--accent)}
 .home-rest{margin:28px 0 0}
 .home-rest > h2{margin:0 0 4px}
+.home-learning-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.home-learning-actions[hidden],.home-learning-panel[hidden]{display:none}
+.home-learning-actions .chip{min-height:44px;cursor:pointer}
+.home-learning-panel{margin:12px 0}
+.home-learning-panel h3{margin-top:18px}
+#ho-restart[hidden]{display:none}
+.home-impact-flash{transform-box:fill-box;transform-origin:center}
+.is-impact .home-impact-flash{animation:home-impact-burst .55s ease-out both}
+@keyframes home-impact-burst{0%{transform:scale(.25);opacity:1}65%{transform:scale(1.35);opacity:1}100%{transform:scale(.8);opacity:.8}}
+@media(prefers-reduced-motion:reduce){.is-impact .home-impact-flash{animation:none}}
+.home-activity-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:1100px;margin:18px auto}
+.home-activity-grid>*{min-width:0;margin:0}
+.home-activity-grid .home-hero-grid{display:block}
+.home-activity-grid .home-hero-side{margin-top:12px}
+.home-activity-grid>.home-q{grid-column:1/-1;margin:0;gap:8px}
+.home-activity-grid .hub-live{max-width:420px;margin:0 auto 8px}
+.home-activity-grid #home-sol{max-width:280px}
+.home-activity-grid #tj-side{max-width:380px;margin-inline:auto}
+.home-activity-grid .home-dn-link{max-width:470px;margin-inline:auto}
+.home-rest{max-width:1100px;margin-inline:auto}
+@media(min-width:760px){
+.home-activity-grid{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+.home-activity-grid>*{grid-column:span 6}
+.home-activity-grid>.home-q{grid-column:1/-1}
+#all-learning-guide,#all-teacher-notes{max-width:727px}
+}
+@media(min-width:1100px){
+.home-activity-grid>.home-how{grid-column:span 8}
+.home-activity-grid>.home-time-tools{grid-column:span 4}
+}
+@media(min-width:980px){.home-rest .dir-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #ac-stage{position:relative;max-width:560px;margin:0 auto}
 .ac-clock{background:#0b0b0c;border:1px solid #2a2a2a;border-radius:18px;padding:20px 24px;display:flex;align-items:center;justify-content:center;gap:8px;max-width:560px;margin:6px auto 16px;box-shadow:inset 0 3px 16px rgba(0,0,0,.9),0 10px 30px rgba(0,0,0,.3)}
 .ac-batt{position:absolute;top:10px;right:14px;display:flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--seg-on,#ff2b2b);font-family:ui-monospace,Menlo,Consolas,monospace}
@@ -1714,6 +1750,8 @@ border:1px solid var(--border);background:rgba(0,0,0,.18)}
 .dn-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px}
 .dn-tools .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);
 background:rgba(252,211,77,.14)}
+.dn-eclipse-buttons{justify-content:flex-start}
+.dn-eclipse-buttons .chip{max-width:100%;white-space:normal;text-align:left;line-height:1.35}
 .dn-tools-main{margin:4px 0 12px}
 .dn-tools-side{margin:12px 0 4px}
 .dn-tools-year{margin:12px 0 8px}
@@ -1736,44 +1774,98 @@ margin:8px 0 10px;font-size:13px;line-height:1.45}
 .dn-system-meta b{font-variant-numeric:tabular-nums}
 .dn-system-meta span{color:var(--muted)}
 .dn-system-note{margin:8px 0 0;line-height:1.5}
-.dn-lite .dn-page-intro{display:none}
-.dn-view-compact .dn-tabs{display:none}
+.dn-lesson-page .dn-tabs{font-size:13px;margin-bottom:12px}
+.dn-view-compact .dn-tabs,.dn-view-compact .dn-page-intro{display:none}
 .dn-compact-sections{display:contents}
 .dn-view-compact .dn-lesson-sections{display:none}
 .dn-view-normal .dn-lesson-sections>:not(.dn-compact-sections){display:none}
-.dn-view-compact .dn-side-card .dn-timeline,.dn-view-compact .dn-year-card .dn-timeline,
-.dn-view-compact .dn-tools-side,.dn-view-compact .dn-tools-year{display:none}
-.dn-view-compact .dn-controls{margin:0 0 6px}
-.dn-view-compact .dn-controls .dn-timeline{margin:6px 0 2px}
-.dn-view-compact .dn-controls .dn-tools-main{margin:2px 0 0}
-.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
-.dn-view-compact .dn-sim-pair>.card{background:none;border:0;border-radius:0;padding:0;box-shadow:none;backdrop-filter:none}
-.dn-view-compact .dn-sim-pair>.card>h2,.dn-view-compact .dn-sim-pair .dn-anchor-target{display:none}
-.dn-view-compact .dn-figwrap,.dn-view-compact .dn-side-card .dns-wrap,.dn-view-compact .dn-system-wrap{margin:0}
-.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-align-items:start;gap:14px}
-.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0}
-@media(min-width:901px){
-.dn-lesson-page .dn-sim-pair.dn-mas{grid-auto-rows:7px;row-gap:0}
-.dn-view-compact .dn-sim-pair{grid-template-columns:1.4fr 1fr}
-.dn-view-compact .dn-sim-pair.dn-mas{grid-auto-rows:3px}
-}
 .dn-lite .dn-side-intro,.dn-lite .dn-side-support,.dn-lite .dn-map-note{display:none}
-.dn-lite .dn-sunline,.dn-lite .dn-me-line,.dn-lite #dn-loc-msg,.dn-lite .dns-cap,
-.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none!important}
-.dn-view-toggle{margin-left:auto}
+.dn-lite .dn-sunline,.dn-lite .dns-cap,.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none}
+.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:1fr;align-items:start;gap:14px}
+.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0;padding:14px;background:var(--card);backdrop-filter:none}
+.dn-lesson-page .dn-sim-pair h2{margin:0 0 10px;font-size:18px}
+.dn-cue{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.dn-back-controls{display:inline-block;font-size:13px;margin-top:8px}
+.dn-shared-controls{position:sticky;top:0;top:env(safe-area-inset-top,0px);padding:4px 0;margin:6px 0;background:transparent;z-index:30;scroll-margin-top:8px}
+.dn-control-options{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px}
+.dn-control-options time{font-size:14px;font-variant-numeric:tabular-nums}
+.dn-control-options .dn-view-pick{margin:0 0 0 auto;font-size:14px}
+.dn-control-options select{font-size:14px}
+.dn-shared-controls .dn-timeline{margin:0}
+.dn-shared-controls .dn-slider-row{grid-template-columns:40px 40px minmax(0,1fr) 40px;gap:6px;margin:0}
+.dn-shared-controls .chip{background:var(--card);color:var(--text)}
+.dn-shared-controls .dn-step,.dn-shared-controls .dn-play{display:inline-flex;align-items:center;justify-content:center;width:100%;height:40px;min-height:40px;padding:0}
+.dn-shared-controls .dn-play{background:var(--accent);color:var(--accent-text)}
+.dn-pause-icon,.dn-play[aria-pressed="true"] .dn-play-icon{display:none}
+.dn-play[aria-pressed="true"] .dn-pause-icon{display:block}
+.dn-year-track{min-width:0}
+.dn-year-track .orr-slider{display:block;width:100%;height:32px;margin:0;accent-color:var(--accent)}
+.dn-season-row{margin-top:4px}
+.dn-season-row .dn-tools{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:4px;margin:0}
+.dn-season-row .chip{width:auto;min-width:0;min-height:40px;font-size:14px;line-height:1.15;padding:6px 10px;white-space:nowrap}
+.dn-season-row .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--card)}
+.dn-date-settings{font-size:14px}
+.dn-date-settings[open]{flex-basis:100%}
+.dn-date-settings summary{cursor:pointer;color:var(--accent);min-height:28px;padding:4px 0}
+.dn-lesson-page [id],.dn-lesson-page :is(#day-night-map,#sun-angle,#earth-sun-moon-year,#things-to-try,#questions-answered){scroll-margin-top:110px}
+.dn-back-controls{display:none}
+.dn-view-compact .dn-sim-pair>.card>h2,
+.dn-view-compact .dn-cue,
+.dn-view-compact #dn-loc-msg,
+.dn-view-compact .dn-me-line,
+.dn-view-compact .dn-season-comparison,
+.dn-view-compact .dn-evidence{display:none}
+.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
+.dn-lesson-page.dn-view-compact .dn-sim-pair>.card{padding:6px}
+.dn-date-fields{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.dn-date-fields label{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0;font-size:13px}
+.dn-date-fields input,.dn-date-fields select{font:inherit;min-height:44px;background:#1b1e21;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;color-scheme:dark;max-width:100%}
+#dn-date-error:empty{display:none}
+.dn-season-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin:14px 0}
+.dn-season-comparison>div{border-left:2px solid var(--accent);padding-left:10px}
+.dn-season-comparison span{display:block;font-size:12px;color:var(--muted)}
+.dn-season-comparison strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.dn-season-comparison p{grid-column:1/-1;margin:4px 0;font-size:14px}
+.dn-evidence h2{margin-top:0}
+.dn-evidence-table{overflow-x:auto}
+.dn-evidence table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+.dn-evidence th,.dn-evidence td{padding:10px;border-bottom:1px solid var(--border)}
+.dn-evidence th{font-size:13px}
+.dn-evidence td{color:var(--accent);font-weight:700}
+.dn-evidence summary{cursor:pointer;color:var(--accent);padding:8px 0}
 .dn-more-lesson{text-align:center;margin:14px 0 0;font-weight:700}
 .dn-faq{border-top:1px solid var(--border);padding:10px 0}
 .dn-faq:first-of-type{border-top:0}
 .dn-faq summary{cursor:pointer;font-weight:750}
 .dn-faq p{margin:8px 0 0;color:var(--muted)}
-@media(max-width:900px){
-.dn-lesson-page .dn-sim-pair{grid-template-columns:1fr}
+@media(min-width:901px){
+.dn-lesson-page .dn-sim-pair{grid-template-columns:1.15fr 1fr 1fr}
 }
+@media(max-width:900px){
+.dn-shared-controls{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px}
+.dn-lesson-page .dn-tabs{display:flex}
+.dn-lesson-page .dn-tabs .dn-sim-tab{display:none}
+}
+@media(max-width:760px){
+.dn-season-row .dn-tools{display:grid;grid-template-columns:minmax(40px,.65fr) repeat(4,minmax(0,1fr))}
+.dn-season-row .chip{padding:4px 2px;min-height:40px}
+.dn-season-name,.dn-season-kind{display:block}
+.dn-season-kind{font-size:12px}
+}
+@media(max-width:380px){
+.dn-season-name{font-size:13px}
+}
+@media(max-width:600px){
+.dn-season-comparison{gap:8px}
+.dn-season-comparison strong{font-size:16px}
+.dn-season-comparison span{font-size:11px}
+.dn-evidence th,.dn-evidence td{padding:8px 5px}
+.dn-date-fields label{flex:1 1 125px}
+}
+html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 @media(max-width:520px){
-.dn-slider-row,.dn-slider-row.has-view{grid-template-columns:auto minmax(0,1fr) auto}
-.dn-slider-row .dn-play{grid-column:1/-1;width:100%}
-.dn-slider-row>.dn-view-pick{grid-column:1/-1;justify-content:center}
+.dn-map-page .dn-slider-row{grid-template-columns:auto minmax(0,1fr) auto}
+.dn-map-page .dn-slider-row .dn-play{grid-column:1/-1;width:100%}
 }
 .dn-me-line{margin:4px 0 10px;font-size:14.5px}
 .dns-wrap{margin:14px 0 4px;border:1px solid var(--border);border-radius:12px;
@@ -1825,6 +1917,59 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .dns-svg{min-width:520px}
 .dns-lab{font-size:13px}
 }
+.dn-learning-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.dn-learning-actions[hidden],.dn-learning-panel[hidden]{display:none}
+.dn-learning-actions .chip{min-height:44px;cursor:pointer}
+.dn-learning-panel{margin:12px 0}
+.dn-learning-panel h3{margin-top:18px}
+.dn-learning-panel section{scroll-margin-top:24px}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 16px;font-size:15px}
+.lesson-nav a{padding:5px 0;text-underline-offset:4px}
+.lesson-copy{font-size:17px;line-height:1.6}
+.lesson-copy p{max-width:65ch;margin:10px 0}
+.lesson-copy h2{margin-top:0}
+.lesson-copy h3{font-size:18px;line-height:1.35;margin:0 0 8px}
+.lesson-activities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lesson-activities article{min-width:0;padding:8px 0}
+.lesson-activities .chip{min-height:44px;white-space:normal;text-align:left;margin:5px 0;font-size:16px}
+.lesson-copy summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650;line-height:1.45}
+.lesson-question{border-top:1px solid var(--border, #444);padding:4px 0}
+.lesson-question p{margin:0 0 16px}
+.lesson-deeper{margin-top:14px}
+.lesson-related{padding-left:22px;max-width:70ch}
+.lesson-related li{padding:7px 0}
+.lesson-related span{display:block;color:var(--muted)}
+.lesson-status:empty{display:none}
+.lesson-status{border-left:3px solid var(--accent);padding-left:12px}
+.lesson-focus{scroll-margin-top:16px}
+.lesson-focus:focus-visible, .lesson-copy summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sim-figwrap,.sys-figwrap{position:relative}
+.lesson-model{position:absolute;top:8px;right:8px;z-index:8;line-height:1.5;font-size:16px}
+.lesson-model>summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border, #555);border-radius:50%;background:var(--bg-solid,#151719);color:var(--text);font:bold 23px/1 system-ui;cursor:pointer;list-style:none;box-shadow:0 2px 8px #0005}
+.lesson-model>summary::-webkit-details-marker{display:none}
+.lesson-model[open]>summary{border-color:var(--accent)}
+.lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
+.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
+.lesson-model-body li{margin:8px 0}
+.lesson-model-body ul{padding-left:20px}
+.lesson-model-body a{color:var(--accent)}
+.lesson-model-body .wc-frow{font-size:14px}
+.lesson-model-body .wc-frow b{text-align:left}
+.sys-playrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:620px;margin:12px auto}
+.sys-playrow input{flex:1;min-width:100px}
+.sys-playrow .chip{min-height:44px}
+.lesson-small-note{font-size:15px;line-height:1.5;max-width:65ch}
+.lesson-readings{margin-top:12px}
+.lesson-readings summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box}
+@media(max-width:760px){
+.lesson-activities{grid-template-columns:1fr;gap:12px}
+.lesson-activities article+article{border-top:1px solid var(--border,#444);padding-top:20px}
+.lesson-copy{font-size:16px}
+.lesson-nav{gap:6px 14px;font-size:14px}
+.lesson-model-body{max-height:55vh}
+}
+.sol-fields>.lesson-readings{grid-column:1/-1}
 * contexts — same fix as the tides admin card) */
 .card:has(#sun-mypanel:not([hidden])),.card:has(#sun-results:not([hidden])){position:relative;z-index:40}
 .hs-results{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:30;background:var(--menu-bg);border:1px solid var(--border);border-radius:12px;max-height:340px;overflow:auto;box-shadow:0 14px 34px rgba(0,0,0,.45)}
@@ -2078,11 +2223,11 @@ font-weight: 700;
 .ol-status.is-bad { color: #f87171; }
 .ol-note { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); min-height: 3.2em; font-variant-numeric: tabular-nums; }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Time","item":"https://timeandspace.science/time/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who invented time?","acceptedAnswer":{"@type":"Answer","text":"Nobody invented time — people read it off the sky. A day is one spin of the Earth. A year is one trip around the Sun, announced by the returning seasons. A month began as one cycle of the Moon. Every clock and calendar since is bookkeeping for those three motions, which is why time and space are not two subjects but one."}},{"@type":"Question","name":"What is a time zone?","acceptedAnswer":{"@type":"Answer","text":"A political stripe painted on a rotating ball. Noon is where the Sun is overhead. A zone is an argument about how far from that line a country is willing to sit, so clocks in that stripe all say the same hour."}},{"@type":"Question","name":"What is UTC?","acceptedAnswer":{"@type":"Answer","text":"Coordinated Universal Time — the one clock the rest are offsets from. It tracks atomic time, steered to stay close to the Earth’s spin. Every zone on this site is written as hours ahead of or behind UTC."}},{"@type":"Question","name":"What is the International Date Line?","acceptedAnswer":{"@type":"Answer","text":"The seam where the calendar jumps a day. Noon travels west around a round Earth forever, so somewhere the date has to tear. We cut the seam in the Pacific, as far from most people as we could, and kink it around islands that did not want to be split."}},{"@type":"Question","name":"What is daylight saving time?","acceptedAnswer":{"@type":"Answer","text":"A twice-a-year decision to shift the clock one hour so evening daylight lasts longer in summer. Not every place does it. When they do, the offset from UTC changes, and so does the sunrise time on the clock — not the sunrise in the sky."}},{"@type":"Question","name":"What is the 24-hour clock?","acceptedAnswer":{"@type":"Answer","text":"The clock that does not hide the afternoon. 07:00 is morning; 19:00 is evening. Science, airlines, hospitals and most of the world use it because 7:00 on a 12-hour clock throws away the answer to breakfast or dinner."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the International Date Line?","acceptedAnswer":{"@type":"Answer","text":"The International Date Line is an imaginary boundary, mostly through the Pacific Ocean, where the calendar date changes. Crossing westward usually moves you to the next date; crossing eastward moves you to the previous one."}},{"@type":"Question","name":"What is daylight saving time?","acceptedAnswer":{"@type":"Answer","text":"Daylight saving time moves clocks forward, usually by one hour, for part of the year. This puts sunset later on the clock without changing the amount of daylight. Some places use it and others do not."}}]}</script>
 
-<!-- build 25aeb555a1d8 · generated 2026-09-02T18:00:36.598Z -->
+<!-- build 3d988faa1f07 · generated 2026-12-21T23:57:04.924Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="512x512" href="/assets/img/logo-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
 
 <meta name="twitter:image" content="https://timeandspace.science/api/og?name=Time&amp;theme=generic">
@@ -2091,7 +2236,7 @@ font-weight: 700;
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap wrap-wide" id="main" role="main">
-  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><svg class="logo" viewBox="0 0 200 200" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#2A3B4C" stroke-width="6" stroke-linecap="round"/><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#D6AF5C" stroke-width="2" stroke-linecap="round"/><path d="M 97 40 V 30 H 90 C 88 30, 88 22, 90 22 H 110 C 112 22, 112 30, 110 30 H 103 V 40 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 60 160 L 50 185 L 60 185 L 75 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 140 160 L 150 185 L 140 185 L 125 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="105" r="65" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/><circle cx="100" cy="105" r="57" fill="#F4EED1" stroke="#2A3B4C" stroke-width="2.5"/><g transform="translate(54.5, 54.5) rotate(-42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g transform="translate(145.5, 54.5) rotate(42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g fill="#2A3B4C"><circle cx="100" cy="63" r="3.4"/><circle cx="121" cy="69" r="3"/><circle cx="136.4" cy="84" r="3"/><circle cx="142" cy="105" r="3"/><circle cx="136.4" cy="126" r="3"/><circle cx="121" cy="141" r="3"/><circle cx="100" cy="147" r="3"/><circle cx="79" cy="141" r="3"/><circle cx="63.6" cy="126" r="3"/><circle cx="58" cy="105" r="3"/><circle cx="63.6" cy="84" r="3"/><circle cx="79" cy="69" r="3"/></g><line x1="100" y1="105" x2="130" y2="75" stroke="#C04A41" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="105" x2="73" y2="90" stroke="#C04A41" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="105" r="5" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/></svg><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--><nav class="brand-crumbs" aria-label="Breadcrumb"><a class="brand-cat" href="/time/">/time</a></nav></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
+  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><img class="logo" src="/assets/img/earth-home.webp" width="48" height="48" alt="" decoding="async"><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
 function sync(){var on=document.documentElement.classList.contains("pj");b.setAttribute("aria-pressed",on?"true":"false");}
 sync();b.addEventListener("click",function(){var on=document.documentElement.classList.toggle("pj");
 try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(e){}sync();});})();</script><script>(function(){
@@ -2220,14 +2365,37 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
      minute, the simulators every frame) tell us to run again */
   document.addEventListener('ac:units',function(){ apply(get()); });
 })();</script></div>
-  <h1>Time</h1>
   <nav class="home-tabs sec-switch" aria-label="Site sections">
-    <a class="chip" href="/">Home</a>
-    <span class="chip is-here" aria-current="page">Time</span>
+    <a class="chip" href="/">All</a>
     <a class="chip" href="/earth/">Earth</a>
     <a class="chip" href="/space/">Space</a>
+    <span class="chip is-here" aria-current="page">Time</span>
   </nav>
-  <p class="home-lede"><strong>Clocks, and what they are counting.</strong> An <a href="/alarm-clock/">alarm</a>, a <a href="/timer/">timer</a>, a <a href="/stopwatch/">stopwatch</a>, <a href="/world-clock/">every time zone at once</a>, and a <a href="/countdown/">countdown</a> to the day you are waiting for. All of it runs in the browser, with nothing to install and no sign-up.</p>
+  <p class="home-lede">Set an alarm, start a timer, record lap times or check the time around the world. You can also convert between 12-hour and 24-hour time or see how long until the next solstice, eclipse or clock change.</p>
+  <div class="home-learning">
+  <div class="home-learning-actions" hidden>
+    <button type="button" class="chip" aria-expanded="false" aria-controls="time-learning-guide" data-all-panel="time-learning-guide">Learning guide <span aria-hidden="true">▾</span></button>
+    <button type="button" class="chip" aria-expanded="false" aria-controls="time-teacher-notes" data-all-panel="time-teacher-notes">Teacher notes <span aria-hidden="true">▾</span></button>
+  </div>
+  <section class="card home-learning-panel" id="time-learning-guide" aria-label="Learning guide">
+    <h2>Learning guide</h2>
+    <h3>What you’ll learn</h3><p>Measure elapsed time, convert clock formats, and compare local times.</p>
+    <h3>What to change</h3><p>Set a duration, enter start and end times, or choose locations.</p>
+    <h3>What to observe</h3><p>Compare elapsed time, equivalent clock readings, and local times.</p>
+    <h3>Why it happens</h3><p>Different clock formats can represent the same time. Time zones use different offsets to determine local time.</p>
+  </section>
+  <section class="card home-learning-panel" id="time-teacher-notes" aria-label="Teacher notes">
+    <h2>Teacher notes</h2>
+    <p><strong>Learning objective:</strong> Measure an interval or compare two representations of time.</p>
+    <p><strong>Suggested ages:</strong> 9–14. Adapt the activity to your group.</p>
+    <p><strong>Suggested duration:</strong> 5–10 minutes for one activity.</p>
+    <p><strong>Prerequisite knowledge:</strong> Read a clock and understand hours, minutes and seconds.</p>
+    <p><strong>Common misconception:</strong> Confusing noon and midnight. In 12-hour notation, 12 a.m. is midnight and 12 p.m. is noon.</p>
+    <p><strong>Sources and methodology:</strong> Read our <a href="/methodology/">methods and data sources</a>, including <a href="/methodology/browser-timing/">browser timing</a> and <a href="/methodology/time-zones/">time zones</a>.</p>
+    <p><strong>Tool limitations:</strong> Clock readings depend on your device’s time and time-zone data. Closing the tab, putting the device to sleep or muting sound can prevent an alarm from being heard. Check each tool’s instructions before using it in class.</p>
+    <p><strong>Lesson status:</strong> These are classroom tools and short exploration activities. Ages and durations are suggestions, not classroom-tested results. <a data-paused-href="/classroom/">Lesson development and unfinished drafts</a> are separate.</p>
+  </section>
+</div>
   <div class="home-board">
     <div class="tc tc-alarm sp-4" data-hg="time" data-href="/alarm-clock/">
       <div class="tc-head"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M4.5 3.2 2.4 5.6a3 3 0 0 1 4-4z" fill="#fbbf24"/><path d="M19.5 3.2l2.1 2.4a3 3 0 0 0-4-4z" fill="#fbbf24"/><circle cx="12" cy="13" r="8.6" fill="#dc2626"/><circle cx="12" cy="13" r="6.6" fill="#fff7ed"/><path d="M12 8.9v4.1l3 1.8" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round" fill="none"/><circle cx="12" cy="13" r="0.9" fill="#1e293b"/><path d="M6.2 20.2 4.8 22M17.8 20.2 19.2 22" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><ellipse cx="9.4" cy="9.6" rx="2.4" ry="1.4" fill="#ffffff" opacity=".55" transform="rotate(-25 9.4 9.6)"/></g></svg> Alarm Clock</div>
@@ -2271,7 +2439,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <div class="tc tc-mini sp-4" data-hg="time" data-href="/timer/"><div class="tc-head"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Timer</div><div class="tc-big seg-screen"><span class="dig"><i class="seg seg-a on"></i><i class="seg seg-b on"></i><i class="seg seg-c on"></i><i class="seg seg-d on"></i><i class="seg seg-e on"></i><i class="seg seg-f on"></i><i class="seg seg-g"></i></span><span class="dig"><i class="seg seg-a on"></i><i class="seg seg-b on"></i><i class="seg seg-c on"></i><i class="seg seg-d on"></i><i class="seg seg-e on"></i><i class="seg seg-f on"></i><i class="seg seg-g"></i></span><span class="ac-colon"><i></i><i></i></span><span class="dig"><i class="seg seg-a on"></i><i class="seg seg-b on"></i><i class="seg seg-c on"></i><i class="seg seg-d on"></i><i class="seg seg-e on"></i><i class="seg seg-f on"></i><i class="seg seg-g"></i></span><span class="dig"><i class="seg seg-a on"></i><i class="seg seg-b"></i><i class="seg seg-c on"></i><i class="seg seg-d on"></i><i class="seg seg-e"></i><i class="seg seg-f on"></i><i class="seg seg-g on"></i></span><span class="ac-colon"><i></i><i></i></span><span class="dig"><i class="seg seg-a on"></i><i class="seg seg-b on"></i><i class="seg seg-c on"></i><i class="seg seg-d on"></i><i class="seg seg-e on"></i><i class="seg seg-f on"></i><i class="seg seg-g"></i></span><span class="dig"><i class="seg seg-a on"></i><i class="seg seg-b on"></i><i class="seg seg-c on"></i><i class="seg seg-d on"></i><i class="seg seg-e on"></i><i class="seg seg-f on"></i><i class="seg seg-g"></i></span></div><div class="tc-presets"><a class="chip" href="/timer/1-minute/">1 min</a><a class="chip" href="/timer/5-minutes/">5 min</a><a class="chip" href="/timer/10-minutes/">10 min</a><a class="chip" href="/timer/15-minutes/">15 min</a></div><div class="tc-foot"><a class="btn tc-open-btn" href="/timer/">Open Timer</a></div></div>
     <a class="tc tc-mini tc-sw sp-4" data-hg="time" href="/stopwatch/"><div class="tc-head"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="10.6" y="1.6" width="2.8" height="2.6" rx="0.8" fill="#64748b"/><path d="M17.6 4.8l1.8 1.8-1.4 1.4-1.8-1.8z" fill="#64748b"/><circle cx="12" cy="13.4" r="8.4" fill="#475569"/><circle cx="12" cy="13.4" r="6.6" fill="#0f172a"/><path d="M12 13.4 15 9.6" stroke="#fcd34d" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="13.4" r="1" fill="#fcd34d"/><path d="M12 7.4v1.4M18 13.4h-1.4M12 19.4V18M6 13.4h1.4" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="9.4" cy="9.9" rx="2.2" ry="1.3" fill="#ffffff" opacity=".25" transform="rotate(-30 9.4 9.9)"/></g></svg> Stopwatch</div><div class="sw-in"><div class="tc-big seg-screen"><span class="dig"><i class="seg seg-a on"></i><i class="seg seg-b on"></i><i class="seg seg-c on"></i><i class="seg seg-d on"></i><i class="seg seg-e on"></i><i class="seg seg-f on"></i><i class="seg seg-g"></i></span><span class="dig"><i class="seg seg-a on"></i><i class="seg seg-b on"></i><i class="seg seg-c on"></i><i class="seg seg-d on"></i><i class="seg seg-e on"></i><i class="seg seg-f on"></i><i class="seg seg-g"></i></span><span class="ac-colon"><i></i><i></i></span><span class="dig"><i class="seg seg-a"></i><i class="seg seg-b on"></i><i class="seg seg-c on"></i><i class="seg seg-d"></i><i class="seg seg-e"></i><i class="seg seg-f"></i><i class="seg seg-g"></i></span><span class="dig"><i class="seg seg-a on"></i><i class="seg seg-b on"></i><i class="seg seg-c on"></i><i class="seg seg-d on"></i><i class="seg seg-e"></i><i class="seg seg-f"></i><i class="seg seg-g on"></i></span><span class="seg-dot"></span><span class="dig"><i class="seg seg-a on"></i><i class="seg seg-b on"></i><i class="seg seg-c"></i><i class="seg seg-d on"></i><i class="seg seg-e on"></i><i class="seg seg-f"></i><i class="seg seg-g on"></i></span><span class="dig"><i class="seg seg-a"></i><i class="seg seg-b on"></i><i class="seg seg-c on"></i><i class="seg seg-d"></i><i class="seg seg-e"></i><i class="seg seg-f on"></i><i class="seg seg-g on"></i></span></div><div class="tool-controls sw-main-controls"><span class="btn">Start</span><span class="btn secondary">Lap</span></div><div class="lap-stats"><span class="lap-stat lap-fast">Fastest<b>00:03.86</b></span><span class="lap-stat lap-slow">Slowest<b>00:04.51</b></span><span class="lap-stat">Average<b>00:04.15</b></span></div><div class="lap-head"><span>Lap</span><span>Lap time</span><span>Total</span></div><ul class="laps"><li class="lap-row lap-slow"><span class="lap-n">Lap 3</span><span>00:04.51</span><span class="lap-tot">00:12.47</span></li><li class="lap-row lap-fast"><span class="lap-n">Lap 2</span><span>00:03.86</span><span class="lap-tot">00:07.96</span></li><li class="lap-row"><span class="lap-n">Lap 1</span><span>00:04.10</span><span class="lap-tot">00:04.10</span></li></ul><div class="tc-foot"><span class="btn tc-open-btn">Open</span></div></div></a>
     <div class="tc tc-mini tc-world sp-6" data-hg="time" data-href="/day-night-map/">
-      <div class="tc-head"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Where it is day right now</div>
+      <div class="tc-head"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> World clock and daylight</div>
       <a class="home-dn-link" href="/day-night-map/" aria-label="Open the day and night map"><div class="wk-map">
         <svg viewBox="0 16 720 288" width="100%" aria-label="A world map with the night side shaded and major cities marked" role="img">
           <rect y="16" width="720" height="288" fill="#12304f"/>
@@ -2284,9 +2452,9 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
             <line class="wk-trop" x1="0" y1="226.9" x2="720" y2="226.9"/>
             <text x="6" y="222.9">Tropic of Capricorn</text>
           </g>
-          <path id="wk-night" d="M0 181.4L4 210.2L8 235.6L12 256.2L16 272.3L20 284.6L24 294.3L28 301.9L32 307.9L36 312.9L40 317L44 320.4L48 323.3L52 325.8L56 327.9L60 329.8L64 331.4L68 332.8L72 334.1L76 335.2L80 336.3L84 337.2L88 338L92 338.7L96 339.4L100 340L104 340.5L108 341L112 341.5L116 341.9L120 342.2L124 342.6L128 342.9L132 343.1L136 343.4L140 343.6L144 343.8L148 344L152 344.1L156 344.2L160 344.3L164 344.4L168 344.5L172 344.5L176 344.6L180 344.6L184 344.6L188 344.5L192 344.5L196 344.4L200 344.3L204 344.2L208 344.1L212 344L216 343.8L220 343.6L224 343.4L228 343.1L232 342.9L236 342.5L240 342.2L244 341.8L248 341.4L252 341L256 340.5L260 339.9L264 339.3L268 338.6L272 337.9L276 337.1L280 336.2L284 335.1L288 334L292 332.7L296 331.3L300 329.6L304 327.7L308 325.6L312 323L316 320.1L320 316.6L324 312.5L328 307.4L332 301.2L336 293.4L340 283.6L344 270.9L348 254.4L352 233.4L356 207.6L360 178.6L364 149.8L368 124.4L372 103.8L376 87.7L380 75.4L384 65.7L388 58.1L392 52.1L396 47.1L400 43L404 39.6L408 36.7L412 34.2L416 32.1L420 30.2L424 28.6L428 27.2L432 25.9L436 24.8L440 23.7L444 22.8L448 22L452 21.3L456 20.6L460 20L464 19.5L468 19L472 18.5L476 18.1L480 17.8L484 17.4L488 17.1L492 16.9L496 16.6L500 16.4L504 16.2L508 16L512 15.9L516 15.8L520 15.7L524 15.6L528 15.5L532 15.5L536 15.4L540 15.4L544 15.4L548 15.5L552 15.5L556 15.6L560 15.7L564 15.8L568 15.9L572 16L576 16.2L580 16.4L584 16.6L588 16.9L592 17.1L596 17.5L600 17.8L604 18.2L608 18.6L612 19L616 19.5L620 20.1L624 20.7L628 21.4L632 22.1L636 22.9L640 23.8L644 24.9L648 26L652 27.3L656 28.7L660 30.4L664 32.3L668 34.4L672 37L676 39.9L680 43.4L684 47.5L688 52.6L692 58.8L696 66.6L700 76.4L704 89.1L708 105.6L712 126.6L716 152.4L720 181.4L720 360L0 360Z" fill="#050a16" fill-opacity=".66"/>
+          <path id="wk-night" d="M0 46.9L4 46.9L8 47L12 47.1L16 47.2L20 47.5L24 47.7L28 48.1L32 48.4L36 48.9L40 49.4L44 50L48 50.6L52 51.3L56 52.1L60 53L64 53.9L68 55L72 56.1L76 57.3L80 58.7L84 60.1L88 61.8L92 63.5L96 65.4L100 67.5L104 69.7L108 72.2L112 74.9L116 77.8L120 81.1L124 84.6L128 88.4L132 92.6L136 97.2L140 102.2L144 107.7L148 113.6L152 120.1L156 127.1L160 134.5L164 142.5L168 150.9L172 159.6L176 168.7L180 177.8L184 187.1L188 196.2L192 205.1L196 213.7L200 221.8L204 229.5L208 236.7L212 243.4L216 249.6L220 255.3L224 260.5L228 265.3L232 269.7L236 273.7L240 277.3L244 280.7L248 283.8L252 286.6L256 289.1L260 291.5L264 293.7L268 295.6L272 297.5L276 299.1L280 300.7L284 302.1L288 303.4L292 304.5L296 305.6L300 306.6L304 307.5L308 308.3L312 309.1L316 309.7L320 310.3L324 310.9L328 311.4L332 311.8L336 312.1L340 312.4L344 312.7L348 312.9L352 313L356 313.1L360 313.1L364 313.1L368 313L372 312.9L376 312.8L380 312.5L384 312.3L388 311.9L392 311.6L396 311.1L400 310.6L404 310L408 309.4L412 308.7L416 307.9L420 307L424 306.1L428 305L432 303.9L436 302.7L440 301.3L444 299.9L448 298.2L452 296.5L456 294.6L460 292.5L464 290.3L468 287.8L472 285.1L476 282.2L480 278.9L484 275.4L488 271.6L492 267.4L496 262.8L500 257.8L504 252.3L508 246.4L512 239.9L516 232.9L520 225.5L524 217.5L528 209.1L532 200.4L536 191.3L540 182.2L544 172.9L548 163.8L552 154.9L556 146.3L560 138.2L564 130.5L568 123.3L572 116.6L576 110.4L580 104.7L584 99.5L588 94.7L592 90.3L596 86.3L600 82.7L604 79.3L608 76.2L612 73.4L616 70.9L620 68.5L624 66.3L628 64.4L632 62.5L636 60.9L640 59.3L644 57.9L648 56.6L652 55.5L656 54.4L660 53.4L664 52.5L668 51.7L672 50.9L676 50.3L680 49.7L684 49.1L688 48.6L692 48.2L696 47.9L700 47.6L704 47.3L708 47.1L712 47L716 46.9L720 46.9L720 0L0 0Z" fill="#050a16" fill-opacity=".66"/>
           <circle cx="123.5" cy="111.9" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="123.5" y="105.1" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Los Angeles</text><circle cx="161.7" cy="141.1" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="161.7" y="134.3" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Mexico City</text><circle cx="266.7" cy="227.1" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="266.7" y="220.3" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">São Paulo</text><circle cx="211.9" cy="170.6" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="211.9" y="163.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Bogotá</text><circle cx="60.2" cy="57.6" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="60.2" y="50.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Anchorage</text><circle cx="212" cy="98.6" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="212" y="91.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">New York</text><circle cx="359.7" cy="77" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="359.7" y="70.2" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">London</text><circle cx="435.2" cy="68.5" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="435.2" y="61.7" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Moscow</text><circle cx="352.6" cy="99.2" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="352.6" y="92.4" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Madrid</text><circle cx="366.8" cy="167" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="366.8" y="160.2" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Lagos</text><circle cx="422.5" cy="119.9" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="422.5" y="113.1" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Cairo</text><circle cx="416.1" cy="232.4" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="416.1" y="225.6" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Johannesburg</text><circle cx="433.6" cy="182.6" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="433.6" y="175.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Nairobi</text><circle cx="494" cy="130.3" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="494" y="123.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Karachi</text><circle cx="505.8" cy="141.8" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="505.8" y="135" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Mumbai</text><circle cx="561" cy="152.5" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="561" y="145.7" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Bangkok</text><circle cx="602.9" cy="117.5" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="602.9" y="110.7" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Shanghai</text><circle cx="567.6" cy="177.3" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="567.6" y="170.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Singapore</text><circle cx="573.7" cy="192.4" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="573.7" y="185.6" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Jakarta</text><circle cx="639.3" cy="108.6" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="639.3" y="101.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Tokyo</text><circle cx="709.5" cy="253.7" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="714.3" y="246.9" text-anchor="end" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Auckland</text><circle cx="591.7" cy="243.9" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="591.7" y="237.1" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Perth</text><circle cx="662.4" cy="247.7" r="2.8" fill="#e2e8f0" stroke="#0b0e1c" stroke-width="1.6"/><text x="662.4" y="240.9" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2e8f0" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">Sydney</text>
-          <g id="wk-sun" transform="translate(179.8 164.6)">
+          <g id="wk-sun" transform="translate(0.9 226.9)">
             <circle r="11" fill="#fde68a" fill-opacity=".25"/>
             <circle r="5.5" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>
           </g>
@@ -2298,10 +2466,10 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
         </svg>
       </div></a>
       <div class="wk-strip">
-        <a class="wk-city" href="/world-clock/new-york/"><span>New York</span><b data-wk-tz="America/New_York">1:59 PM</b></a>
-        <a class="wk-city" href="/world-clock/london/"><span>London</span><b data-wk-tz="Europe/London">6:59 PM</b></a>
-        <a class="wk-city" href="/world-clock/tokyo/"><span>Tokyo</span><b data-wk-tz="Asia/Tokyo">2:59 AM</b></a>
-        <a class="wk-city" href="/world-clock/sydney/"><span>Sydney</span><b data-wk-tz="Australia/Sydney">3:59 AM</b></a>
+        <a class="wk-city" href="/world-clock/new-york/"><span>New York</span><b data-wk-tz="America/New_York">6:56 PM</b></a>
+        <a class="wk-city" href="/world-clock/london/"><span>London</span><b data-wk-tz="Europe/London">11:56 PM</b></a>
+        <a class="wk-city" href="/world-clock/tokyo/"><span>Tokyo</span><b data-wk-tz="Asia/Tokyo">8:56 AM</b></a>
+        <a class="wk-city" href="/world-clock/sydney/"><span>Sydney</span><b data-wk-tz="Australia/Sydney">10:56 AM</b></a>
       </div>
       <div class="wk-links">
         <a class="wk-all" href="/world-clock/">World clock →</a>
@@ -2309,14 +2477,11 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       </div>
     
       <ul class="hub-qs">
-<li id="who-invented-time"><p><a href="/concepts/who-invented-time/">Who invented time?</a> Every unit on this page&#39;s clocks began as something moving in the sky — the spin, the orbit, the Moon.</p></li>
-<li id="what-is-a-time-zone"><p><a href="/concepts/what-is-a-time-zone/">What is a time zone?</a> A political stripe painted on a rotating ball.</p></li>
-<li id="what-is-utc"><p><a href="/concepts/what-is-utc/">What is UTC?</a> Coordinated Universal Time — the one clock the rest are offsets from.</p></li>
-<li id="what-is-the-international-date-line"><p><a href="/concepts/what-is-the-international-date-line/">What is the International Date Line?</a> The seam where the calendar jumps a day.</p></li>
+<li id="what-is-the-international-date-line"><p><a href="/concepts/what-is-the-international-date-line/">What is the International Date Line?</a> The International Date Line is an imaginary boundary, mostly through the Pacific Ocean, where the calendar date changes.</p></li>
 </ul>
     </div>
     <div class="tc tc-mini tc-tdiff sp-6" data-hg="time">
-      <div class="tc-head"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Time Between Two Times</div>
+      <div class="tc-head"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Calculate elapsed time</div>
       <div class="tdiff-form">
       <div class="tdiff-leg">
         <label>Start time<input type="time" id="tdiff-start" value="09:00"></label>
@@ -2344,7 +2509,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       <a class="wk-all" href="/time-difference-calculator/">Full time difference calculator →</a>
     
       <ul class="hub-qs">
-<li id="what-is-daylight-saving-time"><p><a href="/concepts/what-is-daylight-saving-time/">What is daylight saving time?</a> A twice-a-year decision to shift the clock one hour so evening daylight lasts longer in summer.</p></li>
+<li id="what-is-daylight-saving-time"><p><a href="/concepts/what-is-daylight-saving-time/">What is daylight saving time?</a> Daylight saving time moves clocks forward, usually by one hour, for part of the year.</p></li>
 </ul>
     </div>
     <div class="tc tc-mini tc-conv sp-6" data-hg="time">
@@ -2372,36 +2537,31 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       </div>
     </div>
     <p class="cv-say" id="cv-say">Said aloud: &ldquo;eighteen forty&rdquo; on the 24-hour clock, &ldquo;six forty in the evening&rdquo; on the 12-hour one.</p>
-      <a class="wk-all" href="/24-hour-clock-converter/">Full converter, chart &amp; every half hour →</a>
-    
-      <ul class="hub-qs">
-<li id="what-is-the-24-hour-clock"><p><a href="/concepts/what-is-the-24-hour-clock/">What is the 24-hour clock?</a> The clock that does not hide the afternoon.</p></li>
-</ul>
-    </div>
-    <div class="tc tc-mini tc-origin sp-6" data-hg="time" data-href="/concepts/who-invented-time/">
-      <div class="tc-head"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="9.4" cy="13.6" r="7.2" fill="#2563eb"/><path d="M5.2 8.2c1.8.6 1.4 2.4 0 2.9-1.5.5-1.6 1.9-.6 2.9 1.1 1.1.2 2.6-1.2 2.2-.8-1.9-.7-5.3 1.8-8z" fill="#34d399"/><path d="M11.6 7.1c2 .4 3.7 1.7 4.7 3.4-.8 1.2-2.2 1.1-2.8.2-.5-.8-1.7-.6-2.2-1.5-.4-.8-.6-1.8.3-2.1z" fill="#34d399"/><path d="M9 14.6c1.4-.3 2.8.6 2.6 2-.1 1.2.9 1.7.6 2.9-.3 1.1-1.9 1.5-2.9 1.1-1.2-.5-.8-1.8-1.5-2.6-.8-.8-.3-3.1 1.2-3.4z" fill="#34d399"/><ellipse cx="6.8" cy="9.2" rx="2.3" ry="1.3" fill="#ffffff" opacity=".3" transform="rotate(-28 6.8 9.2)"/><circle cx="19" cy="5.6" r="3.3" fill="#475569"/><path d="M19 2.3a3.3 3.3 0 0 1 0 6.6z" fill="#e2e8f0"/><circle cx="20.1" cy="4.6" r=".6" fill="#cbd5e1"/></g></svg> Where the Clock Comes From</div>
-      <p class="home-simtxt">Nobody invented time — people read it off the sky. A day is Earth spinning once. A year is Earth's orbit, announced by the seasons the tilt creates. A month is the Moon's cycle. Every hour and minute since is bookkeeping for those three motions.</p>
-      <a class="wk-all" href="/concepts/who-invented-time/">Who invented time? →</a>
+      <a class="wk-all" href="/24-hour-clock-converter/">Explore 12-hour and 24-hour time →</a>
     </div>
   <div class="card home-cd-block sp-6" data-hg="time">
-    <h2><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3 21 8.2 9.6l6.2 6.2z" fill="#f59e0b"/><path d="M3 21l7.6-4.6-3.4-3.4z" fill="#fbbf24"/><circle cx="13.6" cy="4.4" r="1.3" fill="#f472b6"/><circle cx="19.6" cy="8.2" r="1.3" fill="#38bdf8"/><circle cx="17" cy="14.8" r="1.2" fill="#a78bfa"/><path d="M15.4 8.8c1.6-1.6 3.2-1.6 4.8-3.2" stroke="#34d399" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="15.8" y="1.8" width="2" height="2" rx="0.4" fill="#fde047" transform="rotate(25 16.8 2.8)"/></g></svg> Event countdowns</h2>
-    <p class="sub">Live countdowns to birthdays, holidays, sports and the days you're waiting for.</p>
+    <h2>Sky, season and clock-change countdowns</h2>
+    <p class="sub">The next solstice, equinox, eclipse, meteor shower or clock change.</p>
+    <ul class="toplist">
+      <li><a href="/astronomy-countdowns/dst-begins/">Clocks Spring Forward</a><span class="when">Mar 14, 2027</span></li>
+      <li><a href="/astronomy-countdowns/spring-equinox/">First Day of Spring</a><span class="when">Mar 20, 2027</span></li>
+      <li><a href="/astronomy-countdowns/summer-solstice/">Summer Solstice</a><span class="when">Jun 21, 2027</span></li>
+      <li><a href="/astronomy-countdowns/solar-eclipse/">Total Solar Eclipse 2027</a><span class="when">Aug 2, 2027</span></li>
+      <li><a href="/astronomy-countdowns/perseids/">Perseid Meteor Shower</a><span class="when">Aug 12, 2027</span></li>
+    </ul>
+    <a class="more-cta" href="/astronomy-countdowns/">See all sky countdowns →</a>
   <div class="home-search">
-    <label class="hs-label" for="hs-input">Search popular birthdays, sports events, holidays &amp; more</label>
+    <label class="hs-label" for="hs-input">Search tools, timers and tide charts</label>
     <div class="hs-row">
-      <input id="hs-input" type="search" autocomplete="off" placeholder="Try a celebrity, holiday or event…">
+      <input id="hs-input" type="search" autocomplete="off" placeholder="Try a city, a timer or a tool…">
       <button type="button" class="btn hs-btn" id="hs-go">Search</button>
     </div>
     <ul id="hs-results" class="hs-results" hidden></ul>
   </div>
-    <div class="timer-presets home-cd-links">
-      <a class="chip" href="/birthday-countdowns/">Celebrity birthdays</a><a class="chip" href="/holiday-countdowns/">Holidays</a><a class="chip" href="/sports-countdowns/">Sports</a><a class="chip" href="/graduation-countdowns/">Graduations</a><a class="chip" href="/calendar/">Event calendar</a>
-    </div>
-    <a class="more-cta" href="/countdown/">Browse all event countdowns →</a>
   </div>
   </div>
   <div class="home-foot">
-    <p class="home-suggest">Start with a question — <a href="/concepts/why-dont-planets-fall-into-the-sun/">why don't the planets fall into the sun</a>, or <a href="/glossary/">any of the others</a>. Or jump across: <a href="/">Home</a> · <a href="/earth/">Earth</a> · <a href="/space/">Space</a>.</p>
+    <p class="home-suggest">Keep exploring <a href="/timer/">timers</a>, <a href="/stopwatch/">stopwatches</a>, <a href="/world-clock/">world clocks</a> and <a href="/24-hour-clock-converter/">time conversion</a>. Or jump across: <a href="/">All</a> · <a href="/earth/">Earth</a> · <a href="/space/">Space</a>.</p>
   </div>
   <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
   <p class="footer copyright">© 2026 Time and Space Science. All rights reserved.</p>
@@ -2410,8 +2570,15 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 </div>
 
 
-<script defer src="/assets/js/home-search.8410a26d61.js"></script>
-<script defer src="/assets/js/sec-time.b64167774b.js"></script>
+<script defer src="/assets/js/home-search.867bc5c5da.js"></script>
+<script defer src="/assets/js/sec-time.ba2cdb981c.js"></script><script>(function(){
+  var buttons=[].slice.call(document.querySelectorAll('[data-all-panel]'));
+  function setPanel(button,open){var panel=document.getElementById(button.getAttribute('data-all-panel'));panel.hidden=!open;button.setAttribute('aria-expanded',String(open));button.querySelector('span').textContent=open?'▴':'▾';}
+  buttons.forEach(function(button){setPanel(button,false);button.addEventListener('click',function(){setPanel(button,button.getAttribute('aria-expanded')!=='true');});});
+  var actions=document.querySelector('.home-learning-actions');if(actions)actions.hidden=false;
+  function revealHash(){var target=document.getElementById(location.hash.slice(1));if(!target)return;var panel=target.closest('.home-learning-panel');if(!panel)return;buttons.forEach(function(button){if(button.getAttribute('data-all-panel')===panel.id)setPanel(button,true);});target.scrollIntoView();}
+  window.addEventListener('hashchange',revealHash);revealHash();
+})();</script>
 <script data-pgv="1">(function(){try{if(localStorage.getItem("ac_notrack"))return;}catch(_){}
 var vid="";try{vid=localStorage.getItem("ac_vid")||"";if(!vid){vid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("ac_vid",vid);}}catch(_){}
 /* sendBeacon, fired at idle: this is a fire-and-forget counter whose reply the

@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Streamwood, IL Sunrise &amp; Sunset Times — Today &amp; Tomorrow</title>
-<meta name="description" content="Today&#39;s Streamwood, IL sunrise is 6:20 AM and sunset is 7:27 PM — 13 hr 6 min of daylight. Tomorrow&#39;s sunrise is 6:21 AM. See twilight and any date you pick.">
+<meta name="description" content="Today&#39;s Streamwood, IL sunrise is 7:18 AM and sunset is 4:25 PM — 9 hr 7 min of daylight. Tomorrow&#39;s sunrise is 7:19 AM. See twilight and any date you pick.">
 <link rel="canonical" href="https://timeandspace.science/sun/streamwood-il/">
 <meta property="og:title" content="Streamwood, IL Sunrise &amp; Sunset Times — Today &amp; Tomorrow">
-<meta property="og:description" content="Today&#39;s Streamwood, IL sunrise is 6:20 AM and sunset is 7:27 PM — 13 hr 6 min of daylight. Tomorrow&#39;s sunrise is 6:21 AM. See twilight and any date you pick.">
+<meta property="og:description" content="Today&#39;s Streamwood, IL sunrise is 7:18 AM and sunset is 4:25 PM — 9 hr 7 min of daylight. Tomorrow&#39;s sunrise is 7:19 AM. See twilight and any date you pick.">
 <meta property="og:type" content="website">
 <style data-ac="css">:root{
---bg:linear-gradient(#0b0e1c,#0b0e1c);
---bg-solid:#0b0e1c;
+--bg:url("/assets/img/starfield.webp");
+--bg-solid:#000;
 --accent:#fcd34d; --text:#f8fafc;
---card: rgba(255,255,255,.08); --border: rgba(255,255,255,.16);
+--card: #141618; --border: rgba(255,255,255,.16);
 --muted: rgba(255,255,255,.65);
---accent-text:#1e1b4b;
---menu-bg:#141a3a; --menu-text:#f8fafc;
+--accent-text:#17150b;
+--menu-bg:#151719; --menu-text:#f8fafc;
 }
 html.pj{
 --bg:linear-gradient(#000,#000);
@@ -98,9 +98,11 @@ background:var(--accent);color:var(--accent-text);font-weight:700;text-decoratio
 html,body{margin:0;padding:0}
 body{
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background-color:#000;
 background-image:var(--motif,none),var(--bg);
 background-size:var(--motif-size,200px),cover;
 background-repeat:repeat,no-repeat; background-attachment:fixed;
+background-position:center, right bottom;
 color:var(--text); min-height:100vh; line-height:1.5; -webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent)}
@@ -379,6 +381,9 @@ a{color:#111;text-decoration:underline}
 .lp-blank,.lp-blank-wide{border-color:#111}
 .lp-blank-wide{background:repeating-linear-gradient(to bottom,transparent,transparent 1.5em,#777 1.55em)}
 }
+a.brand-dd .logo{width:48px;height:48px;border-radius:50%;object-fit:contain}
+a.brand-dd:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.pj body{background-image:none;background-color:#000}
 .celebrate-list li{margin:7px 0}
 .faq-card summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;position:relative;padding-right:26px}
 .faq-card summary::-webkit-details-marker{display:none}
@@ -1202,6 +1207,8 @@ border:1px solid var(--border);background:rgba(0,0,0,.18)}
 .dn-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px}
 .dn-tools .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);
 background:rgba(252,211,77,.14)}
+.dn-eclipse-buttons{justify-content:flex-start}
+.dn-eclipse-buttons .chip{max-width:100%;white-space:normal;text-align:left;line-height:1.35}
 .dn-tools-main{margin:4px 0 12px}
 .dn-tools-side{margin:12px 0 4px}
 .dn-tools-year{margin:12px 0 8px}
@@ -1224,44 +1231,98 @@ margin:8px 0 10px;font-size:13px;line-height:1.45}
 .dn-system-meta b{font-variant-numeric:tabular-nums}
 .dn-system-meta span{color:var(--muted)}
 .dn-system-note{margin:8px 0 0;line-height:1.5}
-.dn-lite .dn-page-intro{display:none}
-.dn-view-compact .dn-tabs{display:none}
+.dn-lesson-page .dn-tabs{font-size:13px;margin-bottom:12px}
+.dn-view-compact .dn-tabs,.dn-view-compact .dn-page-intro{display:none}
 .dn-compact-sections{display:contents}
 .dn-view-compact .dn-lesson-sections{display:none}
 .dn-view-normal .dn-lesson-sections>:not(.dn-compact-sections){display:none}
-.dn-view-compact .dn-side-card .dn-timeline,.dn-view-compact .dn-year-card .dn-timeline,
-.dn-view-compact .dn-tools-side,.dn-view-compact .dn-tools-year{display:none}
-.dn-view-compact .dn-controls{margin:0 0 6px}
-.dn-view-compact .dn-controls .dn-timeline{margin:6px 0 2px}
-.dn-view-compact .dn-controls .dn-tools-main{margin:2px 0 0}
-.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
-.dn-view-compact .dn-sim-pair>.card{background:none;border:0;border-radius:0;padding:0;box-shadow:none;backdrop-filter:none}
-.dn-view-compact .dn-sim-pair>.card>h2,.dn-view-compact .dn-sim-pair .dn-anchor-target{display:none}
-.dn-view-compact .dn-figwrap,.dn-view-compact .dn-side-card .dns-wrap,.dn-view-compact .dn-system-wrap{margin:0}
-.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-align-items:start;gap:14px}
-.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0}
-@media(min-width:901px){
-.dn-lesson-page .dn-sim-pair.dn-mas{grid-auto-rows:7px;row-gap:0}
-.dn-view-compact .dn-sim-pair{grid-template-columns:1.4fr 1fr}
-.dn-view-compact .dn-sim-pair.dn-mas{grid-auto-rows:3px}
-}
 .dn-lite .dn-side-intro,.dn-lite .dn-side-support,.dn-lite .dn-map-note{display:none}
-.dn-lite .dn-sunline,.dn-lite .dn-me-line,.dn-lite #dn-loc-msg,.dn-lite .dns-cap,
-.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none!important}
-.dn-view-toggle{margin-left:auto}
+.dn-lite .dn-sunline,.dn-lite .dns-cap,.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none}
+.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:1fr;align-items:start;gap:14px}
+.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0;padding:14px;background:var(--card);backdrop-filter:none}
+.dn-lesson-page .dn-sim-pair h2{margin:0 0 10px;font-size:18px}
+.dn-cue{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.dn-back-controls{display:inline-block;font-size:13px;margin-top:8px}
+.dn-shared-controls{position:sticky;top:0;top:env(safe-area-inset-top,0px);padding:4px 0;margin:6px 0;background:transparent;z-index:30;scroll-margin-top:8px}
+.dn-control-options{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px}
+.dn-control-options time{font-size:14px;font-variant-numeric:tabular-nums}
+.dn-control-options .dn-view-pick{margin:0 0 0 auto;font-size:14px}
+.dn-control-options select{font-size:14px}
+.dn-shared-controls .dn-timeline{margin:0}
+.dn-shared-controls .dn-slider-row{grid-template-columns:40px 40px minmax(0,1fr) 40px;gap:6px;margin:0}
+.dn-shared-controls .chip{background:var(--card);color:var(--text)}
+.dn-shared-controls .dn-step,.dn-shared-controls .dn-play{display:inline-flex;align-items:center;justify-content:center;width:100%;height:40px;min-height:40px;padding:0}
+.dn-shared-controls .dn-play{background:var(--accent);color:var(--accent-text)}
+.dn-pause-icon,.dn-play[aria-pressed="true"] .dn-play-icon{display:none}
+.dn-play[aria-pressed="true"] .dn-pause-icon{display:block}
+.dn-year-track{min-width:0}
+.dn-year-track .orr-slider{display:block;width:100%;height:32px;margin:0;accent-color:var(--accent)}
+.dn-season-row{margin-top:4px}
+.dn-season-row .dn-tools{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:4px;margin:0}
+.dn-season-row .chip{width:auto;min-width:0;min-height:40px;font-size:14px;line-height:1.15;padding:6px 10px;white-space:nowrap}
+.dn-season-row .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--card)}
+.dn-date-settings{font-size:14px}
+.dn-date-settings[open]{flex-basis:100%}
+.dn-date-settings summary{cursor:pointer;color:var(--accent);min-height:28px;padding:4px 0}
+.dn-lesson-page [id],.dn-lesson-page :is(#day-night-map,#sun-angle,#earth-sun-moon-year,#things-to-try,#questions-answered){scroll-margin-top:110px}
+.dn-back-controls{display:none}
+.dn-view-compact .dn-sim-pair>.card>h2,
+.dn-view-compact .dn-cue,
+.dn-view-compact #dn-loc-msg,
+.dn-view-compact .dn-me-line,
+.dn-view-compact .dn-season-comparison,
+.dn-view-compact .dn-evidence{display:none}
+.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
+.dn-lesson-page.dn-view-compact .dn-sim-pair>.card{padding:6px}
+.dn-date-fields{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.dn-date-fields label{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0;font-size:13px}
+.dn-date-fields input,.dn-date-fields select{font:inherit;min-height:44px;background:#1b1e21;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;color-scheme:dark;max-width:100%}
+#dn-date-error:empty{display:none}
+.dn-season-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin:14px 0}
+.dn-season-comparison>div{border-left:2px solid var(--accent);padding-left:10px}
+.dn-season-comparison span{display:block;font-size:12px;color:var(--muted)}
+.dn-season-comparison strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.dn-season-comparison p{grid-column:1/-1;margin:4px 0;font-size:14px}
+.dn-evidence h2{margin-top:0}
+.dn-evidence-table{overflow-x:auto}
+.dn-evidence table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+.dn-evidence th,.dn-evidence td{padding:10px;border-bottom:1px solid var(--border)}
+.dn-evidence th{font-size:13px}
+.dn-evidence td{color:var(--accent);font-weight:700}
+.dn-evidence summary{cursor:pointer;color:var(--accent);padding:8px 0}
 .dn-more-lesson{text-align:center;margin:14px 0 0;font-weight:700}
 .dn-faq{border-top:1px solid var(--border);padding:10px 0}
 .dn-faq:first-of-type{border-top:0}
 .dn-faq summary{cursor:pointer;font-weight:750}
 .dn-faq p{margin:8px 0 0;color:var(--muted)}
-@media(max-width:900px){
-.dn-lesson-page .dn-sim-pair{grid-template-columns:1fr}
+@media(min-width:901px){
+.dn-lesson-page .dn-sim-pair{grid-template-columns:1.15fr 1fr 1fr}
 }
+@media(max-width:900px){
+.dn-shared-controls{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px}
+.dn-lesson-page .dn-tabs{display:flex}
+.dn-lesson-page .dn-tabs .dn-sim-tab{display:none}
+}
+@media(max-width:760px){
+.dn-season-row .dn-tools{display:grid;grid-template-columns:minmax(40px,.65fr) repeat(4,minmax(0,1fr))}
+.dn-season-row .chip{padding:4px 2px;min-height:40px}
+.dn-season-name,.dn-season-kind{display:block}
+.dn-season-kind{font-size:12px}
+}
+@media(max-width:380px){
+.dn-season-name{font-size:13px}
+}
+@media(max-width:600px){
+.dn-season-comparison{gap:8px}
+.dn-season-comparison strong{font-size:16px}
+.dn-season-comparison span{font-size:11px}
+.dn-evidence th,.dn-evidence td{padding:8px 5px}
+.dn-date-fields label{flex:1 1 125px}
+}
+html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 @media(max-width:520px){
-.dn-slider-row,.dn-slider-row.has-view{grid-template-columns:auto minmax(0,1fr) auto}
-.dn-slider-row .dn-play{grid-column:1/-1;width:100%}
-.dn-slider-row>.dn-view-pick{grid-column:1/-1;justify-content:center}
+.dn-map-page .dn-slider-row{grid-template-columns:auto minmax(0,1fr) auto}
+.dn-map-page .dn-slider-row .dn-play{grid-column:1/-1;width:100%}
 }
 .dn-me-line{margin:4px 0 10px;font-size:14.5px}
 .dns-wrap{margin:14px 0 4px;border:1px solid var(--border);border-radius:12px;
@@ -1313,6 +1374,59 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .dns-svg{min-width:520px}
 .dns-lab{font-size:13px}
 }
+.dn-learning-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.dn-learning-actions[hidden],.dn-learning-panel[hidden]{display:none}
+.dn-learning-actions .chip{min-height:44px;cursor:pointer}
+.dn-learning-panel{margin:12px 0}
+.dn-learning-panel h3{margin-top:18px}
+.dn-learning-panel section{scroll-margin-top:24px}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 16px;font-size:15px}
+.lesson-nav a{padding:5px 0;text-underline-offset:4px}
+.lesson-copy{font-size:17px;line-height:1.6}
+.lesson-copy p{max-width:65ch;margin:10px 0}
+.lesson-copy h2{margin-top:0}
+.lesson-copy h3{font-size:18px;line-height:1.35;margin:0 0 8px}
+.lesson-activities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lesson-activities article{min-width:0;padding:8px 0}
+.lesson-activities .chip{min-height:44px;white-space:normal;text-align:left;margin:5px 0;font-size:16px}
+.lesson-copy summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650;line-height:1.45}
+.lesson-question{border-top:1px solid var(--border, #444);padding:4px 0}
+.lesson-question p{margin:0 0 16px}
+.lesson-deeper{margin-top:14px}
+.lesson-related{padding-left:22px;max-width:70ch}
+.lesson-related li{padding:7px 0}
+.lesson-related span{display:block;color:var(--muted)}
+.lesson-status:empty{display:none}
+.lesson-status{border-left:3px solid var(--accent);padding-left:12px}
+.lesson-focus{scroll-margin-top:16px}
+.lesson-focus:focus-visible, .lesson-copy summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sim-figwrap,.sys-figwrap{position:relative}
+.lesson-model{position:absolute;top:8px;right:8px;z-index:8;line-height:1.5;font-size:16px}
+.lesson-model>summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border, #555);border-radius:50%;background:var(--bg-solid,#151719);color:var(--text);font:bold 23px/1 system-ui;cursor:pointer;list-style:none;box-shadow:0 2px 8px #0005}
+.lesson-model>summary::-webkit-details-marker{display:none}
+.lesson-model[open]>summary{border-color:var(--accent)}
+.lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
+.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
+.lesson-model-body li{margin:8px 0}
+.lesson-model-body ul{padding-left:20px}
+.lesson-model-body a{color:var(--accent)}
+.lesson-model-body .wc-frow{font-size:14px}
+.lesson-model-body .wc-frow b{text-align:left}
+.sys-playrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:620px;margin:12px auto}
+.sys-playrow input{flex:1;min-width:100px}
+.sys-playrow .chip{min-height:44px}
+.lesson-small-note{font-size:15px;line-height:1.5;max-width:65ch}
+.lesson-readings{margin-top:12px}
+.lesson-readings summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box}
+@media(max-width:760px){
+.lesson-activities{grid-template-columns:1fr;gap:12px}
+.lesson-activities article+article{border-top:1px solid var(--border,#444);padding-top:20px}
+.lesson-copy{font-size:16px}
+.lesson-nav{gap:6px 14px;font-size:14px}
+.lesson-model-body{max-height:55vh}
+}
+.sol-fields>.lesson-readings{grid-column:1/-1}
 * contexts — same fix as the tides admin card) */
 .card:has(#sun-mypanel:not([hidden])),.card:has(#sun-results:not([hidden])){position:relative;z-index:40}
 .hs-results{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:30;background:var(--menu-bg);border:1px solid var(--border);border-radius:12px;max-height:340px;overflow:auto;box-shadow:0 14px 34px rgba(0,0,0,.45)}
@@ -1668,14 +1782,14 @@ color:var(--muted);padding:7px 2px;border-top:1px solid var(--border)}
 .td-help[open]>summary::after{content:" ▴"}
 .td-help>summary:hover{color:var(--accent)}
 .td-help .hint{margin:8px 0 0;line-height:1.6}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Streamwood, IL Sunrise & Sunset Times — Today & Tomorrow","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","url":"https://timeandspace.science/sun/streamwood-il/","description":"Today's Streamwood, IL sunrise is 6:20 AM and sunset is 7:27 PM — 13 hr 6 min of daylight. Tomorrow's sunrise is 6:21 AM. See twilight and any date you pick.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","isAccessibleForFree":true}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What time is sunrise tomorrow in Streamwood, IL?","acceptedAnswer":{"@type":"Answer","text":"Tomorrow (Thursday, September 3, 2026) the sun rises at 6:21 AM in Streamwood and sets at 7:25 PM, giving 13 hours 4 minutes of daylight. The card above recomputes this in your browser, so it is always the day after today wherever you are reading it."}},{"@type":"Question","name":"What time is sunrise in Streamwood, IL today?","acceptedAnswer":{"@type":"Answer","text":"The card above computes it live in your browser for today's date, using Streamwood's coordinates — along with sunset, solar noon, first light and last light, all in Streamwood's own time zone."}},{"@type":"Question","name":"What are first light and last light?","acceptedAnswer":{"@type":"Answer","text":"Civil twilight — when the sun is less than 6° below the horizon. It's bright enough for most outdoor activities before sunrise and after sunset."}},{"@type":"Question","name":"Why do the times change every day?","acceptedAnswer":{"@type":"Answer","text":"Earth's tilted axis means the sun's path moves through the seasons — days lengthen toward the summer solstice and shorten toward the winter solstice, so sunrise and sunset shift a little every day."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Streamwood, IL Sunrise & Sunset Times — Today & Tomorrow","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","url":"https://timeandspace.science/sun/streamwood-il/","description":"Today's Streamwood, IL sunrise is 7:18 AM and sunset is 4:25 PM — 9 hr 7 min of daylight. Tomorrow's sunrise is 7:19 AM. See twilight and any date you pick.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What time is sunrise tomorrow in Streamwood, IL?","acceptedAnswer":{"@type":"Answer","text":"Tomorrow (Tuesday, December 22, 2026) the sun rises at 7:19 AM in Streamwood and sets at 4:25 PM, giving 9 hours 7 minutes of daylight. The card above recomputes this in your browser, so it is always the day after today wherever you are reading it."}},{"@type":"Question","name":"What time is sunrise in Streamwood, IL today?","acceptedAnswer":{"@type":"Answer","text":"The card above computes it live in your browser for today's date, using Streamwood's coordinates — along with sunset, solar noon, first light and last light, all in Streamwood's own time zone."}},{"@type":"Question","name":"What are first light and last light?","acceptedAnswer":{"@type":"Answer","text":"Civil twilight — when the sun is less than 6° below the horizon. It's bright enough for most outdoor activities before sunrise and after sunset."}},{"@type":"Question","name":"Why do the times change every day?","acceptedAnswer":{"@type":"Answer","text":"Earth's tilted axis means the sun's path moves through the seasons — days lengthen toward the summer solstice and shorten toward the winter solstice, so sunrise and sunset shift a little every day."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Sunrise & Sunset","item":"https://timeandspace.science/sun/"},{"@type":"ListItem","position":3,"name":"Streamwood, IL","item":"https://timeandspace.science/sun/streamwood-il/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Streamwood","address":{"@type":"PostalAddress","addressLocality":"Streamwood","addressCountry":"US","addressRegion":"Illinois"},"geo":{"@type":"GeoCoordinates","latitude":42.0256,"longitude":-88.1784},"containedInPlace":[{"@type":"AdministrativeArea","name":"Illinois"},{"@type":"Country","name":"United States"}],"url":"https://timeandspace.science/sun/streamwood-il/"}</script>
 
-<!-- build 25aeb555a1d8 · generated 2026-09-02T18:00:36.598Z -->
+<!-- build 3d988faa1f07 · generated 2026-12-21T23:57:04.924Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon/sunrise.svg"><link rel="icon" type="image/png" sizes="512x512" href="/assets/img/logo-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
 
 <meta property="og:image" content="https://timeandspace.science/api/og?name=Streamwood%2C%20IL%20Sunrise%20%26%20Sunset%20Times&amp;theme=generic">
@@ -1686,7 +1800,7 @@ color:var(--muted);padding:7px 2px;border-top:1px solid var(--border)}
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ac-sun-ico"><circle r="4.6" fill="#fcd34d"/><line x1="6.2" y1="0.0" x2="8.6" y2="0.0" stroke="#fcd34d" stroke-width="1.4" stroke-linecap="round"/><line x1="4.4" y1="4.4" x2="6.1" y2="6.1" stroke="#fcd34d" stroke-width="1.4" stroke-linecap="round"/><line x1="0.0" y1="6.2" x2="0.0" y2="8.6" stroke="#fcd34d" stroke-width="1.4" stroke-linecap="round"/><line x1="-4.4" y1="4.4" x2="-6.1" y2="6.1" stroke="#fcd34d" stroke-width="1.4" stroke-linecap="round"/><line x1="-6.2" y1="0.0" x2="-8.6" y2="0.0" stroke="#fcd34d" stroke-width="1.4" stroke-linecap="round"/><line x1="-4.4" y1="-4.4" x2="-6.1" y2="-6.1" stroke="#fcd34d" stroke-width="1.4" stroke-linecap="round"/><line x1="-0.0" y1="-6.2" x2="-0.0" y2="-8.6" stroke="#fcd34d" stroke-width="1.4" stroke-linecap="round"/><line x1="4.4" y1="-4.4" x2="6.1" y2="-6.1" stroke="#fcd34d" stroke-width="1.4" stroke-linecap="round"/></g><g id="ac-moon-ico"><circle r="6.2" fill="#cbd5e1"/><circle cx="3.2" cy="-2.2" r="5.2" fill="#12172b"/></g></defs></svg>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap" id="main" role="main">
-  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><svg class="logo" viewBox="0 0 200 200" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#2A3B4C" stroke-width="6" stroke-linecap="round"/><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#D6AF5C" stroke-width="2" stroke-linecap="round"/><path d="M 97 40 V 30 H 90 C 88 30, 88 22, 90 22 H 110 C 112 22, 112 30, 110 30 H 103 V 40 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 60 160 L 50 185 L 60 185 L 75 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 140 160 L 150 185 L 140 185 L 125 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="105" r="65" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/><circle cx="100" cy="105" r="57" fill="#F4EED1" stroke="#2A3B4C" stroke-width="2.5"/><g transform="translate(54.5, 54.5) rotate(-42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g transform="translate(145.5, 54.5) rotate(42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g fill="#2A3B4C"><circle cx="100" cy="63" r="3.4"/><circle cx="121" cy="69" r="3"/><circle cx="136.4" cy="84" r="3"/><circle cx="142" cy="105" r="3"/><circle cx="136.4" cy="126" r="3"/><circle cx="121" cy="141" r="3"/><circle cx="100" cy="147" r="3"/><circle cx="79" cy="141" r="3"/><circle cx="63.6" cy="126" r="3"/><circle cx="58" cy="105" r="3"/><circle cx="63.6" cy="84" r="3"/><circle cx="79" cy="69" r="3"/></g><line x1="100" y1="105" x2="130" y2="75" stroke="#C04A41" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="105" x2="73" y2="90" stroke="#C04A41" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="105" r="5" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/></svg><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--><nav class="brand-crumbs" aria-label="Breadcrumb"><a class="brand-cat" href="/sun/">/sun</a></nav></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
+  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><img class="logo" src="/assets/img/earth-home.webp" width="48" height="48" alt="" decoding="async"><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
 function sync(){var on=document.documentElement.classList.contains("pj");b.setAttribute("aria-pressed",on?"true":"false");}
 sync();b.addEventListener("click",function(){var on=document.documentElement.classList.toggle("pj");
 try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(e){}sync();});})();</script><script>(function(){
@@ -1816,92 +1930,92 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   document.addEventListener('ac:units',function(){ apply(get()); });
 })();</script></div>
   <h1>Sunrise &amp; Sunset in Streamwood, IL</h1>
-  <p class="sub" id="sun-answer">The sun rises in Streamwood today at <b id="sun-a-rise">6:20 AM</b> and sets at <b id="sun-a-set">7:27 PM</b>, giving <b id="sun-a-len">13 hours 6 minutes</b> of daylight — <span id="sun-a-delta">3 minutes less than yesterday</span>. First light is at <b id="sun-a-dawn">5:52 AM</b>, last light at <b id="sun-a-dusk">7:55 PM</b>, and solar noon at <b id="sun-a-noon">12:53 PM</b>.</p>
-    <p class="lt-line" data-lt-tz="America/Chicago">It's <a href="/world-clock/chicago/"><b class="lt-now">1:00 PM</b> Central Daylight Time</a> in Streamwood.</p>
-<p class="hint sun-tzline">Central Daylight Time · <span id="sun-today">Wednesday, September 2, 2026</span> · Calculated for central Streamwood — recomputed live in your browser for today's date.</p>
+  <p class="sub" id="sun-answer">In Streamwood on <span id="sun-a-date">December 21, 2026</span>, sunrise is <b id="sun-a-rise">7:18 AM</b> and sunset is <b id="sun-a-set">4:25 PM</b>, giving <b id="sun-a-len">9 hours 7 minutes</b> of daylight. Choose another date to compare.</p>
+    <p class="lt-line" data-lt-tz="America/Chicago">It's <a href="/world-clock/chicago/"><b class="lt-now">5:56 PM</b> Central Standard Time</a> in Streamwood.</p>
+<p class="hint sun-tzline">Central Standard Time · <span id="sun-today">Monday, December 21, 2026</span> · Calculated for central Streamwood — recomputed live in your browser for today's date.</p>
   <div class="card sun-arccard">
-    <h2>Daylight in Streamwood <input type="date" class="sun-hdate" id="sun-date2" aria-label="Pick any date" value="2026-09-02"></h2>
-    <p class="sun-arcbar"><b id="sun-arc-len">13 hours 6 minutes</b> of daylight</p>
-    <p class="sun-next" id="sun-next">Next: Sunset at 7:27 PM</p>
-    <p class="sun-arctimes">Sunrise <b id="sun-arc-rise">6:20 AM</b> <span class="sun-arcsep">·</span> Sunset <b id="sun-arc-set">7:27 PM</b></p>
-    <svg id="sun-arc" viewBox="0 0 640 216" role="img" aria-label="The sun's path through the day: sunrise, solar noon, sunset, and the first-light to last-light band"><defs><linearGradient id="sunArcG" x1="0" y1="20" x2="0" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fcd34d" stop-opacity=".40"/><stop offset="1" stop-color="#fcd34d" stop-opacity=".04"/></linearGradient><linearGradient id="sunTwA" x1="0" x2="1"><stop offset="0" stop-color="#141c3a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="sunTwB" x1="0" x2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#141c3a"/></linearGradient><clipPath id="sunRailC"><rect x="32" y="172" width="576" height="18" rx="9"/></clipPath></defs><rect x="32" y="20" width="576" height="132" rx="10" fill="#12172b"/><rect x="32" y="132" width="576" height="20" fill="#0a0f22"/><line x1="176" y1="20" x2="176" y2="152" stroke="rgba(148,163,184,.13)" stroke-width="1"/><line x1="320" y1="20" x2="320" y2="152" stroke="rgba(148,163,184,.13)" stroke-width="1"/><line x1="464" y1="20" x2="464" y2="152" stroke="rgba(148,163,184,.13)" stroke-width="1"/><path d="M32 152 L38 152 L44 152 L50 152 L56 152 L62 152 L68 152 L74 152 L80 152 L86 152 L92 152 L98 152 L104 152 L110 152 L116 152 L122 152 L128 152 L134 152 L140 152 L146 151.3 L152 148.5 L158 145.7 L164 142.8 L170 139.9 L176 136.9 L182 133.9 " fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 5" opacity=".6" stroke-linecap="round"/><path d="M182 133.9 L188 131 L194 128.3 L200 125.6 L206 122.9 L212 120.1 L218 117.4 L224 114.7 L230 112 L236 109.3 L242 106.6 L248 104 L254 101.4 L260 98.9 L266 96.4 L272 94 L278 91.6 L284 89.4 L290 87.3 L296 85.3 L302 83.5 L308 81.9 L314 80.5 L320 79.3 L326 78.4 L332 77.8 L338 77.4 L344 77.4 L350 77.7 L356 78.3 L362 79.2 L368 80.4 L374 81.8 L380 83.4 L386 85.2 L392 87.2 L398 89.3 L404 91.5 L410 93.8 L416 96.2 L422 98.7 L428 101.3 L434 103.8 L440 106.5 L446 109.1 L452 111.8 L458 114.5 L464 117.2 L470 120 L476 122.7 L482 125.4 L488 128.1 L494 130.8 " fill="url(#sunArcG)" stroke="#fcd34d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M494 130.8 L500 133.7 L506 136.7 L512 139.7 L518 142.6 L524 145.5 L530 148.3 L536 151.1 L542 152 L548 152 L554 152 L560 152 L566 152 L572 152 L578 152 L584 152 L590 152 L596 152 L602 152 L608 152 " fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 5" opacity=".6" stroke-linecap="round"/><line x1="32" y1="132" x2="608" y2="132" stroke="rgba(148,163,184,.5)" stroke-width="1"/><circle cx="184" cy="132" r="4.5" fill="#fcd34d" stroke="#12172b" stroke-width="1.5"/><circle cx="498.8" cy="132" r="4.5" fill="#fcd34d" stroke="#12172b" stroke-width="1.5"/><text x="175.0" y="121" text-anchor="end" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" font-weight="700"><tspan class="sun-aL">Sunrise </tspan><tspan class="sun-aS"></tspan>6:20 AM</text><text x="507.8" y="121" text-anchor="start" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" font-weight="700"><tspan class="sun-aL">Sunset </tspan><tspan class="sun-aS"></tspan>7:27 PM</text><g transform="translate(341.2 77.4)"><circle r="5" fill="#fcd34d"/><line x1="6.8" y1="0.0" x2="9.4" y2="0.0" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="4.8" y1="4.8" x2="6.6" y2="6.6" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="0.0" y1="6.8" x2="0.0" y2="9.4" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="-4.8" y1="4.8" x2="-6.6" y2="6.6" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="-6.8" y1="0.0" x2="-9.4" y2="0.0" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="-4.8" y1="-4.8" x2="-6.6" y2="-6.6" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="-0.0" y1="-6.8" x2="-0.0" y2="-9.4" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="4.8" y1="-4.8" x2="6.6" y2="-6.6" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/></g><text x="341.2" y="60.4" text-anchor="middle" font-size="11" fill="#94a3b8" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" class="sun-pk"><tspan class="sun-aL">Solar noon </tspan><tspan class="sun-aS">Noon </tspan>12:53 PM · <tspan class="sun-aL">sun </tspan><tspan class="sun-aS"></tspan>56° high</text><rect x="32" y="172" width="576" height="18" rx="9" fill="#0a0f22" stroke="rgba(148,163,184,.25)"/><rect x="172.8" y="172" width="11.2" height="18" fill="url(#sunTwA)" clip-path="url(#sunRailC)"/><rect x="184" y="172" width="314.8" height="18" fill="#fbbf24" clip-path="url(#sunRailC)"/><rect x="498.8" y="172" width="11.2" height="18" fill="url(#sunTwB)" clip-path="url(#sunRailC)"/><line x1="172.8" y1="168" x2="172.8" y2="194" stroke="#93c5fd" stroke-width="1.4"/><text x="163.8" y="163" text-anchor="end" font-size="11" fill="#93c5fd" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" font-weight="700"><tspan class="sun-aL">First light </tspan><tspan class="sun-aS">First </tspan>5:52 AM</text><line x1="510" y1="168" x2="510" y2="194" stroke="#93c5fd" stroke-width="1.4"/><text x="519.0" y="163" text-anchor="start" font-size="11" fill="#93c5fd" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" font-weight="700"><tspan class="sun-aL">Last light </tspan><tspan class="sun-aS">Last </tspan>7:55 PM</text><text x="32" y="206" text-anchor="middle" font-size="9.5" fill="#7c88a8" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" class="sun-ax">12 AM</text><text x="176" y="206" text-anchor="middle" font-size="9.5" fill="#7c88a8" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" class="sun-ax">6 AM</text><text x="320" y="206" text-anchor="middle" font-size="9.5" fill="#7c88a8" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" class="sun-ax">12 PM</text><text x="464" y="206" text-anchor="middle" font-size="9.5" fill="#7c88a8" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" class="sun-ax">6 PM</text><text x="608" y="206" text-anchor="middle" font-size="9.5" fill="#7c88a8" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" class="sun-ax">12 AM</text></svg>
+    <h2>Daylight in Streamwood <input type="date" class="sun-hdate" id="sun-date2" aria-label="Pick any date" value="2026-12-21"></h2>
+    <p class="sun-arcbar"><b id="sun-arc-len">9 hours 7 minutes</b> of daylight</p>
+    <p class="sun-next" id="sun-next">Next: Sunrise tomorrow at 7:19 AM</p>
+    <p class="sun-arctimes">Sunrise <b id="sun-arc-rise">7:18 AM</b> <span class="sun-arcsep">·</span> Sunset <b id="sun-arc-set">4:25 PM</b></p>
+    <svg id="sun-arc" viewBox="0 0 640 216" role="img" aria-label="The sun's path through the day: sunrise, solar noon, sunset, and the first-light to last-light band"><defs><linearGradient id="sunArcG" x1="0" y1="20" x2="0" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fcd34d" stop-opacity=".40"/><stop offset="1" stop-color="#fcd34d" stop-opacity=".04"/></linearGradient><linearGradient id="sunTwA" x1="0" x2="1"><stop offset="0" stop-color="#141c3a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="sunTwB" x1="0" x2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#141c3a"/></linearGradient><clipPath id="sunRailC"><rect x="32" y="172" width="576" height="18" rx="9"/></clipPath></defs><rect x="32" y="20" width="576" height="132" rx="10" fill="#12172b"/><rect x="32" y="132" width="576" height="20" fill="#0a0f22"/><line x1="176" y1="20" x2="176" y2="152" stroke="rgba(148,163,184,.13)" stroke-width="1"/><line x1="320" y1="20" x2="320" y2="152" stroke="rgba(148,163,184,.13)" stroke-width="1"/><line x1="464" y1="20" x2="464" y2="152" stroke="rgba(148,163,184,.13)" stroke-width="1"/><path d="M32 152 L38 152 L44 152 L50 152 L56 152 L62 152 L68 152 L74 152 L80 152 L86 152 L92 152 L98 152 L104 152 L110 152 L116 152 L122 152 L128 152 L134 152 L140 152 L146 152 L152 152 L158 152 L164 152 L170 150.5 L176 147.6 L182 144.7 L188 141.8 L194 139 L200 136.3 L206 133.6 " fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 5" opacity=".6" stroke-linecap="round"/><path d="M206 133.6 L212 131.1 L218 128.8 L224 126.7 L230 124.6 L236 122.6 L242 120.7 L248 118.9 L254 117.2 L260 115.6 L266 114.1 L272 112.8 L278 111.7 L284 110.6 L290 109.8 L296 109.1 L302 108.6 L308 108.2 L314 108 L320 108 L326 108.2 L332 108.6 L338 109.1 L344 109.8 L350 110.7 L356 111.7 L362 112.9 L368 114.2 L374 115.7 L380 117.3 L386 119 L392 120.8 L398 122.7 L404 124.7 L410 126.8 L416 129 L422 131.2 " fill="url(#sunArcG)" stroke="#fcd34d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M422 131.2 L428 133.8 L434 136.5 L440 139.2 L446 142 L452 144.9 L458 147.8 L464 150.7 L470 152 L476 152 L482 152 L488 152 L494 152 L500 152 L506 152 L512 152 L518 152 L524 152 L530 152 L536 152 L542 152 L548 152 L554 152 L560 152 L566 152 L572 152 L578 152 L584 152 L590 152 L596 152 L602 152 L608 152 " fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 5" opacity=".6" stroke-linecap="round"/><line x1="32" y1="132" x2="608" y2="132" stroke="rgba(148,163,184,.5)" stroke-width="1"/><circle cx="207.2" cy="132" r="4.5" fill="#fcd34d" stroke="#12172b" stroke-width="1.5"/><circle cx="426" cy="132" r="4.5" fill="#fcd34d" stroke="#12172b" stroke-width="1.5"/><text x="198.2" y="121" text-anchor="end" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" font-weight="700"><tspan class="sun-aL">Sunrise </tspan><tspan class="sun-aS"></tspan>7:18 AM</text><text x="435.0" y="121" text-anchor="start" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" font-weight="700"><tspan class="sun-aL">Sunset </tspan><tspan class="sun-aS"></tspan>4:25 PM</text><g transform="translate(316.8 108)"><circle r="5" fill="#fcd34d"/><line x1="6.8" y1="0.0" x2="9.4" y2="0.0" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="4.8" y1="4.8" x2="6.6" y2="6.6" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="0.0" y1="6.8" x2="0.0" y2="9.4" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="-4.8" y1="4.8" x2="-6.6" y2="6.6" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="-6.8" y1="0.0" x2="-9.4" y2="0.0" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="-4.8" y1="-4.8" x2="-6.6" y2="-6.6" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="-0.0" y1="-6.8" x2="-0.0" y2="-9.4" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/><line x1="4.8" y1="-4.8" x2="6.6" y2="-6.6" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/></g><text x="316.8" y="91.0" text-anchor="middle" font-size="11" fill="#94a3b8" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" class="sun-pk"><tspan class="sun-aL">Solar noon </tspan><tspan class="sun-aS">Noon </tspan>11:52 AM · <tspan class="sun-aL">sun </tspan><tspan class="sun-aS"></tspan>25° high</text><rect x="32" y="172" width="576" height="18" rx="9" fill="#0a0f22" stroke="rgba(148,163,184,.25)"/><rect x="194.4" y="172" width="12.8" height="18" fill="url(#sunTwA)" clip-path="url(#sunRailC)"/><rect x="207.2" y="172" width="218.8" height="18" fill="#fbbf24" clip-path="url(#sunRailC)"/><rect x="426" y="172" width="12.8" height="18" fill="url(#sunTwB)" clip-path="url(#sunRailC)"/><line x1="194.4" y1="168" x2="194.4" y2="194" stroke="#93c5fd" stroke-width="1.4"/><text x="185.4" y="163" text-anchor="end" font-size="11" fill="#93c5fd" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" font-weight="700"><tspan class="sun-aL">First light </tspan><tspan class="sun-aS">First </tspan>6:46 AM</text><line x1="438.8" y1="168" x2="438.8" y2="194" stroke="#93c5fd" stroke-width="1.4"/><text x="447.8" y="163" text-anchor="start" font-size="11" fill="#93c5fd" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" font-weight="700"><tspan class="sun-aL">Last light </tspan><tspan class="sun-aS">Last </tspan>4:57 PM</text><text x="32" y="206" text-anchor="middle" font-size="9.5" fill="#7c88a8" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" class="sun-ax">12 AM</text><text x="176" y="206" text-anchor="middle" font-size="9.5" fill="#7c88a8" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" class="sun-ax">6 AM</text><text x="320" y="206" text-anchor="middle" font-size="9.5" fill="#7c88a8" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" class="sun-ax">12 PM</text><text x="464" y="206" text-anchor="middle" font-size="9.5" fill="#7c88a8" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" class="sun-ax">6 PM</text><text x="608" y="206" text-anchor="middle" font-size="9.5" fill="#7c88a8" paint-order="stroke" stroke="#12172b" stroke-width="3.5" stroke-linejoin="round" class="sun-ax">12 AM</text></svg>
     <p class="hint">The curve is how high the sun climbs through the day; the band beneath it runs from first light to last light.</p>
-    <p class="sun-tmwlink"><a href="/sun/streamwood-il/?date=2026-09-03" id="sun-tmwlink-a" data-sun-base="/sun/streamwood-il/">Tomorrow's sunrise in Streamwood &middot; <b id="sun-tmwlink-rise">6:21 AM</b> &rarr;</a></p>
+    <p class="sun-tmwlink"><a href="/sun/streamwood-il/?date=2026-12-22" id="sun-tmwlink-a" data-sun-base="/sun/streamwood-il/">Tomorrow's sunrise in Streamwood &middot; <b id="sun-tmwlink-rise">7:19 AM</b> &rarr;</a></p>
   </div>
   <div class="card sun-dial-card">
-    <h2>24-hour sun clock <input type="date" class="sun-hdate" id="sun-date" aria-label="Pick any date" value="2026-09-02"></h2>
+    <h2>24-hour sun clock <input type="date" class="sun-hdate" id="sun-date" aria-label="Pick any date" value="2026-12-21"></h2>
     <div class="sun-dial-wrap">
-      <svg id="sun-dial" viewBox="0 0 292 292" role="img" aria-label="24-hour sun clock for Streamwood"><circle cx="146" cy="146" r="144" fill="#12172b" stroke="#2b3350" stroke-width="1.5"/><circle cx="146" cy="146" r="112" fill="none" stroke="rgba(148,163,184,.28)" stroke-width="1"/><path d="M146 146 L231.9 143.0 A86 86 0 1 1 70.6 104.6 Z" fill="rgba(251,146,60,.13)"/><path d="M146 146 L231.7 153.5 A86 86 0 1 1 66.1 114.1 Z" fill="rgba(252,211,77,.18)"/><circle cx="146" cy="146" r="86" fill="none" stroke="rgba(148,163,184,.28)" stroke-width="1"/><line x1="204.0" y1="144.0" x2="231.9" y2="143.0" stroke="#fb923c" stroke-width="1.8" stroke-dasharray="3 4" opacity=".75"/><line x1="95.1" y1="118.1" x2="70.6" y2="104.6" stroke="#fb923c" stroke-width="1.8" stroke-dasharray="3 4" opacity=".75"/><line x1="203.8" y1="151.1" x2="231.7" y2="153.5" stroke="#fcd34d" stroke-width="1.8"/><line x1="92.1" y1="124.5" x2="66.1" y2="114.1" stroke="#fcd34d" stroke-width="1.8"/><use href="#ac-moon-ico" transform="translate(162.7 19.1)"/><text x="158.7" y="49.8" text-anchor="middle" dy=".34em" font-size="11" font-weight="700" fill="#e2e8f0">0</text><use href="#ac-moon-ico" transform="translate(195.0 27.7)"/><text x="183.1" y="56.4" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">1</text><use href="#ac-moon-ico" transform="translate(223.9 44.5)"/><text x="205.0" y="69.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">2</text><use href="#ac-moon-ico" transform="translate(247.5 68.1)"/><text x="223.0" y="87.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">3</text><use href="#ac-moon-ico" transform="translate(264.3 97.0)"/><text x="235.6" y="108.9" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">4</text><use href="#ac-moon-ico" transform="translate(272.9 129.3)"/><text x="242.2" y="133.3" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">5</text><use href="#ac-sun-ico" transform="translate(272.9 162.7)"/><text x="242.2" y="158.7" text-anchor="middle" dy=".34em" font-size="11" font-weight="700" fill="#e2e8f0">6</text><use href="#ac-sun-ico" transform="translate(264.3 195.0)"/><text x="235.6" y="183.1" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">7</text><use href="#ac-sun-ico" transform="translate(247.5 223.9)"/><text x="223.0" y="205.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">8</text><use href="#ac-sun-ico" transform="translate(223.9 247.5)"/><text x="205.0" y="223.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">9</text><use href="#ac-sun-ico" transform="translate(195.0 264.3)"/><text x="183.1" y="235.6" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">10</text><use href="#ac-sun-ico" transform="translate(162.7 272.9)"/><text x="158.7" y="242.2" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">11</text><use href="#ac-sun-ico" transform="translate(129.3 272.9)"/><text x="133.3" y="242.2" text-anchor="middle" dy=".34em" font-size="11" font-weight="700" fill="#e2e8f0">12</text><use href="#ac-sun-ico" transform="translate(97.0 264.3)"/><text x="108.9" y="235.6" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">13</text><use href="#ac-sun-ico" transform="translate(68.1 247.5)"/><text x="87.0" y="223.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">14</text><use href="#ac-sun-ico" transform="translate(44.5 223.9)"/><text x="69.0" y="205.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">15</text><use href="#ac-sun-ico" transform="translate(27.7 195.0)"/><text x="56.4" y="183.1" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">16</text><use href="#ac-sun-ico" transform="translate(19.1 162.7)"/><text x="49.8" y="158.7" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">17</text><use href="#ac-sun-ico" transform="translate(19.1 129.3)"/><text x="49.8" y="133.3" text-anchor="middle" dy=".34em" font-size="11" font-weight="700" fill="#e2e8f0">18</text><use href="#ac-moon-ico" transform="translate(27.7 97.0)"/><text x="56.4" y="108.9" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">19</text><use href="#ac-moon-ico" transform="translate(44.5 68.1)"/><text x="69.0" y="87.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">20</text><use href="#ac-moon-ico" transform="translate(68.1 44.5)"/><text x="87.0" y="69.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">21</text><use href="#ac-moon-ico" transform="translate(97.0 27.7)"/><text x="108.9" y="56.4" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">22</text><use href="#ac-moon-ico" transform="translate(129.3 19.1)"/><text x="133.3" y="49.8" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">23</text><circle cx="146" cy="146" r="4" fill="#fcd34d"/></svg>
+      <svg id="sun-dial" viewBox="0 0 292 292" role="img" aria-label="24-hour sun clock for Streamwood"><circle cx="146" cy="146" r="144" fill="#12172b" stroke="#2b3350" stroke-width="1.5"/><circle cx="146" cy="146" r="112" fill="none" stroke="rgba(148,163,184,.28)" stroke-width="1"/><path d="M146 146 L230.3 163.1 A86 86 0 0 1 63.2 169.3 Z" fill="rgba(251,146,60,.13)"/><path d="M146 146 L227.1 174.7 A86 86 0 0 1 67.3 180.6 Z" fill="rgba(252,211,77,.18)"/><circle cx="146" cy="146" r="86" fill="none" stroke="rgba(148,163,184,.28)" stroke-width="1"/><line x1="202.8" y1="157.6" x2="230.3" y2="163.1" stroke="#fb923c" stroke-width="1.8" stroke-dasharray="3 4" opacity=".75"/><line x1="90.2" y1="161.7" x2="63.2" y2="169.3" stroke="#fb923c" stroke-width="1.8" stroke-dasharray="3 4" opacity=".75"/><line x1="200.7" y1="165.4" x2="227.1" y2="174.7" stroke="#fcd34d" stroke-width="1.8"/><line x1="92.9" y1="169.4" x2="67.3" y2="180.6" stroke="#fcd34d" stroke-width="1.8"/><use href="#ac-moon-ico" transform="translate(162.7 19.1)"/><text x="158.7" y="49.8" text-anchor="middle" dy=".34em" font-size="11" font-weight="700" fill="#e2e8f0">0</text><use href="#ac-moon-ico" transform="translate(195.0 27.7)"/><text x="183.1" y="56.4" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">1</text><use href="#ac-moon-ico" transform="translate(223.9 44.5)"/><text x="205.0" y="69.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">2</text><use href="#ac-moon-ico" transform="translate(247.5 68.1)"/><text x="223.0" y="87.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">3</text><use href="#ac-moon-ico" transform="translate(264.3 97.0)"/><text x="235.6" y="108.9" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">4</text><use href="#ac-moon-ico" transform="translate(272.9 129.3)"/><text x="242.2" y="133.3" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">5</text><use href="#ac-moon-ico" transform="translate(272.9 162.7)"/><text x="242.2" y="158.7" text-anchor="middle" dy=".34em" font-size="11" font-weight="700" fill="#e2e8f0">6</text><use href="#ac-sun-ico" transform="translate(264.3 195.0)"/><text x="235.6" y="183.1" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">7</text><use href="#ac-sun-ico" transform="translate(247.5 223.9)"/><text x="223.0" y="205.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">8</text><use href="#ac-sun-ico" transform="translate(223.9 247.5)"/><text x="205.0" y="223.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">9</text><use href="#ac-sun-ico" transform="translate(195.0 264.3)"/><text x="183.1" y="235.6" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">10</text><use href="#ac-sun-ico" transform="translate(162.7 272.9)"/><text x="158.7" y="242.2" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">11</text><use href="#ac-sun-ico" transform="translate(129.3 272.9)"/><text x="133.3" y="242.2" text-anchor="middle" dy=".34em" font-size="11" font-weight="700" fill="#e2e8f0">12</text><use href="#ac-sun-ico" transform="translate(97.0 264.3)"/><text x="108.9" y="235.6" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">13</text><use href="#ac-sun-ico" transform="translate(68.1 247.5)"/><text x="87.0" y="223.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">14</text><use href="#ac-sun-ico" transform="translate(44.5 223.9)"/><text x="69.0" y="205.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">15</text><use href="#ac-moon-ico" transform="translate(27.7 195.0)"/><text x="56.4" y="183.1" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">16</text><use href="#ac-moon-ico" transform="translate(19.1 162.7)"/><text x="49.8" y="158.7" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">17</text><use href="#ac-moon-ico" transform="translate(19.1 129.3)"/><text x="49.8" y="133.3" text-anchor="middle" dy=".34em" font-size="11" font-weight="700" fill="#e2e8f0">18</text><use href="#ac-moon-ico" transform="translate(27.7 97.0)"/><text x="56.4" y="108.9" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">19</text><use href="#ac-moon-ico" transform="translate(44.5 68.1)"/><text x="69.0" y="87.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">20</text><use href="#ac-moon-ico" transform="translate(68.1 44.5)"/><text x="87.0" y="69.0" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">21</text><use href="#ac-moon-ico" transform="translate(97.0 27.7)"/><text x="108.9" y="56.4" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">22</text><use href="#ac-moon-ico" transform="translate(129.3 19.1)"/><text x="133.3" y="49.8" text-anchor="middle" dy=".34em" font-size="8.5" font-weight="400" fill="#7c88a8">23</text><circle cx="146" cy="146" r="4" fill="#fcd34d"/></svg>
     </div>
     <div class="sun-side">
-      <div class="sun-srow"><span>First light</span><b id="sun-dawn">5:52 AM</b></div>
-      <div class="sun-srow sun-main"><span>Sunrise</span><b id="sun-rise">6:20 AM</b></div>
-      <div class="sun-srow"><span>Solar noon</span><b id="sun-noon">12:53 PM</b></div>
-      <div class="sun-srow sun-main"><span>Sunset</span><b id="sun-set">7:27 PM</b></div>
-      <div class="sun-srow"><span>Last light</span><b id="sun-dusk">7:55 PM</b></div>
-      <div class="sun-srow"><span>Day length</span><b id="sun-len">13 h 6 m</b></div>
+      <div class="sun-srow"><span>First light</span><b id="sun-dawn">6:46 AM</b></div>
+      <div class="sun-srow sun-main"><span>Sunrise</span><b id="sun-rise">7:18 AM</b></div>
+      <div class="sun-srow"><span>Solar noon</span><b id="sun-noon">11:52 AM</b></div>
+      <div class="sun-srow sun-main"><span>Sunset</span><b id="sun-set">4:25 PM</b></div>
+      <div class="sun-srow"><span>Last light</span><b id="sun-dusk">4:57 PM</b></div>
+      <div class="sun-srow"><span>Day length</span><b id="sun-len">9 h 7 m</b></div>
     </div>
   </div>
   <div class="card sun-nowcard">
     <h2 id="sun-now-h2">Where the sun is right now</h2>
     <div class="sun-nowgrid">
         <figure class="orr" aria-describedby="orr-note">
-      <div class="orr-fig" id="orr-fig"><svg viewBox="0 0 480 270" width="480" height="270" aria-hidden="true"><defs><radialGradient id="orr-glow" gradientUnits="userSpaceOnUse" cx="32" cy="135" r="114"><stop offset="0.8" stop-color="#fcd34d" stop-opacity=".34"/><stop offset="1" stop-color="#fcd34d" stop-opacity="0"/></radialGradient><clipPath id="orr-clip"><rect width="480" height="270" rx="16"/></clipPath></defs><g clip-path="url(#orr-clip)"><rect width="480" height="270" rx="16" fill="#0a1020"/><circle cx="32" cy="135" r="114" fill="url(#orr-glow)"/><circle cx="32" cy="135" r="88" fill="#fcd34d"/><text x="32" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#4b3a05">Sun</text><circle cx="345" cy="135" r="107" fill="none" stroke="#a8b6c8" stroke-opacity=".34" stroke-width="1" stroke-dasharray="2 4"/><circle cx="345" cy="135" r="42" fill="#2f74ad"/><path d="M345 93A42 42 0 0 1 345 177Z" fill="#050a16" fill-opacity=".84"/><polyline points="370.4,113.7 369.3,111.2 367.9,108.7 366.3,106.4 364.4,104.3 362.3,102.3 360,100.6 357.5,99.1 354.9,97.9 352.1,96.9 349.2,96.2 346.2,95.7 343.2,95.6 340.2,95.7 337.2,96 334.2,96.7 331.3,97.6 328.5,98.8 325.7,100.2 323.2,101.9 320.8,103.8 318.6,105.9 316.7,108.1 314.9,110.6 313.5,113.1 312.2,115.8 311.3,118.5 310.7,121.3 310.3,124.2 310.3,127 310.5,129.8 311,132.6 311.9,135.3 313,137.8 314.3,140.3 316,142.6 317.9,144.7 320,146.7 322.3,148.4 324.8,149.9 327.4,151.1 330.2,152.1 333.1,152.8 336,153.3 339.1,153.4 342.1,153.3 345.1,153 348.1,152.3 351,151.4 353.8,150.2 356.5,148.8 359.1,147.1 361.5,145.2 363.7,143.1 365.6,140.9 367.4,138.4 368.8,135.9 370,133.2 371,130.5 371.6,127.7 372,124.8 372,122 371.8,119.2 371.3,116.4 370.4,113.7" fill="none" stroke="#e8eef7" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="3 3"/><circle cx="345" cy="135" r="42" fill="none" stroke="#9dc2e0" stroke-opacity=".45" stroke-width="1"/><path d="M345 135L339.2 119.3" stroke="#e8eef7" stroke-opacity=".33" stroke-width="1"/><circle cx="339.2" cy="119.3" r="1.8" fill="#e8eef7" fill-opacity=".65"/><text x="336.5" y="115.3" text-anchor="middle" font-size="10" fill="#e8eef7" fill-opacity=".6" paint-order="stroke" stroke="#0a1020" stroke-width="2.5">N</text><path class="orr-citytick" d="M310.3 127L295.3 123.6" stroke="#fcd34d" stroke-opacity=".75" stroke-width="1.2"/><circle cx="310.3" cy="127" r="3.4" fill="#fcd34d" stroke="#fcd34d" stroke-opacity=".9" stroke-width="1.2"/><text class="orr-cityname" x="291.4" y="126.7" text-anchor="end" font-size="12" font-weight="600" fill="#fde68a" paint-order="stroke" stroke="#0a1020" stroke-width="3">Streamwood</text><circle cx="382" cy="34.6" r="11.45" fill="#4b5563"/><path d="M382 23.1A11.45 11.45 0 0 0 382 46Z" fill="#e8eef7"/><circle cx="382" cy="34.6" r="11.45" fill="none" stroke="#cbd5e1" stroke-opacity=".55" stroke-width="1"/><text x="382" y="57" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Moon</text><g class="orr-phase" transform="translate(197.5 214)"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" class="mn-moon" overflow="visible"><circle cx="14" cy="14" r="14" fill="#efe3c2"/><path d="M14 0A14 14 0 0 1 14 28A4.85 14 0 0 0 14 0Z" fill="#0e0d08" fill-opacity="0.960"/><circle cx="14" cy="14" r="14" fill="none" stroke="#57503a" stroke-width="1"/></svg></g><text class="orr-phase-lab" x="211.5" y="254" text-anchor="middle" font-size="11" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Waning gibbous</text></g></svg></div>
+      <div class="orr-fig" id="orr-fig"><svg viewBox="0 0 480 270" width="480" height="270" aria-hidden="true"><defs><radialGradient id="orr-glow" gradientUnits="userSpaceOnUse" cx="32" cy="135" r="114"><stop offset="0.8" stop-color="#fcd34d" stop-opacity=".34"/><stop offset="1" stop-color="#fcd34d" stop-opacity="0"/></radialGradient><clipPath id="orr-clip"><rect width="480" height="270" rx="16"/></clipPath></defs><g clip-path="url(#orr-clip)"><rect width="480" height="270" rx="16" fill="#0a1020"/><circle cx="32" cy="135" r="114" fill="url(#orr-glow)"/><circle cx="32" cy="135" r="88" fill="#fcd34d"/><text x="32" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#4b3a05">Sun</text><circle cx="345" cy="135" r="107" fill="none" stroke="#a8b6c8" stroke-opacity=".34" stroke-width="1" stroke-dasharray="2 4"/><circle cx="345" cy="135" r="42" fill="#2f74ad"/><path d="M345 93A42 42 0 0 1 345 177Z" fill="#050a16" fill-opacity=".84"/><polyline points="356.4,166.1 359.2,166 361.9,165.5 364.7,164.7 367.3,163.7 369.8,162.4 372.2,160.8 374.5,158.9 376.6,156.9 378.4,154.6 380.1,152.1 381.5,149.5 382.7,146.7 383.6,143.8 384.3,140.9 384.7,137.8 384.8,134.8 384.7,131.7 384.2,128.7 383.5,125.7 382.6,122.8 381.3,120.1 379.9,117.5 378.2,115 376.3,112.8 374.2,110.7 371.9,108.9 369.5,107.3 367,106 364.3,105 361.6,104.3 358.8,103.9 356,103.7 353.2,103.9 350.4,104.4 347.7,105.1 345.1,106.2 342.5,107.5 340.1,109.1 337.9,110.9 335.8,113 333.9,115.3 332.3,117.7 330.9,120.4 329.7,123.1 328.7,126 328.1,129 327.7,132 327.6,135.1 327.7,138.2 328.1,141.2 328.8,144.1 329.8,147 331,149.8 332.5,152.4 334.2,154.9 336.1,157.1 338.2,159.2 340.4,161 342.8,162.5 345.4,163.8 348,164.8 350.8,165.6 353.6,166 356.4,166.1" fill="none" stroke="#e8eef7" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="3 3"/><circle cx="345" cy="135" r="42" fill="none" stroke="#9dc2e0" stroke-opacity=".45" stroke-width="1"/><path d="M345 135L361.7 134.9" stroke="#e8eef7" stroke-opacity=".33" stroke-width="1"/><circle cx="361.7" cy="134.9" r="1.8" fill="#e8eef7" fill-opacity=".65"/><text x="369.7" y="138.4" text-anchor="middle" font-size="10" fill="#e8eef7" fill-opacity=".6" paint-order="stroke" stroke="#0a1020" stroke-width="2.5">N</text><path class="orr-citytick" d="M356.8 166.1L363.1 182.7" stroke="#fcd34d" stroke-opacity=".75" stroke-width="1.2"/><circle cx="356.8" cy="166.1" r="3.4" fill="#fcd34d" stroke="#fcd34d" stroke-opacity=".9" stroke-width="1.2"/><text class="orr-cityname" x="364.6" y="195.4" text-anchor="start" font-size="12" font-weight="600" fill="#fde68a" paint-order="stroke" stroke="#0a1020" stroke-width="3">Streamwood</text><circle cx="438.9" cy="186.4" r="11.45" fill="#4b5563"/><path d="M438.9 174.9A11.45 11.45 0 0 0 438.9 197.8Z" fill="#e8eef7"/><circle cx="438.9" cy="186.4" r="11.45" fill="none" stroke="#cbd5e1" stroke-opacity=".55" stroke-width="1"/><text x="438.9" y="208.8" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Moon</text><g class="orr-phase" transform="translate(197.5 214)"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" class="mn-moon" overflow="visible"><circle cx="14" cy="14" r="14" fill="#efe3c2"/><path d="M14 0A14 14 0 0 0 14 28A12.24 14 0 0 1 14 0Z" fill="#0e0d08" fill-opacity="0.980"/><circle cx="14" cy="14" r="14" fill="none" stroke="#57503a" stroke-width="1"/></svg></g><text class="orr-phase-lab" x="211.5" y="254" text-anchor="middle" font-size="11" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Waxing gibbous</text></g></svg></div>
       <p class="orr-stamp">
-        <input type="datetime-local" class="orr-at" id="orr-at" step="60" min="1900-01-01T00:00" max="2099-12-31T23:59" value="2026-09-02T13:00" disabled aria-label="Date and time to draw the sun and moon for">
+        <input type="datetime-local" class="orr-at" id="orr-at" step="60" min="1900-01-01T00:00" max="2099-12-31T23:59" value="2026-12-21T17:56" disabled aria-label="Date and time to draw the sun and moon for">
         <button type="button" class="chip orr-now orr-play" id="orr-play" hidden aria-pressed="false">Play</button>
         <button type="button" class="chip orr-now" id="orr-now" hidden>Now</button>
       </p>
       <p class="orr-scrub">
-        <input type="range" class="orr-slider" id="orr-slider" min="0" max="42524" step="5" value="780" disabled aria-label="Move through one full cycle of the moon">
+        <input type="range" class="orr-slider" id="orr-slider" min="0" max="42524" step="5" value="1076" disabled aria-label="Move through one full cycle of the moon">
         <span class="orr-scrub-lab" id="orr-scrub-lab">Press Play, or drag: end to end is one full turn of the moon round the Earth — 29 days and 13 hours</span>
       </p>
     </figure>
     <div class="sun-nowstats">
-      <div class="sun-srow sun-main"><span>Altitude</span><b id="sun-now-alt">55.8°</b></div>
-      <div class="sun-srow sun-main"><span>Direction</span><b id="sun-now-dir">south</b></div>
-      <div class="sun-srow"><span>Azimuth</span><b id="sun-now-az">183.2°</b></div>
-      <div class="sun-srow"><span id="sun-now-rowlab">Right now</span><b id="sun-now-phase">Full daylight</b></div>
+      <div class="sun-srow sun-main"><span>Altitude</span><b id="sun-now-alt">-16.4°</b></div>
+      <div class="sun-srow sun-main"><span>Direction</span><b id="sun-now-dir">west-southwest</b></div>
+      <div class="sun-srow"><span>Azimuth</span><b id="sun-now-az">253.0°</b></div>
+      <div class="sun-srow"><span id="sun-now-rowlab">Right now</span><b id="sun-now-phase">Astronomical twilight</b></div>
     </div>
     </div>
-    <p class="hint orr-note" id="orr-note"><b>Streamwood</b> is the marker on the globe — on the daylit half right now, riding the dotted circle its spot traces as the Earth turns. The moon is <b>110°</b> from the sun in the sky now, and that angle is the phase: waning gibbous. You are looking down on the Earth from far above its orbit, from the north — the side you are on — with sunlight arriving from the top left, so the half of the Earth facing that way is the half having its day. Sizes and distances are not to scale; the directions are.</p>
+    <p class="hint orr-note" id="orr-note"><b>Streamwood</b> is the marker on the globe — on the night half right now, riding the dotted circle its spot traces as the Earth turns. The moon is <b>151°</b> from the sun in the sky now, and that angle is the phase: waxing gibbous. You are looking down on the Earth from far above its orbit, from the north — the side you are on — with sunlight arriving from the top left, so the half of the Earth facing that way is the half having its day. Sizes and distances are not to scale; the directions are.</p>
 <p class="hint orr-tide">That angle sets the tides, too. The moon does most of the pulling and the sun about half as much, so when the two line up — new moon and full moon — their pulls add and the tide runs to its biggest (spring tides); when they sit square on at the quarters the pulls fight and it runs to its smallest (neaps). The coast follows a day or two behind, and the shape of the shore matters as much as the sky does.</p>
     <p class="hint orr-sim">Also see the <a href="/sun-moon-earth-movement-simulator/streamwood-il/" data-xlink="sim">Sun, Earth &amp; Moon movement simulator for Streamwood</a>, to watch how the three move together over a day, a week or a month.</p>
 
-    <p class="sun-nowmoon" id="sun-nowmoon">The moon is below the horizon here right now (<b>-3.4°</b>). <a href="/moon/streamwood-il/">When it rises, and tonight's phase &rarr;</a></p>
-    <p class="hint"><span id="sun-now-note">The sun is well up.</span> Altitude is how far above the horizon the sun sits; azimuth is the compass bearing to look along, measured clockwise from north. <span id="sun-now-stamp">Shown for 1:00 PM; this updates to the live position when the page loads.</span></p>
+    <p class="sun-nowmoon" id="sun-nowmoon">The moon is up too — <b>40.9°</b> above the horizon in the <b>east</b>. <a href="/moon/streamwood-il/">Moonrise, moonset and tonight's phase &rarr;</a></p>
+    <p class="hint"><span id="sun-now-note">Nearly dark; the brightest stars are out.</span> Altitude is how far above the horizon the sun sits; azimuth is the compass bearing to look along, measured clockwise from north. <span id="sun-now-stamp">Shown for 5:56 PM; this updates to the live position when the page loads.</span></p>
   </div>
 <div class="duo">  <div class="card sun-tmwcard" id="sun-tomorrow">
     <h2>Sunrise &amp; sunset tomorrow in Streamwood</h2>
-    <p class="sun-tmwday" id="sun-tmw-day">Thursday, September 3, 2026</p>
+    <p class="sun-tmwday" id="sun-tmw-day">Tuesday, December 22, 2026</p>
     <div class="sun-grid">
-      <div class="sun-tile sun-main"><span class="sun-lab">Sunrise tomorrow</span><b id="sun-tmw-rise">6:21 AM</b></div>
-      <div class="sun-tile sun-main"><span class="sun-lab">Sunset tomorrow</span><b id="sun-tmw-set">7:25 PM</b></div>
-      <div class="sun-tile"><span class="sun-lab">Daylight tomorrow</span><b id="sun-tmw-len">13 h 4 m</b></div>
+      <div class="sun-tile sun-main"><span class="sun-lab">Sunrise tomorrow</span><b id="sun-tmw-rise">7:19 AM</b></div>
+      <div class="sun-tile sun-main"><span class="sun-lab">Sunset tomorrow</span><b id="sun-tmw-set">4:25 PM</b></div>
+      <div class="sun-tile"><span class="sun-lab">Daylight tomorrow</span><b id="sun-tmw-len">9 h 7 m</b></div>
     </div>
-    <p class="hint" id="sun-tmw-note">Tomorrow in Streamwood the sun rises at <b>6:21 AM</b> and sets at <b>7:25 PM</b> — 13 hours 4 minutes of daylight, 3 minutes shorter than today. Recomputed in your browser, so it is always the next day from now.</p>
+    <p class="hint" id="sun-tmw-note">Tomorrow in Streamwood the sun rises at <b>7:19 AM</b> and sets at <b>4:25 PM</b> — 9 hours 7 minutes of daylight, the same length as today. Recomputed in your browser, so it is always the next day from now.</p>
   </div>
   <div class="card sun-gbcard">
     <h2>Twilight, golden hour &amp; blue hour</h2>
     <div class="sun-gb">
       <div class="sun-gbcol"><div class="sun-gbh">Morning</div>
-        <div class="sun-srow"><span>Astronomical twilight</span><b id="sun-ast-am">4:41 AM – 5:17 AM</b></div>
-        <div class="sun-srow"><span>Nautical twilight</span><b id="sun-nau-am">5:17 AM – 5:52 AM</b></div>
-        <div class="sun-srow"><span>Civil twilight</span><b id="sun-civ-am">5:52 AM – 6:20 AM</b></div>
-        <div class="sun-srow"><span>Blue hour</span><b id="sun-bl-am">5:52 AM – 6:03 AM</b></div>
-        <div class="sun-srow sun-main"><span>Golden hour</span><b id="sun-gh-am">6:03 AM – 6:57 AM</b></div>
+        <div class="sun-srow"><span>Astronomical twilight</span><b id="sun-ast-am">5:37 AM – 6:11 AM</b></div>
+        <div class="sun-srow"><span>Nautical twilight</span><b id="sun-nau-am">6:11 AM – 6:46 AM</b></div>
+        <div class="sun-srow"><span>Civil twilight</span><b id="sun-civ-am">6:46 AM – 7:18 AM</b></div>
+        <div class="sun-srow"><span>Blue hour</span><b id="sun-bl-am">6:46 AM – 6:59 AM</b></div>
+        <div class="sun-srow sun-main"><span>Golden hour</span><b id="sun-gh-am">6:59 AM – 8:03 AM</b></div>
       </div>
       <div class="sun-gbcol"><div class="sun-gbh">Evening</div>
-        <div class="sun-srow sun-main"><span>Golden hour</span><b id="sun-gh-pm">6:49 PM – 7:44 PM</b></div>
-        <div class="sun-srow"><span>Blue hour</span><b id="sun-bl-pm">7:44 PM – 7:55 PM</b></div>
-        <div class="sun-srow"><span>Civil twilight</span><b id="sun-civ-pm">7:27 PM – 7:55 PM</b></div>
-        <div class="sun-srow"><span>Nautical twilight</span><b id="sun-nau-pm">7:55 PM – 8:30 PM</b></div>
-        <div class="sun-srow"><span>Astronomical twilight</span><b id="sun-ast-pm">8:30 PM – 9:05 PM</b></div>
+        <div class="sun-srow sun-main"><span>Golden hour</span><b id="sun-gh-pm">3:40 PM – 4:45 PM</b></div>
+        <div class="sun-srow"><span>Blue hour</span><b id="sun-bl-pm">4:45 PM – 4:57 PM</b></div>
+        <div class="sun-srow"><span>Civil twilight</span><b id="sun-civ-pm">4:25 PM – 4:57 PM</b></div>
+        <div class="sun-srow"><span>Nautical twilight</span><b id="sun-nau-pm">4:57 PM – 5:32 PM</b></div>
+        <div class="sun-srow"><span>Astronomical twilight</span><b id="sun-ast-pm">5:32 PM – 6:06 PM</b></div>
       </div>
     </div>
     <div class="sun-moon">
-      <span class="sun-moon-ico" id="sun-moon-ico" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" class="mn-moon"><circle cx="22" cy="22" r="22" fill="#efe3c2"/><image href="/assets/img/moon-face.a952fb5bbe.webp" x="0" y="0" width="44" height="44"/><path d="M22 0A22 22 0 0 1 22 44A7.62 22 0 0 0 22 0Z" fill="#0e0d08" fill-opacity="0.960"/><circle cx="22" cy="22" r="22" fill="none" stroke="#57503a" stroke-width="1"/></svg></span>
-      <span class="sun-moon-txt">Tonight's moon: <b id="sun-moon-name">Waning gibbous</b>, <b id="sun-moon-pct">67%</b> lit — rises <b id="sun-moon-rise">9:55 PM</b>, sets <b id="sun-moon-set">12:35 PM</b>. <a href="/moon/streamwood-il/">Moonrise, moonset &amp; the phase calendar &rarr;</a></span>
+      <span class="sun-moon-ico" id="sun-moon-ico" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" class="mn-moon"><circle cx="22" cy="22" r="22" fill="#efe3c2"/><image href="/assets/img/moon-face.a952fb5bbe.webp" x="0" y="0" width="44" height="44"/><path d="M22 0A22 22 0 0 0 22 44A19.24 22 0 0 1 22 0Z" fill="#0e0d08" fill-opacity="0.980"/><circle cx="22" cy="22" r="22" fill="none" stroke="#57503a" stroke-width="1"/></svg></span>
+      <span class="sun-moon-txt">Tonight's moon: <b id="sun-moon-name">Waxing gibbous</b>, <b id="sun-moon-pct">94%</b> lit — rises <b id="sun-moon-rise">1:56 PM</b>, sets <b id="sun-moon-set">4:41 AM</b>. <a href="/moon/streamwood-il/">Moonrise, moonset &amp; the phase calendar &rarr;</a></span>
     </div>
     <p class="hint" id="sun-twi-note">The three twilights are just how far the sun is below the horizon: civil to −6° (bright enough to read outside), nautical to −12° (the horizon is still visible at sea), astronomical to −18° (true darkness for stargazing). Golden hour is the warm, low-angle light photographers love, when the sun sits between −4° and +6°; blue hour is the deep-blue band just beyond it, from −6° to −4°. A dash means the sun never gets that low here on this date.</p>
   </div>
@@ -1909,7 +2023,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <div class="duo">
   <div class="card">
     <h2>Next 7 days</h2>
-    <div class="td-tablewrap"><table class="sun-table" id="sun-week"><tr><th>Day</th><th>Sunrise</th><th>Sunset</th><th>Day length</th><th>Daily change</th></tr><tr><td>Today <span class="sun-wd">Wed, Sep 2</span></td><td>6:20 AM</td><td>7:27 PM</td><td>13 h 6 m</td><td>−3 min</td></tr><tr class="sun-tmw-row"><td>Tomorrow <span class="sun-wd">Thu, Sep 3</span></td><td>6:21 AM</td><td>7:25 PM</td><td>13 h 4 m</td><td>−3 min</td></tr><tr><td>Fri, Sep 4</td><td>6:22 AM</td><td>7:23 PM</td><td>13 h 1 m</td><td>−3 min</td></tr><tr><td>Sat, Sep 5</td><td>6:23 AM</td><td>7:22 PM</td><td>12 h 58 m</td><td>−3 min</td></tr><tr><td>Sun, Sep 6</td><td>6:24 AM</td><td>7:20 PM</td><td>12 h 56 m</td><td>−3 min</td></tr><tr><td>Mon, Sep 7</td><td>6:25 AM</td><td>7:18 PM</td><td>12 h 53 m</td><td>−3 min</td></tr><tr><td>Tue, Sep 8</td><td>6:26 AM</td><td>7:16 PM</td><td>12 h 50 m</td><td>−3 min</td></tr></table></div>
+    <div class="td-tablewrap"><table class="sun-table" id="sun-week"><tr><th>Day</th><th>Sunrise</th><th>Sunset</th><th>Day length</th><th>Daily change</th></tr><tr><td>Today <span class="sun-wd">Mon, Dec 21</span></td><td>7:18 AM</td><td>4:25 PM</td><td>9 h 7 m</td><td>±0 min</td></tr><tr class="sun-tmw-row"><td>Tomorrow <span class="sun-wd">Tue, Dec 22</span></td><td>7:19 AM</td><td>4:25 PM</td><td>9 h 7 m</td><td>±0 min</td></tr><tr><td>Wed, Dec 23</td><td>7:19 AM</td><td>4:26 PM</td><td>9 h 7 m</td><td>±0 min</td></tr><tr><td>Thu, Dec 24</td><td>7:20 AM</td><td>4:26 PM</td><td>9 h 7 m</td><td>±0 min</td></tr><tr><td>Fri, Dec 25</td><td>7:20 AM</td><td>4:27 PM</td><td>9 h 7 m</td><td>±0 min</td></tr><tr><td>Sat, Dec 26</td><td>7:20 AM</td><td>4:28 PM</td><td>9 h 7 m</td><td>±0 min</td></tr><tr><td>Sun, Dec 27</td><td>7:21 AM</td><td>4:28 PM</td><td>9 h 8 m</td><td>±0 min</td></tr></table></div>
   </div>
   <div class="card">
     <h2>Sunrise &amp; sunset through the year</h2>
@@ -1923,10 +2037,10 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   </div>
 <div class="duo">  <div class="card">
     <h2>Daylight &amp; seasons in Streamwood</h2>
-    <ul class="sun-facts"><li>The sun rises in the east and sets in the west today.</li><li>Days are getting shorter by about 3 minutes a day right now.</li><li>Streamwood gets about 6 hours 8 minutes more daylight on its longest day than its shortest.</li><li>The next autumn equinox is 21 days away, on September 23.</li><li><span id="sun-rank">Of the 365 days this year, today is the 145th longest here.</span></li><li><span id="sun-solstice">The shortest day of the year is 111 days away, on December 22 — 9 h 7 m of daylight.</span></li></ul>
+    <ul class="sun-facts"><li>The sun rises in the east-southeast and sets in the west-southwest today.</li><li>Streamwood gets about 6 hours 8 minutes more daylight on its longest day than its shortest.</li><li>The next spring equinox is 90 days away, on March 21.</li><li><span id="sun-rank">Today is one of 10 days this year with the same length of daylight, within a minute of each other.</span></li><li><span id="sun-solstice">The shortest day of the year is 1 day away, on December 22 — 9 h 7 m of daylight.</span></li></ul>
   </div>
   <div class="card">
-    <h2>What time is sunrise tomorrow in Streamwood, IL?</h2><p>Tomorrow (Thursday, September 3, 2026) the sun rises at 6:21 AM in Streamwood and sets at 7:25 PM, giving 13 hours 4 minutes of daylight. The card above recomputes this in your browser, so it is always the day after today wherever you are reading it.</p>
+    <h2>What time is sunrise tomorrow in Streamwood, IL?</h2><p>Tomorrow (Tuesday, December 22, 2026) the sun rises at 7:19 AM in Streamwood and sets at 4:25 PM, giving 9 hours 7 minutes of daylight. The card above recomputes this in your browser, so it is always the day after today wherever you are reading it.</p>
     <h2>What time is sunrise in Streamwood, IL today?</h2><p>The card above computes it live in your browser for today&#39;s date, using Streamwood&#39;s coordinates — along with sunset, solar noon, first light and last light, all in Streamwood&#39;s own time zone.</p>
     <h2>What are first light and last light?</h2><p>Civil twilight — when the sun is less than 6° below the horizon. It&#39;s bright enough for most outdoor activities before sunrise and after sunset.</p>
     <h2>Why do the times change every day?</h2><p>Earth&#39;s tilted axis means the sun&#39;s path moves through the seasons — days lengthen toward the summer solstice and shorten toward the winter solstice, so sunrise and sunset shift a little every day.</p>
@@ -1938,8 +2052,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       <div class="wc-frow"><span>City</span><b>Streamwood</b></div>
       <div class="wc-frow"><span>State</span><b>Illinois</b></div>
       <div class="wc-frow"><span>Country</span><b>United States</b></div>
-      <div class="wc-frow"><span>Time zone</span><b>America/Chicago — Central Daylight Time</b></div>
-      <div class="wc-frow"><span>UTC offset</span><b>UTC−5</b></div>
+      <div class="wc-frow"><span>Time zone</span><b>America/Chicago — Central Standard Time</b></div>
+      <div class="wc-frow"><span>UTC offset</span><b>UTC−6</b></div>
       <div class="wc-frow"><span>Latitude</span><b>42.0256° N</b></div>
       <div class="wc-frow"><span>Longitude</span><b>88.1784° W</b></div>
       <div class="wc-frow"><span>Nearest major city</span><b><a href="/sun/aurora-il/">Aurora, IL</a> — <span data-u="km" data-v="32.187" data-s="0">20 mi</span> south</b></div>
@@ -1951,8 +2065,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <div class="xl-strip">
       <a class="xl-tile" href="/moon/streamwood-il/" data-xlink="moon">
         <span class="xl-lab">Moon phase in Streamwood</span>
-        <b class="xl-val">Waning gibbous · 67% lit</b>
-        <span class="xl-sub">rises 9:55 PM</span>
+        <b class="xl-val">Waxing gibbous · 94% lit</b>
+        <span class="xl-sub">rises 1:56 PM</span>
         <span class="xl-cta">Moonrise, moonset &amp; the phase calendar →</span>
       </a>
     </div>
@@ -1961,9 +2075,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <div class="card hub-teasers">
     <h2>Questions this page answers</h2>
     <ul class="hub-qs">
-<li id="why-do-we-have-seasons"><p><a href="/concepts/why-do-we-have-seasons/">Why do we have seasons?</a> Not because Earth gets closer to the Sun.</p></li>
-<li id="what-is-twilight"><p><a href="/concepts/what-is-twilight/">What is twilight?</a> Twilight is the time when the Sun is below the horizon but still lighting the sky.</p></li>
-<li id="what-is-daylight-saving-time"><p><a href="/concepts/what-is-daylight-saving-time/">What is daylight saving time?</a> A twice-a-year decision to shift the clock one hour so evening daylight lasts longer in summer.</p></li>
+<li id="what-is-twilight"><p><a href="/concepts/what-is-twilight/">What is twilight?</a> Twilight is the light in the sky before sunrise and after sunset.</p></li>
+<li id="what-is-daylight-saving-time"><p><a href="/concepts/what-is-daylight-saving-time/">What is daylight saving time?</a> Daylight saving time moves clocks forward, usually by one hour, for part of the year.</p></li>
 </ul>
   </div>
 
@@ -1977,7 +2090,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <p class="footer sitelinks">Built to be taken apart in a classroom, and by anyone else who is curious. <a href="/about/">About this site</a>.</p>
 </div>
 <script>window.AC_SUN_C={"lat":42.0256,"lon":-88.1784,"tz":"America/Chicago","city":"Streamwood"};</script>
-<script defer src="/assets/js/sun-city.8333164386.js"></script>
+<script defer src="/assets/js/sun-city.060534463d.js"></script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
   try{if(localStorage.getItem("ac_consent"))return;}catch(_){}

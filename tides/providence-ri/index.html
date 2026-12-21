@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Providence, RI Tide Times Today — High, Low &amp; Tide Chart</title>
-<meta name="description" content="Providence tides today: high 12:07 AM &amp; 12:29 PM (5.1 ft), low 5:12 AM &amp; 5:50 PM. Free NOAA chart with heights, sunrise &amp; sunset and king-tide dates.">
+<meta name="description" content="Providence tides today: high 5:00 AM &amp; 5:30 PM (4.8 ft), low 10:54 AM &amp; 10:48 PM. Free NOAA chart with heights, sunrise &amp; sunset and king-tide dates.">
 <link rel="canonical" href="https://timeandspace.science/tides/providence-ri/">
 <!-- tides.js fetches NOAA predictions the moment the chart draws; warming the
      connection here saves a DNS+TLS handshake off the first data render. -->
 <link rel="preconnect" href="https://api.tidesandcurrents.noaa.gov" crossorigin>
 <meta property="og:title" content="Providence, RI Tide Times Today — High, Low &amp; Tide Chart">
-<meta property="og:description" content="Providence tides today: high 12:07 AM &amp; 12:29 PM (5.1 ft), low 5:12 AM &amp; 5:50 PM. Free NOAA chart with heights, sunrise &amp; sunset and king-tide dates.">
+<meta property="og:description" content="Providence tides today: high 5:00 AM &amp; 5:30 PM (4.8 ft), low 10:54 AM &amp; 10:48 PM. Free NOAA chart with heights, sunrise &amp; sunset and king-tide dates.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://timeandspace.science/tides/providence-ri/">
 <meta property="og:image" content="https://timeandspace.science/api/og?tpl=tide&amp;label=Providence%2C%20RI&amp;pat=semidiurnal">
@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://timeandspace.science/api/og?tpl=tide&amp;label=Providence%2C%20RI&amp;pat=semidiurnal">
 <style data-ac="css">:root{
---bg:linear-gradient(#0b0e1c,#0b0e1c);
---bg-solid:#0b0e1c;
+--bg:url("/assets/img/starfield.webp");
+--bg-solid:#000;
 --accent:#fcd34d; --text:#f8fafc;
---card: rgba(255,255,255,.08); --border: rgba(255,255,255,.16);
+--card: #141618; --border: rgba(255,255,255,.16);
 --muted: rgba(255,255,255,.65);
---accent-text:#1e1b4b;
---menu-bg:#141a3a; --menu-text:#f8fafc;
+--accent-text:#17150b;
+--menu-bg:#151719; --menu-text:#f8fafc;
 }
 html.pj{
 --bg:linear-gradient(#000,#000);
@@ -107,9 +107,11 @@ background:var(--accent);color:var(--accent-text);font-weight:700;text-decoratio
 html,body{margin:0;padding:0}
 body{
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background-color:#000;
 background-image:var(--motif,none),var(--bg);
 background-size:var(--motif-size,200px),cover;
 background-repeat:repeat,no-repeat; background-attachment:fixed;
+background-position:center, right bottom;
 color:var(--text); min-height:100vh; line-height:1.5; -webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent)}
@@ -388,6 +390,9 @@ a{color:#111;text-decoration:underline}
 .lp-blank,.lp-blank-wide{border-color:#111}
 .lp-blank-wide{background:repeating-linear-gradient(to bottom,transparent,transparent 1.5em,#777 1.55em)}
 }
+a.brand-dd .logo{width:48px;height:48px;border-radius:50%;object-fit:contain}
+a.brand-dd:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.pj body{background-image:none;background-color:#000}
 .cd-hero{text-align:center;padding:8px 0 4px;min-height:132px;line-height:0}
 .cd-hero svg{width:120px;height:120px;filter:drop-shadow(0 6px 20px rgba(0,0,0,.4))}
 .cd-hero-pair{display:flex;justify-content:center;align-items:center;gap:8px}
@@ -1208,6 +1213,8 @@ border:1px solid var(--border);background:rgba(0,0,0,.18)}
 .dn-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px}
 .dn-tools .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);
 background:rgba(252,211,77,.14)}
+.dn-eclipse-buttons{justify-content:flex-start}
+.dn-eclipse-buttons .chip{max-width:100%;white-space:normal;text-align:left;line-height:1.35}
 .dn-tools-main{margin:4px 0 12px}
 .dn-tools-side{margin:12px 0 4px}
 .dn-tools-year{margin:12px 0 8px}
@@ -1230,44 +1237,98 @@ margin:8px 0 10px;font-size:13px;line-height:1.45}
 .dn-system-meta b{font-variant-numeric:tabular-nums}
 .dn-system-meta span{color:var(--muted)}
 .dn-system-note{margin:8px 0 0;line-height:1.5}
-.dn-lite .dn-page-intro{display:none}
-.dn-view-compact .dn-tabs{display:none}
+.dn-lesson-page .dn-tabs{font-size:13px;margin-bottom:12px}
+.dn-view-compact .dn-tabs,.dn-view-compact .dn-page-intro{display:none}
 .dn-compact-sections{display:contents}
 .dn-view-compact .dn-lesson-sections{display:none}
 .dn-view-normal .dn-lesson-sections>:not(.dn-compact-sections){display:none}
-.dn-view-compact .dn-side-card .dn-timeline,.dn-view-compact .dn-year-card .dn-timeline,
-.dn-view-compact .dn-tools-side,.dn-view-compact .dn-tools-year{display:none}
-.dn-view-compact .dn-controls{margin:0 0 6px}
-.dn-view-compact .dn-controls .dn-timeline{margin:6px 0 2px}
-.dn-view-compact .dn-controls .dn-tools-main{margin:2px 0 0}
-.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
-.dn-view-compact .dn-sim-pair>.card{background:none;border:0;border-radius:0;padding:0;box-shadow:none;backdrop-filter:none}
-.dn-view-compact .dn-sim-pair>.card>h2,.dn-view-compact .dn-sim-pair .dn-anchor-target{display:none}
-.dn-view-compact .dn-figwrap,.dn-view-compact .dn-side-card .dns-wrap,.dn-view-compact .dn-system-wrap{margin:0}
-.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-align-items:start;gap:14px}
-.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0}
-@media(min-width:901px){
-.dn-lesson-page .dn-sim-pair.dn-mas{grid-auto-rows:7px;row-gap:0}
-.dn-view-compact .dn-sim-pair{grid-template-columns:1.4fr 1fr}
-.dn-view-compact .dn-sim-pair.dn-mas{grid-auto-rows:3px}
-}
 .dn-lite .dn-side-intro,.dn-lite .dn-side-support,.dn-lite .dn-map-note{display:none}
-.dn-lite .dn-sunline,.dn-lite .dn-me-line,.dn-lite #dn-loc-msg,.dn-lite .dns-cap,
-.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none!important}
-.dn-view-toggle{margin-left:auto}
+.dn-lite .dn-sunline,.dn-lite .dns-cap,.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none}
+.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:1fr;align-items:start;gap:14px}
+.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0;padding:14px;background:var(--card);backdrop-filter:none}
+.dn-lesson-page .dn-sim-pair h2{margin:0 0 10px;font-size:18px}
+.dn-cue{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.dn-back-controls{display:inline-block;font-size:13px;margin-top:8px}
+.dn-shared-controls{position:sticky;top:0;top:env(safe-area-inset-top,0px);padding:4px 0;margin:6px 0;background:transparent;z-index:30;scroll-margin-top:8px}
+.dn-control-options{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px}
+.dn-control-options time{font-size:14px;font-variant-numeric:tabular-nums}
+.dn-control-options .dn-view-pick{margin:0 0 0 auto;font-size:14px}
+.dn-control-options select{font-size:14px}
+.dn-shared-controls .dn-timeline{margin:0}
+.dn-shared-controls .dn-slider-row{grid-template-columns:40px 40px minmax(0,1fr) 40px;gap:6px;margin:0}
+.dn-shared-controls .chip{background:var(--card);color:var(--text)}
+.dn-shared-controls .dn-step,.dn-shared-controls .dn-play{display:inline-flex;align-items:center;justify-content:center;width:100%;height:40px;min-height:40px;padding:0}
+.dn-shared-controls .dn-play{background:var(--accent);color:var(--accent-text)}
+.dn-pause-icon,.dn-play[aria-pressed="true"] .dn-play-icon{display:none}
+.dn-play[aria-pressed="true"] .dn-pause-icon{display:block}
+.dn-year-track{min-width:0}
+.dn-year-track .orr-slider{display:block;width:100%;height:32px;margin:0;accent-color:var(--accent)}
+.dn-season-row{margin-top:4px}
+.dn-season-row .dn-tools{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:4px;margin:0}
+.dn-season-row .chip{width:auto;min-width:0;min-height:40px;font-size:14px;line-height:1.15;padding:6px 10px;white-space:nowrap}
+.dn-season-row .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--card)}
+.dn-date-settings{font-size:14px}
+.dn-date-settings[open]{flex-basis:100%}
+.dn-date-settings summary{cursor:pointer;color:var(--accent);min-height:28px;padding:4px 0}
+.dn-lesson-page [id],.dn-lesson-page :is(#day-night-map,#sun-angle,#earth-sun-moon-year,#things-to-try,#questions-answered){scroll-margin-top:110px}
+.dn-back-controls{display:none}
+.dn-view-compact .dn-sim-pair>.card>h2,
+.dn-view-compact .dn-cue,
+.dn-view-compact #dn-loc-msg,
+.dn-view-compact .dn-me-line,
+.dn-view-compact .dn-season-comparison,
+.dn-view-compact .dn-evidence{display:none}
+.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
+.dn-lesson-page.dn-view-compact .dn-sim-pair>.card{padding:6px}
+.dn-date-fields{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.dn-date-fields label{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0;font-size:13px}
+.dn-date-fields input,.dn-date-fields select{font:inherit;min-height:44px;background:#1b1e21;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;color-scheme:dark;max-width:100%}
+#dn-date-error:empty{display:none}
+.dn-season-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin:14px 0}
+.dn-season-comparison>div{border-left:2px solid var(--accent);padding-left:10px}
+.dn-season-comparison span{display:block;font-size:12px;color:var(--muted)}
+.dn-season-comparison strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.dn-season-comparison p{grid-column:1/-1;margin:4px 0;font-size:14px}
+.dn-evidence h2{margin-top:0}
+.dn-evidence-table{overflow-x:auto}
+.dn-evidence table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+.dn-evidence th,.dn-evidence td{padding:10px;border-bottom:1px solid var(--border)}
+.dn-evidence th{font-size:13px}
+.dn-evidence td{color:var(--accent);font-weight:700}
+.dn-evidence summary{cursor:pointer;color:var(--accent);padding:8px 0}
 .dn-more-lesson{text-align:center;margin:14px 0 0;font-weight:700}
 .dn-faq{border-top:1px solid var(--border);padding:10px 0}
 .dn-faq:first-of-type{border-top:0}
 .dn-faq summary{cursor:pointer;font-weight:750}
 .dn-faq p{margin:8px 0 0;color:var(--muted)}
-@media(max-width:900px){
-.dn-lesson-page .dn-sim-pair{grid-template-columns:1fr}
+@media(min-width:901px){
+.dn-lesson-page .dn-sim-pair{grid-template-columns:1.15fr 1fr 1fr}
 }
+@media(max-width:900px){
+.dn-shared-controls{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px}
+.dn-lesson-page .dn-tabs{display:flex}
+.dn-lesson-page .dn-tabs .dn-sim-tab{display:none}
+}
+@media(max-width:760px){
+.dn-season-row .dn-tools{display:grid;grid-template-columns:minmax(40px,.65fr) repeat(4,minmax(0,1fr))}
+.dn-season-row .chip{padding:4px 2px;min-height:40px}
+.dn-season-name,.dn-season-kind{display:block}
+.dn-season-kind{font-size:12px}
+}
+@media(max-width:380px){
+.dn-season-name{font-size:13px}
+}
+@media(max-width:600px){
+.dn-season-comparison{gap:8px}
+.dn-season-comparison strong{font-size:16px}
+.dn-season-comparison span{font-size:11px}
+.dn-evidence th,.dn-evidence td{padding:8px 5px}
+.dn-date-fields label{flex:1 1 125px}
+}
+html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 @media(max-width:520px){
-.dn-slider-row,.dn-slider-row.has-view{grid-template-columns:auto minmax(0,1fr) auto}
-.dn-slider-row .dn-play{grid-column:1/-1;width:100%}
-.dn-slider-row>.dn-view-pick{grid-column:1/-1;justify-content:center}
+.dn-map-page .dn-slider-row{grid-template-columns:auto minmax(0,1fr) auto}
+.dn-map-page .dn-slider-row .dn-play{grid-column:1/-1;width:100%}
 }
 .dn-me-line{margin:4px 0 10px;font-size:14.5px}
 .dns-wrap{margin:14px 0 4px;border:1px solid var(--border);border-radius:12px;
@@ -1319,6 +1380,59 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .dns-svg{min-width:520px}
 .dns-lab{font-size:13px}
 }
+.dn-learning-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.dn-learning-actions[hidden],.dn-learning-panel[hidden]{display:none}
+.dn-learning-actions .chip{min-height:44px;cursor:pointer}
+.dn-learning-panel{margin:12px 0}
+.dn-learning-panel h3{margin-top:18px}
+.dn-learning-panel section{scroll-margin-top:24px}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 16px;font-size:15px}
+.lesson-nav a{padding:5px 0;text-underline-offset:4px}
+.lesson-copy{font-size:17px;line-height:1.6}
+.lesson-copy p{max-width:65ch;margin:10px 0}
+.lesson-copy h2{margin-top:0}
+.lesson-copy h3{font-size:18px;line-height:1.35;margin:0 0 8px}
+.lesson-activities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lesson-activities article{min-width:0;padding:8px 0}
+.lesson-activities .chip{min-height:44px;white-space:normal;text-align:left;margin:5px 0;font-size:16px}
+.lesson-copy summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650;line-height:1.45}
+.lesson-question{border-top:1px solid var(--border, #444);padding:4px 0}
+.lesson-question p{margin:0 0 16px}
+.lesson-deeper{margin-top:14px}
+.lesson-related{padding-left:22px;max-width:70ch}
+.lesson-related li{padding:7px 0}
+.lesson-related span{display:block;color:var(--muted)}
+.lesson-status:empty{display:none}
+.lesson-status{border-left:3px solid var(--accent);padding-left:12px}
+.lesson-focus{scroll-margin-top:16px}
+.lesson-focus:focus-visible, .lesson-copy summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sim-figwrap,.sys-figwrap{position:relative}
+.lesson-model{position:absolute;top:8px;right:8px;z-index:8;line-height:1.5;font-size:16px}
+.lesson-model>summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border, #555);border-radius:50%;background:var(--bg-solid,#151719);color:var(--text);font:bold 23px/1 system-ui;cursor:pointer;list-style:none;box-shadow:0 2px 8px #0005}
+.lesson-model>summary::-webkit-details-marker{display:none}
+.lesson-model[open]>summary{border-color:var(--accent)}
+.lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
+.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
+.lesson-model-body li{margin:8px 0}
+.lesson-model-body ul{padding-left:20px}
+.lesson-model-body a{color:var(--accent)}
+.lesson-model-body .wc-frow{font-size:14px}
+.lesson-model-body .wc-frow b{text-align:left}
+.sys-playrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:620px;margin:12px auto}
+.sys-playrow input{flex:1;min-width:100px}
+.sys-playrow .chip{min-height:44px}
+.lesson-small-note{font-size:15px;line-height:1.5;max-width:65ch}
+.lesson-readings{margin-top:12px}
+.lesson-readings summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box}
+@media(max-width:760px){
+.lesson-activities{grid-template-columns:1fr;gap:12px}
+.lesson-activities article+article{border-top:1px solid var(--border,#444);padding-top:20px}
+.lesson-copy{font-size:16px}
+.lesson-nav{gap:6px 14px;font-size:14px}
+.lesson-model-body{max-height:55vh}
+}
+.sol-fields>.lesson-readings{grid-column:1/-1}
 * contexts — same fix as the tides admin card) */
 .card:has(#sun-mypanel:not([hidden])),.card:has(#sun-results:not([hidden])){position:relative;z-index:40}
 .hs-results{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:30;background:var(--menu-bg);border:1px solid var(--border);border-radius:12px;max-height:340px;overflow:auto;box-shadow:0 14px 34px rgba(0,0,0,.45)}
@@ -1679,9 +1793,9 @@ color:var(--muted);padding:7px 2px;border-top:1px solid var(--border)}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many tides a day does Providence, RI get?","acceptedAnswer":{"@type":"Answer","text":"Providence typically gets two high tides and two low tides each day — a semidiurnal pattern. Exact times for today are on the live chart above."}},{"@type":"Question","name":"What is the tidal range at Providence, RI?","acceptedAnswer":{"@type":"Answer","text":"The range between low and high water at Providence is moderate, usually 3 to 5 feet. The chart above shows the exact predicted heights for the days you pick, straight from NOAA station 8454000."}},{"@type":"Question","name":"Where does the tide data come from?","acceptedAnswer":{"@type":"Answer","text":"Straight from NOAA CO-OPS, the official U.S. source for tide predictions — for Providence, RI it uses the NOAA station listed above. Heights are in feet above MLLW (mean lower low water, the standard chart datum) and times are shown in the station's own local time."}},{"@type":"Question","name":"How far ahead can I see the tides?","acceptedAnswer":{"@type":"Answer","text":"Tide predictions are computed from astronomy (the positions of the moon and sun), so they're available about a year ahead. Use the date-range finder to list every high tide between any two dates — for general reference and low-risk scheduling only. Before any marine or shoreline activity, confirm conditions with official local forecasts, alerts, harbor guidance, and NOAA."}},{"@type":"Question","name":"What is a king tide?","acceptedAnswer":{"@type":"Answer","text":"An informal name for the highest tides of the year, which happen when a new or full moon lines up with the moon's closest approach to Earth. In the finder, the top 10% highest tides in your range are marked with a crown — periods with some of the highest predicted astronomical tides of the year."}},{"@type":"Question","name":"What actually makes the tide bigger or smaller?","acceptedAnswer":{"@type":"Answer","text":"The engine is gravity: the moon and sun pull the ocean into bulges. When they line up at a new or full moon you get the biggest swings (spring tides); at quarter moons their pulls partly cancel (neap tides), and the moon's closest approach (perigee) super-sizes things further — that's a king tide. River flow, the shape of the bay, and long-term sea-level cycles can also affect the actual water level, which is why real conditions can differ from the astronomical prediction shown here."}},{"@type":"Question","name":"What are the highest tides in the world — and in the U.S.?","acceptedAnswer":{"@type":"Answer","text":"The world's largest tides are in Canada's Bay of Fundy, where the range between low and high can top 50 feet (it's outside NOAA's network, so it isn't listed here). In the U.S., the giants are Alaska's Cook Inlet — Anchorage sees swings around 26–30 feet — along with Southeast Alaska ports like Skagway, and on the East Coast, Eastport, Maine at roughly 18 feet. All of those have dedicated pages here."}},{"@type":"Question","name":"Can I save my home beach and other spots I follow?","acceptedAnswer":{"@type":"Answer","text":"Yes — tap ＋ Add to Saved Stations next to any station's name (it turns into a green Saved note), or ＋ Add nearest inside the Saved Stations dropdown to add the station closest to you (allow location access). Your saved spots appear as one-tap cards on the tides home page, the Default column's radio button picks your primary station, and Edit removes stations. Everything is stored on your device; no account needed."}},{"@type":"Question","name":"Is this free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Completely free, no sign-up. It's built on public NOAA data and works on any device."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Tide Charts","item":"https://timeandspace.science/tides/"},{"@type":"ListItem","position":3,"name":"Providence, RI","item":"https://timeandspace.science/tides/providence-ri/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Providence tide station (NOAA 8454000)","url":"https://timeandspace.science/tides/providence-ri/","geo":{"@type":"GeoCoordinates","latitude":41.81,"longitude":-71.4},"address":{"@type":"PostalAddress","addressLocality":"Providence","addressRegion":"Rhode Island","addressCountry":"US"},"containedInPlace":[{"@type":"AdministrativeArea","name":"Providence County"},{"@type":"AdministrativeArea","name":"Rhode Island"},{"@type":"Country","name":"United States"}]}</script>
-<!-- build 25aeb555a1d8 · generated 2026-09-02T18:00:36.598Z -->
+<!-- build 3d988faa1f07 · generated 2026-12-21T23:57:04.924Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon/wave.svg"><link rel="icon" type="image/png" sizes="512x512" href="/assets/img/logo-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
 
 <meta name="robots" content="max-image-preview:large">
@@ -1689,7 +1803,7 @@ color:var(--muted);padding:7px 2px;border-top:1px solid var(--border)}
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap" id="main" role="main">
-  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><svg class="logo" viewBox="0 0 200 200" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#2A3B4C" stroke-width="6" stroke-linecap="round"/><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#D6AF5C" stroke-width="2" stroke-linecap="round"/><path d="M 97 40 V 30 H 90 C 88 30, 88 22, 90 22 H 110 C 112 22, 112 30, 110 30 H 103 V 40 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 60 160 L 50 185 L 60 185 L 75 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 140 160 L 150 185 L 140 185 L 125 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="105" r="65" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/><circle cx="100" cy="105" r="57" fill="#F4EED1" stroke="#2A3B4C" stroke-width="2.5"/><g transform="translate(54.5, 54.5) rotate(-42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g transform="translate(145.5, 54.5) rotate(42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g fill="#2A3B4C"><circle cx="100" cy="63" r="3.4"/><circle cx="121" cy="69" r="3"/><circle cx="136.4" cy="84" r="3"/><circle cx="142" cy="105" r="3"/><circle cx="136.4" cy="126" r="3"/><circle cx="121" cy="141" r="3"/><circle cx="100" cy="147" r="3"/><circle cx="79" cy="141" r="3"/><circle cx="63.6" cy="126" r="3"/><circle cx="58" cy="105" r="3"/><circle cx="63.6" cy="84" r="3"/><circle cx="79" cy="69" r="3"/></g><line x1="100" y1="105" x2="130" y2="75" stroke="#C04A41" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="105" x2="73" y2="90" stroke="#C04A41" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="105" r="5" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/></svg><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--><nav class="brand-crumbs" aria-label="Breadcrumb"><a class="brand-cat" href="/tides/">/tides</a></nav></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
+  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><img class="logo" src="/assets/img/earth-home.webp" width="48" height="48" alt="" decoding="async"><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
 function sync(){var on=document.documentElement.classList.contains("pj");b.setAttribute("aria-pressed",on?"true":"false");}
 sync();b.addEventListener("click",function(){var on=document.documentElement.classList.toggle("pj");
 try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(e){}sync();});})();</script><script>(function(){
@@ -1819,10 +1933,10 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   document.addEventListener('ac:units',function(){ apply(get()); });
 })();</script></div>
   <h1>Providence, RI Tide Chart</h1>
-  <p class="sub">Today's high and low tide times for Providence, RI — see the next high and low tide, water heights, and a live tide chart, straight from NOAA.</p>
-  <p class="sub td-answer">On Wednesday, September 2, Providence has high tides at <b>12:07 AM</b> (4.5 ft) and <b>12:29 PM</b> (5.1 ft), and low tides at <b>5:12 AM</b> (0.1 ft) and <b>5:50 PM</b> (0.7 ft). These are NOAA astronomical predictions in Providence local time, with heights in feet above MLLW.</p>
-  <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/new-york/"><b class="lt-now">2:00 PM</b> Eastern Daylight Time</a> in Providence, RI.</p>
-<script>window.TIDE_BAKED={"id":"8454000","ev":[["2026-09-01 04:32",0,0],["2026-09-01 11:37",5.12,1],["2026-09-01 17:05",0.49,0],["2026-09-02 00:07",4.49,1],["2026-09-02 05:12",0.09,0],["2026-09-02 12:29",5.05,1],["2026-09-02 17:50",0.69,0],["2026-09-03 01:01",4.33,1],["2026-09-03 05:56",0.26,0],["2026-09-03 13:24",4.97,1],["2026-09-03 18:43",0.93,0],["2026-09-04 01:58",4.24,1],["2026-09-04 06:50",0.48,0],["2026-09-04 14:22",4.89,1],["2026-09-04 19:53",1.15,0],["2026-09-05 02:56",4.21,1],["2026-09-05 07:57",0.65,0],["2026-09-05 15:22",4.85,1],["2026-09-05 21:20",1.17,0],["2026-09-06 03:57",4.25,1],["2026-09-06 09:11",0.66,0],["2026-09-06 16:28",4.87,1],["2026-09-07 00:05",0.96,0],["2026-09-07 05:03",4.41,1],["2026-09-07 10:20",0.52,0],["2026-09-07 17:37",5.01,1],["2026-09-07 23:59",0.73,0],["2026-09-08 06:09",4.71,1],["2026-09-08 11:22",0.33,0],["2026-09-08 18:40",5.24,1],["2026-09-09 00:24",0.48,0],["2026-09-09 07:06",5.09,1],["2026-09-09 12:16",0.15,0],["2026-09-09 19:33",5.42,1],["2026-09-10 01:00",0.25,0],["2026-09-10 07:57",5.41,1],["2026-09-10 13:06",0.06,0],["2026-09-10 20:20",5.46,1],["2026-09-11 01:37",0.09,0],["2026-09-11 08:45",5.59,1],["2026-09-11 13:54",0.04,0],["2026-09-11 21:05",5.33,1],["2026-09-12 02:16",0,0],["2026-09-12 09:30",5.61,1],["2026-09-12 14:41",0.11,0],["2026-09-12 21:50",5.08,1],["2026-09-13 02:56",0,0],["2026-09-13 10:15",5.46,1],["2026-09-13 15:27",0.23,0],["2026-09-13 22:34",4.74,1],["2026-09-14 03:37",0.09,0],["2026-09-14 11:00",5.2,1],["2026-09-14 16:11",0.39,0],["2026-09-14 23:19",4.38,1],["2026-09-15 04:18",0.26,0],["2026-09-15 11:45",4.85,1],["2026-09-15 16:54",0.61,0],["2026-09-16 00:05",4.04,1],["2026-09-16 04:59",0.49,0],["2026-09-16 12:30",4.48,1],["2026-09-16 17:37",0.87,0],["2026-09-17 00:52",3.76,1],["2026-09-17 05:42",0.77,0],["2026-09-17 13:17",4.16,1],["2026-09-17 18:24",1.17,0]]};</script>
+  <p class="sub">See NOAA’s predicted high and low tides for Providence, RI for the date shown below. Check the next tide, compare water heights or choose another date.</p>
+  <p class="sub td-answer">On Monday, December 21, Providence has high tides at <b>5:00 AM</b> (4.8 ft) and <b>5:30 PM</b> (4.1 ft), and low tides at <b>10:54 AM</b> (0.1 ft) and <b>10:48 PM</b> (−0.5 ft). These are NOAA astronomical predictions in Providence local time, with heights in feet above MLLW.</p>
+  <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/new-york/"><b class="lt-now">6:56 PM</b> Eastern Standard Time</a> in Providence, RI.</p>
+<script>window.TIDE_BAKED={"id":"8454000","ev":[["2026-12-20 03:54",4.44,1],["2026-12-20 10:00",0.36,0],["2026-12-20 16:30",3.82,1],["2026-12-20 21:54",-0.18,0],["2026-12-21 05:00",4.75,1],["2026-12-21 10:54",0.07,0],["2026-12-21 17:30",4.1,1],["2026-12-21 22:48",-0.45,0],["2026-12-22 05:54",5.11,1],["2026-12-22 11:42",-0.17,0],["2026-12-22 18:30",4.43,1],["2026-12-22 23:42",-0.68,0],["2026-12-23 06:54",5.4,1],["2026-12-23 12:36",-0.33,0],["2026-12-23 19:18",4.71,1],["2026-12-24 00:30",-0.83,0],["2026-12-24 07:42",5.57,1],["2026-12-24 13:24",-0.4,0],["2026-12-24 20:12",4.87,1],["2026-12-25 01:24",-0.87,0],["2026-12-25 08:36",5.58,1],["2026-12-25 14:18",-0.4,0],["2026-12-25 21:06",4.91,1],["2026-12-26 02:18",-0.8,0],["2026-12-26 09:30",5.44,1],["2026-12-26 15:06",-0.35,0],["2026-12-26 22:00",4.86,1],["2026-12-27 03:06",-0.62,0],["2026-12-27 10:24",5.18,1],["2026-12-27 15:48",-0.25,0],["2026-12-27 22:54",4.76,1],["2026-12-28 04:00",-0.33,0],["2026-12-28 11:18",4.84,1],["2026-12-28 16:36",-0.09,0],["2026-12-28 23:48",4.64,1],["2026-12-29 04:48",0.05,0],["2026-12-29 12:12",4.45,1],["2026-12-29 17:18",0.11,0],["2026-12-30 00:48",4.51,1],["2026-12-30 05:42",0.45,0],["2026-12-30 13:06",4.06,1],["2026-12-30 18:06",0.33,0],["2026-12-31 01:42",4.37,1],["2026-12-31 06:48",0.77,0],["2026-12-31 14:00",3.7,1],["2026-12-31 19:00",0.46,0],["2027-01-01 02:30",4.23,1],["2027-01-01 10:24",0.86,0],["2027-01-01 14:54",3.43,1],["2027-01-01 20:00",0.55,0],["2027-01-02 03:30",4.08,1],["2027-01-02 11:06",0.81,0],["2027-01-02 15:54",3.27,1],["2027-01-02 20:54",0.54,0],["2027-01-03 04:36",4,1],["2027-01-03 11:36",0.77,0],["2027-01-03 16:54",3.29,1],["2027-01-03 21:48",0.45,0],["2027-01-04 05:30",4.04,1],["2027-01-04 10:48",0.61,0],["2027-01-04 17:48",3.43,1],["2027-01-04 22:36",0.31,0],["2027-01-05 06:18",4.12,1],["2027-01-05 11:30",0.45,0],["2027-01-05 18:36",3.6,1],["2027-01-05 23:24",0.15,0]]};</script>
 <div class="td-hero">
 
   <div class="card td-chart-card">
@@ -1831,7 +1945,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       <span class="td-sellab" id="td-selA"></span>
       <span class="td-sellab td-selr" id="td-selB"></span>
     </div>
-    <div class="td-chartwrap"><svg id="td-chart" class="td-chartsvg" viewBox="0 0 700 600" role="img" aria-label="Tide chart: the water curve with today's highs and lows"><rect x="0.5" y="0.5" width="699" height="599" rx="12" fill="#141a27" stroke="rgba(255,255,255,.10)"/><rect x="46" y="30" width="55.4" height="544" fill="rgba(0,0,0,.32)"/><rect x="218.2" y="30" width="97.3" height="544" fill="rgba(0,0,0,.32)"/><rect x="432.1" y="30" width="97.6" height="544" fill="rgba(0,0,0,.32)"/><rect x="645.8" y="30" width="42.2" height="544" fill="rgba(0,0,0,.32)"/><line x1="46" y1="536.8" x2="688" y2="536.8" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="540.3" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">0</text><line x1="46" y1="445.4" x2="688" y2="445.4" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="448.9" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">1</text><line x1="46" y1="354.1" x2="688" y2="354.1" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="357.6" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">2</text><line x1="46" y1="262.8" x2="688" y2="262.8" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="266.3" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">3</text><line x1="46" y1="171.5" x2="688" y2="171.5" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="175" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">4</text><line x1="46" y1="80.2" x2="688" y2="80.2" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="83.7" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">5</text><text class="tc-ax" x="37" y="21" text-anchor="end" font-size="10" fill="rgba(255,255,255,.45)">ft</text><line x1="46" y1="30" x2="46" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="50" y="591" font-size="11" fill="rgba(255,255,255,.62)">We 9/2</text><line x1="260" y1="30" x2="260" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="264" y="591" font-size="11" fill="rgba(255,255,255,.62)">Th 9/3</text><line x1="474" y1="30" x2="474" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="478" y="591" font-size="11" fill="rgba(255,255,255,.62)">Fr 9/4</text><line x1="688" y1="30" x2="688" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="692" y="591" font-size="11" fill="rgba(255,255,255,.62)">Sa 9/5</text><path d="M46 127.3L48.2 127.8L50.5 132.7L52.7 142.3L54.9 156.3L57.1 174.4L59.4 196.1L61.6 221L63.8 248.4L66.1 277.8L68.3 308.3L70.5 339.3L72.8 370L75 399.7L77.2 427.7L79.4 453.3L81.7 476L83.9 495.1L86.1 510.2L88.4 521L90.6 527.2L92.8 528.7L95 526.8L97.3 522.4L99.5 515.4L101.7 505.9L104 494L106.2 479.9L108.4 463.8L110.6 445.7L112.9 426L115.1 404.9L117.3 382.5L119.6 359.3L121.8 335.3L124 311L126.3 286.6L128.5 262.3L130.7 238.5L132.9 215.5L135.2 193.4L137.4 172.6L139.6 153.3L141.9 135.8L144.1 120.2L146.3 106.7L148.5 95.4L150.8 86.6L153 80.2L155.2 76.5L157.5 75.3L159.7 77.8L161.9 84.4L164.1 95.2L166.4 109.8L168.6 128L170.8 149.3L173.1 173.4L175.3 199.6L177.5 227.4L179.8 256.2L182 285.5L184.2 314.5L186.4 342.7L188.7 369.4L190.9 394L193.1 416.1L195.4 435.2L197.6 450.8L199.8 462.6L202 470.4L204.3 474L206.5 473.8L208.7 471.4L211 467.2L213.2 461L215.4 453L217.6 443.3L219.9 431.9L222.1 419L224.3 404.9L226.6 389.5L228.8 373.2L231 356.1L233.3 338.5L235.5 320.4L237.7 302.2L239.9 284.1L242.2 266.2L244.4 248.9L246.6 232.2L248.9 216.5L251.1 201.8L253.3 188.4L255.5 176.5L257.8 166.1L260 157.4L262.2 150.4L264.5 145.4L266.7 142.3L268.9 141.2L271.1 143.2L273.4 150L275.6 161.2L277.8 176.7L280.1 196L282.3 218.6L284.5 244.1L286.8 271.6L289 300.5L291.2 330.2L293.4 359.7L295.7 388.4L297.9 415.6L300.1 440.5L302.4 462.5L304.6 481.1L306.8 495.7L309 506.1L311.3 511.9L313.5 513.1L315.7 511.3L318 507.1L320.2 500.6L322.4 491.9L324.6 481L326.9 468.1L329.1 453.4L331.3 436.9L333.6 418.8L335.8 399.5L338 379L340.3 357.6L342.5 335.6L344.7 313.2L346.9 290.6L349.2 268L351.4 245.8L353.6 224.2L355.9 203.4L358.1 183.7L360.3 165.2L362.5 148.1L364.8 132.8L367 119.2L369.2 107.7L371.5 98.2L373.7 91L375.9 86L378.1 83.4L380.4 83.3L382.6 86.9L384.8 94.5L387.1 105.8L389.3 120.6L391.5 138.6L393.8 159.4L396 182.6L398.2 207.6L400.4 233.9L402.7 260.9L404.9 288.1L407.1 314.8L409.4 340.5L411.6 364.6L413.8 386.6L416 405.9L418.3 422.3L420.5 435.3L422.7 444.6L425 450L427.2 451.5L429.4 450.4L431.6 447.5L433.9 443L436.1 436.7L438.3 428.8L440.6 419.5L442.8 408.7L445 396.7L447.3 383.6L449.5 369.5L451.7 354.5L453.9 339L456.2 323L458.4 306.7L460.6 290.4L462.9 274.2L465.1 258.3L467.3 242.9L469.5 228.2L471.8 214.3L474 201.5L476.2 189.8L478.5 179.4L480.7 170.4L482.9 163L485.1 157.1L487.4 153L489.6 150.6L491.8 150L494.1 152.8L496.3 160L498.5 171.4L500.8 186.7L503 205.5L505.2 227.3L507.4 251.6L509.7 277.7L511.9 304.9L514.1 332.6L516.4 360L518.6 386.3L520.8 411L523 433.4L525.3 452.8L527.5 468.9L529.7 481.1L532 489.1L534.2 492.9L536.4 492.6L538.6 490.1L540.9 485.4L543.1 478.5L545.3 469.7L547.6 458.9L549.8 446.3L552 432L554.3 416.2L556.5 399.1L558.7 380.7L560.9 361.4L563.2 341.4L565.4 320.8L567.6 299.8L569.9 278.8L572.1 257.9L574.3 237.4L576.5 217.5L578.8 198.4L581 180.3L583.2 163.4L585.5 147.8L587.7 133.9L589.9 121.6L592.1 111.2L594.4 102.8L596.6 96.4L598.8 92.1L601.1 90L603.3 90.2L605.5 93.8L607.8 100.8L610 111L612.2 124.2L614.4 140.2L616.7 158.6L618.9 179.1L621.1 201.3L623.4 224.6L625.6 248.7L627.8 273.1L630 297.2L632.3 320.5L634.5 342.7L636.7 363.2L639 381.6L641.2 397.6L643.4 410.8L645.6 421L647.9 428L650.1 431.5L652.3 431.8L654.6 430.2L656.8 426.8L659 421.7L661.3 415.1L663.5 406.9L665.7 397.3L667.9 386.4L670.2 374.3L672.4 361.3L674.6 347.3L676.9 332.7L679.1 317.6L681.3 302.1L683.5 286.6L685.8 271.1L688 255.9L688 574L46 574Z" fill="rgba(95,184,208,.14)"/><path d="M46 127.3L48.2 127.8L50.5 132.7L52.7 142.3L54.9 156.3L57.1 174.4L59.4 196.1L61.6 221L63.8 248.4L66.1 277.8L68.3 308.3L70.5 339.3L72.8 370L75 399.7L77.2 427.7L79.4 453.3L81.7 476L83.9 495.1L86.1 510.2L88.4 521L90.6 527.2L92.8 528.7L95 526.8L97.3 522.4L99.5 515.4L101.7 505.9L104 494L106.2 479.9L108.4 463.8L110.6 445.7L112.9 426L115.1 404.9L117.3 382.5L119.6 359.3L121.8 335.3L124 311L126.3 286.6L128.5 262.3L130.7 238.5L132.9 215.5L135.2 193.4L137.4 172.6L139.6 153.3L141.9 135.8L144.1 120.2L146.3 106.7L148.5 95.4L150.8 86.6L153 80.2L155.2 76.5L157.5 75.3L159.7 77.8L161.9 84.4L164.1 95.2L166.4 109.8L168.6 128L170.8 149.3L173.1 173.4L175.3 199.6L177.5 227.4L179.8 256.2L182 285.5L184.2 314.5L186.4 342.7L188.7 369.4L190.9 394L193.1 416.1L195.4 435.2L197.6 450.8L199.8 462.6L202 470.4L204.3 474L206.5 473.8L208.7 471.4L211 467.2L213.2 461L215.4 453L217.6 443.3L219.9 431.9L222.1 419L224.3 404.9L226.6 389.5L228.8 373.2L231 356.1L233.3 338.5L235.5 320.4L237.7 302.2L239.9 284.1L242.2 266.2L244.4 248.9L246.6 232.2L248.9 216.5L251.1 201.8L253.3 188.4L255.5 176.5L257.8 166.1L260 157.4L262.2 150.4L264.5 145.4L266.7 142.3L268.9 141.2L271.1 143.2L273.4 150L275.6 161.2L277.8 176.7L280.1 196L282.3 218.6L284.5 244.1L286.8 271.6L289 300.5L291.2 330.2L293.4 359.7L295.7 388.4L297.9 415.6L300.1 440.5L302.4 462.5L304.6 481.1L306.8 495.7L309 506.1L311.3 511.9L313.5 513.1L315.7 511.3L318 507.1L320.2 500.6L322.4 491.9L324.6 481L326.9 468.1L329.1 453.4L331.3 436.9L333.6 418.8L335.8 399.5L338 379L340.3 357.6L342.5 335.6L344.7 313.2L346.9 290.6L349.2 268L351.4 245.8L353.6 224.2L355.9 203.4L358.1 183.7L360.3 165.2L362.5 148.1L364.8 132.8L367 119.2L369.2 107.7L371.5 98.2L373.7 91L375.9 86L378.1 83.4L380.4 83.3L382.6 86.9L384.8 94.5L387.1 105.8L389.3 120.6L391.5 138.6L393.8 159.4L396 182.6L398.2 207.6L400.4 233.9L402.7 260.9L404.9 288.1L407.1 314.8L409.4 340.5L411.6 364.6L413.8 386.6L416 405.9L418.3 422.3L420.5 435.3L422.7 444.6L425 450L427.2 451.5L429.4 450.4L431.6 447.5L433.9 443L436.1 436.7L438.3 428.8L440.6 419.5L442.8 408.7L445 396.7L447.3 383.6L449.5 369.5L451.7 354.5L453.9 339L456.2 323L458.4 306.7L460.6 290.4L462.9 274.2L465.1 258.3L467.3 242.9L469.5 228.2L471.8 214.3L474 201.5L476.2 189.8L478.5 179.4L480.7 170.4L482.9 163L485.1 157.1L487.4 153L489.6 150.6L491.8 150L494.1 152.8L496.3 160L498.5 171.4L500.8 186.7L503 205.5L505.2 227.3L507.4 251.6L509.7 277.7L511.9 304.9L514.1 332.6L516.4 360L518.6 386.3L520.8 411L523 433.4L525.3 452.8L527.5 468.9L529.7 481.1L532 489.1L534.2 492.9L536.4 492.6L538.6 490.1L540.9 485.4L543.1 478.5L545.3 469.7L547.6 458.9L549.8 446.3L552 432L554.3 416.2L556.5 399.1L558.7 380.7L560.9 361.4L563.2 341.4L565.4 320.8L567.6 299.8L569.9 278.8L572.1 257.9L574.3 237.4L576.5 217.5L578.8 198.4L581 180.3L583.2 163.4L585.5 147.8L587.7 133.9L589.9 121.6L592.1 111.2L594.4 102.8L596.6 96.4L598.8 92.1L601.1 90L603.3 90.2L605.5 93.8L607.8 100.8L610 111L612.2 124.2L614.4 140.2L616.7 158.6L618.9 179.1L621.1 201.3L623.4 224.6L625.6 248.7L627.8 273.1L630 297.2L632.3 320.5L634.5 342.7L636.7 363.2L639 381.6L641.2 397.6L643.4 410.8L645.6 421L647.9 428L650.1 431.5L652.3 431.8L654.6 430.2L656.8 426.8L659 421.7L661.3 415.1L663.5 406.9L665.7 397.3L667.9 386.4L670.2 374.3L672.4 361.3L674.6 347.3L676.9 332.7L679.1 317.6L681.3 302.1L683.5 286.6L685.8 271.1L688 255.9" fill="none" stroke="#5fb8d0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="47" cy="127.1" r="4" fill="#fcd34d"/><text class="tc-lb" x="66" y="118.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">4.5ft</text><circle cx="92.4" cy="528.7" r="4" fill="#94a3b8"/><text class="tc-lb" x="92.4" y="545.7" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.1ft</text><circle cx="157.3" cy="75.3" r="4" fill="#fcd34d"/><text class="tc-lb" x="157.3" y="66.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">5.1ft</text><circle cx="205" cy="474.2" r="4" fill="#94a3b8"/><text class="tc-lb" x="205" y="491.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.7ft</text><circle cx="269.1" cy="141.2" r="4" fill="#fcd34d"/><text class="tc-lb" x="269.1" y="132.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">4.3ft</text><circle cx="312.9" cy="513.2" r="4" fill="#94a3b8"/><text class="tc-lb" x="312.9" y="530.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.3ft</text><circle cx="379.5" cy="83" r="4" fill="#fcd34d"/><text class="tc-lb" x="379.5" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">5.0ft</text><circle cx="426.9" cy="451.6" r="4" fill="#94a3b8"/><text class="tc-lb" x="426.9" y="468.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.9ft</text><circle cx="491.5" cy="149.9" r="4" fill="#fcd34d"/><text class="tc-lb" x="491.5" y="140.9" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">4.2ft</text><circle cx="534.9" cy="493.1" r="4" fill="#94a3b8"/><text class="tc-lb" x="534.9" y="510.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.5ft</text><circle cx="602.1" cy="89.8" r="4" fill="#fcd34d"/><text class="tc-lb" x="602.1" y="80.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">4.9ft</text><circle cx="651.3" cy="432" r="4" fill="#94a3b8"/><text class="tc-lb" x="651.3" y="449" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">1.1ft</text></svg><span class="td-movebtn" id="td-move" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12H3"/><path d="M6.5 8.5 3 12l3.5 3.5"/><path d="M15 12h6"/><path d="M17.5 8.5 21 12l-3.5 3.5"/></svg></span><div class="td-tip" id="td-tip" hidden></div></div>
+    <div class="td-chartwrap"><svg id="td-chart" class="td-chartsvg" viewBox="0 0 700 600" role="img" aria-label="Tide chart: the water curve with today's highs and lows"><rect x="0.5" y="0.5" width="699" height="599" rx="12" fill="#141a27" stroke="rgba(255,255,255,.10)"/><rect x="46" y="30" width="63.9" height="544" fill="rgba(0,0,0,.32)"/><rect x="191.3" y="30" width="132.7" height="544" fill="rgba(0,0,0,.32)"/><rect x="405.5" y="30" width="132.6" height="544" fill="rgba(0,0,0,.32)"/><rect x="619.5" y="30" width="68.5" height="544" fill="rgba(0,0,0,.32)"/><line x1="46" y1="476.1" x2="688" y2="476.1" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="479.6" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">0</text><line x1="46" y1="327.6" x2="688" y2="327.6" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="331.1" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">2</text><line x1="46" y1="179.1" x2="688" y2="179.1" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="182.6" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">4</text><line x1="46" y1="30.5" x2="688" y2="30.5" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="34" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">6</text><text class="tc-ax" x="37" y="21" text-anchor="end" font-size="10" fill="rgba(255,255,255,.45)">ft</text><line x1="46" y1="30" x2="46" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="50" y="591" font-size="11" fill="rgba(255,255,255,.62)">Mo 12/21</text><line x1="260" y1="30" x2="260" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="264" y="591" font-size="11" fill="rgba(255,255,255,.62)">Tu 12/22</text><line x1="474" y1="30" x2="474" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="478" y="591" font-size="11" fill="rgba(255,255,255,.62)">We 12/23</text><line x1="688" y1="30" x2="688" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="692" y="591" font-size="11" fill="rgba(255,255,255,.62)">Th 12/24</text><path d="M46 415.7L48.2 398.9L50.5 380.9L52.7 362L54.9 342.4L57.1 322.4L59.4 302.2L61.6 282L63.8 262.1L66.1 242.8L68.3 224.2L70.5 206.6L72.8 190.3L75 175.4L77.2 162.1L79.4 150.5L81.7 140.8L83.9 133.2L86.1 127.7L88.4 124.3L90.6 123.2L92.8 124.7L95 129.3L97.3 136.9L99.5 147.3L101.7 160.3L104 175.8L106.2 193.4L108.4 212.9L110.6 233.8L112.9 255.9L115.1 278.7L117.3 301.8L119.6 324.8L121.8 347.4L124 369L126.3 389.4L128.5 408.1L130.7 424.9L132.9 439.5L135.2 451.5L137.4 460.8L139.6 467.1L141.9 470.5L144.1 470.9L146.3 469L148.5 465L150.8 459L153 451L155.2 441.2L157.5 429.7L159.7 416.6L161.9 402.2L164.1 386.7L166.4 370.2L168.6 353.1L170.8 335.4L173.1 317.6L175.3 299.9L177.5 282.4L179.8 265.5L182 249.4L184.2 234.3L186.4 220.4L188.7 207.9L190.9 197.1L193.1 188L195.4 180.8L197.6 175.6L199.8 172.4L202 171.3L204.3 173.2L206.5 178.7L208.7 187.8L211 200.2L213.2 215.7L215.4 233.9L217.6 254.5L219.9 276.9L222.1 300.7L224.3 325.5L226.6 350.5L228.8 375.3L231 399.4L233.3 422.1L235.5 443.1L237.7 461.8L239.9 477.9L242.2 490.9L244.4 500.7L246.6 506.9L248.9 509.5L251.1 508.8L253.3 505.5L255.5 499.8L257.8 491.7L260 481.2L262.2 468.6L264.5 453.9L266.7 437.5L268.9 419.3L271.1 399.8L273.4 379.1L275.6 357.4L277.8 335.1L280.1 312.4L282.3 289.6L284.5 267L286.8 244.8L289 223.3L291.2 202.8L293.4 183.5L295.7 165.7L297.9 149.6L300.1 135.3L302.4 123.1L304.6 113.1L306.8 105.5L309 100.2L311.3 97.4L313.5 97.3L315.7 100.5L318 107.2L320.2 117.4L322.4 130.8L324.6 147.1L326.9 166.1L329.1 187.4L331.3 210.6L333.6 235.4L335.8 261.2L338 287.6L340.3 314.1L342.5 340.2L344.7 365.4L346.9 389.3L349.2 411.5L351.4 431.4L353.6 448.9L355.9 463.4L358.1 474.9L360.3 483L362.5 487.7L364.8 488.8L367 487.2L369.2 483.3L371.5 477.3L373.7 469.1L375.9 458.9L378.1 446.8L380.4 433L382.6 417.7L384.8 401L387.1 383.2L389.3 364.6L391.5 345.3L393.8 325.7L396 305.9L398.2 286.4L400.4 267.2L402.7 248.7L404.9 231.1L407.1 214.7L409.4 199.7L411.6 186.2L413.8 174.5L416 164.7L418.3 156.9L420.5 151.3L422.7 147.9L425 146.8L427.2 148.9L429.4 155.4L431.6 165.9L433.9 180.4L436.1 198.4L438.3 219.6L440.6 243.4L442.8 269.4L445 296.9L447.3 325.3L449.5 354L451.7 382.3L453.9 409.5L456.2 435.1L458.4 458.5L460.6 479L462.9 496.4L465.1 510.1L467.3 519.9L469.5 525.5L471.8 526.8L474 524.9L476.2 520.4L478.5 513.2L480.7 503.5L482.9 491.5L485.1 477.1L487.4 460.7L489.6 442.3L491.8 422.3L494.1 400.8L496.3 378.2L498.5 354.6L500.8 330.4L503 305.9L505.2 281.2L507.4 256.9L509.7 233L511.9 209.9L514.1 188L516.4 167.3L518.6 148.3L520.8 131.1L523 115.9L525.3 102.9L527.5 92.2L529.7 84L532 78.4L534.2 75.5L536.4 75.3L538.6 79L540.9 86.5L543.1 97.9L545.3 112.9L547.6 131.2L549.8 152.5L552 176.3L554.3 202.2L556.5 229.8L558.7 258.5L560.9 287.7L563.2 316.9L565.4 345.5L567.6 373.1L569.9 399L572.1 422.9L574.3 444.1L576.5 462.4L578.8 477.4L581 488.8L583.2 496.4L585.5 500L587.7 499.9L589.9 497.1L592.1 491.7L594.4 483.9L596.6 473.8L598.8 461.5L601.1 447.1L603.3 430.9L605.5 413.1L607.8 394L610 373.7L612.2 352.6L614.4 330.9L616.7 309.1L618.9 287.2L621.1 265.8L623.4 245L625.6 225.1L627.8 206.4L630 189.3L632.3 173.8L634.5 160.2L636.7 148.7L639 139.5L641.2 132.7L643.4 128.4L645.6 126.6L647.9 128.1L650.1 134.1L652.3 144.7L654.6 159.5L656.8 178.3L659 200.6L661.3 225.8L663.5 253.5L665.7 283L667.9 313.6L670.2 344.7L672.4 375.4L674.6 405.2L676.9 433.3L679.1 459.1L681.3 482.1L683.5 501.6L685.8 517.2L688 528.7L688 574L46 574Z" fill="rgba(95,184,208,.14)"/><path d="M46 415.7L48.2 398.9L50.5 380.9L52.7 362L54.9 342.4L57.1 322.4L59.4 302.2L61.6 282L63.8 262.1L66.1 242.8L68.3 224.2L70.5 206.6L72.8 190.3L75 175.4L77.2 162.1L79.4 150.5L81.7 140.8L83.9 133.2L86.1 127.7L88.4 124.3L90.6 123.2L92.8 124.7L95 129.3L97.3 136.9L99.5 147.3L101.7 160.3L104 175.8L106.2 193.4L108.4 212.9L110.6 233.8L112.9 255.9L115.1 278.7L117.3 301.8L119.6 324.8L121.8 347.4L124 369L126.3 389.4L128.5 408.1L130.7 424.9L132.9 439.5L135.2 451.5L137.4 460.8L139.6 467.1L141.9 470.5L144.1 470.9L146.3 469L148.5 465L150.8 459L153 451L155.2 441.2L157.5 429.7L159.7 416.6L161.9 402.2L164.1 386.7L166.4 370.2L168.6 353.1L170.8 335.4L173.1 317.6L175.3 299.9L177.5 282.4L179.8 265.5L182 249.4L184.2 234.3L186.4 220.4L188.7 207.9L190.9 197.1L193.1 188L195.4 180.8L197.6 175.6L199.8 172.4L202 171.3L204.3 173.2L206.5 178.7L208.7 187.8L211 200.2L213.2 215.7L215.4 233.9L217.6 254.5L219.9 276.9L222.1 300.7L224.3 325.5L226.6 350.5L228.8 375.3L231 399.4L233.3 422.1L235.5 443.1L237.7 461.8L239.9 477.9L242.2 490.9L244.4 500.7L246.6 506.9L248.9 509.5L251.1 508.8L253.3 505.5L255.5 499.8L257.8 491.7L260 481.2L262.2 468.6L264.5 453.9L266.7 437.5L268.9 419.3L271.1 399.8L273.4 379.1L275.6 357.4L277.8 335.1L280.1 312.4L282.3 289.6L284.5 267L286.8 244.8L289 223.3L291.2 202.8L293.4 183.5L295.7 165.7L297.9 149.6L300.1 135.3L302.4 123.1L304.6 113.1L306.8 105.5L309 100.2L311.3 97.4L313.5 97.3L315.7 100.5L318 107.2L320.2 117.4L322.4 130.8L324.6 147.1L326.9 166.1L329.1 187.4L331.3 210.6L333.6 235.4L335.8 261.2L338 287.6L340.3 314.1L342.5 340.2L344.7 365.4L346.9 389.3L349.2 411.5L351.4 431.4L353.6 448.9L355.9 463.4L358.1 474.9L360.3 483L362.5 487.7L364.8 488.8L367 487.2L369.2 483.3L371.5 477.3L373.7 469.1L375.9 458.9L378.1 446.8L380.4 433L382.6 417.7L384.8 401L387.1 383.2L389.3 364.6L391.5 345.3L393.8 325.7L396 305.9L398.2 286.4L400.4 267.2L402.7 248.7L404.9 231.1L407.1 214.7L409.4 199.7L411.6 186.2L413.8 174.5L416 164.7L418.3 156.9L420.5 151.3L422.7 147.9L425 146.8L427.2 148.9L429.4 155.4L431.6 165.9L433.9 180.4L436.1 198.4L438.3 219.6L440.6 243.4L442.8 269.4L445 296.9L447.3 325.3L449.5 354L451.7 382.3L453.9 409.5L456.2 435.1L458.4 458.5L460.6 479L462.9 496.4L465.1 510.1L467.3 519.9L469.5 525.5L471.8 526.8L474 524.9L476.2 520.4L478.5 513.2L480.7 503.5L482.9 491.5L485.1 477.1L487.4 460.7L489.6 442.3L491.8 422.3L494.1 400.8L496.3 378.2L498.5 354.6L500.8 330.4L503 305.9L505.2 281.2L507.4 256.9L509.7 233L511.9 209.9L514.1 188L516.4 167.3L518.6 148.3L520.8 131.1L523 115.9L525.3 102.9L527.5 92.2L529.7 84L532 78.4L534.2 75.5L536.4 75.3L538.6 79L540.9 86.5L543.1 97.9L545.3 112.9L547.6 131.2L549.8 152.5L552 176.3L554.3 202.2L556.5 229.8L558.7 258.5L560.9 287.7L563.2 316.9L565.4 345.5L567.6 373.1L569.9 399L572.1 422.9L574.3 444.1L576.5 462.4L578.8 477.4L581 488.8L583.2 496.4L585.5 500L587.7 499.9L589.9 497.1L592.1 491.7L594.4 483.9L596.6 473.8L598.8 461.5L601.1 447.1L603.3 430.9L605.5 413.1L607.8 394L610 373.7L612.2 352.6L614.4 330.9L616.7 309.1L618.9 287.2L621.1 265.8L623.4 245L625.6 225.1L627.8 206.4L630 189.3L632.3 173.8L634.5 160.2L636.7 148.7L639 139.5L641.2 132.7L643.4 128.4L645.6 126.6L647.9 128.1L650.1 134.1L652.3 144.7L654.6 159.5L656.8 178.3L659 200.6L661.3 225.8L663.5 253.5L665.7 283L667.9 313.6L670.2 344.7L672.4 375.4L674.6 405.2L676.9 433.3L679.1 459.1L681.3 482.1L683.5 501.6L685.8 517.2L688 528.7" fill="none" stroke="#5fb8d0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90.6" cy="123.2" r="4" fill="#fcd34d"/><text class="tc-lb" x="90.6" y="114.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">4.8ft</text><circle cx="143.2" cy="471.1" r="4" fill="#94a3b8"/><text class="tc-lb" x="143.2" y="488.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.1ft</text><circle cx="202" cy="171.3" r="4" fill="#fcd34d"/><text class="tc-lb" x="202" y="162.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">4.1ft</text><circle cx="249.3" cy="509.6" r="4" fill="#94a3b8"/><text class="tc-lb" x="249.3" y="526.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">-0.5ft</text><circle cx="312.6" cy="97" r="4" fill="#fcd34d"/><text class="tc-lb" x="312.6" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">5.1ft</text><circle cx="364.3" cy="488.8" r="4" fill="#94a3b8"/><text class="tc-lb" x="364.3" y="505.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">-0.2ft</text><circle cx="425" cy="146.8" r="4" fill="#fcd34d"/><text class="tc-lb" x="425" y="137.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">4.4ft</text><circle cx="471.3" cy="526.8" r="4" fill="#94a3b8"/><text class="tc-lb" x="471.3" y="543.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">-0.7ft</text><circle cx="535.5" cy="75" r="4" fill="#fcd34d"/><text class="tc-lb" x="535.5" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">5.4ft</text><circle cx="586.4" cy="500.3" r="4" fill="#94a3b8"/><text class="tc-lb" x="586.4" y="517.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">-0.3ft</text><circle cx="646.1" cy="126.6" r="4" fill="#fcd34d"/><text class="tc-lb" x="646.1" y="117.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">4.7ft</text></svg><span class="td-movebtn" id="td-move" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12H3"/><path d="M6.5 8.5 3 12l3.5 3.5"/><path d="M15 12h6"/><path d="M17.5 8.5 21 12l-3.5 3.5"/></svg></span><div class="td-tip" id="td-tip" hidden></div></div>
     <div class="td-chartset">
       <label>Days <select id="td-days" aria-label="Number of days shown in the chart"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
       <button type="button" class="chip" id="td-zoomtg">Zoom out · 15 days</button>
@@ -1860,8 +1974,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 </div>
 <div class="td-pair">
   <div class="card">
-    <h2>Providence tide times for Wednesday, September 2</h2>
-    <table class="tide-today"><thead><tr><th>Tide</th><th>Time</th><th>Height</th></tr></thead><tbody><tr><td>High tide</td><td>12:07 AM</td><td>4.5 ft</td></tr><tr><td>Low tide</td><td>5:12 AM</td><td>0.1 ft</td></tr><tr><td>High tide</td><td>12:29 PM</td><td>5.1 ft</td></tr><tr><td>Low tide</td><td>5:50 PM</td><td>0.7 ft</td></tr></tbody></table>
+    <h2>Providence tide times for Monday, December 21</h2>
+    <table class="tide-today"><thead><tr><th>Tide</th><th>Time</th><th>Height</th></tr></thead><tbody><tr><td>High tide</td><td>5:00 AM</td><td>4.8 ft</td></tr><tr><td>Low tide</td><td>10:54 AM</td><td>0.1 ft</td></tr><tr><td>High tide</td><td>5:30 PM</td><td>4.1 ft</td></tr><tr><td>Low tide</td><td>10:48 PM</td><td>-0.5 ft</td></tr></tbody></table>
     <p class="hint">Predicted heights above MLLW (mean lower low water), in Providence local time, from NOAA station 8454000. For any other day, use the chart above. Refreshed daily.</p>
   </div>
     <div class="card xl-card">
@@ -1869,14 +1983,14 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <div class="xl-strip">
       <a class="xl-tile" href="/sun/providence-ri/" data-xlink="sun">
         <span class="xl-lab">Sunrise &amp; sunset in Providence</span>
-        <b class="xl-val">6:13 AM – 7:19 PM</b>
-        <span class="xl-sub">13 h 6 m of daylight</span>
+        <b class="xl-val">7:10 AM – 4:18 PM</b>
+        <span class="xl-sub">9 h 8 m of daylight</span>
         <span class="xl-cta">Sun times, twilight &amp; the year →</span>
       </a>
       <a class="xl-tile" href="/moon/providence-ri/" data-xlink="moon">
         <span class="xl-lab">Moon phase in Providence</span>
-        <b class="xl-val">Waning gibbous · 67% lit</b>
-        <span class="xl-sub">rises 9:47 PM</span>
+        <b class="xl-val">Waxing gibbous · 94% lit</b>
+        <span class="xl-sub">rises 1:47 PM</span>
         <span class="xl-cta">Moonrise, moonset &amp; the phase calendar →</span>
       </a>
     </div>
@@ -1951,8 +2065,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       <div class="wc-frow"><span>City</span><b>Providence</b></div>
       <div class="wc-frow"><span>State</span><b>Rhode Island</b></div>
       <div class="wc-frow"><span>Country</span><b>United States</b></div>
-      <div class="wc-frow"><span>Time zone</span><b>America/New_York — Eastern Daylight Time</b></div>
-      <div class="wc-frow"><span>UTC offset</span><b>UTC−4</b></div>
+      <div class="wc-frow"><span>Time zone</span><b>America/New_York — Eastern Standard Time</b></div>
+      <div class="wc-frow"><span>UTC offset</span><b>UTC−5</b></div>
       <div class="wc-frow"><span>Latitude</span><b>41.8100° N</b></div>
       <div class="wc-frow"><span>Longitude</span><b>71.4000° W</b></div>
       <div class="wc-frow"><span>County</span><b>Providence County</b></div>
@@ -1976,8 +2090,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <div class="card hub-teasers">
     <h2>Questions this page answers</h2>
     <ul class="hub-qs">
-<li id="what-causes-tides"><p><a href="/concepts/what-causes-tides/">What causes tides?</a> The Moon’s gravity pulls harder on the water nearer to it than on the Earth’s centre, and harder on the centre than on the far-side water.</p></li>
-<li id="why-does-the-moon-change-shape"><p><a href="/concepts/why-does-the-moon-change-shape/">Why does the Moon change shape?</a> The Moon makes no light of its own.</p></li>
+<li id="what-causes-tides"><p><a href="/concepts/what-causes-tides/">What causes tides?</a> Tides are the regular rise and fall of sea level.</p></li>
+<li id="why-does-the-moon-change-shape"><p><a href="/concepts/why-does-the-moon-change-shape/">Why does the Moon change shape?</a> The Moon does not change shape.</p></li>
 </ul>
   </div>
   <div class="card"><h2>More RI tide stations</h2><div class="timer-presets" style="margin-top:6px"><a class="chip" href="/tides/newport-ri/">Newport</a><a class="chip" href="/tides/">All stations →</a></div><p class="td-statelink"><a href="/tides/rhode-island/">More tide charts in Rhode Island →</a></p></div>

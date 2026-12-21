@@ -10,13 +10,13 @@
 <meta property="og:description" content="Watch Neptune on its real orbit, zoom in on its 12 largest moons, and see its size, mass, day, year and temperature worked out rather than copied — plus the questions about Neptune that science has not answered.">
 <meta property="og:type" content="website">
 <style data-ac="css">:root{
---bg:linear-gradient(#0b0e1c,#0b0e1c);
---bg-solid:#0b0e1c;
+--bg:url("/assets/img/starfield.webp");
+--bg-solid:#000;
 --accent:#fcd34d; --text:#f8fafc;
---card: rgba(255,255,255,.08); --border: rgba(255,255,255,.16);
+--card: #141618; --border: rgba(255,255,255,.16);
 --muted: rgba(255,255,255,.65);
---accent-text:#1e1b4b;
---menu-bg:#141a3a; --menu-text:#f8fafc;
+--accent-text:#17150b;
+--menu-bg:#151719; --menu-text:#f8fafc;
 }
 html.pj{
 --bg:linear-gradient(#000,#000);
@@ -98,9 +98,11 @@ background:var(--accent);color:var(--accent-text);font-weight:700;text-decoratio
 html,body{margin:0;padding:0}
 body{
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background-color:#000;
 background-image:var(--motif,none),var(--bg);
 background-size:var(--motif-size,200px),cover;
 background-repeat:repeat,no-repeat; background-attachment:fixed;
+background-position:center, right bottom;
 color:var(--text); min-height:100vh; line-height:1.5; -webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent)}
@@ -379,6 +381,9 @@ a{color:#111;text-decoration:underline}
 .lp-blank,.lp-blank-wide{border-color:#111}
 .lp-blank-wide{background:repeating-linear-gradient(to bottom,transparent,transparent 1.5em,#777 1.55em)}
 }
+a.brand-dd .logo{width:48px;height:48px;border-radius:50%;object-fit:contain}
+a.brand-dd:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.pj body{background-image:none;background-color:#000}
 .celebrate-list li{margin:7px 0}
 .faq-card summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;position:relative;padding-right:26px}
 .faq-card summary::-webkit-details-marker{display:none}
@@ -1202,6 +1207,8 @@ border:1px solid var(--border);background:rgba(0,0,0,.18)}
 .dn-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px}
 .dn-tools .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);
 background:rgba(252,211,77,.14)}
+.dn-eclipse-buttons{justify-content:flex-start}
+.dn-eclipse-buttons .chip{max-width:100%;white-space:normal;text-align:left;line-height:1.35}
 .dn-tools-main{margin:4px 0 12px}
 .dn-tools-side{margin:12px 0 4px}
 .dn-tools-year{margin:12px 0 8px}
@@ -1224,44 +1231,98 @@ margin:8px 0 10px;font-size:13px;line-height:1.45}
 .dn-system-meta b{font-variant-numeric:tabular-nums}
 .dn-system-meta span{color:var(--muted)}
 .dn-system-note{margin:8px 0 0;line-height:1.5}
-.dn-lite .dn-page-intro{display:none}
-.dn-view-compact .dn-tabs{display:none}
+.dn-lesson-page .dn-tabs{font-size:13px;margin-bottom:12px}
+.dn-view-compact .dn-tabs,.dn-view-compact .dn-page-intro{display:none}
 .dn-compact-sections{display:contents}
 .dn-view-compact .dn-lesson-sections{display:none}
 .dn-view-normal .dn-lesson-sections>:not(.dn-compact-sections){display:none}
-.dn-view-compact .dn-side-card .dn-timeline,.dn-view-compact .dn-year-card .dn-timeline,
-.dn-view-compact .dn-tools-side,.dn-view-compact .dn-tools-year{display:none}
-.dn-view-compact .dn-controls{margin:0 0 6px}
-.dn-view-compact .dn-controls .dn-timeline{margin:6px 0 2px}
-.dn-view-compact .dn-controls .dn-tools-main{margin:2px 0 0}
-.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
-.dn-view-compact .dn-sim-pair>.card{background:none;border:0;border-radius:0;padding:0;box-shadow:none;backdrop-filter:none}
-.dn-view-compact .dn-sim-pair>.card>h2,.dn-view-compact .dn-sim-pair .dn-anchor-target{display:none}
-.dn-view-compact .dn-figwrap,.dn-view-compact .dn-side-card .dns-wrap,.dn-view-compact .dn-system-wrap{margin:0}
-.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-align-items:start;gap:14px}
-.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0}
-@media(min-width:901px){
-.dn-lesson-page .dn-sim-pair.dn-mas{grid-auto-rows:7px;row-gap:0}
-.dn-view-compact .dn-sim-pair{grid-template-columns:1.4fr 1fr}
-.dn-view-compact .dn-sim-pair.dn-mas{grid-auto-rows:3px}
-}
 .dn-lite .dn-side-intro,.dn-lite .dn-side-support,.dn-lite .dn-map-note{display:none}
-.dn-lite .dn-sunline,.dn-lite .dn-me-line,.dn-lite #dn-loc-msg,.dn-lite .dns-cap,
-.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none!important}
-.dn-view-toggle{margin-left:auto}
+.dn-lite .dn-sunline,.dn-lite .dns-cap,.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none}
+.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:1fr;align-items:start;gap:14px}
+.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0;padding:14px;background:var(--card);backdrop-filter:none}
+.dn-lesson-page .dn-sim-pair h2{margin:0 0 10px;font-size:18px}
+.dn-cue{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.dn-back-controls{display:inline-block;font-size:13px;margin-top:8px}
+.dn-shared-controls{position:sticky;top:0;top:env(safe-area-inset-top,0px);padding:4px 0;margin:6px 0;background:transparent;z-index:30;scroll-margin-top:8px}
+.dn-control-options{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px}
+.dn-control-options time{font-size:14px;font-variant-numeric:tabular-nums}
+.dn-control-options .dn-view-pick{margin:0 0 0 auto;font-size:14px}
+.dn-control-options select{font-size:14px}
+.dn-shared-controls .dn-timeline{margin:0}
+.dn-shared-controls .dn-slider-row{grid-template-columns:40px 40px minmax(0,1fr) 40px;gap:6px;margin:0}
+.dn-shared-controls .chip{background:var(--card);color:var(--text)}
+.dn-shared-controls .dn-step,.dn-shared-controls .dn-play{display:inline-flex;align-items:center;justify-content:center;width:100%;height:40px;min-height:40px;padding:0}
+.dn-shared-controls .dn-play{background:var(--accent);color:var(--accent-text)}
+.dn-pause-icon,.dn-play[aria-pressed="true"] .dn-play-icon{display:none}
+.dn-play[aria-pressed="true"] .dn-pause-icon{display:block}
+.dn-year-track{min-width:0}
+.dn-year-track .orr-slider{display:block;width:100%;height:32px;margin:0;accent-color:var(--accent)}
+.dn-season-row{margin-top:4px}
+.dn-season-row .dn-tools{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:4px;margin:0}
+.dn-season-row .chip{width:auto;min-width:0;min-height:40px;font-size:14px;line-height:1.15;padding:6px 10px;white-space:nowrap}
+.dn-season-row .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--card)}
+.dn-date-settings{font-size:14px}
+.dn-date-settings[open]{flex-basis:100%}
+.dn-date-settings summary{cursor:pointer;color:var(--accent);min-height:28px;padding:4px 0}
+.dn-lesson-page [id],.dn-lesson-page :is(#day-night-map,#sun-angle,#earth-sun-moon-year,#things-to-try,#questions-answered){scroll-margin-top:110px}
+.dn-back-controls{display:none}
+.dn-view-compact .dn-sim-pair>.card>h2,
+.dn-view-compact .dn-cue,
+.dn-view-compact #dn-loc-msg,
+.dn-view-compact .dn-me-line,
+.dn-view-compact .dn-season-comparison,
+.dn-view-compact .dn-evidence{display:none}
+.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
+.dn-lesson-page.dn-view-compact .dn-sim-pair>.card{padding:6px}
+.dn-date-fields{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.dn-date-fields label{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0;font-size:13px}
+.dn-date-fields input,.dn-date-fields select{font:inherit;min-height:44px;background:#1b1e21;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;color-scheme:dark;max-width:100%}
+#dn-date-error:empty{display:none}
+.dn-season-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin:14px 0}
+.dn-season-comparison>div{border-left:2px solid var(--accent);padding-left:10px}
+.dn-season-comparison span{display:block;font-size:12px;color:var(--muted)}
+.dn-season-comparison strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.dn-season-comparison p{grid-column:1/-1;margin:4px 0;font-size:14px}
+.dn-evidence h2{margin-top:0}
+.dn-evidence-table{overflow-x:auto}
+.dn-evidence table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+.dn-evidence th,.dn-evidence td{padding:10px;border-bottom:1px solid var(--border)}
+.dn-evidence th{font-size:13px}
+.dn-evidence td{color:var(--accent);font-weight:700}
+.dn-evidence summary{cursor:pointer;color:var(--accent);padding:8px 0}
 .dn-more-lesson{text-align:center;margin:14px 0 0;font-weight:700}
 .dn-faq{border-top:1px solid var(--border);padding:10px 0}
 .dn-faq:first-of-type{border-top:0}
 .dn-faq summary{cursor:pointer;font-weight:750}
 .dn-faq p{margin:8px 0 0;color:var(--muted)}
-@media(max-width:900px){
-.dn-lesson-page .dn-sim-pair{grid-template-columns:1fr}
+@media(min-width:901px){
+.dn-lesson-page .dn-sim-pair{grid-template-columns:1.15fr 1fr 1fr}
 }
+@media(max-width:900px){
+.dn-shared-controls{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px}
+.dn-lesson-page .dn-tabs{display:flex}
+.dn-lesson-page .dn-tabs .dn-sim-tab{display:none}
+}
+@media(max-width:760px){
+.dn-season-row .dn-tools{display:grid;grid-template-columns:minmax(40px,.65fr) repeat(4,minmax(0,1fr))}
+.dn-season-row .chip{padding:4px 2px;min-height:40px}
+.dn-season-name,.dn-season-kind{display:block}
+.dn-season-kind{font-size:12px}
+}
+@media(max-width:380px){
+.dn-season-name{font-size:13px}
+}
+@media(max-width:600px){
+.dn-season-comparison{gap:8px}
+.dn-season-comparison strong{font-size:16px}
+.dn-season-comparison span{font-size:11px}
+.dn-evidence th,.dn-evidence td{padding:8px 5px}
+.dn-date-fields label{flex:1 1 125px}
+}
+html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 @media(max-width:520px){
-.dn-slider-row,.dn-slider-row.has-view{grid-template-columns:auto minmax(0,1fr) auto}
-.dn-slider-row .dn-play{grid-column:1/-1;width:100%}
-.dn-slider-row>.dn-view-pick{grid-column:1/-1;justify-content:center}
+.dn-map-page .dn-slider-row{grid-template-columns:auto minmax(0,1fr) auto}
+.dn-map-page .dn-slider-row .dn-play{grid-column:1/-1;width:100%}
 }
 .dn-me-line{margin:4px 0 10px;font-size:14.5px}
 .dns-wrap{margin:14px 0 4px;border:1px solid var(--border);border-radius:12px;
@@ -1313,6 +1374,59 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .dns-svg{min-width:520px}
 .dns-lab{font-size:13px}
 }
+.dn-learning-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.dn-learning-actions[hidden],.dn-learning-panel[hidden]{display:none}
+.dn-learning-actions .chip{min-height:44px;cursor:pointer}
+.dn-learning-panel{margin:12px 0}
+.dn-learning-panel h3{margin-top:18px}
+.dn-learning-panel section{scroll-margin-top:24px}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 16px;font-size:15px}
+.lesson-nav a{padding:5px 0;text-underline-offset:4px}
+.lesson-copy{font-size:17px;line-height:1.6}
+.lesson-copy p{max-width:65ch;margin:10px 0}
+.lesson-copy h2{margin-top:0}
+.lesson-copy h3{font-size:18px;line-height:1.35;margin:0 0 8px}
+.lesson-activities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lesson-activities article{min-width:0;padding:8px 0}
+.lesson-activities .chip{min-height:44px;white-space:normal;text-align:left;margin:5px 0;font-size:16px}
+.lesson-copy summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650;line-height:1.45}
+.lesson-question{border-top:1px solid var(--border, #444);padding:4px 0}
+.lesson-question p{margin:0 0 16px}
+.lesson-deeper{margin-top:14px}
+.lesson-related{padding-left:22px;max-width:70ch}
+.lesson-related li{padding:7px 0}
+.lesson-related span{display:block;color:var(--muted)}
+.lesson-status:empty{display:none}
+.lesson-status{border-left:3px solid var(--accent);padding-left:12px}
+.lesson-focus{scroll-margin-top:16px}
+.lesson-focus:focus-visible, .lesson-copy summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sim-figwrap,.sys-figwrap{position:relative}
+.lesson-model{position:absolute;top:8px;right:8px;z-index:8;line-height:1.5;font-size:16px}
+.lesson-model>summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border, #555);border-radius:50%;background:var(--bg-solid,#151719);color:var(--text);font:bold 23px/1 system-ui;cursor:pointer;list-style:none;box-shadow:0 2px 8px #0005}
+.lesson-model>summary::-webkit-details-marker{display:none}
+.lesson-model[open]>summary{border-color:var(--accent)}
+.lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
+.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
+.lesson-model-body li{margin:8px 0}
+.lesson-model-body ul{padding-left:20px}
+.lesson-model-body a{color:var(--accent)}
+.lesson-model-body .wc-frow{font-size:14px}
+.lesson-model-body .wc-frow b{text-align:left}
+.sys-playrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:620px;margin:12px auto}
+.sys-playrow input{flex:1;min-width:100px}
+.sys-playrow .chip{min-height:44px}
+.lesson-small-note{font-size:15px;line-height:1.5;max-width:65ch}
+.lesson-readings{margin-top:12px}
+.lesson-readings summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box}
+@media(max-width:760px){
+.lesson-activities{grid-template-columns:1fr;gap:12px}
+.lesson-activities article+article{border-top:1px solid var(--border,#444);padding-top:20px}
+.lesson-copy{font-size:16px}
+.lesson-nav{gap:6px 14px;font-size:14px}
+.lesson-model-body{max-height:55vh}
+}
+.sol-fields>.lesson-readings{grid-column:1/-1}
 * contexts — same fix as the tides admin card) */
 .card:has(#sun-mypanel:not([hidden])),.card:has(#sun-results:not([hidden])){position:relative;z-index:40}
 .hs-results{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:30;background:var(--menu-bg);border:1px solid var(--border);border-radius:12px;max-height:340px;overflow:auto;box-shadow:0 14px 34px rgba(0,0,0,.45)}
@@ -1359,174 +1473,6 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 @media (min-width:560px){ h1{font-size:32px} }
 .pl-facts .wc-frow>span{flex:0 0 42%}
 @media(max-width:520px){.pl-facts .wc-frow>span{flex:0 0 46%}}
-.kicker {
-text-transform: uppercase;
-letter-spacing: 0.12em;
-font-size: 0.72rem;
-color: var(--muted);
-margin: 0 0 8px;
-font-weight: 600;
-}
-.answer {
-font-size: 1.125rem;
-line-height: 1.55;
-}
-.answer a {
-font-weight: 600;
-color: var(--accent);
-text-decoration: none;
-}
-.answer a:hover { text-decoration: underline; }
-.concept section, .hub-teasers, .see-live, .related { margin-top: 8px; }
-.band-deeper h2::after {
-content: " Further down";
-font-size: 0.7rem;
-letter-spacing: 0.08em;
-text-transform: uppercase;
-color: var(--muted);
-margin-left: 8px;
-font-weight: 600;
-}
-.hub-teaser, .related p, .see-live p {
-margin: 0 0 16px;
-color: var(--muted);
-}
-.hub-teaser a, .related p a, .glossary-item a {
-font-weight: 600;
-color: var(--accent);
-text-decoration: none;
-}
-.hub-teaser a:hover, .related p a:hover, .glossary-item a:hover { text-decoration: underline; }
-.hub-teaser a.hub-more, .related p a.hub-more, .glossary-item a.hub-more {
-font-weight: 600;
-color: var(--accent);
-text-decoration: none;
-white-space: nowrap;
-margin-left: 0.35em;
-}
-.see-live ul, .related ul {
-list-style: none;
-padding: 0;
-margin: 0;
-display: grid;
-gap: 12px;
-}
-.graphic-block {
-margin: 24px 0;
-width: 100%;
-}
-.graphic-block > svg,
-.graphic-block .dns-svg,
-.graphic-block .dn-svg,
-.graphic-block .ol-fig,
-.graphic-block .orr-fig,
-.graphic-block .so-wrap,
-.graphic-block .dns-wrap {
-display: block;
-width: 100%;
-max-width: none;
-}
-.graphic-block:has(.sys-figwrap) {
-max-width: 620px;
-margin-left: auto;
-margin-right: auto;
-}
-.graphic-block .sys-figwrap,
-.graphic-block .sys-tiltrow,
-.graphic-block .sys-tiltnote {
-max-width: 620px;
-}
-.graphic-block figcaption, figcaption {
-margin-top: 10px;
-color: var(--muted);
-font-size: 0.9rem;
-}
-.more-info {
-margin: 24px 0;
-border: 1px solid var(--border);
-border-radius: 12px;
-background: var(--card);
-padding: 4px 16px 16px;
-}
-.more-info > summary {
-cursor: pointer;
-font-weight: 650;
-padding: 14px 0;
-list-style: none;
-color: var(--text);
-}
-.more-info > summary::-webkit-details-marker { display: none; }
-.more-info > summary::after {
-content: " +";
-color: var(--accent);
-font-weight: 700;
-}
-.more-info[open] > summary::after { content: " −"; }
-.search {
-width: 100%;
-height: 48px;
-border-radius: 10px;
-border: 1px solid var(--border);
-background: var(--card);
-color: var(--text);
-padding: 0 14px;
-font-size: 1rem;
-margin: 16px 0 28px;
-font-variant-numeric: tabular-nums;
-}
-.search:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-.glossary-list {
-list-style: none;
-padding: 0;
-margin: 0;
-}
-.glossary-item {
-padding: 16px 0;
-border-bottom: 1px solid var(--border);
-}
-.glossary-item h2 {
-font-size: 1.05rem;
-margin: 0 0 6px;
-letter-spacing: 0;
-font-weight: 650;
-}
-.glossary-item p { margin: 0; color: var(--muted); }
-.letter {
-font-size: 1.5rem;
-margin: 28px 0 0;
-color: var(--muted);
-}
-.glossary-item[hidden], .letter[hidden] { display: none; }
-.hub-qs { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
-.hub-qs p, .hub-qs li { margin: 0; color: var(--muted); }
-.hub-qs a { font-weight: 600; color: var(--accent); text-decoration: none; }
-.hub-qs a:hover { text-decoration: underline; }
-.hub-kicker {
-margin: 0 0 4px;
-font-size: 0.72rem;
-letter-spacing: 0.12em;
-text-transform: uppercase;
-color: var(--muted);
-font-weight: 700;
-}
-.hub-blurb { margin: 0 0 14px; color: var(--muted); }
-.ol-lesson { margin: 0; }
-.ol-fig { display: block; width: 100%; height: auto; border-radius: 16px; background: #080d1a; }
-.ol-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 0; font-size: 12px; color: var(--muted); }
-.ol-k { display: inline-flex; align-items: center; gap: 6px; }
-.ol-k::before { content: ""; width: 14px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
-.ol-k-v::before { background: #4ade80; }
-.ol-k-g::before { background: #fbbf24; }
-.ol-ink-v { color: #4ade80; font-weight: 700; }
-.ol-ink-g { color: #fbbf24; font-weight: 700; }
-.ol-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
-.ol-btns .chip { width: auto; }
-#ol-play { min-width: 7ch; justify-content: center; }
-.ol-status { margin: 10px 0 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.ol-status.is-good { color: #4ade80; }
-.ol-status.is-warn { color: #fbbf24; }
-.ol-status.is-bad { color: #f87171; }
-.ol-note { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); min-height: 3.2em; font-variant-numeric: tabular-nums; }
 .mn-hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .mn-hero-art{flex:0 0 auto;line-height:0;filter:drop-shadow(0 6px 20px rgba(0,0,0,.5))}
 .mn-hero-art svg{width:136px;height:136px}
@@ -1649,9 +1595,9 @@ font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Planets","item":"https://timeandspace.science/planets/"},{"@type":"ListItem","position":3,"name":"Neptune","item":"https://timeandspace.science/neptune-and-moons-simulator/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is Neptune so much warmer inside than Uranus?","acceptedAnswer":{"@type":"Answer","text":"Same size, same composition, same era — and one has an internal heat engine while the other does not. Every explanation offered (a different impact history, layered convection, helium raining out of the interior) is a hypothesis without a decisive measurement, and only a mission to one or both of them would change that."}},{"@type":"Question","name":"What powers those winds?","acceptedAnswer":{"@type":"Answer","text":"Neptune receives about 0.1% of the sunlight Earth does, and generates the strongest winds anywhere. Internal heat is the presumed engine, but the mechanism that turns it into 2,000 km/h zonal jets has not been demonstrated."}},{"@type":"Question","name":"How was Triton captured without wrecking the system?","acceptedAnswer":{"@type":"Answer","text":"Capturing a body that large normally requires shedding an enormous amount of energy. The favoured route is that Triton arrived as half of a binary and its partner was flung away, leaving Triton bound. Whatever happened, it would have destroyed Neptune's original moons — which is consistent with the odd, sparse system that is there now."}}]}</script>
 
-<!-- build 25aeb555a1d8 · generated 2026-09-02T18:00:36.598Z -->
+<!-- build 3d988faa1f07 · generated 2026-12-21T23:57:04.924Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon/solar.svg"><link rel="icon" type="image/png" sizes="512x512" href="/assets/img/logo-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
 
 <meta property="og:image" content="https://timeandspace.science/api/og?name=Neptune%20%26%20Its%20Moons%20Simulator&amp;theme=generic">
@@ -1662,7 +1608,7 @@ font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap wrap-wide" id="main" role="main">
-  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><svg class="logo" viewBox="0 0 200 200" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#2A3B4C" stroke-width="6" stroke-linecap="round"/><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#D6AF5C" stroke-width="2" stroke-linecap="round"/><path d="M 97 40 V 30 H 90 C 88 30, 88 22, 90 22 H 110 C 112 22, 112 30, 110 30 H 103 V 40 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 60 160 L 50 185 L 60 185 L 75 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 140 160 L 150 185 L 140 185 L 125 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="105" r="65" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/><circle cx="100" cy="105" r="57" fill="#F4EED1" stroke="#2A3B4C" stroke-width="2.5"/><g transform="translate(54.5, 54.5) rotate(-42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g transform="translate(145.5, 54.5) rotate(42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g fill="#2A3B4C"><circle cx="100" cy="63" r="3.4"/><circle cx="121" cy="69" r="3"/><circle cx="136.4" cy="84" r="3"/><circle cx="142" cy="105" r="3"/><circle cx="136.4" cy="126" r="3"/><circle cx="121" cy="141" r="3"/><circle cx="100" cy="147" r="3"/><circle cx="79" cy="141" r="3"/><circle cx="63.6" cy="126" r="3"/><circle cx="58" cy="105" r="3"/><circle cx="63.6" cy="84" r="3"/><circle cx="79" cy="69" r="3"/></g><line x1="100" y1="105" x2="130" y2="75" stroke="#C04A41" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="105" x2="73" y2="90" stroke="#C04A41" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="105" r="5" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/></svg><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--><nav class="brand-crumbs" aria-label="Breadcrumb"><a class="brand-cat" href="/solar-system-simulator/">/solar</a></nav></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
+  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><img class="logo" src="/assets/img/earth-home.webp" width="48" height="48" alt="" decoding="async"><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
 function sync(){var on=document.documentElement.classList.contains("pj");b.setAttribute("aria-pressed",on?"true":"false");}
 sync();b.addEventListener("click",function(){var on=document.documentElement.classList.toggle("pj");
 try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(e){}sync();});})();</script><script>(function(){
@@ -1792,14 +1738,13 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   document.addEventListener('ac:units',function(){ apply(get()); });
 })();</script></div>
   <h1>Neptune</h1>
-  <nav class="sol-crumbs" aria-label="Breadcrumb"><a class="sol-crumb" href="/">Home</a><span class="sol-crumb-sep" aria-hidden="true">/</span><a class="sol-crumb" href="/planets/">Planets</a><span class="sol-crumb-sep" aria-hidden="true">/</span><span class="sol-crumb-here" aria-current="page">Neptune</span></nav>
-  <p class="sub">Found with a pencil before anyone pointed a telescope at it. Where it is right now, how big and how heavy, what goes round it, and what is still unexplained.</p>
+  <p class="sub">Explore Neptune and watch Triton move around it in the opposite direction to the planet’s spin. Compare Neptune’s size, rotation and long year with Earth’s.</p>
 
   <div class="card sol-globecard">
     <h2>Neptune on its axis</h2>
     <div class="sol-globewrap">
       <div class="sol-globe" id="pl-globe" data-hours="16.11" data-retro="0" data-name="Neptune" data-sec="12">
-        <svg viewBox="0 0 400 400" width="100%" aria-hidden="true"><rect width="400" height="400" rx="16" fill="#080d1a"/><defs><radialGradient id="gNeptunef0"><stop offset="0" stop-color="#1f3a78" stop-opacity="1"/><stop offset=".55" stop-color="#1f3a78" stop-opacity=".85"/><stop offset="1" stop-color="#1f3a78" stop-opacity="0"/></radialGradient><radialGradient id="gNeptunef1"><stop offset="0" stop-color="#e6eefc" stop-opacity="1"/><stop offset=".55" stop-color="#e6eefc" stop-opacity=".85"/><stop offset="1" stop-color="#e6eefc" stop-opacity="0"/></radialGradient><radialGradient id="gNeptunef2"><stop offset="0" stop-color="#5b83d4" stop-opacity="1"/><stop offset=".55" stop-color="#5b83d4" stop-opacity=".85"/><stop offset="1" stop-color="#5b83d4" stop-opacity="0"/></radialGradient><radialGradient id="gNeptunel" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3f6fc4"/><stop offset=".62" stop-color="#3f6fc4"/><stop offset=".88" stop-color="#254a8e"/><stop offset="1" stop-color="#254a8e"/></radialGradient><linearGradient id="gNeptunen" gradientUnits="objectBoundingBox" x1="0.19" y1="0.89" x2="0.81" y2="0.11"><stop offset=".3" stop-color="#000000" stop-opacity="0"/><stop offset=".72" stop-color="#04060e" stop-opacity=".2"/><stop offset="1" stop-color="#04060e" stop-opacity=".5"/></linearGradient><radialGradient id="gNeptunes" cx="0.34" cy="0.7" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><clipPath id="gNeptunec"><ellipse cx="0" cy="0" rx="157.38" ry="154.69"/></clipPath></defs><g transform="translate(200 200) rotate(-28.32)"><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="url(#gNeptunel)"/><g clip-path="url(#gNeptunec)"><path d="M0.6 -154.68L0.77 -154.68L0.73 -154.68L0.47 -154.69L0.11 -154.69L-0.18 -154.69L-0.3 -154.69L-0.27 -154.69L-0.2 -154.69L-0.19 -154.69L-0.27 -154.69L-0.37 -154.68L-0.41 -154.68L-0.33 -154.68L-0.16 -154.69L0.01 -154.69L0.11 -154.69L0.12 -154.69L0.08 -154.69L0.03 -154.69L0 -154.69L-0.03 -154.69L-0.08 -154.69L-0.13 -154.68L-0.15 -154.69L-0.08 -154.69L0.08 -154.69L0.27 -154.69L0.39 -154.68L0.39 -154.68L0.31 -154.69L0.22 -154.69L0.22 -154.69L0.3 -154.69L0.36 -154.69L0.3 -154.69L0.05 -154.69L-0.31 -154.69L-0.63 -154.68L-0.76 -154.68L-0.67 -154.68L10.98 -154.31L21.9 -153.18L32.72 -151.31L43.38 -148.69L53.83 -145.36L64.01 -141.31L73.88 -136.58L83.4 -131.18L92.5 -125.14L101.26 -118.41L100.99 -118.38L100.05 -118.38L98.38 -118.49L96 -118.68L93.02 -118.88L89.58 -119L85.75 -118.98L81.51 -118.83L76.79 -118.64L71.52 -118.51L65.72 -118.46L59.47 -118.49L52.86 -118.49L45.97 -118.42L38.82 -118.26L31.41 -118.08L23.76 -117.98L15.91 -118.03L7.96 -118.2L0 -118.42L-7.93 -118.59L-15.8 -118.65L-23.58 -118.63L-31.22 -118.6L-38.65 -118.64L-45.78 -118.76L-52.6 -118.9L-59.12 -118.97L-65.37 -118.91L-71.34 -118.72L-76.94 -118.48L-82.04 -118.29L-86.53 -118.22L-90.4 -118.25L-93.67 -118.31L-96.42 -118.32L-98.66 -118.24L-100.35 -118.14L-101.34 -118.09L-101.56 -118.16L-92.5 -125.14L-83.4 -131.18L-73.88 -136.58L-64.01 -141.31L-53.83 -145.36L-43.38 -148.69L-32.72 -151.31L-21.9 -153.18L-10.98 -154.31Z" fill="#4f74c2" fill-opacity="0.4"/><path d="M-101.85 -117.92L-101.65 -117.83L-100.45 -118.05L-98.37 -118.49L-95.77 -118.87L-92.91 -118.99L-89.72 -118.88L-85.96 -118.78L-81.5 -118.85L-76.45 -119L-71.09 -119.01L-65.52 -118.72L-59.62 -118.27L-53.22 -117.92L-46.26 -117.89L-38.91 -118.07L-31.36 -118.23L-23.69 -118.21L-15.9 -118.12L-7.97 -118.18L0 -118.5L7.89 -118.94L15.69 -119.2L23.43 -119.14L31.12 -118.88L38.63 -118.67L45.84 -118.65L52.72 -118.7L59.38 -118.61L65.87 -118.28L72.05 -117.89L77.63 -117.72L82.44 -117.88L86.53 -118.23L90.16 -118.48L93.44 -118.51L96.24 -118.47L98.27 -118.57L99.46 -118.88L100.01 -119.19L100.24 -119.25L107.33 -113.13L113.21 -107.45L118.77 -101.48L124.01 -95.23L128.92 -88.72L133.46 -81.97L137.65 -74.99L141.45 -67.81L144.87 -60.44L148.15 -52.19L147.7 -52.18L146.18 -52.59L143.68 -53.25L140.35 -53.75L136.31 -53.82L131.56 -53.54L125.97 -53.29L119.53 -53.29L112.31 -53.42L104.45 -53.35L96.05 -52.89L87.07 -52.25L77.47 -51.86L67.3 -51.94L56.67 -52.34L45.73 -52.67L34.54 -52.72L23.15 -52.64L11.61 -52.76L0 -53.23L-11.58 -53.79L-23.07 -54.04L-34.44 -53.8L-45.65 -53.3L-56.59 -52.91L-67.15 -52.84L-77.27 -52.91L-86.95 -52.78L-96.18 -52.35L-104.83 -51.9L-112.76 -51.8L-119.86 -52.19L-126.13 -52.78L-131.68 -53.18L-136.52 -53.23L-140.57 -53.14L-143.68 -53.24L-145.81 -53.59L-147.05 -53.91L-147.53 -53.86L-144.87 -60.44L-141.45 -67.81L-137.65 -74.99L-133.46 -81.97L-128.92 -88.72L-124.01 -95.23L-118.77 -101.48L-113.21 -107.45L-107.33 -113.13Z" fill="#33559f" fill-opacity="0.42"/><path d="M-147.61 -53.65L-147.07 -53.86L-145.73 -53.81L-143.58 -53.5L-140.6 -53.05L-136.71 -52.67L-131.9 -52.49L-126.22 -52.51L-119.73 -52.6L-112.54 -52.6L-104.69 -52.44L-96.21 -52.2L-87.11 -52.04L-77.42 -52.12L-67.21 -52.47L-56.59 -52.94L-45.65 -53.35L-34.47 -53.54L-23.1 -53.5L-11.59 -53.35L0 -53.27L11.59 -53.34L23.1 -53.5L34.46 -53.61L45.63 -53.51L56.56 -53.16L67.18 -52.69L77.39 -52.27L87.1 -52.09L96.22 -52.16L104.71 -52.37L112.55 -52.55L119.74 -52.57L126.23 -52.48L131.93 -52.4L136.76 -52.51L140.67 -52.84L143.66 -53.3L145.78 -53.69L147.08 -53.85L147.58 -53.73L151.28 -42.64L153.94 -32.16L155.85 -21.53L156.99 -10.79L157.38 0L156.99 10.79L155.85 21.53L153.94 32.16L151.28 42.64L147.83 53.07L147.35 53.13L145.99 53.12L143.79 52.93L140.77 52.55L136.89 52.15L132.09 51.91L126.39 51.96L119.84 52.25L112.53 52.62L104.58 52.89L96.03 52.97L86.92 52.93L77.27 52.91L67.11 53.06L56.53 53.37L45.61 53.71L34.44 53.9L23.08 53.81L11.59 53.48L0 53.05L-11.61 52.72L-23.15 52.6L-34.55 52.65L-45.72 52.7L-56.63 52.63L-67.22 52.39L-77.42 52.12L-87.13 51.98L-96.24 52.1L-104.68 52.47L-112.44 52.94L-119.52 53.3L-125.93 53.44L-131.61 53.38L-136.51 53.27L-140.52 53.26L-143.62 53.4L-145.81 53.61L-147.13 53.7L-147.64 53.55L-151.28 42.64L-153.94 32.16L-155.85 21.53L-156.99 10.79L-157.38 0L-156.99 -10.79L-155.85 -21.53L-153.94 -32.16L-151.28 -42.64Z" fill="#5a80cc" fill-opacity="0.35"/><path d="M-147.58 53.74L-147.07 53.87L-145.83 53.56L-143.8 52.91L-140.84 52.35L-136.87 52.18L-131.95 52.34L-126.22 52.49L-119.79 52.39L-112.66 52.16L-104.77 52.15L-96.12 52.57L-86.85 53.24L-77.11 53.74L-66.99 53.79L-56.51 53.52L-45.65 53.29L-34.49 53.32L-23.1 53.46L-11.59 53.37L0 52.9L11.62 52.26L23.19 51.87L34.6 51.95L45.76 52.34L56.63 52.65L67.18 52.68L77.33 52.6L86.96 52.74L95.97 53.22L104.34 53.79L112.13 54.04L119.37 53.8L125.97 53.3L131.76 52.93L136.64 52.88L140.64 52.94L143.84 52.79L146.27 52.35L147.8 51.89L148.29 51.8L144.87 60.44L141.45 67.81L137.65 74.99L133.46 81.97L128.92 88.72L124.01 95.23L118.77 101.48L113.21 107.45L107.33 113.13L100.57 118.98L100.25 118.99L99.65 118.71L98.64 118.26L96.88 117.91L94.16 117.87L90.6 118.06L86.52 118.23L82.1 118.23L77.25 118.14L71.79 118.19L65.69 118.51L59.14 118.94L52.4 119.21L45.56 119.15L38.53 118.88L31.2 118.66L23.58 118.62L15.79 118.68L7.93 118.59L0 118.28L-7.99 117.89L-15.97 117.72L-23.79 117.88L-31.36 118.23L-38.71 118.49L-45.9 118.54L-52.86 118.5L-59.4 118.58L-65.4 118.87L-70.94 119.18L-76.22 119.25L-81.36 118.99L-86.17 118.58L-90.34 118.31L-93.71 118.27L-96.39 118.34L-98.63 118.27L-100.47 118.03L-101.68 117.8L-101.95 117.84L-107.33 113.13L-113.21 107.45L-118.77 101.48L-124.01 95.23L-128.92 88.72L-133.46 81.97L-137.65 74.99L-141.45 67.81L-144.87 60.44Z" fill="#31549e" fill-opacity="0.45"/><path d="M-101.62 118.11L-101.44 118.01L-100.47 118.03L-98.72 118.19L-96.3 118.42L-93.32 118.62L-89.9 118.71L-86.04 118.7L-81.69 118.65L-76.78 118.65L-71.33 118.73L-65.41 118.86L-59.15 118.94L-52.6 118.9L-45.8 118.72L-38.72 118.48L-31.35 118.27L-23.71 118.17L-15.88 118.19L-7.96 118.27L0 118.31L7.96 118.28L15.88 118.19L23.72 118.13L31.38 118.19L38.77 118.36L45.86 118.61L52.65 118.82L59.16 118.91L65.4 118.88L71.3 118.77L76.75 118.68L81.67 118.67L86.02 118.72L89.86 118.75L93.23 118.7L96.17 118.53L98.6 118.29L100.4 118.09L101.43 118.01L101.67 118.07L92.5 125.14L83.4 131.18L73.88 136.58L64.01 141.31L53.83 145.36L43.38 148.69L32.72 151.31L21.9 153.18L10.98 154.31L-0.13 154.69L-0.18 154.69L-0.17 154.69L-0.02 154.69L0.27 154.69L0.57 154.68L0.72 154.68L0.66 154.68L0.43 154.69L0.18 154.69L0.01 154.69L-0.03 154.69L-0.01 154.69L0 154.69L-0.06 154.69L-0.14 154.69L-0.2 154.68L-0.19 154.68L-0.12 154.68L-0.04 154.69L0 154.69L-0.01 154.69L-0.04 154.69L-0.05 154.69L-0.05 154.69L-0.09 154.69L-0.19 154.69L-0.33 154.68L-0.44 154.68L-0.42 154.68L-0.25 154.69L0.02 154.69L0.26 154.69L0.37 154.69L0.34 154.69L0.27 154.69L0.27 154.69L0.39 154.69L0.56 154.68L0.65 154.68L0.53 154.69L-10.98 154.31L-21.9 153.18L-32.72 151.31L-43.38 148.69L-53.83 145.36L-64.01 141.31L-73.88 136.58L-83.4 131.18L-92.5 125.14Z" fill="#4f74c2" fill-opacity="0.4"/><ellipse cx="0" cy="0" rx="12.84" ry="19.07" fill="url(#gNeptunef1)" opacity="0.35" transform="translate(53.16 103.51) rotate(62.82)"/></g><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="url(#gNeptunes)"/><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="url(#gNeptunen)"/><g stroke="#e2e8f0" stroke-opacity=".33" stroke-dasharray="4 5"><line x1="0" y1="-188.85" x2="0" y2="188.85"/></g><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="none" stroke="#0a1020" stroke-opacity=".4"/></g></svg>
+        <svg viewBox="0 0 400 400" width="100%" aria-hidden="true"><rect width="400" height="400" rx="16" fill="#080d1a"/><defs><radialGradient id="gNeptunef0"><stop offset="0" stop-color="#1f3a78" stop-opacity="1"/><stop offset=".55" stop-color="#1f3a78" stop-opacity=".85"/><stop offset="1" stop-color="#1f3a78" stop-opacity="0"/></radialGradient><radialGradient id="gNeptunef1"><stop offset="0" stop-color="#e6eefc" stop-opacity="1"/><stop offset=".55" stop-color="#e6eefc" stop-opacity=".85"/><stop offset="1" stop-color="#e6eefc" stop-opacity="0"/></radialGradient><radialGradient id="gNeptunef2"><stop offset="0" stop-color="#5b83d4" stop-opacity="1"/><stop offset=".55" stop-color="#5b83d4" stop-opacity=".85"/><stop offset="1" stop-color="#5b83d4" stop-opacity="0"/></radialGradient><radialGradient id="gNeptunel" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3f6fc4"/><stop offset=".62" stop-color="#3f6fc4"/><stop offset=".88" stop-color="#254a8e"/><stop offset="1" stop-color="#254a8e"/></radialGradient><linearGradient id="gNeptunen" gradientUnits="objectBoundingBox" x1="0.19" y1="0.89" x2="0.81" y2="0.11"><stop offset=".3" stop-color="#000000" stop-opacity="0"/><stop offset=".72" stop-color="#04060e" stop-opacity=".2"/><stop offset="1" stop-color="#04060e" stop-opacity=".5"/></linearGradient><radialGradient id="gNeptunes" cx="0.34" cy="0.7" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><clipPath id="gNeptunec"><ellipse cx="0" cy="0" rx="157.38" ry="154.69"/></clipPath></defs><g transform="translate(200 200) rotate(-28.32)"><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="url(#gNeptunel)"/><g clip-path="url(#gNeptunec)"><path d="M0.32 -154.69L0.52 -154.69L0.7 -154.68L0.69 -154.68L0.48 -154.69L0.13 -154.69L-0.2 -154.69L-0.37 -154.69L-0.37 -154.69L-0.27 -154.69L-0.2 -154.69L-0.21 -154.69L-0.28 -154.69L-0.32 -154.68L-0.27 -154.68L-0.14 -154.69L0 -154.69L0.09 -154.69L0.09 -154.68L0.05 -154.68L0 -154.69L-0.03 -154.69L-0.05 -154.69L-0.09 -154.69L-0.14 -154.69L-0.16 -154.69L-0.09 -154.69L0.08 -154.69L0.31 -154.69L0.47 -154.68L0.49 -154.68L0.39 -154.69L0.25 -154.69L0.17 -154.69L0.2 -154.69L0.26 -154.69L0.24 -154.69L0.04 -154.69L-0.29 -154.69L-0.62 -154.68L-0.8 -154.68L10.98 -154.31L21.9 -153.18L32.72 -151.31L43.38 -148.69L53.83 -145.36L64.01 -141.31L73.88 -136.58L83.4 -131.18L92.5 -125.14L101.41 -118.29L101.05 -118.33L99.94 -118.47L98.13 -118.7L95.74 -118.9L92.9 -119L89.65 -118.95L85.94 -118.8L81.7 -118.64L76.87 -118.55L71.49 -118.55L65.64 -118.58L59.42 -118.55L52.9 -118.43L46.07 -118.23L38.92 -118.05L31.45 -117.97L23.74 -118.05L15.88 -118.23L7.94 -118.42L0 -118.54L-7.93 -118.57L-15.82 -118.54L-23.6 -118.54L-31.21 -118.63L-38.57 -118.8L-45.68 -118.95L-52.54 -119L-59.17 -118.91L-65.54 -118.7L-71.54 -118.48L-77.07 -118.34L-82.03 -118.3L-86.42 -118.34L-90.28 -118.36L-93.66 -118.31L-96.56 -118.19L-98.86 -118.07L-100.46 -118.04L-101.26 -118.15L-101.31 -118.37L-92.5 -125.14L-83.4 -131.18L-73.88 -136.58L-64.01 -141.31L-53.83 -145.36L-43.38 -148.69L-32.72 -151.31L-21.9 -153.18L-10.98 -154.31Z" fill="#4f74c2" fill-opacity="0.4"/><path d="M-100.87 -118.74L-100.55 -118.75L-99.69 -118.68L-98.06 -118.76L-95.63 -119L-92.69 -119.18L-89.49 -119.09L-86.03 -118.71L-82.05 -118.28L-77.32 -118.06L-71.87 -118.1L-65.92 -118.22L-59.68 -118.18L-53.16 -118.01L-46.25 -117.91L-38.9 -118.08L-31.25 -118.51L-23.49 -118.93L-15.71 -119.08L-7.89 -118.97L0 -118.8L7.91 -118.78L15.75 -118.89L23.49 -118.92L31.19 -118.69L38.83 -118.25L46.26 -117.88L53.29 -117.81L59.8 -118.01L65.9 -118.25L71.69 -118.31L77.16 -118.24L82.07 -118.26L86.22 -118.53L89.65 -118.94L92.63 -119.23L95.4 -119.19L97.88 -118.91L99.76 -118.62L100.81 -118.53L101.06 -118.57L107.33 -113.13L113.21 -107.45L118.77 -101.48L124.01 -95.23L128.92 -88.72L133.46 -81.97L137.65 -74.99L141.45 -67.81L144.87 -60.44L148.25 -51.92L147.75 -52.04L146.26 -52.38L143.91 -52.59L140.77 -52.54L136.78 -52.46L131.85 -52.66L126 -53.21L119.37 -53.79L112.14 -54.01L104.35 -53.75L95.95 -53.3L86.9 -53.03L77.25 -53.04L67.11 -53.08L56.6 -52.85L45.76 -52.33L34.61 -51.86L23.2 -51.8L11.62 -52.2L0 -52.74L-11.6 -53.04L-23.13 -53.04L-34.52 -52.99L-45.66 -53.21L-56.49 -53.65L-66.95 -53.99L-77.08 -53.89L-86.83 -53.36L-96.08 -52.77L-104.68 -52.49L-112.56 -52.53L-119.73 -52.61L-126.24 -52.45L-132.03 -52.1L-136.97 -51.9L-140.91 -52.15L-143.85 -52.77L-145.9 -53.36L-147.18 -53.58L-147.68 -53.46L-144.87 -60.44L-141.45 -67.81L-137.65 -74.99L-133.46 -81.97L-128.92 -88.72L-124.01 -95.23L-118.77 -101.48L-113.21 -107.45L-107.33 -113.13Z" fill="#33559f" fill-opacity="0.42"/><path d="M-147.74 -53.29L-147.19 -53.55L-145.75 -53.77L-143.48 -53.78L-140.43 -53.52L-136.57 -53.07L-131.86 -52.63L-126.26 -52.37L-119.81 -52.35L-112.58 -52.46L-104.66 -52.55L-96.14 -52.5L-87.05 -52.32L-77.41 -52.16L-67.26 -52.18L-56.66 -52.46L-45.7 -52.92L-34.48 -53.37L-23.09 -53.64L-11.58 -53.64L0 -53.47L11.59 -53.3L23.11 -53.26L34.48 -53.36L45.63 -53.47L56.52 -53.43L67.1 -53.16L77.31 -52.71L87.06 -52.27L96.26 -52.02L104.79 -52.05L112.63 -52.27L119.75 -52.53L126.17 -52.66L131.86 -52.64L136.75 -52.56L140.75 -52.6L143.82 -52.85L145.93 -53.26L147.14 -53.67L147.52 -53.89L151.28 -42.64L153.94 -32.16L155.85 -21.53L156.99 -10.79L157.38 0L156.99 10.79L155.85 21.53L153.94 32.16L151.28 42.64L147.74 53.3L147.31 53.23L146.05 52.95L143.94 52.52L140.92 52.11L136.96 51.93L132.06 52.02L126.28 52.32L119.73 52.63L112.48 52.8L104.6 52.8L96.08 52.75L86.95 52.8L77.24 53.04L67.05 53.42L56.47 53.77L45.58 53.92L34.45 53.78L23.1 53.43L11.6 53.05L0 52.81L-11.61 52.77L-23.14 52.82L-34.53 52.81L-45.73 52.64L-56.68 52.32L-67.29 52.02L-77.46 51.92L-87.1 52.11L-96.14 52.5L-104.56 52.94L-112.37 53.22L-119.53 53.28L-126 53.21L-131.68 53.17L-136.51 53.26L-140.44 53.5L-143.5 53.73L-145.74 53.79L-147.18 53.57L-147.8 53.15L-151.28 42.64L-153.94 32.16L-155.85 21.53L-156.99 10.79L-157.38 0L-156.99 -10.79L-155.85 -21.53L-153.94 -32.16L-151.28 -42.64Z" fill="#5a80cc" fill-opacity="0.35"/><path d="M-148.02 52.55L-147.56 52.54L-146.16 52.64L-143.94 52.52L-140.9 52.17L-136.97 51.9L-132.05 52.03L-126.19 52.59L-119.55 53.22L-112.27 53.54L-104.42 53.48L-95.95 53.32L-86.83 53.36L-77.13 53.62L-66.99 53.76L-56.51 53.51L-45.7 52.88L-34.58 52.27L-23.18 52.04L-11.62 52.21L0 52.46L11.62 52.49L23.17 52.32L34.58 52.28L45.73 52.63L56.54 53.27L66.99 53.8L77.07 53.9L86.77 53.61L95.96 53.27L104.5 53.18L112.35 53.28L119.54 53.25L126.11 52.86L131.98 52.25L136.99 51.83L141.01 51.88L144.02 52.3L146.13 52.72L147.45 52.86L147.93 52.79L144.87 60.44L141.45 67.81L137.65 74.99L133.46 81.97L128.92 88.72L124.01 95.23L118.77 101.48L113.21 107.45L107.33 113.13L100.34 119.16L100.13 119.09L99.49 118.85L98.11 118.71L95.92 118.74L93.12 118.8L89.96 118.66L86.47 118.29L82.43 117.89L77.61 117.74L72.02 117.92L65.91 118.23L59.52 118.41L52.91 118.41L45.99 118.38L38.69 118.54L31.11 118.89L23.41 119.21L15.68 119.25L7.89 118.97L0 118.61L-7.95 118.4L-15.84 118.41L-23.63 118.44L-31.34 118.29L-38.95 117.98L-46.33 117.75L-53.28 117.82L-59.68 118.18L-65.63 118.59L-71.29 118.78L-76.69 118.75L-81.64 118.7L-85.93 118.81L-89.54 119.05L-92.69 119.18L-95.61 119.01L-98.25 118.59L-100.28 118.19L-101.41 118.03L-101.62 118.12L-107.33 113.13L-113.21 107.45L-118.77 101.48L-124.01 95.23L-128.92 88.72L-133.46 81.97L-137.65 74.99L-141.45 67.81L-144.87 60.44Z" fill="#31549e" fill-opacity="0.45"/><path d="M-101.4 118.3L-101.25 118.16L-100.45 118.05L-98.9 118.04L-96.57 118.18L-93.56 118.41L-89.98 118.64L-85.97 118.77L-81.56 118.78L-76.71 118.72L-71.38 118.68L-65.53 118.7L-59.25 118.79L-52.61 118.88L-45.72 118.87L-38.61 118.72L-31.26 118.49L-23.68 118.26L-15.9 118.12L-7.97 118.12L0 118.2L7.96 118.29L15.86 118.31L23.68 118.26L31.37 118.21L38.84 118.23L46 118.37L52.79 118.6L59.23 118.82L65.34 118.95L71.15 118.94L76.62 118.82L81.65 118.69L86.12 118.62L89.98 118.63L93.26 118.67L96.03 118.65L98.33 118.52L100.13 118.31L101.32 118.1L101.77 117.99L92.5 125.14L83.4 131.18L73.88 136.58L64.01 141.31L53.83 145.36L43.38 148.69L32.72 151.31L21.9 153.18L10.98 154.31L-0.32 154.69L-0.27 154.69L-0.03 154.69L0.31 154.69L0.61 154.68L0.73 154.68L0.64 154.68L0.41 154.69L0.18 154.69L0.07 154.69L0.06 154.69L0.08 154.69L0.05 154.69L-0.06 154.69L-0.19 154.69L-0.27 154.68L-0.25 154.68L-0.17 154.68L-0.07 154.69L-0.01 154.69L0 154.69L-0.01 154.69L-0.01 154.69L-0.02 154.69L-0.07 154.69L-0.18 154.69L-0.32 154.68L-0.42 154.68L-0.38 154.68L-0.21 154.69L0.02 154.69L0.19 154.69L0.25 154.69L0.21 154.69L0.19 154.69L0.27 154.69L0.46 154.69L0.65 154.68L0.71 154.68L0.54 154.68L0.19 154.69L-10.98 154.31L-21.9 153.18L-32.72 151.31L-43.38 148.69L-53.83 145.36L-64.01 141.31L-73.88 136.58L-83.4 131.18L-92.5 125.14Z" fill="#4f74c2" fill-opacity="0.4"/><ellipse cx="0" cy="0" rx="7.43" ry="19.07" fill="url(#gNeptunef1)" opacity="0.34" transform="translate(-101.43 103.51) rotate(134.42)"/><ellipse cx="0" cy="0" rx="9.27" ry="12.71" fill="url(#gNeptunef1)" opacity="0.2" transform="translate(102.72 32.16) rotate(17.39)"/></g><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="url(#gNeptunes)"/><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="url(#gNeptunen)"/><g stroke="#e2e8f0" stroke-opacity=".33" stroke-dasharray="4 5"><line x1="0" y1="-188.85" x2="0" y2="188.85"/></g><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="none" stroke="#0a1020" stroke-opacity=".4"/></g></svg>
       </div>
       <div class="sol-globefacts">
         <div class="sun-srow sun-main"><span>One turn takes</span><b>16.1 hours</b></div>
@@ -1810,11 +1755,12 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     </div>
     <p class="hint">Turning here at one rotation every 12 seconds, which is 4,833 times real speed. What is not sped up: which way it turns, how far the axis leans, and how its day compares with every other planet's. The deepest blue of the eight, and that colour is methane absorbing red light. The dark spot is schematic in position: Neptune’s come and go over a few years, and the one Voyager 2 photographed in 1989 had gone by 1994. The bright smudges are the methane clouds that trail them — the highest clouds on the planet.</p>
   </div>
-  <div class="card sol-card">
+  <div class="card sol-card lesson-focus" id="solar-model" tabindex="-1">
     <div class="sol-stage">
       <div class="sol-figwrap">
         <div class="sol-figbox">
-        <div class="sol-fig" id="sol-fig"><svg viewBox="0 0 900 900" width="100%" aria-hidden="true"><rect width="900" height="900" rx="16" fill="#080d1a"/><ellipse cx="450" cy="450" rx="55.5" ry="35.7" fill="none" stroke="#cbd5e1" stroke-opacity=".33" stroke-width="22.3"/><circle cx="450" cy="450" r="26.2" fill="#6b8fd8"/><text x="450" y="494.2" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Neptune</text><ellipse cx="450" cy="450" rx="77.8" ry="50" fill="none" stroke="#8fb3d9" stroke-opacity=".32" stroke-width="1"/><circle cx="420.9" cy="403.6" r="1.5" fill="#e8eef7"/><text x="420.9" y="395.1" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Larissa</text><ellipse cx="450" cy="450" rx="124.5" ry="80" fill="none" stroke="#8fb3d9" stroke-opacity=".32" stroke-width="1"/><circle cx="420.3" cy="372.3" r="1.5" fill="#e8eef7"/><text x="420.3" y="363.8" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Proteus</text><ellipse cx="450" cy="450" rx="375.5" ry="241.3" fill="none" stroke="#f0a5a5" stroke-opacity=".5" stroke-width="1" stroke-dasharray="4 4"/><circle cx="298.4" cy="670.8" r="8.6" fill="#e8b4b4"/><text x="298.4" y="655.2" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Triton</text><text x="26" y="42" font-size="12" fill="#94a3b8">Off frame: Nereid 16x further out</text><text x="26" y="60" font-size="12" fill="#94a3b8">Orbit sizes, orbit speeds and the planet’s own disc are to scale; the moons are drawn 6x oversize to be visible at all.</text><text x="26" y="76" font-size="12" fill="#94a3b8">Where each moon sits on its orbit is not solved for here — watch the motion, not the position.</text></svg></div>
+        <details class="lesson-model"><summary aria-label="About this model" title="About this model">?</summary><div class="lesson-model-body"><h3>About this model</h3><p id="sol-note">The picture is a model. Its scale and timing depend on the selected view.</p><p>Read the note above before comparing sizes, distances or positions. The model explains motion; it is not a spacecraft flight plan.</p></div></details>
+        <div class="sol-fig" id="sol-fig"><svg viewBox="0 0 900 900" width="100%" aria-hidden="true"><rect width="900" height="900" rx="16" fill="#080d1a"/><ellipse cx="450" cy="450" rx="55.5" ry="35.7" fill="none" stroke="#cbd5e1" stroke-opacity=".33" stroke-width="22.3"/><circle cx="450" cy="450" r="26.2" fill="#6b8fd8"/><text x="450" y="494.2" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Neptune</text><ellipse cx="450" cy="450" rx="77.8" ry="50" fill="none" stroke="#8fb3d9" stroke-opacity=".32" stroke-width="1"/><circle cx="518.4" cy="426.2" r="1.5" fill="#e8eef7"/><text x="518.4" y="417.7" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Larissa</text><ellipse cx="450" cy="450" rx="124.5" ry="80" fill="none" stroke="#8fb3d9" stroke-opacity=".32" stroke-width="1"/><circle cx="326.5" cy="460.3" r="1.5" fill="#e8eef7"/><text x="326.5" y="451.8" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Proteus</text><ellipse cx="450" cy="450" rx="375.5" ry="241.3" fill="none" stroke="#f0a5a5" stroke-opacity=".5" stroke-width="1" stroke-dasharray="4 4"/><circle cx="783.7" cy="560.6" r="8.6" fill="#e8b4b4"/><text x="783.7" y="545" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Triton</text><text x="26" y="42" font-size="12" fill="#94a3b8">Off frame: Nereid 16x further out</text><text x="26" y="60" font-size="12" fill="#94a3b8">Orbit sizes, orbit speeds and the planet’s own disc are to scale; the moons are drawn 6x oversize to be visible at all.</text><text x="26" y="76" font-size="12" fill="#94a3b8">Where each moon sits on its orbit is not solved for here — watch the motion, not the position.</text></svg></div>
         <div class="sol-ptip" id="sol-ptip" role="status" hidden></div>
 
         <div class="sol-overlay">
@@ -1823,7 +1769,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
           <button type="button" class="chip chip-alt" id="sol-play" aria-pressed="false" data-sol-inert disabled>Play</button>
         </div>
         </div>
-        <p class="sim-when" id="sol-when">Wed, September 2, 2026</p>
+        <p class="sim-when" id="sol-when">Mon, December 21, 2026</p>
         <p class="orr-scrub sol-scrub">
           
           <input type="range" class="orr-slider" id="sol-slider" min="0" max="525960" step="180" value="0" aria-label="Move through the span" data-sol-inert disabled>
@@ -1870,18 +1816,11 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
         </div>
         <div class="sim-rows sol-rows" id="sol-rows"></div>
         
-        <p class="sol-note" id="sol-note"></p>
+
         <p class="sim-jump sol-jump"><a class="chip" href="/solar-system-simulator/">The whole solar system &rarr;</a></p>
       </div>
     </div>
-    <p class="hint">Distances from the sun are in <strong>AU</strong> — one AU is the Earth’s average distance, <span data-u="km" data-v="149597870" data-s="6">149,597,870 km</span> — and the angle is where the body sits around its orbit, measured from the March equinox direction.</p>
-  </div>
-  <div class="card hub-teasers">
-    <h2>Questions this page answers</h2>
-    <p class="sub">The question is the link. A short answer sits here; tap through for the drawing and the deeper pass.</p>
-    <ul class="hub-qs">
-    <li id="why-does-triton-orbit-backwards"><p><a href="/concepts/why-does-triton-orbit-backwards/">Why does Triton orbit Neptune backwards?</a> Most moons travel the same way their planet spins, because they formed from the same spinning disc.</p></li>
-    </ul>
+    <p class="hint">Distances use AU: Earth’s average distance from the Sun, <span data-u="km" data-v="149597870" data-s="6">149,597,870 km</span>. Angles mark positions around an orbit.</p>
   </div>
   <div class="card">
     <h2>Neptune by the numbers</h2>
@@ -1979,10 +1918,10 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <h2>When Earth and Neptune are next closest</h2>
     <p>Both planets are moving, so the gap between them swings enormously — and the closest approaches are not all equal, because the orbits are ellipses rather than circles. These are the next four, solved from the orbits rather than looked up.</p>
     <div class="wc-facts">
-      <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2026-09-25" data-sol-date="2026-09-25">September 25, 2026</a></span><b>28.875 AU — light takes 4.0 hours</b></div>
       <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2027-09-27" data-sol-date="2027-09-27">September 27, 2027</a></span><b>28.869 AU — light takes 4.0 hours</b></div>
       <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2028-09-29" data-sol-date="2028-09-29">September 29, 2028</a></span><b>28.863 AU — light takes 4.0 hours</b></div>
       <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2029-10-01" data-sol-date="2029-10-01">October 1, 2029</a></span><b>28.858 AU — light takes 4.0 hours</b></div>
+      <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2030-10-04" data-sol-date="2030-10-04">October 4, 2030</a></span><b>28.853 AU — light takes 4.0 hours</b></div>
     </div>
     <p class="hint">Click a date to take the simulator there. These are minimum-distance moments, which fall near — but not exactly on — opposition.</p>
   </div>
@@ -2052,12 +1991,15 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <p><strong>What powers those winds?</strong> Neptune receives about 0.1% of the sunlight Earth does, and generates the strongest winds anywhere. Internal heat is the presumed engine, but the mechanism that turns it into 2,000 km/h zonal jets has not been demonstrated.</p>
     <p><strong>How was Triton captured without wrecking the system?</strong> Capturing a body that large normally requires shedding an enormous amount of energy. The favoured route is that Triton arrived as half of a binary and its partner was flung away, leaving Triton bound. Whatever happened, it would have destroyed Neptune&#39;s original moons — which is consistent with the odd, sparse system that is there now.</p>
   </div>
-  <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+<section class="card" id="triton-orbit"><h2>Why does Triton orbit backwards?</h2><p>Triton moves around Neptune in the opposite direction to Neptune’s spin. This is called a retrograde orbit. It is strong evidence that Triton formed elsewhere and was later captured, rather than forming from a disk around Neptune.</p><p>Scientists think Triton may have come from the Kuiper belt. Its capture is an explanation supported by its unusual orbit, not an event anyone observed. Compare Triton’s orbital direction with Neptune’s rotation in the model.</p><p class="hint">Source: <a href="https://science.nasa.gov/neptune/moons/triton/">NASA Science</a></p></section>  <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
   <p class="footer copyright">© 2026 Time and Space Science. All rights reserved.</p>
   <p class="footer sitelinks">Gravity, motion, time and space — one set of rules, seen from different sides: <a href="/glossary/">the glossary</a> · <a href="/sun-moon-earth-movement-simulator/">the Sun, Earth &amp; Moon</a> · <a href="/day-night-map/">day &amp; night on Earth</a> · <a href="/solar-system-simulator/">the solar system</a> · <a href="/planets/">the planets</a> · <a href="/orbital-velocity-simulator/">gravity &amp; orbits</a> · <a href="/sun/">sunrise &amp; sunset</a> · <a href="/moon/">moon phases</a> · <a href="/world-clock/">time zones</a></p>
   <p class="footer sitelinks">Built to be taken apart in a classroom, and by anyone else who is curious. <a href="/about/">About this site</a>.</p>
 </div>
-<script defer src="/assets/js/sol-neptune.898e7afe26.js"></script>
+<script defer src="/assets/js/sol-neptune.73ab434d40.js"></script><script>(function(){
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var d=document.querySelector('.lesson-model[open]');if(d){d.open=false;d.querySelector('summary').focus();}});
+  document.addEventListener('click',function(e){document.querySelectorAll('.lesson-model[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});
+})();</script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
   try{if(localStorage.getItem("ac_consent"))return;}catch(_){}

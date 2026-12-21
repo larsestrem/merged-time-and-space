@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baltimore, MD Tide Times Today — High, Low &amp; Tide Chart</title>
-<meta name="description" content="Baltimore tides today: high 10:29 AM &amp; 11:37 PM (2.0 ft), low 5:55 AM &amp; 4:41 PM. Free NOAA chart with heights, sunrise &amp; sunset and king-tide dates.">
+<meta name="description" content="Baltimore tides today: high 3:05 AM &amp; 4:11 PM (1.3 ft), low 9:13 AM &amp; 11:27 PM. Free NOAA chart with heights, sunrise &amp; sunset and king-tide dates.">
 <link rel="canonical" href="https://timeandspace.science/tides/baltimore-md/">
 <!-- tides.js fetches NOAA predictions the moment the chart draws; warming the
      connection here saves a DNS+TLS handshake off the first data render. -->
 <link rel="preconnect" href="https://api.tidesandcurrents.noaa.gov" crossorigin>
 <meta property="og:title" content="Baltimore, MD Tide Times Today — High, Low &amp; Tide Chart">
-<meta property="og:description" content="Baltimore tides today: high 10:29 AM &amp; 11:37 PM (2.0 ft), low 5:55 AM &amp; 4:41 PM. Free NOAA chart with heights, sunrise &amp; sunset and king-tide dates.">
+<meta property="og:description" content="Baltimore tides today: high 3:05 AM &amp; 4:11 PM (1.3 ft), low 9:13 AM &amp; 11:27 PM. Free NOAA chart with heights, sunrise &amp; sunset and king-tide dates.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://timeandspace.science/tides/baltimore-md/">
 <meta property="og:image" content="https://timeandspace.science/api/og?tpl=tide&amp;label=Baltimore%2C%20MD&amp;pat=semidiurnal">
@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://timeandspace.science/api/og?tpl=tide&amp;label=Baltimore%2C%20MD&amp;pat=semidiurnal">
 <style data-ac="css">:root{
---bg:linear-gradient(#0b0e1c,#0b0e1c);
---bg-solid:#0b0e1c;
+--bg:url("/assets/img/starfield.webp");
+--bg-solid:#000;
 --accent:#fcd34d; --text:#f8fafc;
---card: rgba(255,255,255,.08); --border: rgba(255,255,255,.16);
+--card: #141618; --border: rgba(255,255,255,.16);
 --muted: rgba(255,255,255,.65);
---accent-text:#1e1b4b;
---menu-bg:#141a3a; --menu-text:#f8fafc;
+--accent-text:#17150b;
+--menu-bg:#151719; --menu-text:#f8fafc;
 }
 html.pj{
 --bg:linear-gradient(#000,#000);
@@ -107,9 +107,11 @@ background:var(--accent);color:var(--accent-text);font-weight:700;text-decoratio
 html,body{margin:0;padding:0}
 body{
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background-color:#000;
 background-image:var(--motif,none),var(--bg);
 background-size:var(--motif-size,200px),cover;
 background-repeat:repeat,no-repeat; background-attachment:fixed;
+background-position:center, right bottom;
 color:var(--text); min-height:100vh; line-height:1.5; -webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent)}
@@ -388,6 +390,9 @@ a{color:#111;text-decoration:underline}
 .lp-blank,.lp-blank-wide{border-color:#111}
 .lp-blank-wide{background:repeating-linear-gradient(to bottom,transparent,transparent 1.5em,#777 1.55em)}
 }
+a.brand-dd .logo{width:48px;height:48px;border-radius:50%;object-fit:contain}
+a.brand-dd:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.pj body{background-image:none;background-color:#000}
 .cd-hero{text-align:center;padding:8px 0 4px;min-height:132px;line-height:0}
 .cd-hero svg{width:120px;height:120px;filter:drop-shadow(0 6px 20px rgba(0,0,0,.4))}
 .cd-hero-pair{display:flex;justify-content:center;align-items:center;gap:8px}
@@ -1208,6 +1213,8 @@ border:1px solid var(--border);background:rgba(0,0,0,.18)}
 .dn-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px}
 .dn-tools .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);
 background:rgba(252,211,77,.14)}
+.dn-eclipse-buttons{justify-content:flex-start}
+.dn-eclipse-buttons .chip{max-width:100%;white-space:normal;text-align:left;line-height:1.35}
 .dn-tools-main{margin:4px 0 12px}
 .dn-tools-side{margin:12px 0 4px}
 .dn-tools-year{margin:12px 0 8px}
@@ -1230,44 +1237,98 @@ margin:8px 0 10px;font-size:13px;line-height:1.45}
 .dn-system-meta b{font-variant-numeric:tabular-nums}
 .dn-system-meta span{color:var(--muted)}
 .dn-system-note{margin:8px 0 0;line-height:1.5}
-.dn-lite .dn-page-intro{display:none}
-.dn-view-compact .dn-tabs{display:none}
+.dn-lesson-page .dn-tabs{font-size:13px;margin-bottom:12px}
+.dn-view-compact .dn-tabs,.dn-view-compact .dn-page-intro{display:none}
 .dn-compact-sections{display:contents}
 .dn-view-compact .dn-lesson-sections{display:none}
 .dn-view-normal .dn-lesson-sections>:not(.dn-compact-sections){display:none}
-.dn-view-compact .dn-side-card .dn-timeline,.dn-view-compact .dn-year-card .dn-timeline,
-.dn-view-compact .dn-tools-side,.dn-view-compact .dn-tools-year{display:none}
-.dn-view-compact .dn-controls{margin:0 0 6px}
-.dn-view-compact .dn-controls .dn-timeline{margin:6px 0 2px}
-.dn-view-compact .dn-controls .dn-tools-main{margin:2px 0 0}
-.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
-.dn-view-compact .dn-sim-pair>.card{background:none;border:0;border-radius:0;padding:0;box-shadow:none;backdrop-filter:none}
-.dn-view-compact .dn-sim-pair>.card>h2,.dn-view-compact .dn-sim-pair .dn-anchor-target{display:none}
-.dn-view-compact .dn-figwrap,.dn-view-compact .dn-side-card .dns-wrap,.dn-view-compact .dn-system-wrap{margin:0}
-.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-align-items:start;gap:14px}
-.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0}
-@media(min-width:901px){
-.dn-lesson-page .dn-sim-pair.dn-mas{grid-auto-rows:7px;row-gap:0}
-.dn-view-compact .dn-sim-pair{grid-template-columns:1.4fr 1fr}
-.dn-view-compact .dn-sim-pair.dn-mas{grid-auto-rows:3px}
-}
 .dn-lite .dn-side-intro,.dn-lite .dn-side-support,.dn-lite .dn-map-note{display:none}
-.dn-lite .dn-sunline,.dn-lite .dn-me-line,.dn-lite #dn-loc-msg,.dn-lite .dns-cap,
-.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none!important}
-.dn-view-toggle{margin-left:auto}
+.dn-lite .dn-sunline,.dn-lite .dns-cap,.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none}
+.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:1fr;align-items:start;gap:14px}
+.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0;padding:14px;background:var(--card);backdrop-filter:none}
+.dn-lesson-page .dn-sim-pair h2{margin:0 0 10px;font-size:18px}
+.dn-cue{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.dn-back-controls{display:inline-block;font-size:13px;margin-top:8px}
+.dn-shared-controls{position:sticky;top:0;top:env(safe-area-inset-top,0px);padding:4px 0;margin:6px 0;background:transparent;z-index:30;scroll-margin-top:8px}
+.dn-control-options{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px}
+.dn-control-options time{font-size:14px;font-variant-numeric:tabular-nums}
+.dn-control-options .dn-view-pick{margin:0 0 0 auto;font-size:14px}
+.dn-control-options select{font-size:14px}
+.dn-shared-controls .dn-timeline{margin:0}
+.dn-shared-controls .dn-slider-row{grid-template-columns:40px 40px minmax(0,1fr) 40px;gap:6px;margin:0}
+.dn-shared-controls .chip{background:var(--card);color:var(--text)}
+.dn-shared-controls .dn-step,.dn-shared-controls .dn-play{display:inline-flex;align-items:center;justify-content:center;width:100%;height:40px;min-height:40px;padding:0}
+.dn-shared-controls .dn-play{background:var(--accent);color:var(--accent-text)}
+.dn-pause-icon,.dn-play[aria-pressed="true"] .dn-play-icon{display:none}
+.dn-play[aria-pressed="true"] .dn-pause-icon{display:block}
+.dn-year-track{min-width:0}
+.dn-year-track .orr-slider{display:block;width:100%;height:32px;margin:0;accent-color:var(--accent)}
+.dn-season-row{margin-top:4px}
+.dn-season-row .dn-tools{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:4px;margin:0}
+.dn-season-row .chip{width:auto;min-width:0;min-height:40px;font-size:14px;line-height:1.15;padding:6px 10px;white-space:nowrap}
+.dn-season-row .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--card)}
+.dn-date-settings{font-size:14px}
+.dn-date-settings[open]{flex-basis:100%}
+.dn-date-settings summary{cursor:pointer;color:var(--accent);min-height:28px;padding:4px 0}
+.dn-lesson-page [id],.dn-lesson-page :is(#day-night-map,#sun-angle,#earth-sun-moon-year,#things-to-try,#questions-answered){scroll-margin-top:110px}
+.dn-back-controls{display:none}
+.dn-view-compact .dn-sim-pair>.card>h2,
+.dn-view-compact .dn-cue,
+.dn-view-compact #dn-loc-msg,
+.dn-view-compact .dn-me-line,
+.dn-view-compact .dn-season-comparison,
+.dn-view-compact .dn-evidence{display:none}
+.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
+.dn-lesson-page.dn-view-compact .dn-sim-pair>.card{padding:6px}
+.dn-date-fields{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.dn-date-fields label{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0;font-size:13px}
+.dn-date-fields input,.dn-date-fields select{font:inherit;min-height:44px;background:#1b1e21;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;color-scheme:dark;max-width:100%}
+#dn-date-error:empty{display:none}
+.dn-season-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin:14px 0}
+.dn-season-comparison>div{border-left:2px solid var(--accent);padding-left:10px}
+.dn-season-comparison span{display:block;font-size:12px;color:var(--muted)}
+.dn-season-comparison strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.dn-season-comparison p{grid-column:1/-1;margin:4px 0;font-size:14px}
+.dn-evidence h2{margin-top:0}
+.dn-evidence-table{overflow-x:auto}
+.dn-evidence table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+.dn-evidence th,.dn-evidence td{padding:10px;border-bottom:1px solid var(--border)}
+.dn-evidence th{font-size:13px}
+.dn-evidence td{color:var(--accent);font-weight:700}
+.dn-evidence summary{cursor:pointer;color:var(--accent);padding:8px 0}
 .dn-more-lesson{text-align:center;margin:14px 0 0;font-weight:700}
 .dn-faq{border-top:1px solid var(--border);padding:10px 0}
 .dn-faq:first-of-type{border-top:0}
 .dn-faq summary{cursor:pointer;font-weight:750}
 .dn-faq p{margin:8px 0 0;color:var(--muted)}
-@media(max-width:900px){
-.dn-lesson-page .dn-sim-pair{grid-template-columns:1fr}
+@media(min-width:901px){
+.dn-lesson-page .dn-sim-pair{grid-template-columns:1.15fr 1fr 1fr}
 }
+@media(max-width:900px){
+.dn-shared-controls{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px}
+.dn-lesson-page .dn-tabs{display:flex}
+.dn-lesson-page .dn-tabs .dn-sim-tab{display:none}
+}
+@media(max-width:760px){
+.dn-season-row .dn-tools{display:grid;grid-template-columns:minmax(40px,.65fr) repeat(4,minmax(0,1fr))}
+.dn-season-row .chip{padding:4px 2px;min-height:40px}
+.dn-season-name,.dn-season-kind{display:block}
+.dn-season-kind{font-size:12px}
+}
+@media(max-width:380px){
+.dn-season-name{font-size:13px}
+}
+@media(max-width:600px){
+.dn-season-comparison{gap:8px}
+.dn-season-comparison strong{font-size:16px}
+.dn-season-comparison span{font-size:11px}
+.dn-evidence th,.dn-evidence td{padding:8px 5px}
+.dn-date-fields label{flex:1 1 125px}
+}
+html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 @media(max-width:520px){
-.dn-slider-row,.dn-slider-row.has-view{grid-template-columns:auto minmax(0,1fr) auto}
-.dn-slider-row .dn-play{grid-column:1/-1;width:100%}
-.dn-slider-row>.dn-view-pick{grid-column:1/-1;justify-content:center}
+.dn-map-page .dn-slider-row{grid-template-columns:auto minmax(0,1fr) auto}
+.dn-map-page .dn-slider-row .dn-play{grid-column:1/-1;width:100%}
 }
 .dn-me-line{margin:4px 0 10px;font-size:14.5px}
 .dns-wrap{margin:14px 0 4px;border:1px solid var(--border);border-radius:12px;
@@ -1319,6 +1380,59 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .dns-svg{min-width:520px}
 .dns-lab{font-size:13px}
 }
+.dn-learning-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.dn-learning-actions[hidden],.dn-learning-panel[hidden]{display:none}
+.dn-learning-actions .chip{min-height:44px;cursor:pointer}
+.dn-learning-panel{margin:12px 0}
+.dn-learning-panel h3{margin-top:18px}
+.dn-learning-panel section{scroll-margin-top:24px}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 16px;font-size:15px}
+.lesson-nav a{padding:5px 0;text-underline-offset:4px}
+.lesson-copy{font-size:17px;line-height:1.6}
+.lesson-copy p{max-width:65ch;margin:10px 0}
+.lesson-copy h2{margin-top:0}
+.lesson-copy h3{font-size:18px;line-height:1.35;margin:0 0 8px}
+.lesson-activities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lesson-activities article{min-width:0;padding:8px 0}
+.lesson-activities .chip{min-height:44px;white-space:normal;text-align:left;margin:5px 0;font-size:16px}
+.lesson-copy summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650;line-height:1.45}
+.lesson-question{border-top:1px solid var(--border, #444);padding:4px 0}
+.lesson-question p{margin:0 0 16px}
+.lesson-deeper{margin-top:14px}
+.lesson-related{padding-left:22px;max-width:70ch}
+.lesson-related li{padding:7px 0}
+.lesson-related span{display:block;color:var(--muted)}
+.lesson-status:empty{display:none}
+.lesson-status{border-left:3px solid var(--accent);padding-left:12px}
+.lesson-focus{scroll-margin-top:16px}
+.lesson-focus:focus-visible, .lesson-copy summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sim-figwrap,.sys-figwrap{position:relative}
+.lesson-model{position:absolute;top:8px;right:8px;z-index:8;line-height:1.5;font-size:16px}
+.lesson-model>summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border, #555);border-radius:50%;background:var(--bg-solid,#151719);color:var(--text);font:bold 23px/1 system-ui;cursor:pointer;list-style:none;box-shadow:0 2px 8px #0005}
+.lesson-model>summary::-webkit-details-marker{display:none}
+.lesson-model[open]>summary{border-color:var(--accent)}
+.lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
+.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
+.lesson-model-body li{margin:8px 0}
+.lesson-model-body ul{padding-left:20px}
+.lesson-model-body a{color:var(--accent)}
+.lesson-model-body .wc-frow{font-size:14px}
+.lesson-model-body .wc-frow b{text-align:left}
+.sys-playrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:620px;margin:12px auto}
+.sys-playrow input{flex:1;min-width:100px}
+.sys-playrow .chip{min-height:44px}
+.lesson-small-note{font-size:15px;line-height:1.5;max-width:65ch}
+.lesson-readings{margin-top:12px}
+.lesson-readings summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box}
+@media(max-width:760px){
+.lesson-activities{grid-template-columns:1fr;gap:12px}
+.lesson-activities article+article{border-top:1px solid var(--border,#444);padding-top:20px}
+.lesson-copy{font-size:16px}
+.lesson-nav{gap:6px 14px;font-size:14px}
+.lesson-model-body{max-height:55vh}
+}
+.sol-fields>.lesson-readings{grid-column:1/-1}
 * contexts — same fix as the tides admin card) */
 .card:has(#sun-mypanel:not([hidden])),.card:has(#sun-results:not([hidden])){position:relative;z-index:40}
 .hs-results{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:30;background:var(--menu-bg);border:1px solid var(--border);border-radius:12px;max-height:340px;overflow:auto;box-shadow:0 14px 34px rgba(0,0,0,.45)}
@@ -1679,9 +1793,9 @@ color:var(--muted);padding:7px 2px;border-top:1px solid var(--border)}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many tides a day does Baltimore, MD get?","acceptedAnswer":{"@type":"Answer","text":"Baltimore typically gets two high tides and two low tides each day — a semidiurnal pattern. Exact times for today are on the live chart above."}},{"@type":"Question","name":"What is the tidal range at Baltimore, MD?","acceptedAnswer":{"@type":"Answer","text":"The range between low and high water at Baltimore is small inside the Chesapeake, often 1 to 2 feet. The chart above shows the exact predicted heights for the days you pick, straight from NOAA station 8574680."}},{"@type":"Question","name":"Where does the tide data come from?","acceptedAnswer":{"@type":"Answer","text":"Straight from NOAA CO-OPS, the official U.S. source for tide predictions — for Baltimore, MD it uses the NOAA station listed above. Heights are in feet above MLLW (mean lower low water, the standard chart datum) and times are shown in the station's own local time."}},{"@type":"Question","name":"How far ahead can I see the tides?","acceptedAnswer":{"@type":"Answer","text":"Tide predictions are computed from astronomy (the positions of the moon and sun), so they're available about a year ahead. Use the date-range finder to list every high tide between any two dates — for general reference and low-risk scheduling only. Before any marine or shoreline activity, confirm conditions with official local forecasts, alerts, harbor guidance, and NOAA."}},{"@type":"Question","name":"What is a king tide?","acceptedAnswer":{"@type":"Answer","text":"An informal name for the highest tides of the year, which happen when a new or full moon lines up with the moon's closest approach to Earth. In the finder, the top 10% highest tides in your range are marked with a crown — periods with some of the highest predicted astronomical tides of the year."}},{"@type":"Question","name":"What actually makes the tide bigger or smaller?","acceptedAnswer":{"@type":"Answer","text":"The engine is gravity: the moon and sun pull the ocean into bulges. When they line up at a new or full moon you get the biggest swings (spring tides); at quarter moons their pulls partly cancel (neap tides), and the moon's closest approach (perigee) super-sizes things further — that's a king tide. River flow, the shape of the bay, and long-term sea-level cycles can also affect the actual water level, which is why real conditions can differ from the astronomical prediction shown here."}},{"@type":"Question","name":"What are the highest tides in the world — and in the U.S.?","acceptedAnswer":{"@type":"Answer","text":"The world's largest tides are in Canada's Bay of Fundy, where the range between low and high can top 50 feet (it's outside NOAA's network, so it isn't listed here). In the U.S., the giants are Alaska's Cook Inlet — Anchorage sees swings around 26–30 feet — along with Southeast Alaska ports like Skagway, and on the East Coast, Eastport, Maine at roughly 18 feet. All of those have dedicated pages here."}},{"@type":"Question","name":"Can I save my home beach and other spots I follow?","acceptedAnswer":{"@type":"Answer","text":"Yes — tap ＋ Add to Saved Stations next to any station's name (it turns into a green Saved note), or ＋ Add nearest inside the Saved Stations dropdown to add the station closest to you (allow location access). Your saved spots appear as one-tap cards on the tides home page, the Default column's radio button picks your primary station, and Edit removes stations. Everything is stored on your device; no account needed."}},{"@type":"Question","name":"Is this free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Completely free, no sign-up. It's built on public NOAA data and works on any device."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Tide Charts","item":"https://timeandspace.science/tides/"},{"@type":"ListItem","position":3,"name":"Baltimore, MD","item":"https://timeandspace.science/tides/baltimore-md/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Baltimore tide station (NOAA 8574680)","url":"https://timeandspace.science/tides/baltimore-md/","geo":{"@type":"GeoCoordinates","latitude":39.27,"longitude":-76.58},"address":{"@type":"PostalAddress","addressLocality":"Baltimore","addressRegion":"Maryland","addressCountry":"US"},"containedInPlace":[{"@type":"AdministrativeArea","name":"Baltimore City"},{"@type":"AdministrativeArea","name":"Maryland"},{"@type":"Country","name":"United States"}]}</script>
-<!-- build 25aeb555a1d8 · generated 2026-09-02T18:00:36.598Z -->
+<!-- build 3d988faa1f07 · generated 2026-12-21T23:57:04.924Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon/wave.svg"><link rel="icon" type="image/png" sizes="512x512" href="/assets/img/logo-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
 
 <meta name="robots" content="max-image-preview:large">
@@ -1689,7 +1803,7 @@ color:var(--muted);padding:7px 2px;border-top:1px solid var(--border)}
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap" id="main" role="main">
-  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><svg class="logo" viewBox="0 0 200 200" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#2A3B4C" stroke-width="6" stroke-linecap="round"/><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#D6AF5C" stroke-width="2" stroke-linecap="round"/><path d="M 97 40 V 30 H 90 C 88 30, 88 22, 90 22 H 110 C 112 22, 112 30, 110 30 H 103 V 40 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 60 160 L 50 185 L 60 185 L 75 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 140 160 L 150 185 L 140 185 L 125 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="105" r="65" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/><circle cx="100" cy="105" r="57" fill="#F4EED1" stroke="#2A3B4C" stroke-width="2.5"/><g transform="translate(54.5, 54.5) rotate(-42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g transform="translate(145.5, 54.5) rotate(42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g fill="#2A3B4C"><circle cx="100" cy="63" r="3.4"/><circle cx="121" cy="69" r="3"/><circle cx="136.4" cy="84" r="3"/><circle cx="142" cy="105" r="3"/><circle cx="136.4" cy="126" r="3"/><circle cx="121" cy="141" r="3"/><circle cx="100" cy="147" r="3"/><circle cx="79" cy="141" r="3"/><circle cx="63.6" cy="126" r="3"/><circle cx="58" cy="105" r="3"/><circle cx="63.6" cy="84" r="3"/><circle cx="79" cy="69" r="3"/></g><line x1="100" y1="105" x2="130" y2="75" stroke="#C04A41" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="105" x2="73" y2="90" stroke="#C04A41" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="105" r="5" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/></svg><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--><nav class="brand-crumbs" aria-label="Breadcrumb"><a class="brand-cat" href="/tides/">/tides</a></nav></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
+  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><img class="logo" src="/assets/img/earth-home.webp" width="48" height="48" alt="" decoding="async"><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
 function sync(){var on=document.documentElement.classList.contains("pj");b.setAttribute("aria-pressed",on?"true":"false");}
 sync();b.addEventListener("click",function(){var on=document.documentElement.classList.toggle("pj");
 try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(e){}sync();});})();</script><script>(function(){
@@ -1819,10 +1933,10 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   document.addEventListener('ac:units',function(){ apply(get()); });
 })();</script></div>
   <h1>Baltimore, MD Tide Chart</h1>
-  <p class="sub">Today's high and low tide times for Baltimore, MD — see the next high and low tide, water heights, and a live tide chart, straight from NOAA.</p>
-  <p class="sub td-answer">On Wednesday, September 2, Baltimore has high tides at <b>10:29 AM</b> (1.5 ft) and <b>11:37 PM</b> (2.0 ft), and low tides at <b>5:55 AM</b> (0.8 ft) and <b>4:41 PM</b> (0.4 ft). These are NOAA astronomical predictions in Baltimore local time, with heights in feet above MLLW.</p>
-  <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/new-york/"><b class="lt-now">2:00 PM</b> Eastern Daylight Time</a> in Baltimore, MD.</p>
-<script>window.TIDE_BAKED={"id":"8574680","ev":[["2026-09-01 04:52",0.8,0],["2026-09-01 09:47",1.58,1],["2026-09-01 16:07",0.43,0],["2026-09-01 22:42",2.01,1],["2026-09-02 05:55",0.84,0],["2026-09-02 10:29",1.47,1],["2026-09-02 16:41",0.42,0],["2026-09-02 23:37",2.04,1],["2026-09-03 07:00",0.88,0],["2026-09-03 11:23",1.37,1],["2026-09-03 17:26",0.43,0],["2026-09-04 00:38",2.06,1],["2026-09-04 08:06",0.9,0],["2026-09-04 12:27",1.3,1],["2026-09-04 18:21",0.45,0],["2026-09-05 01:41",2.06,1],["2026-09-05 09:17",0.89,0],["2026-09-05 13:32",1.28,1],["2026-09-05 19:26",0.48,0],["2026-09-06 02:48",2.05,1],["2026-09-06 10:23",0.85,0],["2026-09-06 14:40",1.3,1],["2026-09-06 20:49",0.5,0],["2026-09-07 03:57",2.05,1],["2026-09-07 11:16",0.8,0],["2026-09-07 15:52",1.37,1],["2026-09-07 22:16",0.49,0],["2026-09-08 04:58",2.04,1],["2026-09-08 12:01",0.73,0],["2026-09-08 16:57",1.49,1],["2026-09-08 23:24",0.48,0],["2026-09-09 05:49",2,1],["2026-09-09 12:43",0.67,0],["2026-09-09 17:55",1.63,1],["2026-09-10 00:26",0.49,0],["2026-09-10 06:35",1.94,1],["2026-09-10 13:24",0.6,0],["2026-09-10 18:50",1.77,1],["2026-09-11 01:27",0.53,0],["2026-09-11 07:19",1.86,1],["2026-09-11 14:02",0.53,0],["2026-09-11 19:44",1.89,1],["2026-09-12 02:26",0.59,0],["2026-09-12 08:01",1.77,1],["2026-09-12 14:38",0.49,0],["2026-09-12 20:33",1.97,1],["2026-09-13 03:19",0.65,0],["2026-09-13 08:40",1.67,1],["2026-09-13 15:11",0.47,0],["2026-09-13 21:19",2,1],["2026-09-14 04:10",0.73,0],["2026-09-14 09:19",1.57,1],["2026-09-14 15:43",0.47,0],["2026-09-14 22:03",1.99,1],["2026-09-15 05:03",0.8,0],["2026-09-15 09:58",1.48,1],["2026-09-15 16:13",0.51,0],["2026-09-15 22:48",1.95,1],["2026-09-16 05:58",0.87,0],["2026-09-16 10:41",1.39,1],["2026-09-16 16:45",0.56,0],["2026-09-16 23:40",1.89,1],["2026-09-17 06:53",0.91,0],["2026-09-17 11:33",1.3,1],["2026-09-17 17:21",0.61,0]]};</script>
+  <p class="sub">See NOAA’s predicted high and low tides for Baltimore, MD for the date shown below. Check the next tide, compare water heights or choose another date.</p>
+  <p class="sub td-answer">On Monday, December 21, Baltimore has high tides at <b>3:05 AM</b> (0.6 ft) and <b>4:11 PM</b> (1.3 ft), and low tides at <b>9:13 AM</b> (−0.4 ft) and <b>11:27 PM</b> (0.0 ft). These are NOAA astronomical predictions in Baltimore local time, with heights in feet above MLLW.</p>
+  <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/new-york/"><b class="lt-now">6:56 PM</b> Eastern Standard Time</a> in Baltimore, MD.</p>
+<script>window.TIDE_BAKED={"id":"8574680","ev":[["2026-12-20 02:06",0.66,1],["2026-12-20 08:21",-0.32,0],["2026-12-20 15:18",1.23,1],["2026-12-20 22:30",0.06,0],["2026-12-21 03:05",0.61,1],["2026-12-21 09:13",-0.39,0],["2026-12-21 16:11",1.34,1],["2026-12-21 23:27",0.01,0],["2026-12-22 04:01",0.58,1],["2026-12-22 10:04",-0.46,0],["2026-12-22 17:04",1.42,1],["2026-12-23 00:25",-0.04,0],["2026-12-23 04:55",0.58,1],["2026-12-23 10:56",-0.51,0],["2026-12-23 17:59",1.46,1],["2026-12-24 01:21",-0.07,0],["2026-12-24 05:50",0.59,1],["2026-12-24 11:54",-0.54,0],["2026-12-24 18:55",1.46,1],["2026-12-25 02:13",-0.1,0],["2026-12-25 06:47",0.61,1],["2026-12-25 13:00",-0.53,0],["2026-12-25 19:49",1.42,1],["2026-12-26 03:02",-0.12,0],["2026-12-26 07:44",0.66,1],["2026-12-26 14:05",-0.5,0],["2026-12-26 20:40",1.33,1],["2026-12-27 03:49",-0.14,0],["2026-12-27 08:40",0.7,1],["2026-12-27 15:09",-0.42,0],["2026-12-27 21:31",1.19,1],["2026-12-28 04:37",-0.17,0],["2026-12-28 09:41",0.75,1],["2026-12-28 16:17",-0.32,0],["2026-12-28 22:25",1.03,1],["2026-12-29 05:22",-0.21,0],["2026-12-29 10:51",0.81,1],["2026-12-29 17:28",-0.2,0],["2026-12-29 23:19",0.88,1],["2026-12-30 06:06",-0.26,0],["2026-12-30 11:59",0.89,1],["2026-12-30 18:37",-0.1,0],["2026-12-31 00:10",0.73,1],["2026-12-31 06:48",-0.29,0],["2026-12-31 13:01",0.95,1],["2026-12-31 19:46",-0.03,0],["2027-01-01 00:55",0.63,1],["2027-01-01 07:29",-0.34,0],["2027-01-01 14:00",1,1],["2027-01-01 20:59",0.01,0],["2027-01-02 01:46",0.55,1],["2027-01-02 08:18",-0.35,0],["2027-01-02 15:01",1.03,1],["2027-01-02 22:02",0.01,0],["2027-01-03 02:40",0.5,1],["2027-01-03 09:07",-0.36,0],["2027-01-03 15:54",1.04,1],["2027-01-03 22:53",-0.01,0],["2027-01-04 03:33",0.48,1],["2027-01-04 09:53",-0.37,0],["2027-01-04 16:41",1.05,1],["2027-01-04 23:40",-0.02,0],["2027-01-05 04:21",0.48,1],["2027-01-05 10:34",-0.37,0],["2027-01-05 17:24",1.05,1]]};</script>
 <div class="td-hero">
 
   <div class="card td-chart-card">
@@ -1831,7 +1945,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       <span class="td-sellab" id="td-selA"></span>
       <span class="td-sellab td-selr" id="td-selB"></span>
     </div>
-    <div class="td-chartwrap"><svg id="td-chart" class="td-chartsvg" viewBox="0 0 700 600" role="img" aria-label="Tide chart: the water curve with today's highs and lows"><rect x="0.5" y="0.5" width="699" height="599" rx="12" fill="#141a27" stroke="rgba(255,255,255,.10)"/><rect x="46" y="30" width="59" height="544" fill="rgba(0,0,0,.32)"/><rect x="220.9" y="30" width="98.2" height="544" fill="rgba(0,0,0,.32)"/><rect x="434.8" y="30" width="98.4" height="544" fill="rgba(0,0,0,.32)"/><rect x="648.5" y="30" width="39.5" height="544" fill="rgba(0,0,0,.32)"/><line x1="46" y1="491" x2="688" y2="491" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="494.5" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">0.5</text><line x1="46" y1="363.5" x2="688" y2="363.5" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="367" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">1</text><line x1="46" y1="236.1" x2="688" y2="236.1" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="239.6" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">1.5</text><line x1="46" y1="108.6" x2="688" y2="108.6" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="112.1" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">2</text><text class="tc-ax" x="37" y="21" text-anchor="end" font-size="10" fill="rgba(255,255,255,.45)">ft</text><line x1="46" y1="30" x2="46" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="50" y="591" font-size="11" fill="rgba(255,255,255,.62)">We 9/2</text><line x1="260" y1="30" x2="260" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="264" y="591" font-size="11" fill="rgba(255,255,255,.62)">Th 9/3</text><line x1="474" y1="30" x2="474" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="478" y="591" font-size="11" fill="rgba(255,255,255,.62)">Fr 9/4</text><line x1="688" y1="30" x2="688" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="692" y="591" font-size="11" fill="rgba(255,255,255,.62)">Sa 9/5</text><path d="M46 128.3L48.2 137.7L50.5 148.5L52.7 160.5L54.9 173.7L57.1 187.8L59.4 202.7L61.6 218.2L63.8 234.1L66.1 250.2L68.3 266.4L70.5 282.5L72.8 298.2L75 313.4L77.2 327.9L79.4 341.5L81.7 354.1L83.9 365.5L86.1 375.6L88.4 384.2L90.6 391.3L92.8 396.8L95 400.6L97.3 402.6L99.5 402.9L101.7 401L104 396.7L106.2 390.3L108.4 381.9L110.6 371.8L112.9 360.3L115.1 347.6L117.3 334.3L119.6 320.6L121.8 307L124 293.9L126.3 281.7L128.5 270.7L130.7 261.3L132.9 253.6L135.2 248.1L137.4 244.7L139.6 243.7L141.9 244.9L144.1 248.2L146.3 253.6L148.5 261L150.8 270.2L153 281.2L155.2 293.7L157.5 307.5L159.7 322.4L161.9 338.2L164.1 354.6L166.4 371.4L168.6 388.3L170.8 405L173.1 421.2L175.3 436.8L177.5 451.3L179.8 464.7L182 476.7L184.2 487.1L186.4 495.7L188.7 502.4L190.9 507.2L193.1 509.8L195.4 510.3L197.6 508.2L199.8 503.6L202 496.4L204.3 486.7L206.5 474.7L208.7 460.5L211 444.2L213.2 426.2L215.4 406.6L217.6 385.7L219.9 363.7L222.1 341L224.3 317.8L226.6 294.4L228.8 271.1L231 248.3L233.3 226.1L235.5 205L237.7 185.1L239.9 166.7L242.2 150.1L244.4 135.5L246.6 123L248.9 112.9L251.1 105.1L253.3 100L255.5 97.4L257.8 97.4L260 99.1L262.2 102.5L264.5 107.5L266.7 114.1L268.9 122.2L271.1 131.7L273.4 142.4L275.6 154.4L277.8 167.3L280.1 181.2L282.3 195.8L284.5 211L286.8 226.5L289 242.3L291.2 258.1L293.4 273.8L295.7 289.2L297.9 304.1L300.1 318.3L302.4 331.7L304.6 344.1L306.8 355.5L309 365.6L311.3 374.3L313.5 381.6L315.7 387.4L318 391.5L320.2 394L322.4 394.9L324.6 393.9L326.9 390.9L329.1 386L331.3 379.4L333.6 371.2L335.8 361.8L338 351.4L340.3 340.4L342.5 329.1L344.7 318L346.9 307.2L349.2 297.2L351.4 288.4L353.6 280.9L355.9 275.1L358.1 271.1L360.3 269L362.5 268.9L364.8 270.9L367 274.8L369.2 280.6L371.5 288.3L373.7 297.6L375.9 308.5L378.1 320.7L380.4 334.1L382.6 348.3L384.8 363.3L387.1 378.7L389.3 394.2L391.5 409.7L393.8 424.7L396 439.2L398.2 452.8L400.4 465.4L402.7 476.6L404.9 486.4L407.1 494.5L409.4 500.9L411.6 505.3L413.8 507.8L416 508.2L418.3 506.3L420.5 502L422.7 495.3L425 486.3L427.2 475L429.4 461.7L431.6 446.5L433.9 429.6L436.1 411.1L438.3 391.3L440.6 370.4L442.8 348.8L445 326.5L447.3 304L449.5 281.4L451.7 259L453.9 237.1L456.2 216L458.4 195.9L460.6 177.1L462.9 159.7L465.1 144L467.3 130.2L469.5 118.4L471.8 108.8L474 101.4L476.2 96.4L478.5 93.9L480.7 93.7L482.9 95.3L485.1 98.5L487.4 103.3L489.6 109.6L491.8 117.4L494.1 126.5L496.3 136.9L498.5 148.5L500.8 161.1L503 174.5L505.2 188.8L507.4 203.6L509.7 218.8L511.9 234.3L514.1 249.8L516.4 265.3L518.6 280.5L520.8 295.3L523 309.5L525.3 322.9L527.5 335.4L529.7 346.9L532 357.2L534.2 366.3L536.4 374L538.6 380.2L540.9 384.8L543.1 387.9L545.3 389.4L547.6 389.2L549.8 387.4L552 383.9L554.3 378.9L556.5 372.6L558.7 365.2L560.9 356.9L563.2 347.9L565.4 338.6L567.6 329.3L569.9 320.2L572.1 311.7L574.3 304.1L576.5 297.5L578.8 292.3L581 288.5L583.2 286.3L585.5 285.8L587.7 287.2L589.9 290.4L592.1 295.5L594.4 302.3L596.6 310.8L598.8 320.7L601.1 332L603.3 344.4L605.5 357.6L607.8 371.5L610 385.8L612.2 400.3L614.4 414.6L616.7 428.6L618.9 442L621.1 454.6L623.4 466.1L625.6 476.3L627.8 485.1L630 492.3L632.3 497.7L634.5 501.3L636.7 503.1L639 502.8L641.2 500.2L643.4 495.3L645.6 488.2L647.9 478.9L650.1 467.5L652.3 454.1L654.6 439L656.8 422.3L659 404.2L661.3 384.8L663.5 364.5L665.7 343.4L667.9 321.7L670.2 299.9L672.4 277.9L674.6 256.3L676.9 235.1L679.1 214.6L681.3 195.1L683.5 176.8L685.8 159.9L688 144.5L688 574L46 574Z" fill="rgba(95,184,208,.14)"/><path d="M46 128.3L48.2 137.7L50.5 148.5L52.7 160.5L54.9 173.7L57.1 187.8L59.4 202.7L61.6 218.2L63.8 234.1L66.1 250.2L68.3 266.4L70.5 282.5L72.8 298.2L75 313.4L77.2 327.9L79.4 341.5L81.7 354.1L83.9 365.5L86.1 375.6L88.4 384.2L90.6 391.3L92.8 396.8L95 400.6L97.3 402.6L99.5 402.9L101.7 401L104 396.7L106.2 390.3L108.4 381.9L110.6 371.8L112.9 360.3L115.1 347.6L117.3 334.3L119.6 320.6L121.8 307L124 293.9L126.3 281.7L128.5 270.7L130.7 261.3L132.9 253.6L135.2 248.1L137.4 244.7L139.6 243.7L141.9 244.9L144.1 248.2L146.3 253.6L148.5 261L150.8 270.2L153 281.2L155.2 293.7L157.5 307.5L159.7 322.4L161.9 338.2L164.1 354.6L166.4 371.4L168.6 388.3L170.8 405L173.1 421.2L175.3 436.8L177.5 451.3L179.8 464.7L182 476.7L184.2 487.1L186.4 495.7L188.7 502.4L190.9 507.2L193.1 509.8L195.4 510.3L197.6 508.2L199.8 503.6L202 496.4L204.3 486.7L206.5 474.7L208.7 460.5L211 444.2L213.2 426.2L215.4 406.6L217.6 385.7L219.9 363.7L222.1 341L224.3 317.8L226.6 294.4L228.8 271.1L231 248.3L233.3 226.1L235.5 205L237.7 185.1L239.9 166.7L242.2 150.1L244.4 135.5L246.6 123L248.9 112.9L251.1 105.1L253.3 100L255.5 97.4L257.8 97.4L260 99.1L262.2 102.5L264.5 107.5L266.7 114.1L268.9 122.2L271.1 131.7L273.4 142.4L275.6 154.4L277.8 167.3L280.1 181.2L282.3 195.8L284.5 211L286.8 226.5L289 242.3L291.2 258.1L293.4 273.8L295.7 289.2L297.9 304.1L300.1 318.3L302.4 331.7L304.6 344.1L306.8 355.5L309 365.6L311.3 374.3L313.5 381.6L315.7 387.4L318 391.5L320.2 394L322.4 394.9L324.6 393.9L326.9 390.9L329.1 386L331.3 379.4L333.6 371.2L335.8 361.8L338 351.4L340.3 340.4L342.5 329.1L344.7 318L346.9 307.2L349.2 297.2L351.4 288.4L353.6 280.9L355.9 275.1L358.1 271.1L360.3 269L362.5 268.9L364.8 270.9L367 274.8L369.2 280.6L371.5 288.3L373.7 297.6L375.9 308.5L378.1 320.7L380.4 334.1L382.6 348.3L384.8 363.3L387.1 378.7L389.3 394.2L391.5 409.7L393.8 424.7L396 439.2L398.2 452.8L400.4 465.4L402.7 476.6L404.9 486.4L407.1 494.5L409.4 500.9L411.6 505.3L413.8 507.8L416 508.2L418.3 506.3L420.5 502L422.7 495.3L425 486.3L427.2 475L429.4 461.7L431.6 446.5L433.9 429.6L436.1 411.1L438.3 391.3L440.6 370.4L442.8 348.8L445 326.5L447.3 304L449.5 281.4L451.7 259L453.9 237.1L456.2 216L458.4 195.9L460.6 177.1L462.9 159.7L465.1 144L467.3 130.2L469.5 118.4L471.8 108.8L474 101.4L476.2 96.4L478.5 93.9L480.7 93.7L482.9 95.3L485.1 98.5L487.4 103.3L489.6 109.6L491.8 117.4L494.1 126.5L496.3 136.9L498.5 148.5L500.8 161.1L503 174.5L505.2 188.8L507.4 203.6L509.7 218.8L511.9 234.3L514.1 249.8L516.4 265.3L518.6 280.5L520.8 295.3L523 309.5L525.3 322.9L527.5 335.4L529.7 346.9L532 357.2L534.2 366.3L536.4 374L538.6 380.2L540.9 384.8L543.1 387.9L545.3 389.4L547.6 389.2L549.8 387.4L552 383.9L554.3 378.9L556.5 372.6L558.7 365.2L560.9 356.9L563.2 347.9L565.4 338.6L567.6 329.3L569.9 320.2L572.1 311.7L574.3 304.1L576.5 297.5L578.8 292.3L581 288.5L583.2 286.3L585.5 285.8L587.7 287.2L589.9 290.4L592.1 295.5L594.4 302.3L596.6 310.8L598.8 320.7L601.1 332L603.3 344.4L605.5 357.6L607.8 371.5L610 385.8L612.2 400.3L614.4 414.6L616.7 428.6L618.9 442L621.1 454.6L623.4 466.1L625.6 476.3L627.8 485.1L630 492.3L632.3 497.7L634.5 501.3L636.7 503.1L639 502.8L641.2 500.2L643.4 495.3L645.6 488.2L647.9 478.9L650.1 467.5L652.3 454.1L654.6 439L656.8 422.3L659 404.2L661.3 384.8L663.5 364.5L665.7 343.4L667.9 321.7L670.2 299.9L672.4 277.9L674.6 256.3L676.9 235.1L679.1 214.6L681.3 195.1L683.5 176.8L685.8 159.9L688 144.5" fill="none" stroke="#5fb8d0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="98.8" cy="403" r="4" fill="#94a3b8"/><text class="tc-lb" x="98.8" y="420" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.8ft</text><circle cx="139.5" cy="243.7" r="4" fill="#fcd34d"/><text class="tc-lb" x="139.5" y="234.7" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">1.5ft</text><circle cx="194.8" cy="510.4" r="4" fill="#94a3b8"/><text class="tc-lb" x="194.8" y="527.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.4ft</text><circle cx="256.6" cy="97.1" r="4" fill="#fcd34d"/><text class="tc-lb" x="256.6" y="88.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">2.0ft</text><circle cx="322.4" cy="394.9" r="4" fill="#94a3b8"/><text class="tc-lb" x="322.4" y="411.9" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.9ft</text><circle cx="361.5" cy="268.7" r="4" fill="#fcd34d"/><text class="tc-lb" x="361.5" y="259.7" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">1.4ft</text><circle cx="415.4" cy="508.3" r="4" fill="#94a3b8"/><text class="tc-lb" x="415.4" y="525.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.4ft</text><circle cx="479.6" cy="93.6" r="4" fill="#fcd34d"/><text class="tc-lb" x="479.6" y="84.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">2.1ft</text><circle cx="546.2" cy="389.5" r="4" fill="#94a3b8"/><text class="tc-lb" x="546.2" y="406.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.9ft</text><circle cx="585" cy="285.8" r="4" fill="#fcd34d"/><text class="tc-lb" x="585" y="276.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">1.3ft</text><circle cx="637.6" cy="503.2" r="4" fill="#94a3b8"/><text class="tc-lb" x="637.6" y="520.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.5ft</text></svg><span class="td-movebtn" id="td-move" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12H3"/><path d="M6.5 8.5 3 12l3.5 3.5"/><path d="M15 12h6"/><path d="M17.5 8.5 21 12l-3.5 3.5"/></svg></span><div class="td-tip" id="td-tip" hidden></div></div>
+    <div class="td-chartwrap"><svg id="td-chart" class="td-chartsvg" viewBox="0 0 700 600" role="img" aria-label="Tide chart: the water curve with today's highs and lows"><rect x="0.5" y="0.5" width="699" height="599" rx="12" fill="#141a27" stroke="rgba(255,255,255,.10)"/><rect x="46" y="30" width="65.8" height="544" fill="rgba(0,0,0,.32)"/><rect x="195.7" y="30" width="130.3" height="544" fill="rgba(0,0,0,.32)"/><rect x="409.8" y="30" width="130.2" height="544" fill="rgba(0,0,0,.32)"/><rect x="623.8" y="30" width="64.2" height="544" fill="rgba(0,0,0,.32)"/><line x1="46" y1="515.9" x2="688" y2="515.9" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="519.4" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">-0.5</text><line x1="46" y1="405.8" x2="688" y2="405.8" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="409.3" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">0</text><line x1="46" y1="295.7" x2="688" y2="295.7" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="299.2" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">0.5</text><line x1="46" y1="185.5" x2="688" y2="185.5" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="189" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">1</text><line x1="46" y1="75.4" x2="688" y2="75.4" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="37" y="78.9" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">1.5</text><text class="tc-ax" x="37" y="21" text-anchor="end" font-size="10" fill="rgba(255,255,255,.45)">ft</text><line x1="46" y1="30" x2="46" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="50" y="591" font-size="11" fill="rgba(255,255,255,.62)">Mo 12/21</text><line x1="260" y1="30" x2="260" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="264" y="591" font-size="11" fill="rgba(255,255,255,.62)">Tu 12/22</text><line x1="474" y1="30" x2="474" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="478" y="591" font-size="11" fill="rgba(255,255,255,.62)">We 12/23</text><line x1="688" y1="30" x2="688" y2="574" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text class="tc-ax" x="692" y="591" font-size="11" fill="rgba(255,255,255,.62)">Th 12/24</text><path d="M46 362.7L48.2 353.5L50.5 343.6L52.7 333.4L54.9 323.1L57.1 313.1L59.4 303.7L61.6 295L63.8 287.4L66.1 281.2L68.3 276.4L70.5 273.2L72.8 271.7L75 272L77.2 274.2L79.4 278L81.7 283.6L83.9 290.8L86.1 299.4L88.4 309.5L90.6 320.7L92.8 332.9L95 345.9L97.3 359.6L99.5 373.5L101.7 387.7L104 401.7L106.2 415.4L108.4 428.6L110.6 441L112.9 452.4L115.1 462.7L117.3 471.6L119.6 479.1L121.8 485L124 489.2L126.3 491.7L128.5 492.3L130.7 490.8L132.9 486.9L135.2 480.6L137.4 472L139.6 461.3L141.9 448.6L144.1 434L146.3 417.7L148.5 399.9L150.8 380.9L153 360.9L155.2 340.1L157.5 318.9L159.7 297.4L161.9 276L164.1 254.9L166.4 234.4L168.6 214.8L170.8 196.2L173.1 179L175.3 163.4L177.5 149.5L179.8 137.6L182 127.7L184.2 120L186.4 114.7L188.7 111.7L190.9 111.1L193.1 112.4L195.4 115.4L197.6 120.1L199.8 126.4L202 134.1L204.3 143.4L206.5 153.9L208.7 165.7L211 178.5L213.2 192.3L215.4 206.8L217.6 221.9L219.9 237.5L222.1 253.2L224.3 269L226.6 284.7L228.8 300.1L231 314.9L233.3 329.1L235.5 342.5L237.7 354.8L239.9 366L242.2 376L244.4 384.6L246.6 391.6L248.9 397.2L251.1 401.1L253.3 403.3L255.5 403.8L257.8 402.5L260 399.3L262.2 394.5L264.5 388L266.7 380.2L268.9 371.2L271.1 361.2L273.4 350.7L275.6 339.9L277.8 329.1L280.1 318.6L282.3 308.8L284.5 299.9L286.8 292.2L289 286L291.2 281.3L293.4 278.4L295.7 277.4L297.9 278.2L300.1 281L302.4 285.6L304.6 292.1L306.8 300.2L309 309.9L311.3 321L313.5 333.3L315.7 346.5L318 360.6L320.2 375.2L322.4 390.1L324.6 405L326.9 419.7L329.1 434L331.3 447.6L333.6 460.2L335.8 471.7L338 481.9L340.3 490.6L342.5 497.6L344.7 502.8L346.9 506.2L349.2 507.7L351.4 507.1L353.6 503.9L355.9 498.1L358.1 489.9L360.3 479.3L362.5 466.4L364.8 451.5L367 434.7L369.2 416.2L371.5 396.2L373.7 375.1L375.9 353L378.1 330.2L380.4 307.1L382.6 283.9L384.8 261L387.1 238.5L389.3 216.8L391.5 196.2L393.8 176.9L396 159.1L398.2 143.2L400.4 129.2L402.7 117.4L404.9 107.8L407.1 100.8L409.4 96.2L411.6 94.2L413.8 94.6L416 96.8L418.3 100.9L420.5 106.6L422.7 114.1L425 123.1L427.2 133.7L429.4 145.6L431.6 158.7L433.9 173L436.1 188.1L438.3 204L440.6 220.5L442.8 237.3L445 254.4L447.3 271.4L449.5 288.2L451.7 304.7L453.9 320.5L456.2 335.6L458.4 349.8L460.6 362.8L462.9 374.7L465.1 385.1L467.3 394.1L469.5 401.4L471.8 407.1L474 411L476.2 413.1L478.5 413.4L480.7 411.7L482.9 408L485.1 402.4L487.4 395.1L489.6 386.3L491.8 376.3L494.1 365.4L496.3 353.8L498.5 342.1L500.8 330.4L503 319.3L505.2 308.9L507.4 299.7L509.7 291.8L511.9 285.7L514.1 281.3L516.4 278.9L518.6 278.6L520.8 280.3L523 284L525.3 289.7L527.5 297.2L529.7 306.5L532 317.3L534.2 329.5L536.4 342.9L538.6 357.2L540.9 372.3L543.1 387.8L545.3 403.5L547.6 419.1L549.8 434.3L552 449L554.3 462.8L556.5 475.5L558.7 486.9L560.9 496.8L563.2 505L565.4 511.4L567.6 516L569.9 518.5L572.1 518.9L574.3 516.9L576.5 512.1L578.8 504.8L581 495L583.2 482.7L585.5 468.3L587.7 451.7L589.9 433.3L592.1 413.3L594.4 391.9L596.6 369.4L598.8 346.1L601.1 322.2L603.3 298L605.5 273.9L607.8 250.2L610 227.1L612.2 204.9L614.4 183.9L616.7 164.4L618.9 146.6L621.1 130.8L623.4 117L625.6 105.6L627.8 96.5L630 90.1L632.3 86.2L634.5 85.1L636.7 86.2L639 89.1L641.2 94L643.4 100.6L645.6 109L647.9 119.1L650.1 130.6L652.3 143.6L654.6 157.8L656.8 173L659 189.2L661.3 206.2L663.5 223.6L665.7 241.4L667.9 259.3L670.2 277.2L672.4 294.8L674.6 311.9L676.9 328.4L679.1 344L681.3 358.6L683.5 371.9L685.8 384L688 394.5L688 574L46 574Z" fill="rgba(95,184,208,.14)"/><path d="M46 362.7L48.2 353.5L50.5 343.6L52.7 333.4L54.9 323.1L57.1 313.1L59.4 303.7L61.6 295L63.8 287.4L66.1 281.2L68.3 276.4L70.5 273.2L72.8 271.7L75 272L77.2 274.2L79.4 278L81.7 283.6L83.9 290.8L86.1 299.4L88.4 309.5L90.6 320.7L92.8 332.9L95 345.9L97.3 359.6L99.5 373.5L101.7 387.7L104 401.7L106.2 415.4L108.4 428.6L110.6 441L112.9 452.4L115.1 462.7L117.3 471.6L119.6 479.1L121.8 485L124 489.2L126.3 491.7L128.5 492.3L130.7 490.8L132.9 486.9L135.2 480.6L137.4 472L139.6 461.3L141.9 448.6L144.1 434L146.3 417.7L148.5 399.9L150.8 380.9L153 360.9L155.2 340.1L157.5 318.9L159.7 297.4L161.9 276L164.1 254.9L166.4 234.4L168.6 214.8L170.8 196.2L173.1 179L175.3 163.4L177.5 149.5L179.8 137.6L182 127.7L184.2 120L186.4 114.7L188.7 111.7L190.9 111.1L193.1 112.4L195.4 115.4L197.6 120.1L199.8 126.4L202 134.1L204.3 143.4L206.5 153.9L208.7 165.7L211 178.5L213.2 192.3L215.4 206.8L217.6 221.9L219.9 237.5L222.1 253.2L224.3 269L226.6 284.7L228.8 300.1L231 314.9L233.3 329.1L235.5 342.5L237.7 354.8L239.9 366L242.2 376L244.4 384.6L246.6 391.6L248.9 397.2L251.1 401.1L253.3 403.3L255.5 403.8L257.8 402.5L260 399.3L262.2 394.5L264.5 388L266.7 380.2L268.9 371.2L271.1 361.2L273.4 350.7L275.6 339.9L277.8 329.1L280.1 318.6L282.3 308.8L284.5 299.9L286.8 292.2L289 286L291.2 281.3L293.4 278.4L295.7 277.4L297.9 278.2L300.1 281L302.4 285.6L304.6 292.1L306.8 300.2L309 309.9L311.3 321L313.5 333.3L315.7 346.5L318 360.6L320.2 375.2L322.4 390.1L324.6 405L326.9 419.7L329.1 434L331.3 447.6L333.6 460.2L335.8 471.7L338 481.9L340.3 490.6L342.5 497.6L344.7 502.8L346.9 506.2L349.2 507.7L351.4 507.1L353.6 503.9L355.9 498.1L358.1 489.9L360.3 479.3L362.5 466.4L364.8 451.5L367 434.7L369.2 416.2L371.5 396.2L373.7 375.1L375.9 353L378.1 330.2L380.4 307.1L382.6 283.9L384.8 261L387.1 238.5L389.3 216.8L391.5 196.2L393.8 176.9L396 159.1L398.2 143.2L400.4 129.2L402.7 117.4L404.9 107.8L407.1 100.8L409.4 96.2L411.6 94.2L413.8 94.6L416 96.8L418.3 100.9L420.5 106.6L422.7 114.1L425 123.1L427.2 133.7L429.4 145.6L431.6 158.7L433.9 173L436.1 188.1L438.3 204L440.6 220.5L442.8 237.3L445 254.4L447.3 271.4L449.5 288.2L451.7 304.7L453.9 320.5L456.2 335.6L458.4 349.8L460.6 362.8L462.9 374.7L465.1 385.1L467.3 394.1L469.5 401.4L471.8 407.1L474 411L476.2 413.1L478.5 413.4L480.7 411.7L482.9 408L485.1 402.4L487.4 395.1L489.6 386.3L491.8 376.3L494.1 365.4L496.3 353.8L498.5 342.1L500.8 330.4L503 319.3L505.2 308.9L507.4 299.7L509.7 291.8L511.9 285.7L514.1 281.3L516.4 278.9L518.6 278.6L520.8 280.3L523 284L525.3 289.7L527.5 297.2L529.7 306.5L532 317.3L534.2 329.5L536.4 342.9L538.6 357.2L540.9 372.3L543.1 387.8L545.3 403.5L547.6 419.1L549.8 434.3L552 449L554.3 462.8L556.5 475.5L558.7 486.9L560.9 496.8L563.2 505L565.4 511.4L567.6 516L569.9 518.5L572.1 518.9L574.3 516.9L576.5 512.1L578.8 504.8L581 495L583.2 482.7L585.5 468.3L587.7 451.7L589.9 433.3L592.1 413.3L594.4 391.9L596.6 369.4L598.8 346.1L601.1 322.2L603.3 298L605.5 273.9L607.8 250.2L610 227.1L612.2 204.9L614.4 183.9L616.7 164.4L618.9 146.6L621.1 130.8L623.4 117L625.6 105.6L627.8 96.5L630 90.1L632.3 86.2L634.5 85.1L636.7 86.2L639 89.1L641.2 94L643.4 100.6L645.6 109L647.9 119.1L650.1 130.6L652.3 143.6L654.6 157.8L656.8 173L659 189.2L661.3 206.2L663.5 223.6L665.7 241.4L667.9 259.3L670.2 277.2L672.4 294.8L674.6 311.9L676.9 328.4L679.1 344L681.3 358.6L683.5 371.9L685.8 384L688 394.5" fill="none" stroke="#5fb8d0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="73.5" cy="271.6" r="4" fill="#fcd34d"/><text class="tc-lb" x="73.5" y="262.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.6ft</text><circle cx="128.2" cy="492.4" r="4" fill="#94a3b8"/><text class="tc-lb" x="128.2" y="509.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">-0.4ft</text><circle cx="190.3" cy="111.1" r="4" fill="#fcd34d"/><text class="tc-lb" x="190.3" y="102.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">1.3ft</text><circle cx="255.1" cy="403.8" r="4" fill="#94a3b8"/><text class="tc-lb" x="255.1" y="420.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.0ft</text><circle cx="295.8" cy="277.4" r="4" fill="#fcd34d"/><text class="tc-lb" x="295.8" y="268.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.6ft</text><circle cx="349.8" cy="507.8" r="4" fill="#94a3b8"/><text class="tc-lb" x="349.8" y="524.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">-0.5ft</text><circle cx="412.2" cy="94.1" r="4" fill="#fcd34d"/><text class="tc-lb" x="412.2" y="85.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">1.4ft</text><circle cx="477.7" cy="413.5" r="4" fill="#94a3b8"/><text class="tc-lb" x="477.7" y="430.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.0ft</text><circle cx="517.8" cy="278.5" r="4" fill="#fcd34d"/><text class="tc-lb" x="517.8" y="269.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">0.6ft</text><circle cx="571.5" cy="519" r="4" fill="#94a3b8"/><text class="tc-lb" x="571.5" y="536" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">-0.5ft</text><circle cx="634.4" cy="85.1" r="4" fill="#fcd34d"/><text class="tc-lb" x="634.4" y="76.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#141a27" stroke-width="3" stroke-linejoin="round">1.5ft</text></svg><span class="td-movebtn" id="td-move" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12H3"/><path d="M6.5 8.5 3 12l3.5 3.5"/><path d="M15 12h6"/><path d="M17.5 8.5 21 12l-3.5 3.5"/></svg></span><div class="td-tip" id="td-tip" hidden></div></div>
     <div class="td-chartset">
       <label>Days <select id="td-days" aria-label="Number of days shown in the chart"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
       <button type="button" class="chip" id="td-zoomtg">Zoom out · 15 days</button>
@@ -1860,8 +1974,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 </div>
 <div class="td-pair">
   <div class="card">
-    <h2>Baltimore tide times for Wednesday, September 2</h2>
-    <table class="tide-today"><thead><tr><th>Tide</th><th>Time</th><th>Height</th></tr></thead><tbody><tr><td>Low tide</td><td>5:55 AM</td><td>0.8 ft</td></tr><tr><td>High tide</td><td>10:29 AM</td><td>1.5 ft</td></tr><tr><td>Low tide</td><td>4:41 PM</td><td>0.4 ft</td></tr><tr><td>High tide</td><td>11:37 PM</td><td>2.0 ft</td></tr></tbody></table>
+    <h2>Baltimore tide times for Monday, December 21</h2>
+    <table class="tide-today"><thead><tr><th>Tide</th><th>Time</th><th>Height</th></tr></thead><tbody><tr><td>High tide</td><td>3:05 AM</td><td>0.6 ft</td></tr><tr><td>Low tide</td><td>9:13 AM</td><td>-0.4 ft</td></tr><tr><td>High tide</td><td>4:11 PM</td><td>1.3 ft</td></tr><tr><td>Low tide</td><td>11:27 PM</td><td>0.0 ft</td></tr></tbody></table>
     <p class="hint">Predicted heights above MLLW (mean lower low water), in Baltimore local time, from NOAA station 8574680. For any other day, use the chart above. Refreshed daily.</p>
   </div>
     <div class="card xl-card">
@@ -1869,14 +1983,14 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <div class="xl-strip">
       <a class="xl-tile" href="/sun/baltimore-md/" data-xlink="sun">
         <span class="xl-lab">Sunrise &amp; sunset in Baltimore</span>
-        <b class="xl-val">6:37 AM – 7:37 PM</b>
-        <span class="xl-sub">13 h 1 m of daylight</span>
+        <b class="xl-val">7:23 AM – 4:47 PM</b>
+        <span class="xl-sub">9 h 24 m of daylight</span>
         <span class="xl-cta">Sun times, twilight &amp; the year →</span>
       </a>
       <a class="xl-tile" href="/moon/baltimore-md/" data-xlink="moon">
         <span class="xl-lab">Moon phase in Baltimore</span>
-        <b class="xl-val">Waning gibbous · 67% lit</b>
-        <span class="xl-sub">rises 10:17 PM</span>
+        <b class="xl-val">Waxing gibbous · 94% lit</b>
+        <span class="xl-sub">rises 2:18 PM</span>
         <span class="xl-cta">Moonrise, moonset &amp; the phase calendar →</span>
       </a>
     </div>
@@ -1951,8 +2065,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       <div class="wc-frow"><span>City</span><b>Baltimore</b></div>
       <div class="wc-frow"><span>State</span><b>Maryland</b></div>
       <div class="wc-frow"><span>Country</span><b>United States</b></div>
-      <div class="wc-frow"><span>Time zone</span><b>America/New_York — Eastern Daylight Time</b></div>
-      <div class="wc-frow"><span>UTC offset</span><b>UTC−4</b></div>
+      <div class="wc-frow"><span>Time zone</span><b>America/New_York — Eastern Standard Time</b></div>
+      <div class="wc-frow"><span>UTC offset</span><b>UTC−5</b></div>
       <div class="wc-frow"><span>Latitude</span><b>39.2700° N</b></div>
       <div class="wc-frow"><span>Longitude</span><b>76.5800° W</b></div>
       <div class="wc-frow"><span>County</span><b>Baltimore City</b></div>
@@ -1976,8 +2090,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <div class="card hub-teasers">
     <h2>Questions this page answers</h2>
     <ul class="hub-qs">
-<li id="what-causes-tides"><p><a href="/concepts/what-causes-tides/">What causes tides?</a> The Moon’s gravity pulls harder on the water nearer to it than on the Earth’s centre, and harder on the centre than on the far-side water.</p></li>
-<li id="why-does-the-moon-change-shape"><p><a href="/concepts/why-does-the-moon-change-shape/">Why does the Moon change shape?</a> The Moon makes no light of its own.</p></li>
+<li id="what-causes-tides"><p><a href="/concepts/what-causes-tides/">What causes tides?</a> Tides are the regular rise and fall of sea level.</p></li>
+<li id="why-does-the-moon-change-shape"><p><a href="/concepts/why-does-the-moon-change-shape/">Why does the Moon change shape?</a> The Moon does not change shape.</p></li>
 </ul>
   </div>
   <div class="card"><h2>More MD tide stations</h2><div class="timer-presets" style="margin-top:6px"><a class="chip" href="/tides/ocean-city-md/">Ocean City</a><a class="chip" href="/tides/annapolis-md/">Annapolis</a><a class="chip" href="/tides/">All stations →</a></div><p class="td-statelink"><a href="/tides/maryland/">More tide charts in Maryland →</a></p></div>

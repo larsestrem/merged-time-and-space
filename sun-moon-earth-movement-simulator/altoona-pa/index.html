@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sun, Moon &amp; Earth Simulator for Altoona, PA — Any Date or Time</title>
-<meta name="description" content="Watch the sun and moon move around the Earth as seen from Altoona, PA: scrub a day, a week or a month, see the phase, altitude and direction of both, sunrise 6:43 AM, sunset 7:46 PM and today&#39;s waning gibbous moon.">
+<meta name="description" content="Explore day, night and Moon phases in Altoona, PA. Try short activities, move through a day or month, and see Sun and Moon times for your chosen date.">
 <link rel="canonical" href="https://timeandspace.science/sun-moon-earth-movement-simulator/altoona-pa/">
 <meta property="og:title" content="Sun, Moon &amp; Earth Simulator for Altoona, PA — Any Date or Time">
-<meta property="og:description" content="Watch the sun and moon move around the Earth as seen from Altoona, PA: scrub a day, a week or a month, see the phase, altitude and direction of both, sunrise 6:43 AM, sunset 7:46 PM and today&#39;s waning gibbous moon.">
+<meta property="og:description" content="Explore day, night and Moon phases in Altoona, PA. Try short activities, move through a day or month, and see Sun and Moon times for your chosen date.">
 <meta property="og:type" content="website">
 <style data-ac="css">:root{
---bg:linear-gradient(#0b0e1c,#0b0e1c);
---bg-solid:#0b0e1c;
+--bg:url("/assets/img/starfield.webp");
+--bg-solid:#000;
 --accent:#fcd34d; --text:#f8fafc;
---card: rgba(255,255,255,.08); --border: rgba(255,255,255,.16);
+--card: #141618; --border: rgba(255,255,255,.16);
 --muted: rgba(255,255,255,.65);
---accent-text:#1e1b4b;
---menu-bg:#141a3a; --menu-text:#f8fafc;
+--accent-text:#17150b;
+--menu-bg:#151719; --menu-text:#f8fafc;
 }
 html.pj{
 --bg:linear-gradient(#000,#000);
@@ -98,9 +98,11 @@ background:var(--accent);color:var(--accent-text);font-weight:700;text-decoratio
 html,body{margin:0;padding:0}
 body{
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background-color:#000;
 background-image:var(--motif,none),var(--bg);
 background-size:var(--motif-size,200px),cover;
 background-repeat:repeat,no-repeat; background-attachment:fixed;
+background-position:center, right bottom;
 color:var(--text); min-height:100vh; line-height:1.5; -webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent)}
@@ -379,6 +381,9 @@ a{color:#111;text-decoration:underline}
 .lp-blank,.lp-blank-wide{border-color:#111}
 .lp-blank-wide{background:repeating-linear-gradient(to bottom,transparent,transparent 1.5em,#777 1.55em)}
 }
+a.brand-dd .logo{width:48px;height:48px;border-radius:50%;object-fit:contain}
+a.brand-dd:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.pj body{background-image:none;background-color:#000}
 .celebrate-list li{margin:7px 0}
 .faq-card summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;position:relative;padding-right:26px}
 .faq-card summary::-webkit-details-marker{display:none}
@@ -402,71 +407,6 @@ a{color:#111;text-decoration:underline}
 .home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
 .sec-switch{margin:2px 0 14px}
 .sec-switch .chip.is-here{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:default}
-.wc-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
-.wc-grid{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:560px){.wc-grid{grid-template-columns:1fr 1fr}}
-.wc-card{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:14px;padding:11px 14px;background:var(--card);min-width:0;position:relative}
-.wc-toolbar .btn{width:auto}
-.wc-icon{font-size:17px;flex:0 0 auto}
-.wc-info{flex:1 1 auto;min-width:0}
-.wc-city{font-weight:700;font-size:15px}
-.wc-tzname{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wc-meta{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wc-time{font-variant-numeric:tabular-nums;font-weight:700;font-size:19px;white-space:nowrap;flex:0 0 auto}
-.wc-card.wc-night{background:rgba(40,55,82,.32)}
-.wc-card.wc-you{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.wc-sun{font-size:11px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
-.wc-sun-i{font-size:15px;font-weight:700;line-height:1}
-.wc-city a{color:inherit;text-decoration:none}
-.wc-city a:hover{text-decoration:underline}
-.wc-nowcard{text-align:center}
-.wc-bigtime{font-size:clamp(40px,13vw,72px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05;letter-spacing:-.01em}
-.wc-bigdate{font-size:15px;color:var(--muted);margin-top:4px}
-.wc-diff{font-size:14px;margin:12px 0 10px}
-.wc-nowcard .btn{width:auto}
-.wc-facts{display:grid;grid-template-columns:1fr;gap:2px;max-width:760px}
-.wc-frow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border)}
-.wc-frow:last-child{border-bottom:0}
-.wc-frow span{color:var(--muted);font-size:14px}
-.wc-frow b{font-variant-numeric:tabular-nums;text-align:right}
-.lp-steps .wc-frow{align-items:baseline}
-.lp-steps .wc-frow>span{flex:0 0 118px}
-.lp-steps .wc-frow b{text-align:left;font-weight:400}
-.lp-steps .wc-frow b strong{font-weight:700}
-.lp-you{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);color:var(--muted);font-size:13.5px}
-.lp-you em{color:var(--accent);font-style:normal;font-weight:700}
-.lp-h3{margin:14px 0 6px;font-size:15px}
-.lp-key summary{cursor:pointer;font-weight:700;color:var(--accent);margin:8px 0}
-.lp-actions{margin-top:14px}
-.lp-blank{display:inline-block;min-width:180px;border-bottom:1px solid var(--muted);height:1em;vertical-align:bottom}
-.lp-blank-wide{display:block;min-width:0;margin:10px 0 14px;height:3.2em;border-bottom:none;
-background:repeating-linear-gradient(to bottom,transparent,transparent 1.5em,var(--muted) 1.55em)}
-.lp-exit li{margin-bottom:10px}
-.wc-ptable{width:100%;border-collapse:collapse;font-size:14px}
-.wc-ptable th,.wc-ptable td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--border)}
-.wc-ptable th{color:var(--muted);font-weight:600}
-.wc-ptable td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap}
-.wc-search{position:relative;margin:0 0 14px}
-.wc-search-lab{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-.wc-search-row{display:flex;gap:8px}
-.wc-search-row input{flex:1;min-width:0;padding:10px 13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:16px}
-.wc-search-row input:focus{outline:2px solid var(--accent);outline-offset:1px}
-.wc-search-row .btn{width:auto;flex:0 0 auto}
-.wc-results{position:absolute;left:0;right:0;top:100%;z-index:30;margin:4px 0 0;padding:4px;list-style:none;
-background:var(--menu-bg);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-height:320px;overflow:auto}
-.wc-results li{margin:0}
-.wc-results a{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:8px;color:var(--menu-text);text-decoration:none;font-weight:600}
-.wc-results a:hover,.wc-results a.active{background:rgba(255,255,255,.12)}
-.wc-res-area{color:var(--muted);font-weight:500}
-.wc-res-empty{padding:9px 11px;color:var(--muted);font-size:14px}
-.wc-stretch{color:inherit;text-decoration:none}
-.wc-stretch::after{content:"";position:absolute;inset:0;z-index:0}
-.wc-card:hover{border-color:rgba(255,255,255,.34)}
-.wc-card:focus-within{border-color:var(--accent)}
-.wc-astro{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
-.wc-astro a{font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;
-border:1px solid var(--border);color:var(--muted);text-decoration:none;background:rgba(0,0,0,.18)}
-.wc-astro a:hover{color:var(--text);border-color:var(--accent)}
 .ac-dialog{border:1px solid var(--border);border-radius:16px;background:var(--menu-bg,#15151b);color:var(--text);padding:0;max-width:380px;width:92%;max-height:92vh;max-height:92dvh;overflow-y:auto}
 .ac-dialog::backdrop{background:rgba(0,0,0,.55)}
 #mt-dlg{margin-top:14px;margin-bottom:auto}
@@ -1202,6 +1142,8 @@ border:1px solid var(--border);background:rgba(0,0,0,.18)}
 .dn-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px}
 .dn-tools .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);
 background:rgba(252,211,77,.14)}
+.dn-eclipse-buttons{justify-content:flex-start}
+.dn-eclipse-buttons .chip{max-width:100%;white-space:normal;text-align:left;line-height:1.35}
 .dn-tools-main{margin:4px 0 12px}
 .dn-tools-side{margin:12px 0 4px}
 .dn-tools-year{margin:12px 0 8px}
@@ -1224,44 +1166,98 @@ margin:8px 0 10px;font-size:13px;line-height:1.45}
 .dn-system-meta b{font-variant-numeric:tabular-nums}
 .dn-system-meta span{color:var(--muted)}
 .dn-system-note{margin:8px 0 0;line-height:1.5}
-.dn-lite .dn-page-intro{display:none}
-.dn-view-compact .dn-tabs{display:none}
+.dn-lesson-page .dn-tabs{font-size:13px;margin-bottom:12px}
+.dn-view-compact .dn-tabs,.dn-view-compact .dn-page-intro{display:none}
 .dn-compact-sections{display:contents}
 .dn-view-compact .dn-lesson-sections{display:none}
 .dn-view-normal .dn-lesson-sections>:not(.dn-compact-sections){display:none}
-.dn-view-compact .dn-side-card .dn-timeline,.dn-view-compact .dn-year-card .dn-timeline,
-.dn-view-compact .dn-tools-side,.dn-view-compact .dn-tools-year{display:none}
-.dn-view-compact .dn-controls{margin:0 0 6px}
-.dn-view-compact .dn-controls .dn-timeline{margin:6px 0 2px}
-.dn-view-compact .dn-controls .dn-tools-main{margin:2px 0 0}
-.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
-.dn-view-compact .dn-sim-pair>.card{background:none;border:0;border-radius:0;padding:0;box-shadow:none;backdrop-filter:none}
-.dn-view-compact .dn-sim-pair>.card>h2,.dn-view-compact .dn-sim-pair .dn-anchor-target{display:none}
-.dn-view-compact .dn-figwrap,.dn-view-compact .dn-side-card .dns-wrap,.dn-view-compact .dn-system-wrap{margin:0}
-.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-align-items:start;gap:14px}
-.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0}
-@media(min-width:901px){
-.dn-lesson-page .dn-sim-pair.dn-mas{grid-auto-rows:7px;row-gap:0}
-.dn-view-compact .dn-sim-pair{grid-template-columns:1.4fr 1fr}
-.dn-view-compact .dn-sim-pair.dn-mas{grid-auto-rows:3px}
-}
 .dn-lite .dn-side-intro,.dn-lite .dn-side-support,.dn-lite .dn-map-note{display:none}
-.dn-lite .dn-sunline,.dn-lite .dn-me-line,.dn-lite #dn-loc-msg,.dn-lite .dns-cap,
-.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none!important}
-.dn-view-toggle{margin-left:auto}
+.dn-lite .dn-sunline,.dn-lite .dns-cap,.dn-lite .dn-system-meta,.dn-lite .dn-system-note{display:none}
+.dn-lesson-page .dn-sim-pair{display:grid;grid-template-columns:1fr;align-items:start;gap:14px}
+.dn-lesson-page .dn-sim-pair>.card{margin:0;min-width:0;padding:14px;background:var(--card);backdrop-filter:none}
+.dn-lesson-page .dn-sim-pair h2{margin:0 0 10px;font-size:18px}
+.dn-cue{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.dn-back-controls{display:inline-block;font-size:13px;margin-top:8px}
+.dn-shared-controls{position:sticky;top:0;top:env(safe-area-inset-top,0px);padding:4px 0;margin:6px 0;background:transparent;z-index:30;scroll-margin-top:8px}
+.dn-control-options{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px}
+.dn-control-options time{font-size:14px;font-variant-numeric:tabular-nums}
+.dn-control-options .dn-view-pick{margin:0 0 0 auto;font-size:14px}
+.dn-control-options select{font-size:14px}
+.dn-shared-controls .dn-timeline{margin:0}
+.dn-shared-controls .dn-slider-row{grid-template-columns:40px 40px minmax(0,1fr) 40px;gap:6px;margin:0}
+.dn-shared-controls .chip{background:var(--card);color:var(--text)}
+.dn-shared-controls .dn-step,.dn-shared-controls .dn-play{display:inline-flex;align-items:center;justify-content:center;width:100%;height:40px;min-height:40px;padding:0}
+.dn-shared-controls .dn-play{background:var(--accent);color:var(--accent-text)}
+.dn-pause-icon,.dn-play[aria-pressed="true"] .dn-play-icon{display:none}
+.dn-play[aria-pressed="true"] .dn-pause-icon{display:block}
+.dn-year-track{min-width:0}
+.dn-year-track .orr-slider{display:block;width:100%;height:32px;margin:0;accent-color:var(--accent)}
+.dn-season-row{margin-top:4px}
+.dn-season-row .dn-tools{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:4px;margin:0}
+.dn-season-row .chip{width:auto;min-width:0;min-height:40px;font-size:14px;line-height:1.15;padding:6px 10px;white-space:nowrap}
+.dn-season-row .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--card)}
+.dn-date-settings{font-size:14px}
+.dn-date-settings[open]{flex-basis:100%}
+.dn-date-settings summary{cursor:pointer;color:var(--accent);min-height:28px;padding:4px 0}
+.dn-lesson-page [id],.dn-lesson-page :is(#day-night-map,#sun-angle,#earth-sun-moon-year,#things-to-try,#questions-answered){scroll-margin-top:110px}
+.dn-back-controls{display:none}
+.dn-view-compact .dn-sim-pair>.card>h2,
+.dn-view-compact .dn-cue,
+.dn-view-compact #dn-loc-msg,
+.dn-view-compact .dn-me-line,
+.dn-view-compact .dn-season-comparison,
+.dn-view-compact .dn-evidence{display:none}
+.dn-lesson-page.dn-view-compact .dn-sim-pair{gap:6px}
+.dn-lesson-page.dn-view-compact .dn-sim-pair>.card{padding:6px}
+.dn-date-fields{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.dn-date-fields label{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0;font-size:13px}
+.dn-date-fields input,.dn-date-fields select{font:inherit;min-height:44px;background:#1b1e21;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;color-scheme:dark;max-width:100%}
+#dn-date-error:empty{display:none}
+.dn-season-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin:14px 0}
+.dn-season-comparison>div{border-left:2px solid var(--accent);padding-left:10px}
+.dn-season-comparison span{display:block;font-size:12px;color:var(--muted)}
+.dn-season-comparison strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.dn-season-comparison p{grid-column:1/-1;margin:4px 0;font-size:14px}
+.dn-evidence h2{margin-top:0}
+.dn-evidence-table{overflow-x:auto}
+.dn-evidence table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+.dn-evidence th,.dn-evidence td{padding:10px;border-bottom:1px solid var(--border)}
+.dn-evidence th{font-size:13px}
+.dn-evidence td{color:var(--accent);font-weight:700}
+.dn-evidence summary{cursor:pointer;color:var(--accent);padding:8px 0}
 .dn-more-lesson{text-align:center;margin:14px 0 0;font-weight:700}
 .dn-faq{border-top:1px solid var(--border);padding:10px 0}
 .dn-faq:first-of-type{border-top:0}
 .dn-faq summary{cursor:pointer;font-weight:750}
 .dn-faq p{margin:8px 0 0;color:var(--muted)}
-@media(max-width:900px){
-.dn-lesson-page .dn-sim-pair{grid-template-columns:1fr}
+@media(min-width:901px){
+.dn-lesson-page .dn-sim-pair{grid-template-columns:1.15fr 1fr 1fr}
 }
+@media(max-width:900px){
+.dn-shared-controls{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px}
+.dn-lesson-page .dn-tabs{display:flex}
+.dn-lesson-page .dn-tabs .dn-sim-tab{display:none}
+}
+@media(max-width:760px){
+.dn-season-row .dn-tools{display:grid;grid-template-columns:minmax(40px,.65fr) repeat(4,minmax(0,1fr))}
+.dn-season-row .chip{padding:4px 2px;min-height:40px}
+.dn-season-name,.dn-season-kind{display:block}
+.dn-season-kind{font-size:12px}
+}
+@media(max-width:380px){
+.dn-season-name{font-size:13px}
+}
+@media(max-width:600px){
+.dn-season-comparison{gap:8px}
+.dn-season-comparison strong{font-size:16px}
+.dn-season-comparison span{font-size:11px}
+.dn-evidence th,.dn-evidence td{padding:8px 5px}
+.dn-date-fields label{flex:1 1 125px}
+}
+html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 @media(max-width:520px){
-.dn-slider-row,.dn-slider-row.has-view{grid-template-columns:auto minmax(0,1fr) auto}
-.dn-slider-row .dn-play{grid-column:1/-1;width:100%}
-.dn-slider-row>.dn-view-pick{grid-column:1/-1;justify-content:center}
+.dn-map-page .dn-slider-row{grid-template-columns:auto minmax(0,1fr) auto}
+.dn-map-page .dn-slider-row .dn-play{grid-column:1/-1;width:100%}
 }
 .dn-me-line{margin:4px 0 10px;font-size:14.5px}
 .dns-wrap{margin:14px 0 4px;border:1px solid var(--border);border-radius:12px;
@@ -1313,6 +1309,59 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .dns-svg{min-width:520px}
 .dns-lab{font-size:13px}
 }
+.dn-learning-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.dn-learning-actions[hidden],.dn-learning-panel[hidden]{display:none}
+.dn-learning-actions .chip{min-height:44px;cursor:pointer}
+.dn-learning-panel{margin:12px 0}
+.dn-learning-panel h3{margin-top:18px}
+.dn-learning-panel section{scroll-margin-top:24px}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 16px;font-size:15px}
+.lesson-nav a{padding:5px 0;text-underline-offset:4px}
+.lesson-copy{font-size:17px;line-height:1.6}
+.lesson-copy p{max-width:65ch;margin:10px 0}
+.lesson-copy h2{margin-top:0}
+.lesson-copy h3{font-size:18px;line-height:1.35;margin:0 0 8px}
+.lesson-activities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lesson-activities article{min-width:0;padding:8px 0}
+.lesson-activities .chip{min-height:44px;white-space:normal;text-align:left;margin:5px 0;font-size:16px}
+.lesson-copy summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650;line-height:1.45}
+.lesson-question{border-top:1px solid var(--border, #444);padding:4px 0}
+.lesson-question p{margin:0 0 16px}
+.lesson-deeper{margin-top:14px}
+.lesson-related{padding-left:22px;max-width:70ch}
+.lesson-related li{padding:7px 0}
+.lesson-related span{display:block;color:var(--muted)}
+.lesson-status:empty{display:none}
+.lesson-status{border-left:3px solid var(--accent);padding-left:12px}
+.lesson-focus{scroll-margin-top:16px}
+.lesson-focus:focus-visible, .lesson-copy summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sim-figwrap,.sys-figwrap{position:relative}
+.lesson-model{position:absolute;top:8px;right:8px;z-index:8;line-height:1.5;font-size:16px}
+.lesson-model>summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border, #555);border-radius:50%;background:var(--bg-solid,#151719);color:var(--text);font:bold 23px/1 system-ui;cursor:pointer;list-style:none;box-shadow:0 2px 8px #0005}
+.lesson-model>summary::-webkit-details-marker{display:none}
+.lesson-model[open]>summary{border-color:var(--accent)}
+.lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
+.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
+.lesson-model-body li{margin:8px 0}
+.lesson-model-body ul{padding-left:20px}
+.lesson-model-body a{color:var(--accent)}
+.lesson-model-body .wc-frow{font-size:14px}
+.lesson-model-body .wc-frow b{text-align:left}
+.sys-playrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:620px;margin:12px auto}
+.sys-playrow input{flex:1;min-width:100px}
+.sys-playrow .chip{min-height:44px}
+.lesson-small-note{font-size:15px;line-height:1.5;max-width:65ch}
+.lesson-readings{margin-top:12px}
+.lesson-readings summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box}
+@media(max-width:760px){
+.lesson-activities{grid-template-columns:1fr;gap:12px}
+.lesson-activities article+article{border-top:1px solid var(--border,#444);padding-top:20px}
+.lesson-copy{font-size:16px}
+.lesson-nav{gap:6px 14px;font-size:14px}
+.lesson-model-body{max-height:55vh}
+}
+.sol-fields>.lesson-readings{grid-column:1/-1}
 * contexts — same fix as the tides admin card) */
 .card:has(#sun-mypanel:not([hidden])),.card:has(#sun-results:not([hidden])){position:relative;z-index:40}
 .hs-results{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:30;background:var(--menu-bg);border:1px solid var(--border);border-radius:12px;max-height:340px;overflow:auto;box-shadow:0 14px 34px rgba(0,0,0,.45)}
@@ -1358,183 +1407,15 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 }
 @media (min-width:560px){ h1{font-size:32px} }
 .pl-facts .wc-frow>span{flex:0 0 42%}
-@media(max-width:520px){.pl-facts .wc-frow>span{flex:0 0 46%}}
-.kicker {
-text-transform: uppercase;
-letter-spacing: 0.12em;
-font-size: 0.72rem;
-color: var(--muted);
-margin: 0 0 8px;
-font-weight: 600;
-}
-.answer {
-font-size: 1.125rem;
-line-height: 1.55;
-}
-.answer a {
-font-weight: 600;
-color: var(--accent);
-text-decoration: none;
-}
-.answer a:hover { text-decoration: underline; }
-.concept section, .hub-teasers, .see-live, .related { margin-top: 8px; }
-.band-deeper h2::after {
-content: " Further down";
-font-size: 0.7rem;
-letter-spacing: 0.08em;
-text-transform: uppercase;
-color: var(--muted);
-margin-left: 8px;
-font-weight: 600;
-}
-.hub-teaser, .related p, .see-live p {
-margin: 0 0 16px;
-color: var(--muted);
-}
-.hub-teaser a, .related p a, .glossary-item a {
-font-weight: 600;
-color: var(--accent);
-text-decoration: none;
-}
-.hub-teaser a:hover, .related p a:hover, .glossary-item a:hover { text-decoration: underline; }
-.hub-teaser a.hub-more, .related p a.hub-more, .glossary-item a.hub-more {
-font-weight: 600;
-color: var(--accent);
-text-decoration: none;
-white-space: nowrap;
-margin-left: 0.35em;
-}
-.see-live ul, .related ul {
-list-style: none;
-padding: 0;
-margin: 0;
-display: grid;
-gap: 12px;
-}
-.graphic-block {
-margin: 24px 0;
-width: 100%;
-}
-.graphic-block > svg,
-.graphic-block .dns-svg,
-.graphic-block .dn-svg,
-.graphic-block .ol-fig,
-.graphic-block .orr-fig,
-.graphic-block .so-wrap,
-.graphic-block .dns-wrap {
-display: block;
-width: 100%;
-max-width: none;
-}
-.graphic-block:has(.sys-figwrap) {
-max-width: 620px;
-margin-left: auto;
-margin-right: auto;
-}
-.graphic-block .sys-figwrap,
-.graphic-block .sys-tiltrow,
-.graphic-block .sys-tiltnote {
-max-width: 620px;
-}
-.graphic-block figcaption, figcaption {
-margin-top: 10px;
-color: var(--muted);
-font-size: 0.9rem;
-}
-.more-info {
-margin: 24px 0;
-border: 1px solid var(--border);
-border-radius: 12px;
-background: var(--card);
-padding: 4px 16px 16px;
-}
-.more-info > summary {
-cursor: pointer;
-font-weight: 650;
-padding: 14px 0;
-list-style: none;
-color: var(--text);
-}
-.more-info > summary::-webkit-details-marker { display: none; }
-.more-info > summary::after {
-content: " +";
-color: var(--accent);
-font-weight: 700;
-}
-.more-info[open] > summary::after { content: " −"; }
-.search {
-width: 100%;
-height: 48px;
-border-radius: 10px;
-border: 1px solid var(--border);
-background: var(--card);
-color: var(--text);
-padding: 0 14px;
-font-size: 1rem;
-margin: 16px 0 28px;
-font-variant-numeric: tabular-nums;
-}
-.search:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-.glossary-list {
-list-style: none;
-padding: 0;
-margin: 0;
-}
-.glossary-item {
-padding: 16px 0;
-border-bottom: 1px solid var(--border);
-}
-.glossary-item h2 {
-font-size: 1.05rem;
-margin: 0 0 6px;
-letter-spacing: 0;
-font-weight: 650;
-}
-.glossary-item p { margin: 0; color: var(--muted); }
-.letter {
-font-size: 1.5rem;
-margin: 28px 0 0;
-color: var(--muted);
-}
-.glossary-item[hidden], .letter[hidden] { display: none; }
-.hub-qs { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
-.hub-qs p, .hub-qs li { margin: 0; color: var(--muted); }
-.hub-qs a { font-weight: 600; color: var(--accent); text-decoration: none; }
-.hub-qs a:hover { text-decoration: underline; }
-.hub-kicker {
-margin: 0 0 4px;
-font-size: 0.72rem;
-letter-spacing: 0.12em;
-text-transform: uppercase;
-color: var(--muted);
-font-weight: 700;
-}
-.hub-blurb { margin: 0 0 14px; color: var(--muted); }
-.ol-lesson { margin: 0; }
-.ol-fig { display: block; width: 100%; height: auto; border-radius: 16px; background: #080d1a; }
-.ol-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 0; font-size: 12px; color: var(--muted); }
-.ol-k { display: inline-flex; align-items: center; gap: 6px; }
-.ol-k::before { content: ""; width: 14px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
-.ol-k-v::before { background: #4ade80; }
-.ol-k-g::before { background: #fbbf24; }
-.ol-ink-v { color: #4ade80; font-weight: 700; }
-.ol-ink-g { color: #fbbf24; font-weight: 700; }
-.ol-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
-.ol-btns .chip { width: auto; }
-#ol-play { min-width: 7ch; justify-content: center; }
-.ol-status { margin: 10px 0 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.ol-status.is-good { color: #4ade80; }
-.ol-status.is-warn { color: #fbbf24; }
-.ol-status.is-bad { color: #f87171; }
-.ol-note { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); min-height: 3.2em; font-variant-numeric: tabular-nums; }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sun, Moon & Earth Simulator for Altoona, PA — Any Date or Time","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","url":"https://timeandspace.science/sun-moon-earth-movement-simulator/altoona-pa/","description":"Watch the sun and moon move around the Earth as seen from Altoona, PA: scrub a day, a week or a month, see the phase, altitude and direction of both, sunrise 6:43 AM, sunset 7:46 PM and today's waning gibbous moon.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","isAccessibleForFree":true}</script>
+@media(max-width:520px){.pl-facts .wc-frow>span{flex:0 0 46%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sun, Moon & Earth Simulator for Altoona, PA — Any Date or Time","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","url":"https://timeandspace.science/sun-moon-earth-movement-simulator/altoona-pa/","description":"Explore day, night and Moon phases in Altoona, PA. Try short activities, move through a day or month, and see Sun and Moon times for your chosen date.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","isAccessibleForFree":true}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Sun, Moon & Earth simulator","item":"https://timeandspace.science/sun-moon-earth-movement-simulator/"},{"@type":"ListItem","position":3,"name":"Altoona, PA","item":"https://timeandspace.science/sun-moon-earth-movement-simulator/altoona-pa/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Altoona","address":{"@type":"PostalAddress","addressLocality":"Altoona","addressCountry":"US","addressRegion":"Pennsylvania"},"geo":{"@type":"GeoCoordinates","latitude":40.5187,"longitude":-78.3947},"containedInPlace":[{"@type":"AdministrativeArea","name":"Pennsylvania"},{"@type":"Country","name":"United States"}],"url":"https://timeandspace.science/sun-moon-earth-movement-simulator/altoona-pa/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this drawing to scale?","acceptedAnswer":{"@type":"Answer","text":"No, and it cannot be. The moon is drawn about 24 times too close to the Earth, and the sun about 3,151 times too close and 52 times too small. Shrink the Earth to a 16 mm marble and the moon is a 4.4 mm bead about 48 cm away, while the sun is a 1.7 m ball roughly 188 m down the road. What IS true here is every direction and angle: where the sun and moon lie around the Earth, which half of the Earth is lit, and where you are on it."}},{"@type":"Question","name":"What am I looking at?","acceptedAnswer":{"@type":"Answer","text":"The Earth from far above its orbit, looking down from your own hemisphere. Sunlight arrives from the top left, so the half of the Earth facing that way is having its day. The marker is the place you chose, the dotted circle inside the globe is the path that spot rides as the Earth turns, and the moon sits at its true angle from the sun."}},{"@type":"Question","name":"Why does the moon always look half lit?","acceptedAnswer":{"@type":"Answer","text":"Because from this vantage you are looking at the moon side-on: the sun lights one half of it, and from above you see the boundary edge-on. The phase people see from Earth is not how much of the moon is lit — it is how much of the lit half faces us, and that is the ANGLE between the moon and the sun in this picture. Line the moon up with the sun and it is a new moon; put it opposite and it is full. The phase disc beside the read-out shows the same instant as it looks from the ground."}},{"@type":"Question","name":"Why do we always see the same side of the moon?","acceptedAnswer":{"@type":"Answer","text":"Because the moon turns on its own axis exactly once per orbit — 27.3 days for both — so the same hemisphere faces us permanently. Earth's pull slowed its spin over billions of years until the two matched, which is called tidal locking. A wobble in the orbit lets us see about 59% of the surface over time. It also means \"the dark side of the moon\" is a misnomer: the far side gets exactly as much sunlight, and at new moon it is the fully lit one."}},{"@type":"Question","name":"Does it show eclipses?","acceptedAnswer":{"@type":"Answer","text":"No — deliberately. Earth's real shadow reaches well past the moon's orbit, so drawing it would put the moon inside it at every full moon and imply an eclipse every month. What actually decides an eclipse is how far the moon sits above or below the plane of Earth's orbit, and that is the one thing this flat view cannot show. Lunar eclipses have their own pages."}},{"@type":"Question","name":"How accurate are the positions?","acceptedAnswer":{"@type":"Answer","text":"The sun and moon positions come from the same solver the rest of the site uses — good to about a minute of time for sunrise and sunset, and to a fraction of a degree for the moon. It runs entirely in your browser, so nothing is cached or stale. The methodology pages set out where each figure stops being reliable."}},{"@type":"Question","name":"Can I share the exact view I am looking at?","acceptedAnswer":{"@type":"Answer","text":"Yes. The location, date, time and span are all in the address bar, so copying the URL shares the exact sky on screen. The link builder further down writes one for you if you would rather fill in a form than edit a URL."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the dot on Earth show?","acceptedAnswer":{"@type":"Answer","text":"It marks the place you chose. Earth spins, so the dot moves into sunlight and then into darkness. That is day and night."}},{"@type":"Question","name":"Why are there two pictures of the Moon?","acceptedAnswer":{"@type":"Answer","text":"The big scene looks down from space. The Moon disc shows the view from the ground. Compare them to see how our view of the Moon’s sunlit half makes its phases."}},{"@type":"Question","name":"Can the Moon be up during the day?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Moon can be above the horizon while the Sun is up too. Look for a time when both height readings are above 0°. Clouds and bright sunlight may make it hard to see outside."}},{"@type":"Question","name":"What do the height numbers mean?","acceptedAnswer":{"@type":"Answer","text":"0° is the horizon, where the sky meets the ground. Positive numbers mean above it. Negative numbers mean below it. 90° is straight overhead. Direction tells you which way to face."}}]}</script>
 
-<!-- build 25aeb555a1d8 · generated 2026-09-02T18:00:36.598Z -->
+<!-- build 3d988faa1f07 · generated 2026-12-21T23:57:04.924Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon/earthmoon.svg"><link rel="icon" type="image/png" sizes="512x512" href="/assets/img/logo-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
 
 <meta property="og:image" content="https://timeandspace.science/api/og?name=Sun%2C%20Moon%20%26%20Earth%20Simulator%20for%20Altoona%2C%20PA&amp;theme=generic">
@@ -1545,7 +1426,7 @@ font-weight: 700;
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap" id="main" role="main">
-  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><svg class="logo" viewBox="0 0 200 200" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#2A3B4C" stroke-width="6" stroke-linecap="round"/><path d="M 55.5 45 C 55.5 5, 144.5 5, 144.5 45" fill="none" stroke="#D6AF5C" stroke-width="2" stroke-linecap="round"/><path d="M 97 40 V 30 H 90 C 88 30, 88 22, 90 22 H 110 C 112 22, 112 30, 110 30 H 103 V 40 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 60 160 L 50 185 L 60 185 L 75 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><path d="M 140 160 L 150 185 L 140 185 L 125 160 Z" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="105" r="65" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/><circle cx="100" cy="105" r="57" fill="#F4EED1" stroke="#2A3B4C" stroke-width="2.5"/><g transform="translate(54.5, 54.5) rotate(-42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g transform="translate(145.5, 54.5) rotate(42)" fill="#D6AF5C" stroke="#2A3B4C" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-34" width="8" height="12" rx="3"/><path d="M -23 0 C -23 -35, 23 -35, 23 0 Z"/></g><g fill="#2A3B4C"><circle cx="100" cy="63" r="3.4"/><circle cx="121" cy="69" r="3"/><circle cx="136.4" cy="84" r="3"/><circle cx="142" cy="105" r="3"/><circle cx="136.4" cy="126" r="3"/><circle cx="121" cy="141" r="3"/><circle cx="100" cy="147" r="3"/><circle cx="79" cy="141" r="3"/><circle cx="63.6" cy="126" r="3"/><circle cx="58" cy="105" r="3"/><circle cx="63.6" cy="84" r="3"/><circle cx="79" cy="69" r="3"/></g><line x1="100" y1="105" x2="130" y2="75" stroke="#C04A41" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="105" x2="73" y2="90" stroke="#C04A41" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="105" r="5" fill="#C04A41" stroke="#2A3B4C" stroke-width="3"/></svg><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--><nav class="brand-crumbs" aria-label="Breadcrumb"><a class="brand-cat" href="/sun-moon-earth-movement-simulator/">/simulator</a></nav></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
+  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><img class="logo" src="/assets/img/earth-home.webp" width="48" height="48" alt="" decoding="async"><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
 function sync(){var on=document.documentElement.classList.contains("pj");b.setAttribute("aria-pressed",on?"true":"false");}
 sync();b.addEventListener("click",function(){var on=document.documentElement.classList.toggle("pj");
 try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(e){}sync();});})();</script><script>(function(){
@@ -1674,33 +1555,24 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
      minute, the simulators every frame) tell us to run again */
   document.addEventListener('ac:units',function(){ apply(get()); });
 })();</script></div>
-  <h1>Sun, Moon &amp; Earth Movement Simulator for Altoona, PA</h1>
-  <p class="sub">Where the sun and the moon are from Altoona, PA, at any moment you choose. Today the sun rises at <b>6:43 AM</b> and sets at <b>7:46 PM</b> — <b>13 h 3 m</b> of daylight — and the moon is a <b>waning gibbous</b>, 67% lit. Drag the slider through a day, a week or a month and watch all of it move.</p>
-
-  <nav class="sys-vlad" aria-label="Three views of Earth in the solar system">
-    <p class="sys-vlad-lead">Three views of Earth, and how it fits with the rest of the solar system</p>
-    <div class="sys-vlad-row">
-      <span class="sys-vlad-tile is-here" aria-current="page"><span class="sys-vlad-n" aria-hidden="true">1</span><span class="sys-vlad-k">1 · From a place on Earth</span><b>Sun & moon from your own town</b><span class="sys-vlad-what">The Earth turns under a marked location: day and night, sunrise, moonrise and tonight's phase.</span><span class="sys-vlad-here">You are here</span></span>
-      <a class="sys-vlad-tile" href="/earth-sun-moon-orbit-simulator/"><span class="sys-vlad-n" aria-hidden="true">2</span><span class="sys-vlad-k">2 · Step back</span><b>Earth & the moon's orbit around the sun</b><span class="sys-vlad-what">All three moving at once — the month, the seasons and the year on one screen.</span></a>
-      <a class="sys-vlad-tile" href="/solar-system-simulator/"><span class="sys-vlad-n" aria-hidden="true">3</span><span class="sys-vlad-k">3 · Step back again</span><b>The full solar system</b><span class="sys-vlad-what">Earth's orbit among all eight, from Mercury's 88 days out to Neptune's 165 years.</span></a>
-    </div>
-  </nav>
-  <div class="card sim-card">
+  <h1>Sun &amp; Moon Simulator: Altoona, PA</h1>
+  <p class="sub">Follow the Sun and Moon from Altoona, PA. Move through a day to see day and night, or through a month to watch the Moon’s phases change.</p>
+<nav class="lesson-nav" aria-label="On this page"><a href="#learn">What to look for</a><a href="#questions">Questions answered</a><a href="#related-topics">Explore related topics</a></nav>  <div class="card sim-card lesson-focus" id="local-model" tabindex="-1">
     <h2 class="sim-title">Showing <span id="sim-place">Altoona</span><a class="sim-geo" id="sim-geolink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=40.5187,-78.3947">40.519°, -78.395°</a></h2>
 
     <div class="sim-top">
     <div class="sim-stage" id="sim-stage"><div class="sim-inner">
-    <div class="sim-figwrap">
-    <div class="orr-fig sim-fig" id="sim-fig"><svg viewBox="0 0 480 270" width="480" height="270" aria-hidden="true"><defs><radialGradient id="orr-glow" gradientUnits="userSpaceOnUse" cx="32" cy="135" r="114"><stop offset="0.8" stop-color="#fcd34d" stop-opacity=".34"/><stop offset="1" stop-color="#fcd34d" stop-opacity="0"/></radialGradient><clipPath id="orr-clip"><rect width="480" height="270" rx="16"/></clipPath></defs><g clip-path="url(#orr-clip)"><rect width="480" height="270" rx="16" fill="#0a1020"/><circle cx="32" cy="135" r="114" fill="url(#orr-glow)"/><circle cx="32" cy="135" r="88" fill="#fcd34d"/><text x="32" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#4b3a05">Sun</text><circle cx="345" cy="135" r="107" fill="none" stroke="#a8b6c8" stroke-opacity=".34" stroke-width="1" stroke-dasharray="2 4"/><circle cx="345" cy="135" r="42" fill="#2f74ad"/><path d="M345 93A42 42 0 0 1 345 177Z" fill="#050a16" fill-opacity=".84"/><polyline points="371.2,113.8 370.1,111.2 368.7,108.6 367,106.3 365.1,104.1 362.9,102.1 360.6,100.4 358,98.9 355.3,97.6 352.5,96.6 349.5,95.8 346.5,95.4 343.4,95.2 340.3,95.3 337.2,95.7 334.1,96.4 331.2,97.3 328.3,98.5 325.5,100 322.9,101.7 320.5,103.6 318.2,105.8 316.2,108.1 314.4,110.5 312.9,113.2 311.7,115.9 310.7,118.7 310.1,121.6 309.7,124.5 309.6,127.4 309.9,130.2 310.4,133.1 311.3,135.8 312.4,138.5 313.8,141 315.5,143.3 317.4,145.5 319.6,147.5 321.9,149.2 324.5,150.8 327.2,152 330.1,153.1 333,153.8 336,154.3 339.1,154.4 342.2,154.3 345.3,153.9 348.4,153.3 351.4,152.3 354.2,151.1 357,149.6 359.6,147.9 362.1,146 364.3,143.9 366.3,141.6 368.1,139.1 369.6,136.5 370.8,133.7 371.8,130.9 372.5,128.1 372.8,125.2 372.9,122.3 372.6,119.4 372.1,116.6 371.2,113.8" fill="none" stroke="#e8eef7" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="3 3"/><circle cx="345" cy="135" r="42" fill="none" stroke="#9dc2e0" stroke-opacity=".45" stroke-width="1"/><path d="M345 135L339.2 119.3" stroke="#e8eef7" stroke-opacity=".33" stroke-width="1"/><circle cx="339.2" cy="119.3" r="1.8" fill="#e8eef7" fill-opacity=".65"/><text x="336.5" y="115.3" text-anchor="middle" font-size="10" fill="#e8eef7" fill-opacity=".6" paint-order="stroke" stroke="#0a1020" stroke-width="2.5">N</text><path class="orr-citytick" d="M310.3 132.4L294.1 131.2" stroke="#fcd34d" stroke-opacity=".75" stroke-width="1.2"/><circle cx="310.3" cy="132.4" r="3.4" fill="#fcd34d" stroke="#fcd34d" stroke-opacity=".9" stroke-width="1.2"/><text class="orr-cityname" x="290.1" y="134.9" text-anchor="end" font-size="12" font-weight="600" fill="#fde68a" paint-order="stroke" stroke="#0a1020" stroke-width="3">Altoona</text><circle cx="382" cy="34.6" r="11.45" fill="#4b5563"/><path d="M382 23.1A11.45 11.45 0 0 0 382 46Z" fill="#e8eef7"/><circle cx="382" cy="34.6" r="11.45" fill="none" stroke="#cbd5e1" stroke-opacity=".55" stroke-width="1"/><text x="382" y="57" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Moon</text><g class="orr-phase" transform="translate(197.5 214)"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" class="mn-moon" overflow="visible"><circle cx="14" cy="14" r="14" fill="#efe3c2"/><path d="M14 0A14 14 0 0 1 14 28A4.85 14 0 0 0 14 0Z" fill="#0e0d08" fill-opacity="0.960"/><circle cx="14" cy="14" r="14" fill="none" stroke="#57503a" stroke-width="1"/></svg></g><text class="orr-phase-lab" x="211.5" y="254" text-anchor="middle" font-size="11" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Waning gibbous</text></g></svg></div>
+    <div class="sim-figwrap"><details class="lesson-model"><summary aria-label="About this model" title="About this model">?</summary><div class="lesson-model-body"><h3>About this model</h3><p>This is a view from above Earth’s orbit. The marker is your chosen place. It turns with Earth.</p><ul><li>Sizes and distances are changed to keep all three bodies visible.</li><li>The Sun and Moon positions are approximate calculations for the date and place shown.</li><li>This flat view leaves out the Moon’s orbital tilt. It does not predict eclipses.</li></ul><p><a href="/concepts/why-isnt-there-an-eclipse-every-month/">See why that tilt matters</a>. <a href="/methodology/moon-phase/">How Moon positions are calculated</a> · <a href="/methodology/sunrise-sunset/">How Sun times are calculated</a>.</p></div></details>
+    <div class="orr-fig sim-fig" id="sim-fig"><svg viewBox="0 0 480 270" width="480" height="270" aria-hidden="true"><defs><radialGradient id="orr-glow" gradientUnits="userSpaceOnUse" cx="32" cy="135" r="114"><stop offset="0.8" stop-color="#fcd34d" stop-opacity=".34"/><stop offset="1" stop-color="#fcd34d" stop-opacity="0"/></radialGradient><clipPath id="orr-clip"><rect width="480" height="270" rx="16"/></clipPath></defs><g clip-path="url(#orr-clip)"><rect width="480" height="270" rx="16" fill="#0a1020"/><circle cx="32" cy="135" r="114" fill="url(#orr-glow)"/><circle cx="32" cy="135" r="88" fill="#fcd34d"/><text x="32" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#4b3a05">Sun</text><circle cx="345" cy="135" r="107" fill="none" stroke="#a8b6c8" stroke-opacity=".34" stroke-width="1" stroke-dasharray="2 4"/><circle cx="345" cy="135" r="42" fill="#2f74ad"/><path d="M345 93A42 42 0 0 1 345 177Z" fill="#050a16" fill-opacity=".84"/><polyline points="356,166.9 358.9,166.7 361.7,166.2 364.5,165.4 367.2,164.4 369.8,163 372.3,161.4 374.6,159.5 376.7,157.4 378.6,155.1 380.3,152.5 381.8,149.8 383,147 383.9,144 384.6,141 385,137.9 385.1,134.8 385,131.6 384.5,128.5 383.8,125.5 382.8,122.6 381.6,119.7 380.1,117.1 378.4,114.6 376.4,112.2 374.3,110.2 372,108.3 369.5,106.7 366.9,105.4 364.2,104.3 361.4,103.6 358.5,103.1 355.7,103 352.8,103.2 350,103.7 347.2,104.4 344.5,105.5 341.9,106.9 339.4,108.5 337.1,110.4 335,112.5 333.1,114.8 331.4,117.3 329.9,120 328.7,122.9 327.8,125.8 327.1,128.9 326.7,132 326.6,135.1 326.7,138.2 327.2,141.3 327.9,144.4 328.9,147.3 330.1,150.1 331.6,152.8 333.3,155.3 335.3,157.6 337.4,159.7 339.7,161.6 342.2,163.2 344.8,164.5 347.5,165.5 350.3,166.3 353.2,166.7 356,166.9" fill="none" stroke="#e8eef7" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="3 3"/><circle cx="345" cy="135" r="42" fill="none" stroke="#9dc2e0" stroke-opacity=".45" stroke-width="1"/><path d="M345 135L361.7 134.9" stroke="#e8eef7" stroke-opacity=".33" stroke-width="1"/><circle cx="361.7" cy="134.9" r="1.8" fill="#e8eef7" fill-opacity=".65"/><text x="369.7" y="138.4" text-anchor="middle" font-size="10" fill="#e8eef7" fill-opacity=".6" paint-order="stroke" stroke="#0a1020" stroke-width="2.5">N</text><path class="orr-citytick" d="M361.6 166.3L368.9 180.1" stroke="#fcd34d" stroke-opacity=".75" stroke-width="1.2"/><circle cx="361.6" cy="166.3" r="3.4" fill="#fcd34d" stroke="#fcd34d" stroke-opacity=".9" stroke-width="1.2"/><text class="orr-cityname" x="370.8" y="192.6" text-anchor="start" font-size="12" font-weight="600" fill="#fde68a" paint-order="stroke" stroke="#0a1020" stroke-width="3">Altoona</text><circle cx="438.9" cy="186.4" r="11.45" fill="#4b5563"/><path d="M438.9 174.9A11.45 11.45 0 0 0 438.9 197.8Z" fill="#e8eef7"/><circle cx="438.9" cy="186.4" r="11.45" fill="none" stroke="#cbd5e1" stroke-opacity=".55" stroke-width="1"/><text x="438.9" y="208.8" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Moon</text><g class="orr-phase" transform="translate(197.5 214)"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" class="mn-moon" overflow="visible"><circle cx="14" cy="14" r="14" fill="#efe3c2"/><path d="M14 0A14 14 0 0 0 14 28A12.24 14 0 0 1 14 0Z" fill="#0e0d08" fill-opacity="0.980"/><circle cx="14" cy="14" r="14" fill="none" stroke="#57503a" stroke-width="1"/></svg></g><text class="orr-phase-lab" x="211.5" y="254" text-anchor="middle" font-size="11" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Waxing gibbous</text></g></svg></div>
     </div>
 
     <div class="sim-row">
     <div class="sim-bar">
     <p class="sim-fsmoon">
-      <span class="sim-fsglyph" id="sim-fsglyph" aria-hidden="true"><svg viewBox="0 0 112 112" width="112" height="112" aria-hidden="true" class="mn-moon"><circle cx="56" cy="56" r="56" fill="#efe3c2"/><g transform="scale(0.56)"><use href="/assets/img/moon-face.b9e194850d.svg#ac-moon-face"/></g><path d="M56 0A56 56 0 0 1 56 112A19.40 56 0 0 0 56 0Z" fill="#0e0d08" fill-opacity="0.960"/><circle cx="56" cy="56" r="56" fill="none" stroke="#57503a" stroke-width="1"/></svg></span>
-      <span class="sim-fslab"><b id="sim-fsphase">Waning gibbous</b> <span id="sim-fslit">67%</span> lit</span>
+      <span class="sim-fsglyph" id="sim-fsglyph" aria-hidden="true"><svg viewBox="0 0 112 112" width="112" height="112" aria-hidden="true" class="mn-moon"><circle cx="56" cy="56" r="56" fill="#efe3c2"/><g transform="scale(0.56)"><use href="/assets/img/moon-face.b9e194850d.svg#ac-moon-face"/></g><path d="M56 0A56 56 0 0 0 56 112A48.97 56 0 0 1 56 0Z" fill="#0e0d08" fill-opacity="0.980"/><circle cx="56" cy="56" r="56" fill="none" stroke="#57503a" stroke-width="1"/></svg></span>
+      <span class="sim-fslab"><b id="sim-fsphase">Waxing gibbous</b> <span id="sim-fslit">94%</span> lit</span>
     </p>
-    <p class="sim-when" id="sim-when">Wed, Sep 2, 2026, 2:00 PM</p>
+    <p class="sim-when" id="sim-when">Mon, Dec 21, 2026, 6:56 PM</p>
     </div>
     <div class="sim-ctl">
       <button type="button" class="chip sim-icobtn" id="sim-cfg" data-sim-inert disabled hidden aria-haspopup="dialog" aria-label="Simulator settings"><svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g><path d="M12 8.4A3.6 3.6 0 1 0 12 15.6 3.6 3.6 0 0 0 12 8.4zm0 2.1a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" fill="#cbd5e1"/><path d="M10.6 2.2h2.8l.35 2.2a7.8 7.8 0 0 1 1.72.72l1.8-1.3 2 2-1.3 1.8c.3.54.54 1.12.72 1.72l2.2.35v2.8l-2.2.35a7.8 7.8 0 0 1-.72 1.72l1.3 1.8-2 2-1.8-1.3a7.8 7.8 0 0 1-1.72.72l-.35 2.2h-2.8l-.35-2.2a7.8 7.8 0 0 1-1.72-.72l-1.8 1.3-2-2 1.3-1.8a7.8 7.8 0 0 1-.72-1.72l-2.2-.35v-2.8l2.2-.35c.18-.6.42-1.18.72-1.72l-1.3-1.8 2-2 1.8 1.3c.54-.3 1.12-.54 1.72-.72zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z" fill="#94a3b8"/></g></svg><span>Settings</span></button>
@@ -1727,7 +1599,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
         <div class="sim-fields">
           <div class="sim-field">
             <label class="sim-flab" for="sim-start">Starting date and time</label>
-            <input type="datetime-local" class="orr-at" id="sim-start" step="60" min="1900-01-01T00:00" max="2099-12-31T23:59" value="2026-09-02T14:00">
+            <input type="datetime-local" class="orr-at" id="sim-start" step="60" min="1900-01-01T00:00" max="2099-12-31T23:59" value="2026-12-21T18:56">
           </div>
           <div class="sim-field">
             <label class="sim-flab" for="sim-span">The slider covers</label>
@@ -1744,21 +1616,21 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 
     <div class="sim-read">
       <div class="sim-moonbox">
-        <span class="sim-glyph" id="sim-glyph" aria-hidden="true"><svg viewBox="0 0 112 112" width="112" height="112" aria-hidden="true" class="mn-moon"><circle cx="56" cy="56" r="56" fill="#efe3c2"/><g transform="scale(0.56)"><use href="/assets/img/moon-face.b9e194850d.svg#ac-moon-face"/></g><path d="M56 0A56 56 0 0 1 56 112A19.40 56 0 0 0 56 0Z" fill="#0e0d08" fill-opacity="0.960"/><circle cx="56" cy="56" r="56" fill="none" stroke="#57503a" stroke-width="1"/></svg></span>
-        <b id="sim-phase">Waning gibbous</b>
-        <span class="hint"><span id="sim-lit">67%</span> lit</span>
+        <span class="sim-glyph" id="sim-glyph" aria-hidden="true"><svg viewBox="0 0 112 112" width="112" height="112" aria-hidden="true" class="mn-moon"><circle cx="56" cy="56" r="56" fill="#efe3c2"/><g transform="scale(0.56)"><use href="/assets/img/moon-face.b9e194850d.svg#ac-moon-face"/></g><path d="M56 0A56 56 0 0 0 56 112A48.97 56 0 0 1 56 0Z" fill="#0e0d08" fill-opacity="0.980"/><circle cx="56" cy="56" r="56" fill="none" stroke="#57503a" stroke-width="1"/></svg></span>
+        <b id="sim-phase">Waxing gibbous</b>
+        <span class="hint"><span id="sim-lit">94%</span> lit</span>
         <span class="hint sim-moonlab">from the ground at <span id="sim-moonwhen">—</span></span>
       </div>
-      <div class="sim-rows">
-        <div class="sun-srow sun-main"><span>Sun altitude</span><b id="sim-sun-alt">55.7°</b></div>
-        <div class="sun-srow"><span>Sun direction</span><b id="sim-sun-az">SSW</b></div>
-        <div class="sun-srow sun-main"><span>Moon altitude</span><b id="sim-moon-alt">-10.2°</b></div>
-        <div class="sun-srow"><span>Moon direction</span><b id="sim-moon-az">NW</b></div>
-        <div class="sun-srow"><span>Moon–sun angle</span><b id="sim-elong">110°</b></div>
-        <div class="sun-srow"><span>Daylight that day</span><b id="sim-len">13 h 3 m</b></div>
-        <div class="sun-srow"><span>Sunrise · sunset</span><b><span id="sim-rise">6:43 AM</span> · <span id="sim-set">7:46 PM</span></b></div>
-        <div class="sun-srow"><span>Moonrise · moonset</span><b><span id="sim-mrise">10:20 PM</span> · <span id="sim-mset">12:49 PM</span></b></div>
-      </div>
+      <details class="lesson-readings"><summary>Sun and Moon times &amp; directions</summary><div class="sim-rows">
+        <div class="sun-srow sun-main"><span>Sun height</span><b id="sim-sun-alt">-23.2°</b></div>
+        <div class="sun-srow"><span>Sun direction</span><b id="sim-sun-az">WSW</b></div>
+        <div class="sun-srow sun-main"><span>Moon height</span><b id="sim-moon-alt">48.4°</b></div>
+        <div class="sun-srow"><span>Moon direction</span><b id="sim-moon-az">east</b></div>
+        <div class="sun-srow"><span>Moon–sun angle</span><b id="sim-elong">151°</b></div>
+        <div class="sun-srow"><span>Daylight that day</span><b id="sim-len">9 h 16 m</b></div>
+        <div class="sun-srow"><span>Sunrise · sunset</span><b><span id="sim-rise">7:34 AM</span> · <span id="sim-set">4:51 PM</span></b></div>
+        <div class="sun-srow"><span>Moonrise · moonset</span><b><span id="sim-mrise">2:21 PM</span> · <span id="sim-mset">4:55 AM</span></b></div>
+      </div><p class="lesson-small-note">Height: 0° is the horizon. Below 0° means below the horizon.</p></details>
     </div>
     </div>
 
@@ -1769,28 +1641,10 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       <button type="button" class="chip" data-sim-inert disabled data-sim-phase="3">last quarter</button>
     </p>
 
-    <p class="hint orr-note" id="sim-note"><b>Altoona</b> is the marker on the globe — on the daylit half at the time shown, riding the dotted circle its spot traces as the Earth turns. The moon is <b>110°</b> from the sun in the sky then, and that angle is the phase: waning gibbous. You are looking down on the Earth from far above its orbit, from the north — the side you are on — with sunlight arriving from the top left, so the half of the Earth facing that way is the half having its day. Sizes and distances are not to scale; the directions are.</p>
+    <p class="hint orr-note" id="sim-note">Follow the marker as Earth turns. Compare the Moon in space with the Moon disc seen from the ground.</p>
   </div>
-  <div class="card">
-    <h2>What Altoona’s latitude does to the picture</h2>
-    <p>At 40.5° north, Altoona has a moderate swing through the year — 15 h 4 m of daylight at the longest day and 9 h 16 m at the shortest — and the sun never quite reaches straight overhead.</p>
-    <div class="wc-facts">
-      <div class="wc-frow"><span>Sunrise · sunset today</span><b>6:43 AM · 7:46 PM</b></div>
-      <div class="wc-frow"><span>Daylight today</span><b>13 h 3 m</b></div>
-      <div class="wc-frow"><span>Moonrise · moonset today</span><b>10:20 PM · 12:49 PM</b></div>
-      <div class="wc-frow"><span>Moonrise tomorrow</span><b>11:06 PM — 45 min later</b></div>
-      <div class="wc-frow"><span>Moon–sun angle now</span><b>110° — waning gibbous</b></div>
-      <div class="wc-frow"><span>Longest · shortest day of 2026</span><b>15 h 4 m · 9 h 16 m</b></div>
-      <div class="wc-frow"><span>Time zone</span><b>America/New York</b></div>
-    </div>
-    <p class="hint">Baked for the moment this page was built; the simulator above recomputes everything in your browser for whatever instant you set.</p>
-    <ul class="hub-qs">
-      <li><p><a href="/concepts/why-does-the-moon-change-shape/">Why does the Moon change shape?</a> The angle between the Moon and the Sun is the phase.</p></li>
-      <li><p><a href="/concepts/what-is-tidal-locking/">What is tidal locking?</a> The Moon turns once per orbit, so the same face stays toward us.</p></li>
-    </ul>
-    <p class="hint">The full stack of questions sits on the <a href="/sun-moon-earth-movement-simulator/">simulator’s own page</a>.</p>
-
-  </div>
+<section class="card lesson-copy" id="learn"><h2>What to look for</h2><p>Make a guess. Try it. Then check what you noticed.</p><div class="lesson-activities"><article><h3>1. Follow one day</h3><p>When will your place move into darkness?</p><button class="chip" type="button" data-sim-activity="day" disabled>Show one day</button><p>Press Play. Follow the dot on Earth as it crosses into the dark half.</p><details><summary>What should I notice?</summary><p>Earth spins once in about 24 hours. Your place has day when it faces the Sun, and night when it faces away.</p></details></article><article><h3>2. Watch the Moon change</h3><p>Will the Moon disc stay the same shape?</p><button class="chip" type="button" data-sim-activity="month" disabled>Show one month</button><p>Press Play. Compare the Moon’s place in space with the disc seen from the ground.</p><details><summary>What should I notice?</summary><p>We see different amounts of the Moon’s sunlit half. These shapes are called <a href="/concepts/why-does-the-moon-change-shape/">Moon phases</a>.</p></details></article><article><h3>3. Step through the days</h3><p>Will the Moon be in the same place 24 hours later?</p><button class="chip" type="button" data-sim-activity="next-day" disabled>Move ahead 24 hours</button><p>Press this button several times. Watch the Moon move while Earth makes each turn.</p><details><summary>What should I notice?</summary><p>The Moon travels along its own orbit while Earth spins. Its position and rise time change from day to day. <a href="/moon/">Explore Moon rise times</a>.</p></details></article></div><p class="lesson-status" id="sim-activity-status" role="status"></p></section><section class="card lesson-copy" id="questions"><h2>Questions answered</h2><details class="lesson-question"><summary>What does the dot on Earth show?</summary><p>It marks the place you chose. Earth spins, so the dot moves into sunlight and then into darkness. That is <a href="/day-night-map/">day and night</a>.</p></details><details class="lesson-question"><summary>Why are there two pictures of the Moon?</summary><p>The big scene looks down from space. The Moon disc shows the view from the ground. Compare them to see how our view of the Moon’s sunlit half makes its <a href="/concepts/why-does-the-moon-change-shape/">phases</a>.</p></details><details class="lesson-question"><summary>Can the Moon be up during the day?</summary><p>Yes. The Moon can be above the horizon while the Sun is up too. Look for a time when both height readings are above 0°. Clouds and bright sunlight may make it hard to see outside.</p></details><details class="lesson-question"><summary>What do the height numbers mean?</summary><p>0° is the horizon, where the sky meets the ground. Positive numbers mean above it. Negative numbers mean below it. 90° is straight overhead. Direction tells you which way to face.</p></details><details class="lesson-deeper"><summary>A closer look</summary><h3>One orbit or one phase cycle?</h3><p>The Moon takes about 27.3 days to go around Earth compared with the distant stars. A full cycle of phases takes about 29.5 days. Earth moves around the Sun too, so the Moon must travel a little farther to reach the same Sun angle.</p><p><a href="/concepts/what-is-a-synodic-month/">See why these two months differ</a>.</p></details></section><section class="card lesson-copy" id="related-topics"><h2>Explore related topics</h2><ul class="lesson-related"><li><a href="/earth-sun-moon-orbit-simulator/">Watch Earth and the Moon orbit together</a> <span>Step back to compare a month with a year.</span></li><li><a href="/earth-tilt-sun-seasons/">Why does day length change?</a> <span>Explore Earth’s tilt and the seasons.</span></li><li><a href="/concepts/why-isnt-there-an-eclipse-every-month/">Why isn’t there an eclipse every month?</a> <span>See the tilt that this top-down view leaves out.</span></li><li id="why-does-the-moon-change-shape"><a href="/concepts/why-does-the-moon-change-shape/">Why does the Moon change shape?</a></li><li id="what-causes-tides"><a href="/concepts/what-causes-tides/">What causes tides?</a></li><li id="what-is-a-synodic-month"><a href="/concepts/what-is-a-synodic-month/">What is a synodic month?</a></li><li id="what-is-tidal-locking"><a href="/concepts/what-is-tidal-locking/">What is tidal locking?</a></li><li id="what-is-libration"><a href="/concepts/what-is-libration/">What is libration?</a></li><li id="why-does-moonrise-get-later"><a href="/concepts/why-does-moonrise-get-later/">Why does moonrise get later each night?</a></li><li id="what-are-the-moon-phases-called"><a href="/concepts/what-are-the-moon-phases-called/">What are the moon phases called?</a></li><li id="does-the-moon-have-a-dark-side"><a href="/concepts/does-the-moon-have-a-dark-side/">Does the Moon have a dark side?</a></li></ul></section>
+  <details class="card lesson-copy"><summary>Why this place has different day lengths</summary><p>At 40.5° north, Altoona has a moderate swing through the year — 15 h 4 m of daylight at the longest day and 9 h 16 m at the shortest — and the sun never quite reaches straight overhead.</p><p><a href="/earth-tilt-sun-seasons/">Explore how Earth’s tilt changes daylight</a>.</p></details>
 
   <div class="card">
     <h2>Altoona on the rest of the site</h2>
@@ -1809,7 +1663,10 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 <script>window.AC_SIM_C={"slug":"altoona-pa","name":"Altoona, PA","tz":"America/New_York","lat":40.5187,"lon":-78.3947};</script>
 <!-- ~60KB, byte-identical on the hub and all 1103 city pages but the
      config line above, so it is hoisted into one cached file (build-inline). -->
-<script defer src="/assets/js/simulator.a8f13041f7.js"></script>
+<script defer src="/assets/js/simulator.9bc4233772.js"></script><script>(function(){
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var d=document.querySelector('.lesson-model[open]');if(d){d.open=false;d.querySelector('summary').focus();}});
+  document.addEventListener('click',function(e){document.querySelectorAll('.lesson-model[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});
+})();</script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
   try{if(localStorage.getItem("ac_consent"))return;}catch(_){}
