@@ -4937,8 +4937,9 @@ on in Cloudflare Zaraz and assigned to Google Analytics.
 - Zaraz consent is ON (purpose "Analytics", assigned to GA4, Cloudflare's own
   pop-up off); no answer and Reject both keep GA4 off. Fixed `analytics()` so
   the first page of an allowed visit is counted (closing a missing modal threw).
-**Open:** GA4 in Zaraz still asks for DoubleClick and ga-audiences; our CSP
-blocks both, but they should be switched off in the dashboard.
+- "Google Analytics Audiences" is off in Zaraz (GA4 > gear Settings), so the
+  DoubleClick and ga-audiences requests are gone. Leave it off.
+**Open:** nothing from this entry.
 
 ## 2026-12-22: banner centred, morning publish to follow the news
 
