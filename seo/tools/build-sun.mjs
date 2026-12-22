@@ -1380,7 +1380,7 @@ ${sunNowCard(ssr, orreryFigure({ ms: BUILD_NOW.getTime(), lat: c.lat, lon: c.lon
   }<div class="duo">
   <div class="card">
     <h2>Next 7 days</h2>
-    <div class="td-tablewrap"><table class="sun-table" id="sun-week">${ssr.weekTable}</table></div>
+    <div class="td-tablewrap" tabindex="0" role="region" aria-label="Sunrise and sunset table: scroll sideways to see more"><table class="sun-table" id="sun-week">${ssr.weekTable}</table></div>
   </div>
   <div class="card">
     <h2>Sunrise &amp; sunset through the year</h2>
@@ -1651,7 +1651,7 @@ ${sunArcCard(null)}  <div class="card sun-dial-card">
 ${sunNowCard(null, orreryFigure(), orreryCaption(), tideNote(null) + simLink({}))}${goldMoonCard(null)}<div class="duo">
   <div class="card">
     <h2>Next 7 days</h2>
-    <div class="td-tablewrap"><table class="sun-table" id="sun-week"></table></div>
+    <div class="td-tablewrap" tabindex="0" role="region" aria-label="Sunrise and sunset table: scroll sideways to see more"><table class="sun-table" id="sun-week"></table></div>
   </div>
   <div class="card">
     <h2>Sunrise &amp; sunset through the year</h2>
@@ -1724,7 +1724,7 @@ ${sunArcCard(null)}  <div class="card sun-dial-card">
 ${sunNowCard(null, orreryFigure(), orreryCaption(), tideNote(null) + simLink({}))}${goldMoonCard(null)}<div class="duo">
   <div class="card">
     <h2>Next 7 days</h2>
-    <div class="td-tablewrap"><table class="sun-table" id="sun-week"></table></div>
+    <div class="td-tablewrap" tabindex="0" role="region" aria-label="Sunrise and sunset table: scroll sideways to see more"><table class="sun-table" id="sun-week"></table></div>
   </div>
   <div class="card">
     <h2>Sunrise &amp; sunset through the year</h2>

@@ -227,7 +227,7 @@ const FINDER_CARD = `  <div class="card td-finder-card" id="td-finder">
       <button class="btn secondary" id="td-csv" type="button">Download CSV</button>
       <button class="btn secondary" id="td-print" type="button" onclick="window.print()">Print</button>
     </div>
-    <div class="td-tablewrap"><table class="td-table" id="td-table"></table></div>
+    <div class="td-tablewrap" tabindex="0" role="region" aria-label="Tide table: scroll sideways to see more"><table class="td-table" id="td-table"></table></div>
     <div class="td-print-note">NOAA astronomical tide predictions only — not for navigation or safety decisions. For those, check NOAA and the U.S. Coast Guard.</div>
     <p class="td-morerow"><button class="btn secondary" id="td-more" type="button">Show 5 more days</button></p>
     <p class="tool-msg" id="td-tbl-note"></p>

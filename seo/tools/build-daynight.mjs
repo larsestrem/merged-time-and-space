@@ -871,7 +871,7 @@ const mapLearningPanels = `  <div class="dn-learning-tools">
 const sideCard = `  <div class="card dn-side-card" id="sun-angle" role="region" aria-label="Sunlight angle">
     <h2>${ico("globe")} 2. Sunlight angle</h2>
     <p class="dn-side-intro">The yellow line shows where the Sun is directly overhead, called the subsolar point. Change the date to follow this point between the Tropic of Cancer and the Tropic of Capricorn.</p>
-    <div class="dns-wrap" id="dn-side">${sideView(SS.dec, TILT)}</div>
+    <div class="dns-wrap" id="dn-side" tabindex="0" role="region" aria-label="Earth seen from the side: scroll sideways to see more">${sideView(SS.dec, TILT)}</div>
 
     <p class="dn-cue">The overhead Sun moves between the tropics. Earth’s tilt stays the same.</p><a class="dn-back-controls" href="#dn-controls">Change the shared date ↑</a>
     <p class="dns-cap" id="dn-side-cap">${sideCapText(SS.dec, TILT, "now", NOW)}</p>

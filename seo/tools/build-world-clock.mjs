@@ -578,7 +578,7 @@ ${GA_SNIPPET}
   </div>
   <div class="card">
     <h2>${esc(c.city)} time compared with other cities</h2>
-    <div class="td-tablewrap"><table class="wc-ptable"><thead><tr><th>City</th><th>Local time</th><th>Difference from ${esc(c.city)}</th></tr></thead><tbody>${refRows}</tbody></table></div>
+    <div class="td-tablewrap" tabindex="0" role="region" aria-label="Time difference table: scroll sideways to see more"><table class="wc-ptable"><thead><tr><th>City</th><th>Local time</th><th>Difference from ${esc(c.city)}</th></tr></thead><tbody>${refRows}</tbody></table></div>
     <p class="hint">Differences follow each region's daylight-saving rules, so they change when either city's clocks move.</p>
   </div>
 ${astroCard}${placeQuestionsCard(["what-is-daylight-saving-time"], "/world-clock/")}  <div class="card tool-about">

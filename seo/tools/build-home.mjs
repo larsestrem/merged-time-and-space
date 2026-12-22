@@ -1639,7 +1639,7 @@ ${ALL_LEARNING_PANELS}
     <h2><a href="${SEASONS_PATH}">Earth’s tilt makes the seasons</a></h2>
     <p class="hub-blurb">Earth’s tilt changes the angle of sunlight and the length of the day. Choose a season and watch where the Sun is directly overhead.</p>
     <p class="hint">Showing <span id="tj-when">right now</span>.</p>
-    <div class="dns-wrap" id="tj-side">${sideView(subsolar(+_hbNow).dec, WK_TILT)}</div>
+    <div class="dns-wrap" id="tj-side" tabindex="0" role="region" aria-label="Earth seen from the side: scroll sideways to see more">${sideView(subsolar(+_hbNow).dec, WK_TILT)}</div>
     <p class="dns-cap" id="tj-cap">${allTiltCaption(subsolar(+_hbNow).dec)}</p>
     <p class="dn-tools">
       <button type="button" class="chip" data-tj-at="now" aria-pressed="true" disabled>Now</button>

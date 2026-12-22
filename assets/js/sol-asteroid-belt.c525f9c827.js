@@ -490,7 +490,7 @@ function solSvg(ms,rungId,opt){
   /* The page's own configuration, baked in rather than read from a
      window.AC_SOL the surrounding page had to set: this file is unique to this
      page now, so its config belongs in it. */
-  var CFG={"rung":"saturn","path":"/solar-system-simulator/comets/","comets":1};
+  var CFG={"rung":"belt","path":"/solar-system-simulator/asteroid-belt/","belt":1};
   var RUNG=CFG.rung||'inner', START=null, OFF=0, SPAN='year', PLAY=0, SPEED=15;
   /* THE VIEW OPENS TILTED. Straight down is the exact view and stays one drag
    away, but the page's job is to make people look, and a disc seen at an angle
@@ -1064,7 +1064,11 @@ function solSvg(ms,rungId,opt){
   }
   var cp=$('sol-copy');
   if(cp) cp.addEventListener('click',function(){ var el=$('sol-url'); el.select();
-    try{ navigator.clipboard.writeText(el.value); cp.textContent='Copied'; setTimeout(function(){ cp.textContent='Copy link'; },1600); }catch(e){} });
+    /* a browser can refuse the clipboard; the link is already selected, so say so
+       instead of claiming it was copied */
+    var said=function(t){ cp.textContent=t; setTimeout(function(){ cp.textContent='Copy link'; },2600); },
+        no=function(){ var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} said(ok?'Copied':'Link selected. Copy it now'); };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).then(function(){ said('Copied'); },no); else no(); });
 })();
 
 /* THE PLANET'S OWN GLOBE, on the pages that draw one. Its own IIFE. It used to

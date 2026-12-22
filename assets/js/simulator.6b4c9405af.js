@@ -1431,7 +1431,10 @@ function orrWire(){
   var copy=$('sim-copy');
   if(copy) copy.addEventListener('click',function(){
     var el=$('sim-url'); el.select();
-    try{ navigator.clipboard.writeText(el.value); copy.textContent='Copied'; setTimeout(function(){ copy.textContent='Copy link'; },1600); }
-    catch(e){ try{ document.execCommand('copy'); }catch(e2){} }
+    /* a browser can refuse the clipboard; the link is already selected, so say so
+       instead of claiming it was copied */
+    var said=function(t){ copy.textContent=t; setTimeout(function(){ copy.textContent='Copy link'; },2600); },
+        no=function(){ var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} said(ok?'Copied':'Link selected. Copy it now'); };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).then(function(){ said('Copied'); },no); else no();
   });
 })();

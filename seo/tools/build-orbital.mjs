@@ -407,7 +407,7 @@ const planetRows = PLANETS.map((p) => `        <tr${p.name === "Mercury" ? ' cla
 const tableCard = `  <div class="card">
     <h2>Closer planets are pulled harder and move faster</h2>
     <p>The third column shows how hard the Sun pulls on one kilogram at each planet’s distance. At Mercury the pull is <strong>${times(MERCURY.gRel)}</strong> than at Earth. Now compare the speeds. What pattern do you see?</p>
-    <div class="ov-tablewrap">
+    <div class="ov-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="ov-table">
         <thead><tr>
           <th>Planet</th><th>Distance (AU)</th><th>Sun's pull (N per kg)</th><th>vs Earth</th>
