@@ -11,49 +11,37 @@
       "effect": "stars",
       "sound": "none",
       "title": "Summer Solstice {YEAR} Countdown: The Longest Day of the Year",
-      "desc": "Live countdown to the exact moment of the June solstice, why it is the longest day of the year in the Northern Hemisphere, and what it means for sunlight.",
+      "desc": "Count down to the exact moment of the June solstice. Find out why it is the longest day of the year in the north, and how to see it for yourself.",
       "h1": "Countdown to the Summer Solstice",
-      "intro": "The June solstice is the longest day of the year in the Northern Hemisphere and the shortest in the Southern. Earth's tilt leans the north toward the Sun, so the Sun stands overhead at its farthest point north. This countdown runs to that exact moment.",
+      "intro": "The June solstice is the longest day of the year in the Northern Hemisphere and the shortest in the Southern. It happens because of Earth's tilt. The north leans toward the Sun as far as it ever does. This countdown runs to that exact moment.",
       "sections": [
         {
-          "h": "What actually happens",
-          "p": "The solstice is a precise astronomical moment: the sun reaches its northernmost point in the sky. Above the Arctic Circle it doesn't set at all, the midnight sun, while the Southern Hemisphere marks its shortest day."
+          "h": "Why is it the longest day?",
+          "p": "Earth spins on an axis that leans by about 23.4 degrees. In June, the northern half leans toward the Sun. The Sun climbs higher in the northern sky and stays up longer.\n\nNorth of the Arctic Circle, the Sun doesn't set at all. People call this the midnight sun."
         },
         {
-          "h": "Midsummer celebrations",
-          "p": "Thousands gather at Stonehenge, whose stones align with the solstice sunrise. Sweden's Midsummer is practically a national holiday of maypoles and flower crowns, and bonfires burn across northern Europe, traditions older than written history."
+          "h": "Try it: measure your shadow",
+          "p": "Go outside around the middle of the day and measure your shadow. Do it again a few weeks later at the same time. In the north, your midday shadow is shortest near the June solstice, because the Sun is at its highest."
+        },
+        {
+          "h": "Is it also the hottest day?",
+          "p": "Usually not. Land and sea take weeks to warm up, so the hottest days often come in July or August."
         }
       ],
       "facts": [
-        "Falls on June 20, 21 or 22 depending on the year",
-        "Stonehenge aligns with the solstice sunrise",
-        "Above the Arctic Circle the sun never sets that day",
-        "“Solstice” means “sun stands still” in Latin"
+        "It falls on June 20, 21 or 22",
+        "“Solstice” comes from Latin words meaning “Sun stands still”",
+        "The Sun is directly overhead at the Tropic of Cancer",
+        "It is the start of winter in the Southern Hemisphere"
       ],
       "timeline": [
         {
           "year": "c. 2500 BC",
-          "text": "Stonehenge's massive sarsen stones were erected and precisely positioned so the monument's central axis frames the sun rising over the Heel Stone on the summer solstice."
+          "text": "The biggest stones at Stonehenge in England were put up. They line up with the sunrise on the June solstice, and people still gather there to watch it."
         },
         {
-          "year": "1859",
-          "text": "Public solstice gatherings at Stonehenge trace to the opening of the railway to Salisbury, which made the site newly accessible; by the turn of the 20th century, Druid revivalists began holding their own solstice ceremonies there."
-        },
-        {
-          "year": "Iron Age",
-          "text": "Scandinavians have marked the summer solstice since the Iron Age with bonfires, dancing and fertility rituals intended to honor the sun and secure a good harvest, well predating any Christian calendar."
-        },
-        {
-          "year": "1500s",
-          "text": "As Christianity spread through Scandinavia, the Church folded the older solstice rites into the feast of St John the Baptist on June 24, and the flower-garlanded maypole became a central part of the Midsummer festivities."
-        },
-        {
-          "year": "1953",
-          "text": "Sweden moved Midsummer's Eve off its fixed June 24 date to the nearest Friday so the holiday would reliably fall on a long weekend; it functions as a de facto national public holiday alongside Christmas."
-        },
-        {
-          "year": "1989",
-          "text": "Seattle's Fremont Solstice Parade was founded, growing into a signature modern solstice festival."
+          "year": "c. 240 BC",
+          "text": "Eratosthenes, a scholar in Egypt, worked out the size of Earth. He compared the midday shadows in two cities on the day of the summer solstice."
         }
       ],
       "links": [
@@ -83,7 +71,17 @@
         "2034-06-21T06:44Z",
         "2035-06-21T12:33Z"
       ],
-      "instantsSource": "https://aa.usno.navy.mil/data/Earth_Seasons"
+      "instantsSource": "https://aa.usno.navy.mil/data/Earth_Seasons",
+      "linkify": [
+        {
+          "text": "Earth's tilt",
+          "url": "/earth-tilt-sun-seasons/"
+        },
+        {
+          "text": "Tropic of Cancer",
+          "url": "/day-night-map/"
+        }
+      ]
     },
     {
       "type": "solar-eclipse-countdown",
@@ -98,33 +96,32 @@
       "effect": "stars",
       "sound": "none",
       "title": "Total Solar Eclipse 2027 Countdown: August 2",
-      "desc": "Live countdown to the August 2, 2027 total solar eclipse — the longest totality over land this century, crossing southern Spain, North Africa and Egypt. Path, timing and how to watch safely.",
+      "desc": "Count down to the total solar eclipse on August 2, 2027. See where it can be seen, why it lasts more than six minutes, and how to watch safely.",
       "h1": "Countdown to the 2027 Total Solar Eclipse",
-      "intro": "On August 2, 2027, a total solar eclipse crosses southern Spain, Gibraltar, Morocco, Algeria, Tunisia, Libya, Egypt, Sudan, Saudi Arabia, Yemen and Somalia. Totality lasts up to 6 minutes 23 seconds near Luxor — the longest eclipse over land until 2114. This countdown runs to greatest eclipse, at 10:07 UTC (1:07 p.m. in Egypt).",
+      "intro": "On August 2, 2027, the Moon will completely cover the Sun. People in a narrow strip across southern Spain, North Africa and Arabia will see day turn to darkness. Near Luxor in Egypt it lasts up to 6 minutes 23 seconds. This countdown runs to 10:07 UTC, which is 1:07 p.m. in Egypt.",
       "sections": [
         {
-          "h": "Where to see it",
-          "p": "The path of totality makes landfall in southern Spain near Cádiz and Málaga, crosses the Strait of Gibraltar into Morocco, then runs east across Algeria, Tunisia, Libya and Egypt — passing directly over Luxor — before continuing over Sudan, Saudi Arabia, Yemen and Somalia. A partial eclipse is visible across most of Europe, Africa and the Middle East."
-        },
-        {
-          "h": "The longest totality until 2114",
-          "p": "Totality lasts up to 6 minutes 23 seconds near Luxor, Egypt. That is exceptional: most total eclipses give two or three minutes. This one is long because the Moon is near perigee (so its disc looks large) while the Earth is near aphelion (so the Sun looks small), and the path runs close to the equator, where the Moon's shadow sweeps across the ground most slowly. No eclipse over land beats it until 2114."
+          "h": "Where can you see it?",
+          "p": "The total eclipse crosses southern Spain, Gibraltar, Morocco, Algeria, Tunisia, Libya, Egypt, Sudan, Saudi Arabia, Yemen and Somalia.\n\nMost of Europe, much of Africa and the Middle East will see a partial eclipse, when the Moon covers only part of the Sun."
         },
         {
           "h": "Watch safely",
-          "p": "Never look at the Sun without certified eclipse glasses except during the brief moments of totality itself. A partial eclipse can damage your eyes even when most of the Sun is covered."
+          "p": "Never look at the Sun without proper eclipse glasses. Ordinary sunglasses are not safe. The Sun can hurt your eyes even when most of it is covered.\n\nPeople inside the path can take the glasses off only while the Sun is completely covered. They must put them back on as soon as any sunlight returns."
         },
         {
-          "h": "What happened in 2026",
-          "p": "The previous total solar eclipse, on August 12, 2026, crossed Greenland, Iceland and northern Spain near sunset — the first totality visible from mainland Europe since 1999. Totality there lasted little over two minutes and came with the Sun low in the sky, which made for dramatic horizon views where the weather cooperated. The 2027 eclipse is the follow-up, and by almost every measure the better one: nearly three times the duration, a high midday Sun, and a path crossing some of the most reliably cloudless land on Earth."
+          "h": "Why does it last so long?",
+          "p": "Most total eclipses last two or three minutes. This one is longer for three reasons. The Moon will be close to Earth, so it looks bigger. Earth will be almost at its farthest from the Sun, so the Sun looks smaller. And near the equator, Earth's spin helps you keep up with the Moon's shadow.\n\nNo total eclipse seen from land will last longer until 2114."
+        },
+        {
+          "h": "Why isn't there an eclipse every month?",
+          "p": "The Moon passes between Earth and the Sun every month, at new moon. But the Moon's path is tilted by about five degrees. Its shadow usually misses Earth."
         }
       ],
       "facts": [
-        "August 2, 2027",
-        "Up to 6 minutes 23 seconds of totality near Luxor, Egypt",
-        "The longest totality over land until 2114",
-        "Crosses southern Spain, North Africa, Egypt and Arabia",
-        "Always use certified eclipse glasses"
+        "It happens on August 2, 2027",
+        "The Sun is fully covered for up to 6 minutes 23 seconds near Luxor, Egypt",
+        "It is the longest total eclipse seen from land until 2114",
+        "The Sun is about 400 times wider than the Moon, but also about 400 times farther away, so they look the same size"
       ],
       "links": [
         {
@@ -136,7 +133,13 @@
           "url": "https://en.wikipedia.org/wiki/Solar_eclipse_of_August_2,_2027"
         }
       ],
-      "message": "🌑 Eclipse day, look up (safely)!"
+      "message": "🌑 Eclipse day, look up (safely)!",
+      "linkify": [
+        {
+          "text": "Moon's path is tilted",
+          "url": "/concepts/why-isnt-there-an-eclipse-every-month/"
+        }
+      ]
     },
     {
       "type": "perseids-countdown",
@@ -149,35 +152,34 @@
       "effect": "stars",
       "sound": "none",
       "title": "Perseid Meteor Shower {YEAR} Countdown: Peak Night",
-      "desc": "Live countdown to the peak of the {YEAR} Perseid meteor shower, when and how to watch one of the year's best meteor displays.",
+      "desc": "Count down to the {YEAR} Perseid meteor shower. Find out when to look, how to see the most meteors, and what makes them glow.",
       "h1": "Countdown to the Perseid Meteor Shower",
-      "intro": "The Perseids, one of the most popular meteor showers of the year, peak in mid-August, when Earth passes through debris left by comet Swift-Tuttle. This countdown runs to the peak night.",
+      "intro": "The Perseids are one of the best meteor showers of the year. They peak in mid-August, when Earth passes through dust left behind by a comet called Swift-Tuttle. This countdown runs to the peak night.",
       "sections": [
         {
-          "h": "One of the year's best",
-          "p": "At its peak the Perseids can produce 50–100 meteors an hour under dark skies, including bright fireballs. They appear to radiate from the constellation Perseus, hence the name."
+          "h": "What is a meteor?",
+          "p": "A meteor is a streak of light, made when a bit of space dust hits our air. Most Perseids are no bigger than a grain of sand. They arrive at about 59 km (37 miles) every second, so fast that the air around them glows."
         },
         {
           "h": "How to watch",
-          "p": "No telescope needed, just get away from city lights, let your eyes adjust for about 20 minutes, and look up. The best viewing is usually after midnight."
+          "p": "You don't need a telescope. Go somewhere dark, lie back and look at as much sky as you can. Leave your phone in your pocket, because your eyes need about 20 minutes to get used to the dark.\n\nThe best time is after midnight. Under a dark sky you might see 50 to 100 an hour at the peak. In a town you will see fewer."
         },
         {
-          "h": "The tears of Saint Lawrence",
-          "p": "Long before anyone knew what a meteor was, Europeans noticed shooting stars every year around August 10 — the feast of Saint Lawrence, martyred in 258 AD — and called them the 'tears of Saint Lawrence.' The scientific explanation arrived in 1862, when comet Swift-Tuttle was discovered, and in 1866 Italian astronomer Giovanni Schiaparelli matched its orbit to the August meteors. It was the first time any meteor shower was ever traced to its parent comet."
+          "h": "Why the same time every year?",
+          "p": "The comet left a trail of dust around its path. Earth crosses that trail every August. In the 1860s the astronomer Giovanni Schiaparelli noticed that the meteors and the comet follow the same path. That showed where the meteors come from."
         },
         {
-          "h": "2027: a bright moon to work around",
-          "p": "The 2027 Perseids peak on the night of August 12–13 with the Moon about 80% lit — a waxing gibbous, and bright enough to wash out the fainter meteors for most of the night. The shower is still worth watching; you just have to time it. The gibbous Moon sets in the small hours, so the darkest and best stretch is the last hour or two before dawn, which is also when the radiant sits highest and rates are naturally at their peak. Keep the Moon behind you or out of view, give your eyes 20–30 minutes to adapt, and expect the brighter fireballs to punch through regardless.",
+          "h": "2027: a bright Moon",
+          "p": "The 2027 Perseids peak on the night of August 12–13. The Moon will be about 80% lit, and its light will hide the fainter meteors. The best time is the last hour or two before dawn, after the Moon has set.",
           "year": 2027
         }
       ],
       "facts": [
-        "Peaks in mid-August each year",
-        "Up to 50–100 meteors per hour at peak",
-        "Debris from comet Swift-Tuttle",
-        "Radiates from the constellation Perseus",
-        "Perseid meteors hit the atmosphere at about 59 km (37 miles) per second",
-        "Swift-Tuttle's 26 km nucleus is the largest object that repeatedly passes close to Earth"
+        "They peak in mid-August each year",
+        "Up to 50–100 meteors an hour under a dark sky",
+        "The dust comes from comet Swift-Tuttle",
+        "The meteors seem to come from the constellation Perseus, which gives them their name",
+        "The solid center of comet Swift-Tuttle is about 26 km (16 miles) wide"
       ],
       "links": [
         {
@@ -227,39 +229,34 @@
       "effect": "stars",
       "sound": "none",
       "title": "Geminid Meteor Shower {YEAR} Countdown: Peak Night",
-      "desc": "Live countdown to the peak of the {YEAR} Geminid meteor shower, often the strongest shower of the year, with viewing tips.",
+      "desc": "Count down to the {YEAR} Geminid meteor shower. Find out when to look, why you can watch before bedtime, and the mystery of where it comes from.",
       "h1": "Countdown to the Geminid Meteor Shower",
-      "intro": "The Geminids, often the strongest meteor shower of the year, peak in mid-December. Unusually, they come not from a comet but from an asteroid, 3200 Phaethon. This countdown runs to the peak night.",
+      "intro": "The Geminids are often the strongest meteor shower of the year. They peak in mid-December. Most meteor showers come from comets, but this one comes from an asteroid called Phaethon. This countdown runs to the peak night.",
       "sections": [
         {
-          "h": "The year's strongest shower",
-          "p": "Under dark skies the Geminids can deliver well over 100 meteors an hour, with bright, slow, often colorful streaks. They radiate from near the constellation Gemini."
+          "h": "You don't have to stay up late",
+          "p": "Most meteor showers are best after midnight. The Geminids start earlier. You can begin to see them around 9 or 10 p.m., and there are more as the night goes on. The most come around 2 a.m."
         },
         {
-          "h": "Bundle up and look up",
-          "p": "December nights are cold but the show is worth it, no equipment needed. Find a dark spot, give your eyes time to adjust, and watch from late evening onward."
+          "h": "How to watch",
+          "p": "You don't need a telescope. Dress warmly, bring a blanket and find a dark place. Lie back and give your eyes about 30 minutes to get used to the dark.\n\nUnder a very dark sky you might see more than 100 an hour at the peak. They are often bright, and some look yellow."
         },
         {
-          "h": "The 121-year mystery of the missing parent",
-          "p": "The Geminids were first recorded in 1862, and for more than a century astronomers hunted in vain for the comet that produced them. The answer finally arrived in October 1983, when astronomers Simon Green and John Davies spotted a moving object in data from the IRAS satellite — the first asteroid ever discovered from a spacecraft. Within days, comet scientist Fred Whipple noticed its orbit matched the Geminid stream almost exactly. The parent wasn't a comet at all: it was asteroid 3200 Phaethon, named for the boy who drove the sun god's chariot, because it swings closer to the sun than any other named asteroid."
-        },
-        {
-          "h": "A rare shower you don't have to stay up for",
-          "p": "Most meteor showers make you wait until after midnight, but Gemini climbs into the sky by mid-evening, so Geminids start appearing around 9 or 10 p.m. local time — one of the few major showers young kids can catch before bed. Rates keep building toward 2 a.m., when the radiant is highest. The meteors hit the atmosphere at about 78,000 mph — slow by meteor standards — producing bright, long, often yellow-tinted streaks. Bring a blanket, lie back, and give your eyes a full 30 minutes to adapt to the dark."
+          "h": "The mystery of the missing comet",
+          "p": "People first recorded the Geminids in 1862. For more than 100 years, nobody could find the comet they came from.\n\nIn 1983, astronomers searching through data from a space telescope called IRAS spotted a small moving object. Its path matched the meteors. But it looked like an asteroid, a rocky object, and not an icy comet. It was named Phaethon."
         },
         {
           "h": "2027: a nearly full Moon",
-          "p": "The 2027 Geminids peak around 20:00 UTC on December 14 with the Moon about 98% lit, one day past full. Moonlight will hide the fainter meteors for most of the night. Face away from the Moon and watch for the bright ones, which this shower has plenty of.",
+          "p": "The 2027 Geminids peak around 20:00 UTC on December 14. The Moon will be about 98% lit, so it will hide the fainter meteors. Turn away from the Moon and look for the bright ones.",
           "year": 2027
         }
       ],
       "facts": [
-        "Peaks in mid-December each year",
-        "Often 100+ meteors per hour at peak",
-        "Comes from asteroid 3200 Phaethon, not a comet",
-        "Radiates from the constellation Gemini",
-        "First recorded in 1862, and growing stronger over time",
-        "Parent asteroid 3200 Phaethon was the first asteroid ever discovered from a spacecraft (IRAS, 1983)"
+        "They peak in mid-December each year",
+        "Often more than 100 meteors an hour under a very dark sky",
+        "They come from asteroid Phaethon, not from a comet",
+        "The meteors seem to come from the constellation Gemini",
+        "They hit our air at about 35 km (22 miles) per second, slower than the Perseids"
       ],
       "links": [
         {
@@ -308,45 +305,45 @@
       "effect": "stars",
       "sound": "none",
       "title": "When Do Clocks Fall Back? Countdown to Daylight Saving Time Ending",
-      "desc": "Live countdown to when U.S. clocks fall back one hour — 2 a.m. local time on the first Sunday of November. Do you gain an hour? Yes.",
+      "desc": "Count down to when U.S. clocks fall back one hour, at 2 a.m. on the first Sunday of November. Do you gain an hour? Yes.",
       "h1": "Countdown to Clocks Falling Back",
-      "intro": "U.S. daylight saving time ends at 2 a.m. local time on the first Sunday of November, when clocks fall back one hour — the good one: you get an extra hour of sleep. This countdown automatically targets the next change.",
+      "intro": "In most of the U.S., clocks go back one hour at 2 a.m. on the first Sunday of November. You get an extra hour that night. This countdown always runs to the next change.",
       "sections": [
         {
           "h": "Which way do the clocks go?",
-          "p": "Fall back: at 2 a.m. the clock returns to 1 a.m., so the night is an hour longer. Phones and computers change themselves; ovens, cars and wall clocks are on you. Sunrise and sunset both arrive an hour earlier by the clock, which is why the evenings suddenly feel darker."
+          "p": "They fall back. At 2 a.m. the clock returns to 1 a.m., so that night is an hour longer. Phones and computers change by themselves. You may need to change ovens, cars and wall clocks.\n\nThe next day, sunrise and sunset both come an hour earlier by the clock. That is why the evenings suddenly feel dark."
         },
         {
-          "h": "Why the first Sunday of November?",
-          "p": "The Energy Policy Act of 2005 stretched daylight saving time to its current dates — second Sunday of March through the first Sunday of November — starting in 2007. Hawaii and most of Arizona sit the whole thing out and never change their clocks."
+          "h": "Did the Sun do anything different?",
+          "p": "No. The day has the same amount of sunlight as it would have had anyway. Only the numbers on the clock changed. Days get shorter in the fall because of Earth's tilt, not because of the clocks."
+        },
+        {
+          "h": "Does everyone change their clocks?",
+          "p": "No. Hawaii and most of Arizona don't. Many countries near the equator don't either, because their days stay about the same length all year."
         }
       ],
       "facts": [
-        "Clocks fall back one hour at 2 a.m. local time, first Sunday of November",
-        "You GAIN an hour of sleep at this change",
-        "Hawaii and most of Arizona don't observe daylight saving time",
-        "The current dates have been in effect since 2007"
+        "Clocks go back one hour at 2 a.m. on the first Sunday of November",
+        "You gain an hour that night",
+        "Hawaii and most of Arizona don't change their clocks",
+        "The U.S. has used these dates since 2007"
       ],
       "timeline": [
         {
           "year": "1966",
-          "text": "The Uniform Time Act set the first nationwide fall-back date — 2 a.m. on the last Sunday in October — ending a patchwork of different local switch-over dates across states."
+          "text": "A law set the same clock-change dates across the U.S. Before that, towns and states could choose their own."
         },
         {
-          "year": "1986",
-          "text": "Congress amended the Act to move DST's start to the first Sunday in April, but left the fall end date untouched, so clocks kept falling back on the last Sunday of October for two more decades."
-        },
-        {
-          "year": "2005-2007",
-          "text": "The Energy Policy Act of 2005 pushed the fall end date a week later, to the first Sunday in November; the new schedule was first used on November 4, 2007."
+          "year": "2007",
+          "text": "The fall change moved from the last Sunday of October to the first Sunday of November."
         },
         {
           "year": "2022",
-          "text": "The US Senate passed the Sunshine Protection Act by unanimous consent to scrap the twice-yearly clock changes and make daylight saving time permanent, but the bill died without a House vote before that Congress ended."
+          "text": "The U.S. Senate voted to stop changing the clocks, but the House of Representatives did not vote on it, so nothing changed."
         },
         {
           "year": "2026",
-          "text": "The US House passed a revived Sunshine Protection Act 308-117 on July 14, 2026 and sent it to the Senate; if enacted, it would eliminate the fall clock change entirely by keeping clocks on daylight time year-round."
+          "text": "The House voted on July 14 to stay on daylight saving time all year. The Senate would also have to agree before it could become law."
         }
       ],
       "links": [
@@ -355,7 +352,13 @@
           "url": "https://en.wikipedia.org/wiki/Daylight_saving_time_in_the_United_States"
         }
       ],
-      "message": "Enjoy the extra hour!"
+      "message": "Enjoy the extra hour!",
+      "linkify": [
+        {
+          "text": "Earth's tilt",
+          "url": "/earth-tilt-sun-seasons/"
+        }
+      ]
     },
     {
       "type": "dst-begins-countdown",
@@ -371,53 +374,53 @@
       "effect": "stars",
       "sound": "none",
       "title": "When Do Clocks Spring Forward? Countdown to Daylight Saving Time",
-      "desc": "Live countdown to when U.S. clocks spring forward one hour — 2 a.m. local time on the second Sunday of March. Yes, you lose an hour.",
+      "desc": "Count down to when U.S. clocks spring forward one hour, at 2 a.m. on the second Sunday of March. Do you lose an hour? Yes.",
       "h1": "Countdown to Clocks Springing Forward",
-      "intro": "U.S. daylight saving time begins at 2 a.m. local time on the second Sunday of March, when clocks spring forward one hour — the rough one: the night is an hour shorter, and the evenings get an hour of extra light. This countdown automatically targets the next change.",
+      "intro": "In most of the U.S., clocks go forward one hour at 2 a.m. on the second Sunday of March. That night is an hour shorter, and the evenings get lighter. This countdown always runs to the next change.",
       "sections": [
         {
           "h": "Which way do the clocks go?",
-          "p": "Spring forward: at 2 a.m. the clock jumps to 3 a.m., so you lose an hour of sleep — but sunset lands an hour later, kicking off the bright-evenings half of the year. Phones update themselves; the microwave does not."
+          "p": "They spring forward. At 2 a.m. the clock jumps to 3 a.m., so you lose an hour that night. Phones and computers change by themselves. You may need to change ovens, cars and wall clocks."
         },
         {
-          "h": "A century of arguing about it",
-          "p": "The U.S. first tried daylight saving in 1918, repealed it, brought it back in WWII as 'War Time,' and standardized it in 1966. Congress regularly debates making it permanent — the Senate even passed a bill in 2022 — but the twice-a-year ritual survives."
+          "h": "Do we get more daylight?",
+          "p": "Not from the clocks. Changing them moves an hour of light from the morning to the evening. The days really are getting longer in March, but that is because of Earth's tilt."
+        },
+        {
+          "h": "Why do people do it?",
+          "p": "The idea was to use more daylight in the evening and save fuel. People still argue about whether it works, and whether changing the clocks twice a year is worth it."
         }
       ],
       "facts": [
-        "Clocks spring forward one hour at 2 a.m. local time, second Sunday of March",
-        "You LOSE an hour of sleep at this change",
-        "First tried in the U.S. in 1918; standardized by the Uniform Time Act of 1966",
-        "Hawaii and most of Arizona never change their clocks"
+        "Clocks go forward one hour at 2 a.m. on the second Sunday of March",
+        "You lose an hour that night",
+        "The U.S. first tried it in 1918",
+        "Hawaii and most of Arizona don't change their clocks"
       ],
       "timeline": [
         {
           "year": "1916",
-          "text": "Germany and Austria-Hungary became the first nations to adopt daylight saving time, turning clocks forward on April 30, 1916 to conserve coal for the WWI war effort; Britain followed just three weeks later."
+          "text": "Germany and Austria-Hungary became the first countries to change their clocks, to save coal during the First World War."
         },
         {
           "year": "1918",
-          "text": "The US Congress passed the Standard Time Act on March 19, 1918, which both established the country's standard time zones and set the first federal daylight saving time, beginning March 31, 1918."
+          "text": "The U.S. set its official time zones and tried daylight saving time for the first time. It ended the next year because many people disliked it."
         },
         {
-          "year": "1919",
-          "text": "With the war over and the change deeply unpopular among early-rising farmers, Congress repealed federal daylight saving time in 1919, overriding President Wilson's veto."
-        },
-        {
-          "year": "1942-1945",
-          "text": "President Franklin Roosevelt reinstated daylight saving time year-round as a wartime measure called 'War Time,' running continuously from February 9, 1942 to September 30, 1945."
+          "year": "1942",
+          "text": "The U.S. stayed on daylight saving time all year round during the Second World War. It was called War Time."
         },
         {
           "year": "1966",
-          "text": "The Uniform Time Act of 1966 standardized the national schedule, requiring states that observed daylight saving time to begin it on the last Sunday in April, while still letting states opt out entirely."
+          "text": "A law set the same clock-change dates across the U.S., but let states choose not to take part."
         },
         {
           "year": "1974",
-          "text": "Responding to the 1973 oil crisis, Congress and President Nixon put the country on year-round daylight saving time starting January 6, 1974, but dark winter mornings and safety concerns collapsed public support, and President Ford repealed it that October after only about eight months."
+          "text": "The U.S. tried daylight saving time all year again. People did not like the dark winter mornings, and it was stopped after about 10 months."
         },
         {
-          "year": "2005-2007",
-          "text": "The Energy Policy Act of 2005 extended daylight saving time by four weeks; the new schedule took effect in 2007, moving the start to the second Sunday in March, where it remains today."
+          "year": "2007",
+          "text": "The spring change moved to the second Sunday of March, where it is today."
         }
       ],
       "links": [
@@ -426,7 +429,13 @@
           "url": "https://en.wikipedia.org/wiki/Daylight_saving_time_in_the_United_States"
         }
       ],
-      "message": "Don't forget the clocks!"
+      "message": "Don't forget the clocks!",
+      "linkify": [
+        {
+          "text": "Earth's tilt",
+          "url": "/earth-tilt-sun-seasons/"
+        }
+      ]
     },
     {
       "type": "fall-equinox-countdown",
@@ -438,51 +447,34 @@
       "effect": "stars",
       "sound": "none",
       "title": "First Day of Fall {YEAR} Countdown: When Is the Autumn Equinox?",
-      "desc": "Live countdown to the autumnal equinox — the first day of fall — when day and night are nearly equal everywhere on Earth.",
+      "desc": "Count down to the September equinox, when day and night are almost the same length. Find out why it happens and what changes next.",
       "h1": "Countdown to the First Day of Fall",
-      "intro": "Fall begins in the Northern Hemisphere at the September equinox, the moment the Sun crosses the celestial equator heading south. Day and night are nearly equal, and each northern day after it is a little shorter until the winter solstice. In the Southern Hemisphere, this is the start of spring.",
+      "intro": "The September equinox is the start of fall in the Northern Hemisphere and spring in the Southern. The Sun is directly above the equator, and day and night are almost the same length. This countdown runs to that exact moment.",
       "sections": [
         {
-          "h": "What an equinox actually is",
-          "p": "Twice a year the sun sits directly above the equator, and Earth's tilt points neither hemisphere toward it. 'Equinox' is Latin for equal night — on this day nearly every place on the planet gets about 12 hours of daylight."
+          "h": "What is an equinox?",
+          "p": "Earth's tilt usually points one half of the planet a little toward the Sun. Twice a year, neither half leans toward it. The Sun shines equally on the north and the south. The word “equinox” comes from Latin and means “equal night”."
         },
         {
-          "h": "The harvest connection",
-          "p": "The full moon nearest the fall equinox is the Harvest Moon, which rises soon after sunset for several evenings in a row — the extra light traditionally let farmers keep bringing in crops after dark."
+          "h": "Are day and night exactly equal?",
+          "p": "Not quite. Daytime is a few minutes longer. Sunrise begins when the top edge of the Sun appears, not its center. Air also bends sunlight, so we see the Sun slightly before it has really risen."
+        },
+        {
+          "h": "What is the Harvest Moon?",
+          "p": "It is the full moon closest to this equinox. It rises soon after sunset for several evenings in a row. Before electric lights, that helped farmers bring in crops after dark."
+        },
+        {
+          "h": "Try it: find due east",
+          "p": "On the equinox, the Sun rises almost exactly in the east and sets almost exactly in the west, nearly everywhere on Earth. Watch where it sets behind a tree or building. A few weeks later, look again and see how far it has moved."
         }
       ],
       "facts": [
-        "Fall begins at the autumnal equinox, September 22–23",
-        "Day and night are nearly equal everywhere on Earth",
-        "The full moon nearest this equinox is the Harvest Moon",
-        "Northern days keep shortening until the December solstice"
+        "It falls on September 22 or 23 in most years",
+        "Day and night are almost the same length everywhere",
+        "The full moon closest to it is the Harvest Moon",
+        "Northern days keep getting shorter until the December solstice"
       ],
-      "timeline": [
-        {
-          "year": "Ancient",
-          "text": "The Maya built El Castillo at Chichén Itzá so that on the equinox sun, triangular shadows creep down the pyramid's staircase to meet a carved serpent head at the base."
-        },
-        {
-          "year": "c. 1046 BCE",
-          "text": "China's Zhou Dynasty held a formal rite of 'worshipping the moon at the autumn equinox,' a court ritual that later evolved into the Mid-Autumn Festival, fixed by the Song Dynasty (960-1279) to the 15th day of the eighth lunar month."
-        },
-        {
-          "year": "Silla Kingdom",
-          "text": "Korea's Chuseok, still timed to the full moon nearest the equinox, traces to a month-long weaving contest held under Silla's third king roughly two millennia ago."
-        },
-        {
-          "year": "325 CE",
-          "text": "The Council of Nicaea anchored Easter's date to the vernal equinox, making the equinox central to the Christian calendar — a reckoning so far off by 1582 that Pope Gregory XIII overhauled the calendar to correct it."
-        },
-        {
-          "year": "1970s",
-          "text": "The name 'Mabon' for the Wiccan autumn equinox sabbat was coined around 1970-74 by Aidan Kelly, who borrowed it from a figure in Welsh mythology to give the equinox a Pagan-sounding name."
-        },
-        {
-          "year": "Today",
-          "text": "Equinox does not quite mean equal day and night everywhere: the true equal-daylight date (equilux) falls a few days after the September equinox in the Northern Hemisphere, thanks to atmospheric refraction and the sun's disk width."
-        }
-      ],
+      "timeline": [],
       "links": [
         {
           "label": "U.S. Naval Observatory: Earth's seasons",
@@ -506,7 +498,13 @@
         "2034-09-22T22:39Z",
         "2035-09-23T04:39Z"
       ],
-      "instantsSource": "https://aa.usno.navy.mil/data/Earth_Seasons"
+      "instantsSource": "https://aa.usno.navy.mil/data/Earth_Seasons",
+      "linkify": [
+        {
+          "text": "Earth's tilt",
+          "url": "/earth-tilt-sun-seasons/"
+        }
+      ]
     },
     {
       "type": "winter-solstice-countdown",
@@ -520,43 +518,31 @@
       "title": "Winter Solstice {YEAR} Countdown: When Is the Shortest Day?",
       "desc": "Live countdown to the exact moment of the December solstice, the shortest day of the year in the Northern Hemisphere.",
       "h1": "Countdown to the Winter Solstice",
-      "intro": "The December solstice is the shortest day and longest night of the year in the Northern Hemisphere, and the longest day in the Southern. After it, northern days start growing longer again. This countdown runs to that exact moment.",
+      "intro": "The December solstice is the shortest day of the year in the Northern Hemisphere and the longest in the Southern. After it, northern days slowly start to get longer again. This countdown runs to that exact moment.",
       "sections": [
         {
-          "h": "The sun stands still",
-          "p": "'Solstice' comes from the Latin for 'sun stands still': the sun's daily path stops sinking lower and reverses. Ancient monuments from Stonehenge to Newgrange are aligned to this exact sunrise or sunset — people have been counting down to this day for 5,000 years."
+          "h": "Why is it the shortest day?",
+          "p": "It happens because of Earth's tilt. In December, the northern half of Earth leans away from the Sun. The Sun stays low in the northern sky and is up for less time.\n\nNorth of the Arctic Circle, the Sun doesn't rise at all."
         },
         {
-          "h": "Shortest day, not coldest",
-          "p": "The coldest weeks usually come in January — oceans and land keep releasing stored summer heat for weeks after the light bottoms out, a lag that also explains why the year's hottest days come after the June solstice."
+          "h": "Is Earth farther from the Sun?",
+          "p": "No! Earth is closest to the Sun in early January. The seasons come from the way Earth leans, not from how far away it is. That is why Australia has summer in December."
+        },
+        {
+          "h": "Why isn't it the coldest day?",
+          "p": "Land and sea lose their heat slowly. In many northern places the coldest weeks come in January or February, after the days have already begun to get longer."
         }
       ],
       "facts": [
-        "The shortest day and longest night of the year in the Northern Hemisphere",
-        "Winter officially begins at the solstice, December 21–22",
-        "Stonehenge and Newgrange are aligned to solstice sunlight",
-        "Days begin lengthening again immediately after"
+        "It falls on December 21 or 22 in most years",
+        "The Sun is directly overhead at the Tropic of Capricorn",
+        "It is the start of summer in the Southern Hemisphere",
+        "“Solstice” comes from Latin words meaning “Sun stands still”"
       ],
       "timeline": [
         {
-          "year": "c. 3200 BCE",
-          "text": "Ireland's Newgrange passage tomb was built more than a thousand years before Stonehenge and before the Great Pyramids of Giza, its stone roof-box engineered so a narrow beam of winter solstice sunrise lights the inner chamber for about 17 minutes."
-        },
-        {
-          "year": "Present day",
-          "text": "Because only a handful of people can fit inside Newgrange's chamber, Ireland's heritage service grants solstice-morning access through an annual public lottery, drawing tens of thousands of entries for a few dozen spots."
-        },
-        {
-          "year": "1st century BCE",
-          "text": "Ancient Rome's Saturnalia was a week-long festival of feasting, gift-giving, and social role-reversal held in the days leading up to the solstice; its timing and customs later blended into the Christian Christmas season."
-        },
-        {
-          "year": "Traditional",
-          "text": "Across China, Korea, and Japan, the Dongzhi Festival honors the solstice with family reunions and symbolic foods — tangyuan rice balls in southern China, dumplings in the north, red-bean porridge in Korea."
-        },
-        {
-          "year": "Norse/Germanic",
-          "text": "Germanic and Norse peoples marked Yule near the solstice by burning a Yule log to coax back the sun and bringing evergreen boughs indoors for luck; both practices were later folded into Christmas."
+          "year": "c. 3200 BC",
+          "text": "People in Ireland built Newgrange, a stone tomb older than the Great Pyramid. Around the winter solstice, the rising Sun shines through a small opening and lights up the room inside for about 17 minutes. People still enter a lottery for the chance to see it."
         }
       ],
       "links": [
@@ -582,7 +568,17 @@
         "2034-12-21T19:34Z",
         "2035-12-22T01:31Z"
       ],
-      "instantsSource": "https://aa.usno.navy.mil/data/Earth_Seasons"
+      "instantsSource": "https://aa.usno.navy.mil/data/Earth_Seasons",
+      "linkify": [
+        {
+          "text": "Earth's tilt",
+          "url": "/earth-tilt-sun-seasons/"
+        },
+        {
+          "text": "Tropic of Capricorn",
+          "url": "/day-night-map/"
+        }
+      ]
     },
     {
       "type": "spring-equinox-countdown",
@@ -594,49 +590,37 @@
       "effect": "stars",
       "sound": "none",
       "title": "First Day of Spring {YEAR} Countdown: When Is the Spring Equinox?",
-      "desc": "Live countdown to the vernal equinox — the first day of spring — when daylight overtakes the night for the bright half of the year.",
+      "desc": "Count down to the March equinox, when day and night are almost the same length. Find out why it happens and what changes next.",
       "h1": "Countdown to the First Day of Spring",
-      "intro": "Spring begins in the Northern Hemisphere at the March equinox, the moment the Sun crosses the celestial equator heading north. In the Southern Hemisphere, this is the start of fall. This countdown runs to that exact moment.",
+      "intro": "The March equinox is the start of spring in the Northern Hemisphere and fall in the Southern. The Sun is directly above the equator, and day and night are almost the same length. This countdown runs to that exact moment.",
       "sections": [
         {
-          "h": "The great rebalancing",
-          "p": "At the March equinox the sun rises due east and sets due west everywhere on Earth, and day and night are nearly equal. From here to the June solstice, the Northern Hemisphere gains daylight at its fastest pace of the year."
+          "h": "What happens at the equinox?",
+          "p": "Because of Earth's tilt, one half of the planet usually leans a little toward the Sun. At an equinox, neither half does. The Sun shines equally on the north and the south, and rises almost exactly in the east nearly everywhere."
         },
         {
-          "h": "Why Easter moves",
-          "p": "The equinox quietly runs the Christian calendar: Easter falls on the first Sunday after the first full moon on or after the spring equinox — which is why it wanders across a five-week window from late March to late April."
+          "h": "The days change fastest now",
+          "p": "In the Northern Hemisphere, days get longer most quickly around this time. Near the June solstice they hardly change from one day to the next. Compare the sunset time where you live this week and next week."
+        },
+        {
+          "h": "Can you balance an egg?",
+          "p": "Some people say an egg will stand on its end only on the equinox. Try it today, then try again on another day. With patience, it works just as well on any day of the year!"
         }
       ],
       "facts": [
-        "Spring begins at the vernal equinox, March 19–20",
-        "The sun rises due east and sets due west everywhere",
-        "Daylight grows fastest in the weeks after the equinox",
-        "Easter's date is calculated from this equinox"
+        "It falls on March 19, 20 or 21",
+        "The Sun rises almost exactly in the east nearly everywhere",
+        "Day and night are almost the same length",
+        "The next equinox is in September"
       ],
       "timeline": [
         {
-          "year": "c. 800-900 CE",
-          "text": "Maya builders at Chichen Itza aligned El Castillo so precisely that on the spring equinox the setting sun casts triangular shadows that appear to slither down the staircase to meet a carved serpent head at its base."
-        },
-        {
-          "year": "c. 3,000 years ago",
-          "text": "Nowruz, the Persian New Year, grew out of ancient Zoroastrian religious feasts; an 11th-century Iranian calendar reform later fixed it to the vernal equinox itself rather than a set calendar date."
-        },
-        {
-          "year": "325 CE",
-          "text": "The Council of Nicaea set the rule Christian churches still use: Easter falls on the first Sunday after the first full moon on or after the vernal equinox, which the council pinned to March 21."
+          "year": "c. 900",
+          "text": "At Chichen Itza in Mexico, the Maya built a stepped pyramid called El Castillo. Near the equinox, late afternoon shadows look like a snake sliding down its stairs."
         },
         {
           "year": "1582",
-          "text": "Centuries of Julian-calendar drift had pushed the equinox back to around March 11; Pope Gregory XIII's calendar reform deleted ten days to restore it near March 21, the date fixed at Nicaea."
-        },
-        {
-          "year": "12th century",
-          "text": "Angkor Wat's builders oriented the temple so that on equinox mornings the sun rises in line with its central tower, one of dozens of solar alignments identified across the Khmer temple complex."
-        },
-        {
-          "year": "1945",
-          "text": "A Life magazine story about Chinese eggs balanced during February's Lichun festival got reinterpreted by American readers as an equinox phenomenon; eggs balance the same way on any day of the year."
+          "text": "The calendar had slipped, and the equinox was coming about ten days too early. Pope Gregory XIII corrected it by skipping ten days. Most of the world still uses his calendar."
         }
       ],
       "links": [
@@ -662,7 +646,13 @@
         "2034-03-20T13:17Z",
         "2035-03-20T19:02Z"
       ],
-      "instantsSource": "https://aa.usno.navy.mil/data/Earth_Seasons"
+      "instantsSource": "https://aa.usno.navy.mil/data/Earth_Seasons",
+      "linkify": [
+        {
+          "text": "Earth's tilt",
+          "url": "/earth-tilt-sun-seasons/"
+        }
+      ]
     }
   ]
 }

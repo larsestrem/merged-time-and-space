@@ -22,6 +22,9 @@ output. See `CLAUDE.md` for the architecture and working rules. Deploy = push to
 - Alarm-time pages said "06:30 in 12-hour time"; now they give both forms.
 - `docs/TODO.md` replaced; its list was about removed pages.
 - Methodology pages open with "The short version" (`short` in build-methodology).
+- Sky countdown pages rewritten around the science, with things to try; a Seattle parade
+  not suited to children and unneeded religious history are gone. History now comes last.
+- "Copy link" says so when a browser refuses the clipboard.
 - An axe-core WCAG 2.1 AA pass over 51 page types found six faults, all fixed:
   sideways-scrolling tables reachable by keyboard, two low-contrast labels, and the
   glossary's list markup. Captions of 10 to 11 pixels raised one step sitewide.

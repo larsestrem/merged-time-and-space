@@ -465,14 +465,14 @@ function page(e) {
      and the intro's mention would go bare while a later one carried it. */
   const introHtml = linkify(e.intro);
   const sections = e.sections.map((s) =>
-    `  <div class="card">\n    <h2>${esc(s.h)}</h2>\n    <p>${linkify(s.p)}</p>\n  </div>`).join("\n");
+    `  <div class="card">\n    <h2>${esc(s.h)}</h2>\n${s.p.split("\n\n").map((x) => `    <p>${linkify(x)}</p>`).join("\n")}\n  </div>`).join("\n");
   const facts = e.facts.map((f) => `      <li>${linkify(f)}</li>`).join("\n");
   /* optional career/life timeline — a compact, verified-facts-only year list.
    * Evergreen and low-risk by design: real dated milestones, never
    * speculation about the future or a person's private life. */
   const timeline = (e.timeline || []).length ? `
   <div class="card">
-    <h2>${esc(e.timelineLabel || `The story of ${e.label || e.name}`)}</h2>
+    <h2>${esc(e.timelineLabel || "A little history")}</h2>
     <div class="tl-list">
       ${e.timeline.map((t) => `<div class="tl-row"><span class="tl-year">${esc(t.year)}</span><span class="tl-text">${linkify(t.text)}</span></div>`).join("\n      ")}
     </div>
@@ -654,11 +654,11 @@ ${e.profile ? `
     <a class="btn small secondary" id="cal-g" href="${gcal}" target="_blank" rel="noopener">📅 Google</a>
     <a class="btn small secondary" id="cal-i" href="${icsHref}" download="${(e.slug || e.type).replace(/[^a-z0-9-]/g, "")}.ics">📅 Apple / Outlook</a>
   </div>
-${timeline}
 ${records}
 ${champions}
 ${extra}
 ${sections}
+${timeline}
 ${celebrate}
   <div class="card">
     <h2>Quick facts</h2>
