@@ -19,6 +19,11 @@ output. See `CLAUDE.md` for the architecture and working rules. Deploy = push to
   `/`. So drafts and retired lessons go to `/classroom/` in one hop, the old
   rocket countdowns to `/rocket-launch-simulator/`, `/astronomy-countdowns/popular/*`
   to its hub, and holidays, celebrities, sports and the rest stay on `/`.
+- Deploys: each push to `main` was building two or three times (Cloudflare's own
+  build, `rebuild.yml`'s hook, the IndexNow bot's commit). The hook now runs on
+  schedule only and bot commits start `[skip ci]`.
+- Maintenance: if the report webhook refuses a message (it answers 422, cause not
+  known), the findings go to one GitHub issue. News links are now checked too.
 - The drafts survive in git history and `docs/archive/`.
 
 ### 2026-12-22: news page, sky banner, redirects repaired
@@ -30,7 +35,7 @@ output. See `CLAUDE.md` for the architecture and working rules. Deploy = push to
 - FIXED `_redirects`: Cloudflare ignored every rule past about line 130, because
   wildcards sat among exact rules. The new home-page redirects and older ones
   (`/420-countdown`, `/work/`) answered 404. Wildcards now come last, with a gate.
-- Daily data commits start `[CF-Pages-Skip]` and go out with the next rebuild.
+- Daily data commits start `[skip ci]` and go out with the next rebuild.
 - Open: not deployed until the owner has reviewed it; "AO" may mean AI or
   adaptive optics, so both are allowed topics.
 

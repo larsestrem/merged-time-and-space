@@ -37,7 +37,8 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add seo/_data/tide-predictions.json
-            git commit -m "data: refresh NOAA tide predictions (45-day window)"
+            # [skip ci]: published by the next scheduled rebuild
+            git commit -m "[skip ci] data: refresh NOAA tide predictions (45-day window)"
             git push
             echo "committed refreshed tide predictions"
           else

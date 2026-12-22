@@ -1,7 +1,9 @@
-# Cloudflare Pages deploy — on every main push, plus four times a day.
+# Cloudflare Pages scheduled rebuild — four times a day.
 #
-# Every push to main triggers the Cloudflare deploy hook so "pushed" and
-# "deployed" are one workflow. The scheduled trigger rebuilds the whole site
+# Pushes are NOT handled here: Cloudflare's own GitHub connection builds every
+# push to main. This workflow used to call the deploy hook on push as well, so
+# each push built twice. A push whose message starts with [skip ci] is not
+# built by itself and goes out with the next run of this schedule. The schedule rebuilds the whole site
 # so baked "today" values (sun times, tide charts/tables, countdowns) stay
 # current even when the source has not changed. _headers serves s-maxage=300,
 # so an edge copy is at most 5 minutes behind the origin.
@@ -19,8 +21,6 @@
 
 name: Deploy to Cloudflare Pages
 on:
-  push:
-    branches: [main]
   schedule:
     # Four runs spread across the US day, 4 a.m. Eastern to 6 p.m. Hawaii.
     # GitHub cron is UTC. In winter (standard time) these are:

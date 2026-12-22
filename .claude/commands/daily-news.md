@@ -13,7 +13,9 @@ Add at least one new story a day to `/news/` on timeandspace.science, more on da
 5. Add: `node seo/tools/add-news.mjs <file>`. Look at each new picture in `assets/img/news/` and check it shows what `alt` says.
 6. Sky events: run `node -e 'import("./seo/tools/sky-events.mjs").then(m=>m.skyEvents(Date.now(),60).forEach(e=>console.log(new Date(e.peak).toISOString(),e.title)))'`. Most are calculated. If a comet becomes visible to the unaided eye, or planets pair up closely, add it to `seo/_data/sky-events.json` with a NASA, JPL or IMO source opened today.
 7. Once a week, on Monday, also do the `/sky-updates` steps 2 to 7.
-8. Run `node seo/tools/build-news.mjs` and `node seo/tools/check-dates.mjs --gate`. Do not commit generated HTML, and do not change templates, styles, tests or gates.
-9. Commit only `seo/_data/` and `assets/img/news/`. Start the commit message with `[CF-Pages-Skip]` so the push does not start its own Cloudflare build: the next scheduled rebuild publishes it.
-10. Push to `main` only if the owner's scheduled task says so: `git push origin HEAD:main`. If it is rejected, fetch, rebase your one commit and try again. Never force-push `main`. Otherwise push the branch.
-11. Report briefly: stories added with links, then a table of anything uncertain (item | why not sure, in one sentence | what the source actually says).
+8. Run `node seo/tools/check-links.mjs`. A dead link on a story: replace it only with the same article's new address on the source's own site. Report any other finding.
+9. Run `node seo/tools/build-news.mjs` and `node seo/tools/check-dates.mjs --gate`. Do not commit generated HTML, and do not change templates, styles, tests or gates.
+10. If you changed any data besides `news.json` and `sky-events.json`, commit the data first (step 11), then run `npm run build` and do not push unless it passes. Afterwards discard what the build wrote with `git checkout -- .`.
+11. Commit only `seo/_data/` and `assets/img/news/`. Start the commit message with `[skip ci]` so the push does not start its own Cloudflare build: the next scheduled rebuild publishes it.
+12. Push to `main` only if the owner's scheduled task says so: `git push origin HEAD:main`. If it is rejected, fetch, rebase your one commit and try again. Never force-push `main`. Otherwise push the branch.
+13. Report briefly: stories added with links, then a table of anything uncertain (item | why not sure, in one sentence | what the source actually says).

@@ -3,24 +3,33 @@
 #      stale curated entries) — seo/tools/check-dates.mjs
 #   2. check all ~330 external links for breakage — seo/tools/check-links.mjs
 #   3. if anything was found, send the report to the owner's Google Sheet +
-#      Gmail through the same private Apps Script webhook the report form uses
+#      Gmail through the same private Apps Script webhook the report form uses,
+#      and if that refuses it, open (or update) a GitHub issue instead, so a
+#      broken webhook can no longer swallow the findings
+# Run it by hand with "test_delivery" ticked to send one test message.
 #
 # It does NOT rebuild the site. It used to, as its last step, so a failed report
 # skipped the rebuild. rebuild.yml owns publishing, four times a day.
 #
 # Repo secrets used (Settings -> Secrets and variables -> Actions):
 #   REPORT_WEBHOOK  — the Apps Script /exec URL (same value as in Cloudflare)
-# It is optional: the report step is skipped without it.
+# It is optional: without it the findings go straight to the GitHub issue.
 
 name: Site maintenance
 on:
   schedule:
     # 11:20 UTC daily, off the hour to dodge GitHub's scheduling backlog.
     - cron: "20 11 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test_delivery:
+        description: Send one test message through the report webhook
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   maintain:
@@ -41,5 +50,7 @@ jobs:
         run: node seo/tools/check-links.mjs | tee link-report.txt
 
       - name: Send findings to owner (Sheet + Gmail)
-        if: ${{ env.WEBHOOK != '' }}
+        env:
+          TEST_DELIVERY: ${{ inputs.test_delivery }}
+          GH_TOKEN: ${{ github.token }}
         run: node .github/scripts/send-report.cjs

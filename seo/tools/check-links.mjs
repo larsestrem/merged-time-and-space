@@ -41,6 +41,10 @@ try {
   for (const m of html.matchAll(/<a[^>]+href="(https?:\/\/[^"]+)"/g)) add(m[1], "/classroom/");
 } catch (e) { /* not built yet — nothing to check */ }
 
+/* the news stories, which leave this site for their source */
+for (const s of JSON.parse(readFileSync(join(root, "seo", "_data", "news.json"), "utf8")).items)
+  add(s.url, "/news/");
+
 const UA = "Mozilla/5.0 (compatible; timeandspace.science link checker; +https://timeandspace.science)";
 async function probe(url) {
   for (const method of ["HEAD", "GET"]) {
