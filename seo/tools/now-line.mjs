@@ -41,6 +41,7 @@ function dial(s,w){ var h=(w%864e5)/864e5*2*Math.PI,S=Math.sin(h),K=Math.cos(h);
 function go(){ var L=document.querySelectorAll('[data-now]'),i,s,z;
   for(i=0;i<L.length;i++){ s=L[i]; z=s.getAttribute('data-tz'); if(s.__acTok||(!z&&!s.getAttribute('data-off'))) continue; try{ (s.getAttribute('data-now')==='tide'?tide:dial)(s,wall(z,+s.getAttribute('data-off'))); }catch(e){} }
   L=document.querySelectorAll('[data-nowt]'); for(i=0;i<L.length;i++) try{ L[i].textContent='Now '+hm(wall(L[i].getAttribute('data-nowt'))); }catch(e){}
+  if(window.acSay) try{ window.acSay(wall); }catch(e){}   /* the day's tide sentence (build-tides SAY_JS) */
   clearTimeout(T); if(!document.hidden) T=setTimeout(go,60050-Date.now()%60000); }
 window.acNow=go; go(); document.addEventListener('visibilitychange',go); window.addEventListener('pageshow',go);
 })();`;

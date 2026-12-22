@@ -376,7 +376,7 @@ function bakedData(st) {
   if (!Array.isArray(arr)) return "";
   const ev = arr.filter((e) => { const t = wallMs(e.t); return t !== null && t >= t0 && t <= t0 + (BAKE_DAYS + 1) * 86400000; })
     .map((e) => [e.t, +e.v.toFixed(2), e.hi ? 1 : 0]);
-  return ev.length ? `<script>window.TIDE_BAKED=${JSON.stringify({ id: st.id, ev })};</script>` : "";
+  return ev.length ? `<script>window.TIDE_BAKED=${JSON.stringify({ id: st.id, ev })};</script>${SAY_JS}` : "";
 }
 function ssrChartFor(st) { return st ? bakedChart(st) : ""; }
 
@@ -899,26 +899,35 @@ function tidesTable(data, s, estimate) {
  * planning around — the warning block above the tool covers the rest.
  * Returns "" when the day isn't in tide-predictions.json, so the page simply
  * has no sentence rather than a sentence full of blanks. */
-function tideAnswer(place, data, src) {
+/* THE DAY'S SENTENCE, one source for the build and the browser. The page holds two
+ * weeks of tides (TIDE_BAKED), so when the date changes at the station the page
+ * writes the new day's sentence itself instead of waiting for the next publish.
+ * now-line.mjs calls acSay every minute with the station's clock. */
+const SAY_CORE = `function tdSay(ymd,name,ev){
+  var H=[],L=[],i,p,h,D=new Date(ymd+'T12:00:00Z');
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function list(a){ return a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
+  for(i=0;i<ev.length;i++){ if(ev[i][0].slice(0,10)!==ymd) continue; p=ev[i][0].slice(11).split(':'); h=+p[0];
+    (ev[i][2]?H:L).push('<b>'+(h%12||12)+':'+p[1]+' '+(h<12?'AM':'PM')+'</b> ('+ev[i][1].toFixed(1).replace(/^-0\\.0$/,'0.0').replace(/^-/,'\u2212')+' ft)'); }
+  if(!H.length&&!L.length) return '';
+  return 'On '+D.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'})+', '+esc(name)+' has '
+    +(H.length?'high tide'+(H.length>1?'s':'')+' at '+list(H):'')+(H.length&&L.length?', and ':'')+(L.length?'low tide'+(L.length>1?'s':'')+' at '+list(L):'')+'.';
+}`;
+const saySentence = new Function(`${SAY_CORE}\nreturn tdSay;`)();
+const SAY_JS = `<script>${SAY_CORE}
+window.acSay=function(wall){ var e=document.getElementById('td-say'),B=window.TIDE_BAKED; if(!e||!B) return;
+  var d=new Date(wall(e.getAttribute('data-tz'))).toISOString().slice(0,10); if(d===e.getAttribute('data-day')) return;
+  var s=tdSay(d,e.getAttribute('data-name'),B.ev); if(s){ e.innerHTML=s; e.setAttribute('data-day',d); } };</script>`;
+
+function tideAnswer(place, data, tz, src) {
   if (!data || !Array.isArray(data.events) || !data.events.length) return "";
-  const name = plainPlace(place);
-  const dayLabel = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" })
-    .format(new Date(`${data.ymd.slice(0, 4)}-${data.ymd.slice(4, 6)}-${data.ymd.slice(6, 8)}T00:00:00Z`));
-  /* −0.4, not -0.4: this is prose, and "-0.4 ft" reads as a hyphen. */
-  const ft = (v) => `${v.toFixed(1) === "-0.0" ? "0.0" : v.toFixed(1)}`.replace(/^-/, "−");
-  const phrase = (arr) => {
-    const parts = arr.map((e) => `<b>${metaClock(e.t)}</b> (${ft(e.v)} ft)`);
-    return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
-  };
-  const hi = data.events.filter((e) => e.hi), lo = data.events.filter((e) => !e.hi);
-  const clauses = [];
-  if (hi.length) clauses.push(`high tide${hi.length > 1 ? "s" : ""} at ${phrase(hi)}`);
-  if (lo.length) clauses.push(`low tide${lo.length > 1 ? "s" : ""} at ${phrase(lo)}`);
-  if (!clauses.length) return "";
+  const name = plainPlace(place), ymd = `${data.ymd.slice(0, 4)}-${data.ymd.slice(4, 6)}-${data.ymd.slice(6, 8)}`;
+  const says = saySentence(ymd, name, data.events.map((e) => [e.t, e.v, e.hi ? 1 : 0]));
+  if (!says) return "";
   const source = src
     ? `estimated from the nearest NOAA station, ${esc(src.name)} (${src.dist} mi away), in local time`
     : `NOAA astronomical predictions in ${esc(name)} local time, with heights in feet above MLLW`;
-  return `  <p class="sub td-answer">On ${esc(dayLabel)}, ${esc(name)} has ${clauses.join(", and ")}. These are ${source}.</p>\n`;
+  return `  <p class="sub td-answer"><span id="td-say" data-day="${ymd}" data-name="${esc(name)}" data-tz="${tz}">${says}</span> These are ${source}.</p>\n`;
 }
 
 /* Dynamic, DAY-STABLE tide meta description (roadmap #9). Uses today's actual
@@ -1093,7 +1102,7 @@ ${placeJsonLd}
   ${brand({ crumb: { slug: "tides", url: "/tides/" }, page: { label, url: `/tides/${s.slug}/` } })}
   <h1>${esc(label)} Tide Chart</h1>
   <p class="sub">See NOAA’s predicted high and low tides for ${esc(label)} for the date shown below. Check the next tide, compare water heights or choose another date.</p>
-${tideAnswer(s.city, todayTides.get(s.slug))}${localTimeLine(`${s.city}, ${s.st}`, s.tz)}${bakedData(s)}${STATION_TOOL({ stateLink: adminStateLink, ssrChart: ssrChartFor(s), note: BETA_NOTE, bakedTable: tidesTable(todayTides.get(s.slug), s), sunCard: sunCardFor(s) })}
+${tideAnswer(s.city, todayTides.get(s.slug), s.tz)}${localTimeLine(`${s.city}, ${s.st}`, s.tz)}${bakedData(s)}${STATION_TOOL({ stateLink: adminStateLink, ssrChart: ssrChartFor(s), note: BETA_NOTE, bakedTable: tidesTable(todayTides.get(s.slug), s), sunCard: sunCardFor(s) })}
   ${character}
   ${about}
 ${placeQuestionsCard(["what-causes-tides", "why-does-the-moon-change-shape"], "/tides/")}  ${nearby}
@@ -1179,7 +1188,7 @@ ${faqLd(destFaq)}
   ${brand({ crumb: { slug: "tides", url: "/tides/" }, page: { label, url: `/tides/${d.slug}/` } })}
   <h1>${esc(label)} Tide Chart</h1>
   <p class="sub">See predicted high and low tides near ${esc(d.name)} for the date shown below. Predictions use NOAA’s ${esc(src.name)} station, ${dist} miles away. Choose another date to compare.</p>
-${tideAnswer(d.name, todayTides.get(src.slug), { name: src.name, dist })}${localTimeLine(d.st ? `${d.name}, ${d.st}` : d.name, d.tz)}${bakedData(src)}${STATION_TOOL({ stateLink: `<a href="${stateUrl}">${esc(stName)} tide charts →</a>`, ssrChart: ssrChartFor(src), note: DEST_NOTE, bakedTable })}
+${tideAnswer(d.name, todayTides.get(src.slug), src.tz, { name: src.name, dist })}${localTimeLine(d.st ? `${d.name}, ${d.st}` : d.name, d.tz)}${bakedData(src)}${STATION_TOOL({ stateLink: `<a href="${stateUrl}">${esc(stName)} tide charts →</a>`, ssrChart: ssrChartFor(src), note: DEST_NOTE, bakedTable })}
   ${/* which station serves this beach + what its tides are like: two halves
        of "where do these numbers come from", paired on a wide screen */""}
   <div class="duo">

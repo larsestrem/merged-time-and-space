@@ -4929,6 +4929,8 @@ on in Cloudflare Zaraz and assigned to Google Analytics.
 - 2026 ED138 is drawn in the simulator's Pluto view as a "candidate" (tested
   against JPL in `check:solar`) and has its own card on `/planets/`.
 - The Pluto view now reaches 60 AU so the new world clears the buttons on phones.
+- The "On Tuesday, Boston has high tides at…" sentence rewrites itself at the
+  station's midnight from the two weeks of tides in the page (`tdSay`, build-tides).
 **Open:** Zaraz Consent Management still does not show as on at the live site.
 
 ## 2026-12-22: banner centred, morning publish to follow the news
