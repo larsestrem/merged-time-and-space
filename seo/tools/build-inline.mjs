@@ -841,11 +841,13 @@ const PRIVACY_JS = `<script data-ac="privacy">(function(){
   var saved="";try{saved=localStorage.getItem("ac_consent")||"";}catch(_){}
   /* tells Zaraz, which delivers GA4, whether it may run. setAll, not set():
      purpose ids are generated in the Cloudflare dashboard, and this file cannot
-     know them. Skipped when Zaraz already holds the same answer. */
+     know them. Skipped when Zaraz already holds the same answer. The modal is
+     touched last and only if open: closing one that is not there throws, and
+     used to lose the first page of every visit. */
   function analytics(ok){
     function tell(){try{
       var c=window.zaraz.consent,now=c.getAll(),same=true;for(var k in now)if(now[k]!==ok)same=false;
-      if(same)return;c.setAll(ok);c.modal=false;if(ok)c.sendQueuedEvents();}catch(_){}}
+      if(same)return;c.setAll(ok);if(ok)c.sendQueuedEvents();if(c.modal)c.modal=false;}catch(_){}}
     if(window.zaraz&&zaraz.consent&&zaraz.consent.APIReady)tell();else document.addEventListener("zarazConsentAPIReady",tell);
   }
   if(navigator.globalPrivacyControl||saved==="denied"){analytics(false);return;}

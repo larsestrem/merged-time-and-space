@@ -4934,7 +4934,11 @@ on in Cloudflare Zaraz and assigned to Google Analytics.
 - Do not push the work branch and `main` in one go: Cloudflare built the shared
   commit as a branch PREVIEW only and the live site stayed old. Push `main` alone
   when it should publish, or start `rebuild.yml` by hand.
-**Open:** Zaraz Consent Management still does not show as on at the live site.
+- Zaraz consent is ON (purpose "Analytics", assigned to GA4, Cloudflare's own
+  pop-up off); no answer and Reject both keep GA4 off. Fixed `analytics()` so
+  the first page of an allowed visit is counted (closing a missing modal threw).
+**Open:** GA4 in Zaraz still asks for DoubleClick and ga-audiences; our CSP
+blocks both, but they should be switched off in the dashboard.
 
 ## 2026-12-22: banner centred, morning publish to follow the news
 
