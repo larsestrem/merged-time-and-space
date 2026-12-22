@@ -65,7 +65,7 @@ let failures = 0;
 const ready = await Promise.all(stories.map(async (s) => {
   try {
     const { src, ...image } = s.image || {};
-    const e = { id: s.id, date: s.date, title: s.title, summary: s.summary, url: s.url, source: s.source, topic: s.topic, image };
+    const e = { id: s.id, date: s.date, title: s.title, head: s.head, summary: s.summary, word: s.word, learn: s.learn, url: s.url, source: s.source, topic: s.topic, image };
     checkEntry(e, { image: false });
     if (store.items.some((x) => x.id === e.id || canon(x.url) === canon(e.url))) throw new Error(`"${e.id}" is already in the list`);
     const host = new URL(src).hostname;

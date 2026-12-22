@@ -423,7 +423,8 @@ function paint(){
       ? 'Near an equinox: both hemispheres receive about 12 hours of daylight. Earth is still tilted.'
       : (ss.dec>0?'North':'South')+' leans toward the Sun: longer days and more direct midday sunlight. The other hemisphere gets less.');
   }
-  for(var i=0;i<sliders.length;i++) sliders[i].value=Math.round((AT-T0)/60000);
+  /* never the one being dragged: the live tick would pull the thumb out from under the hand */
+  for(var i=0;i<sliders.length;i++) if(document.activeElement!==sliders[i]) sliders[i].value=Math.round((AT-T0)/60000);
   if(HOME){
     var a=dnAlt(HOME.lat,HOME.lon,ss.dec,ss.lon), s2=state(a);
     meG.removeAttribute('hidden');
@@ -862,7 +863,7 @@ const mapLearningPanels = `  <div class="dn-learning-tools">
     <p><strong>Common misconception:</strong> The Sun circles Earth each day. The daily change between daylight and darkness is caused by Earth rotating.</p>
     <p><strong>Sources:</strong> Read our <a href="/methodology/">methods and data sources</a> and NASA’s <a href="https://spaceplace.nasa.gov/days/en/">explanation of a day</a>.</p>
     <p><strong>Model limitations:</strong> Flattening Earth into a rectangular map distorts shapes and distances, especially near the poles. Sun and Moon markers are enlarged for visibility. The map illustrates sunlight geometry; local terrain and weather affect what you see.</p>
-    <p><strong>Lesson status:</strong> Ages and duration are suggestions, not classroom-tested results. <a href="/classroom/">Lesson development and unfinished drafts</a> are separate.</p>
+    <p><strong>Lesson status:</strong> Ages and duration are suggestions, not classroom-tested results.</p>
   </section>
 </div>`;
 
@@ -964,7 +965,7 @@ const lessonPanels = `  <div class="dn-learning-tools">
       <p><strong>Source:</strong> <a href="https://spaceplace.nasa.gov/seasons/en/">NASA Space Place: What Causes the Seasons?</a></p>
       <p><strong>Model limitations:</strong> Sizes and distances are not to scale. The flat map distorts shapes near the poles. Earth’s axis is tilted about ${n1(TILT)}° from a line perpendicular to its orbital plane. The orbit diagram is viewed at ${SYSTEM_VIEW_DEG}°, and the Moon’s orbital tilt is exaggerated from about ${ORBIT_TILT}° to ${SYS_INC_DRAWN}° for visibility. This model shows seasonal sunlight patterns; it does not predict temperature, weather or local climate.</p>
       <p><strong>Sharing a view:</strong> Copy the page URL after choosing a date. Normal is the default; a URL can also request Compact or Full details. Use Date &amp; speed to choose an exact date or another year.</p>
-      <p><strong>Lesson status:</strong> This is an exploration guide, not a classroom-tested lesson plan. <a href="/classroom/">Lesson development and drafts</a> are separate.</p>
+      <p><strong>Lesson status:</strong> This is an exploration guide, not a classroom-tested lesson plan.</p>
       <section id="two-orbits-two-tilts"><h3>Explore eclipses separately</h3>
         <p id="dn-next-eclipses">Earth’s axial tilt causes the seasons. The Moon’s tilted orbit helps explain why eclipses do not happen every month. <a href="/moon-simulator/?state=eclipse-tilt">Change the Moon’s orbital tilt in the eclipse activity</a>, then compare the alignment at new and full moon.</p>
       </section>

@@ -660,7 +660,7 @@ function sunArcCard(ssr, place, slug = null) {
    * into it rather than competing with it. The href is baked from the build's
    * tomorrow and re-set by paintTomorrow() from the VISITOR's tomorrow, which
    * can already be a different date at 11pm local. */
-  const tmwHref = slug && a.tmwYmd ? `/sun/${slug}/?date=${a.tmwYmd}` : "#sun-tomorrow";
+  const tmwHref = slug && a.tmwYmd ? `/sun/${slug}/?date=${a.tmwYmd}` : "/sun/";
   /* The heading carries the date (it follows the date picker), then one fact
    * per line: how long the day is, what the sun does next, and the two times.
    * #sun-next is the live countdown that used to sit under the H1. */

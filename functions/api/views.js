@@ -31,7 +31,7 @@ import { h36, ipTag } from "./_iptag.js";
  * The hourly/daily STATS buckets (what /admin/stats and /api/trending read)
  * dedupe one level harder: ONE VISIT PER IP ADDRESS PER PAGE PER DAY. Repeat
  * visits and extra devices/browsers behind the same address don't add to the
- * dashboard numbers — deliberately trading a little accuracy (shared IPs) for
+ * stats numbers — deliberately trading a little accuracy (shared IPs) for
  * a clean, inflation-free view. That dedupe reuses the per-IP daily tally
  * ("ipc:") — the stats buckets only bump when ipc was 0 (this IP's first
  * counted view today), so no separate per-IP stats key is stored, and only a

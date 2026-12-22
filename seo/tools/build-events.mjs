@@ -14,6 +14,25 @@ import { dirname, join } from "node:path";
 import { esc, GA_SNIPPET, brand, breadcrumbLD, nextOccurrence, iso, loadEvents, nextInstant, epochFor } from "./lib.mjs";
 import { ART } from "./art.mjs";
 
+/* A countdown answers "when". These answer "why" and "where do I look", from
+ * this site's own pages, so nobody has to leave to understand the event. */
+const EXPLORE = {
+  solstice: [["/concepts/what-is-a-solstice/", "What is a solstice?"], ["/earth-tilt-sun-seasons/", "Tilt the Earth and watch the seasons change"], ["/sun/near-me/", "See how long your day is today"]],
+  equinox: [["/concepts/what-is-an-equinox/", "What is an equinox?"], ["/earth-tilt-sun-seasons/", "Tilt the Earth and watch the seasons change"], ["/day-night-map/", "See day and night split evenly on the map"]],
+  meteors: [["/solar-system-simulator/comets/", "Where meteor dust comes from: follow a comet"], ["/moon/", "Check how bright the Moon will be"], ["/news/#sky", "See what else is coming up in the sky"]],
+  eclipse: [["/concepts/why-isnt-there-an-eclipse-every-month/", "Why isn’t there an eclipse every month?"], ["/moon-simulator/?state=eclipse-tilt", "Tilt the Moon’s orbit and find an eclipse"], ["/moon/eclipses/", "See the coming lunar eclipses"]],
+  clocks: [["/concepts/what-is-daylight-saving-time/", "What is daylight saving time?"], ["/sun/near-me/", "See your sunrise and sunset"], ["/world-clock/", "Compare the time in other cities"]],
+};
+function exploreCard(url) {
+  const kind = /solstice/.test(url) ? "solstice" : /equinox/.test(url) ? "equinox" : /eclipse/.test(url) ? "eclipse" : /\/dst-/.test(url) ? "clocks" : "meteors";
+  return `  <div class="card">
+    <h2>Explore why it happens</h2>
+    <ul class="facts">
+${EXPLORE[kind].map(([u, l]) => `      <li><a href="${u}">${l}</a></li>`).join("\n")}
+    </ul>
+  </div>`;
+}
+
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
 /* ---- the hero illustration ------------------------------------------------
@@ -648,6 +667,7 @@ ${facts}
     </ul>
   </div>
 ${howToWatch}
+${exploreCard(e.urlPath)}
 ${works}${links}
 ${faqSection}
   <p class="updated">${e.verified ? `Fact-checked ${new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(e.verified + "T00:00:00Z"))} · ` : ""}Updated ${new Date().toLocaleDateString("en-US",{month:"long",year:"numeric"})} · Time and Space Science</p>

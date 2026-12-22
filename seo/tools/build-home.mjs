@@ -32,7 +32,8 @@ import { DAYNIGHT_PATH, seasonPoints, DN_CORE, DN_W, DN_TOP, DN_BOT, dnX, dnY, d
    (/jupiter-and-moons-simulator/) and the launch hub moved, and a second copy
    of either rule here would rot the first time one changed */
 import { planetPath, PLANETS_PATH, LAUNCH_PATH as ROCKET_PATH } from "./solar-pages.mjs";
-import { hubQs, conceptBySlug, fillConcept } from "./concepts.mjs";
+import { hubQs, conceptBySlug, fillConcept, firstSentence } from "./concepts.mjs";
+import { loadNews } from "./news.mjs";
 import { SECTION_LINKS, sectionSwitcher } from "./section-nav.mjs";
 import { CLASSROOM_PAUSED } from "./site-flags.mjs";
 /* the two-zone time-difference widget, shared with /time-difference-calculator/
@@ -1547,7 +1548,7 @@ const ALL_LEARNING_PANELS = `
     <p><strong>Prerequisites:</strong> Vary by activity. Check the focused page’s Teacher notes before teaching.</p>
     <p><strong>Common misconception:</strong> A simulation’s sizes, distances and speeds are necessarily shown to scale. Ask students to read the model-limitations note.</p>
     <p><strong>Sources and limitations:</strong> Read the <a href="/methodology/">methodology</a> and the sources on each focused learning page. Animations simplify sizes, distances or speeds and should not be treated as exact measurements or predictions.</p>
-    <p><strong>Lesson status:</strong> These are exploration activities. <a href="/classroom/">Lesson development and drafts</a> are separate; classroom testing is not implied.</p>
+    <p><strong>Lesson status:</strong> These are exploration activities.</p>
   </section>
 </div>`;
 const ALL_LEARNING_JS = `<script>(function(){
@@ -1722,9 +1723,17 @@ ${ALL_LEARNING_PANELS}
     <div class="wc-facts">
       <div class="wc-frow"><span>Sources and model limitations</span><b>Read where the data comes from, how calculations are made and what each model simplifies. <a href="/methodology/">How each number is worked out →</a></b></div>
       <div class="wc-frow"><span>Free to use</span><b>Explore the activities in your browser without creating an account. <a href="/privacy">Privacy</a>. <a href="/about/">Why it exists, and how it is paid for →</a></b></div>
-      <div class="wc-frow"><span>Help improve the activities</span><b>Suggest an improvement or learn how to contribute a lesson. <a href="/about/work-with-us/">How that works →</a></b></div>
+      ${CLASSROOM_PAUSED ? "" : `<div class="wc-frow"><span>Help improve the activities</span><b>Suggest an improvement or learn how to contribute a lesson. <a href="/about/work-with-us/">How that works →</a></b></div>`}
     </div>
   </div>
+  </div>
+  ${/* what is new, under the things to do: the three latest stories in this
+       site's own plain headlines, each one tap from its picture and summary */""}<div class="card home-news">
+    <h2>New in science</h2>
+    <ul class="hub-qs">
+${loadNews().slice(0, 3).map((e) => `      <li><p><a href="/news/#${e.id}">${esc(e.head)}</a> ${esc(firstSentence(e.summary))}</p></li>`).join("\n")}
+    </ul>
+    <a class="wk-all" href="/news/">All science news →</a> <a class="wk-all" href="/questions/">Browse common questions →</a>
   </div>
   <div class="home-rest">
     <h2>Explore by topic</h2>
@@ -1792,7 +1801,7 @@ ${CLASSROOM_PAUSED ? "" : `      <a class="card" href="/classroom/"><h2>Classroo
        trust and safe to hand to a class */""
   }
   <div class="home-foot">
-    <p class="home-suggest">Guides: ${CLASSROOM_PAUSED ? "" : `<a href="/classroom/">using this in a classroom</a> · `}<a href="/methodology/">how these numbers are worked out</a> · <a href="/how-it-works/">how countdowns work</a> · <a href="/browser-limitations/">browser limitations</a> · <a href="/about/">about this site</a>.</p>
+    <p class="home-suggest">Guides: ${CLASSROOM_PAUSED ? "" : `<a href="/classroom/">using this in a classroom</a> · `}<a href="/methodology/">how these numbers are worked out</a> · <a href="/how-it-works/">how the timer and stopwatch work</a> · <a href="/browser-limitations/">browser limitations</a> · <a href="/about/">about this site</a>.</p>
   </div>`;
 
 /* ---------------------------------------------------------------------------
@@ -1824,7 +1833,7 @@ const EARTH_LEARNING_PANELS = `<div class="home-learning">
     <p><strong>Common misconception:</strong> Earth’s shadow causes ordinary Moon phases. Phases arise because we see different amounts of the Moon’s sunlit half; Earth’s shadow causes a lunar eclipse.</p>
     <p><strong>Sources:</strong> NASA explains <a href="https://spaceplace.nasa.gov/seasons/en/">seasons</a> and <a href="https://science.nasa.gov/moon/moon-phases/">Moon phases</a>. NOAA explains <a href="https://oceanservice.noaa.gov/facts/tides.html">tides</a>. Read our <a href="/methodology/">methods and data sources</a> for individual tools.</p>
     <p><strong>Model limitations:</strong> Illustrations simplify sizes, distances and motion. The seasons diagram compares two solstice positions, viewed edge-on, with the same axis direction. Check each activity’s limitations before using it for measurements.</p>
-    <p><strong>Lesson status:</strong> These are exploration activities. Ages and durations are suggestions, not classroom-tested results. <a href="/classroom/">Lesson development and unfinished drafts</a> are separate.</p>
+    <p><strong>Lesson status:</strong> These are exploration activities. Ages and durations are suggestions, not classroom-tested results.</p>
   </section>
 </div>`;
 
@@ -1854,7 +1863,7 @@ const SPACE_LEARNING_PANELS = `<div class="home-learning">
     <p><strong>Common misconception:</strong> Orbiting objects experience no gravity. Gravity continually changes their direction of motion, keeping them in orbit.</p>
     <p><strong>Sources:</strong> Read our <a href="/methodology/">methods and data sources</a> and the sources on each linked activity.</p>
     <p><strong>Model limitations:</strong> Previews simplify sizes, distances and motion. The solar-system thumbnail uses illustrative positions rather than the planets’ current positions. Model journeys illustrate orbital mechanics; they are not mission schedules. Check each activity’s assumptions before using it for measurements.</p>
-    <p><strong>Lesson status:</strong> These are exploration activities. Ages and durations are suggestions, not classroom-tested results. <a href="/classroom/">Lesson development and unfinished drafts</a> are separate.</p>
+    <p><strong>Lesson status:</strong> These are exploration activities. Ages and durations are suggestions, not classroom-tested results.</p>
   </section>
 </div>`;
 
@@ -1879,7 +1888,7 @@ const TIME_LEARNING_PANELS = `<div class="home-learning">
     <p><strong>Common misconception:</strong> Confusing noon and midnight. In 12-hour notation, 12 a.m. is midnight and 12 p.m. is noon.</p>
     <p><strong>Sources and methodology:</strong> Read our <a href="/methodology/">methods and data sources</a>, including <a href="/methodology/browser-timing/">browser timing</a> and <a href="/methodology/time-zones/">time zones</a>.</p>
     <p><strong>Tool limitations:</strong> Clock readings depend on your device’s time and time-zone data. Closing the tab, putting the device to sleep or muting sound can prevent an alarm from being heard. Check each tool’s instructions before using it in class.</p>
-    <p><strong>Lesson status:</strong> These are classroom tools and short exploration activities. Ages and durations are suggestions, not classroom-tested results. <a href="/classroom/">Lesson development and unfinished drafts</a> are separate.</p>
+    <p><strong>Lesson status:</strong> These are classroom tools and short exploration activities. Ages and durations are suggestions, not classroom-tested results.</p>
   </section>
 </div>`;
 

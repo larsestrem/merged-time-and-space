@@ -436,8 +436,9 @@ const HUB_STATE_PAGES = tideStatePages();
 const directory = Object.keys(byState).sort().map((st) => {
   const sp = HUB_STATE_PAGES.find((p) => p.st === st);
   if (sp) return `<a class="chip" href="/tides/${sp.slug}/">${esc(sp.name)}</a>`;
-  const s = byState[st][0];
-  return `<a class="chip" href="/tides/${s.slug}/">${esc(s.city)}, ${st}</a>`;
+  /* no state hub to hold them, so its beaches are linked from here */
+  return [{ slug: byState[st][0].slug, name: byState[st][0].city }, ...DESTINATIONS.filter((d) => d.st === st)]
+    .map((x) => `<a class="chip" href="/tides/${x.slug}/">${esc(x.name)}, ${st}</a>`).join("");
 }).join("");
 
 const hubHtml = `<!DOCTYPE html>

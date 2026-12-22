@@ -10,6 +10,22 @@ output. See `CLAUDE.md` for the architecture and working rules. Deploy = push to
 `main` (Cloudflare auto-publishes).
 
 ---
+### 2026-12-22 (third): visitor report, news for younger readers, better next steps
+
+- `/admin/` rebuilt as a visitor report (who, from where, what they did). New
+  `functions/api/visit.js` + `visit-beacon.mjs`, replacing the 17 hub counters.
+  `/admin/stats/` 301s to it. The privacy page describes the new record.
+- FOUND: on timeandspace.science a Cloudflare rule challenges every `/api/`
+  request, so counting, the EU consent notice and the admin data all failed. The
+  `pages.dev` address is not affected. The owner has to change the rule.
+- News: plain headline, one new word and a "learn" link on every story, enforced
+  in `news.mjs`; two stories too technical for the audience removed.
+- News and Questions in the menu, tabs and footer; latest three stories on the
+  home page; sky countdowns and six dead-end questions now lead somewhere.
+- Ported the August slider fixes from `claude/codebase-review-slider-bugs-qgy14m`,
+  fixed both lesson layouts, hid invitations while messages are off.
+- Open: cache rule holds pages two hours; "AO" still unanswered.
+
 ### 2026-12-22 (later): last leftovers removed, redirects to categories
 
 - Removed at the owner's request: 16 `/classroom/archive/*` drafts, the `/widget/`

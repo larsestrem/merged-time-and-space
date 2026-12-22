@@ -30,7 +30,7 @@ import {
   plaque, submitCta, SAFETY_NOTE, lessonForm, questionsForm, FORMS_JS,
 } from "./classroom-forms.mjs";
 import { sectionSwitcher } from "./section-nav.mjs";
-import { CLASSROOM_PAUSED, CLASSROOM_PAUSE_WHEN } from "./site-flags.mjs";
+import { CLASSROOM_PAUSED } from "./site-flags.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
@@ -82,7 +82,7 @@ ${CLASSROOM_PAUSED ? "" : `    <p>${submitCta("Submit a lesson plan", SUBMIT_PAT
 
   <div class="card">
     <h2>Lesson plans we'd like to create — with you</h2>
-    <p>We're starting from scratch on purpose: rather than fill this page with plans no teacher has taught, here is what we'd most like to build, and roughly what each would cover. Claim one — tell us your topic and grade band and we'll build it specifically for your class.</p>
+    <p>We're starting from scratch on purpose: rather than fill this page with plans no teacher has taught, here is what we'd most like to build, and roughly what each would cover.${CLASSROOM_PAUSED ? "" : " Claim one — tell us your topic and grade band and we'll build it specifically for your class."}</p>
     <div class="wc-facts">
       <div class="wc-frow"><span>The seasons</span><b>The "closer to the sun in summer" trap, broken by the class's own measurements — day length here vs. Sydney, on the same date.</b></div>
       <div class="wc-frow"><span>Moon phases</span><b>A month of moonrise from the class's own town, why the phase is an angle, and why there isn't an eclipse every month.</b></div>
@@ -91,7 +91,7 @@ ${CLASSROOM_PAUSED ? "" : `    <p>${submitCta("Submit a lesson plan", SUBMIT_PAT
       <div class="wc-frow"><span>Launch windows</span><b>High school: why a Mars rocket waits 26 months, derived from two orbital periods and checked against the real solved windows.</b></div>
       <div class="wc-frow"><span>The leap year</span><b>The stray quarter-day: count solstice to solstice, find the drift, and invent the fix Caesar's astronomers found.</b></div>
     </div>
-    <p class="hint">Teach something these don't cover? Even better — <a href="${SUBMIT_PATH}">send what you have</a>.</p>
+${CLASSROOM_PAUSED ? "" : `    <p class="hint">Teach something these don't cover? Even better — <a href="${SUBMIT_PATH}">send what you have</a>.</p>`}
   </div>
 
   <div class="card">
@@ -141,7 +141,7 @@ ${GA_SNIPPET}
   <p class="sub">Send the Earth or space science lesson you already teach. We'll develop it with you — on our tools, or tools we build for it — <strong>specifically for your topic and your grade band</strong>, then publish it <strong>free for every teacher</strong>, credited to you.</p>
 ${CLASSROOM_PAUSED ? `  <div class="card cr-ask">
     <h2>Submissions are paused while we update the classroom pages</h2>
-    <p>The lesson-plan and class-questions forms are offline until the update ships, expected in ${CLASSROOM_PAUSE_WHEN}. Nothing sent in the meantime would reach a person, so rather than take your work and lose it, we have taken the forms down. Please check back then — the offer stands.</p>
+    <p>The lesson-plan and class-questions forms are switched off, because messages were not reaching a person. We took the forms down rather than lose your work, and they will come back here once that is fixed.</p>
   </div>
 ` : `${plaque()}
 ${lessonForm}

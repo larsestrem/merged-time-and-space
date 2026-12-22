@@ -41,13 +41,13 @@ ${GA_SNIPPET}
   <p class="sub">Explore Moon phases, eclipses and the way the Moon moves. Choose an experiment, change one setting and watch what happens.</p>
   ${moonLabHtml({ state: "phases", hub: true })}
   <div class="card">
-    <h2>Every experiment has a direct link</h2>
-    <p>The string after <code>?state=</code> is the learning contract. It chooses the model, starting position, control, task and observation without creating ten copies of the engine.</p>
+    <h2>All ten experiments</h2>
+    <p>Start with the phases, then try the others in any order. Each link opens the simulator at that experiment, so you can share it with a class.</p>
     <div class="chips">${stateLinks}</div>
   </div>
   <div class="card">
-    <h2>What this model does and does not claim</h2>
-    <p>These are explanatory models, not an ephemeris. Periods and tilt come from the same Moon and orbit constants used elsewhere on the site; the supermoon distance range is sampled from the site’s Moon solver. Sizes and separations are enlarged to keep the relationships visible.</p>
+    <h2>What is real and what is simplified</h2>
+    <p>The Moon’s timing, tilt and distance range are real. Its size and the gaps between things are not to scale, because at true scale the Moon would be too small and far away to see here.</p>
     <p class="hint">For tonight’s real phase, rise time and distance, use <a href="/moon/">the Moon pages</a>. For the three bodies at a real place and instant, use the <a href="/sun-moon-earth-movement-simulator/">Sun, Moon and Earth movement simulator</a>.</p>
   </div>
   <p class="footer"><a href="/questions/">Questions about time, Earth and space</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>

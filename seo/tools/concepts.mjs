@@ -115,7 +115,7 @@ export function hubQuestionsCard(hubPath, heading = "Questions this page answers
   const idAttr = id ? ` id="${esc(id)}"` : "";
   return `  <div class="card hub-teasers"${idAttr}>
     <h2>${esc(heading)}</h2>
-    <p class="sub">The question is the link. A short answer sits here; tap through for the drawing and the deeper pass.</p>
+    <p class="sub">Here are the short answers. Choose a question for a picture and a fuller explanation.</p>
     <ul class="hub-qs">
     ${items}
     </ul>

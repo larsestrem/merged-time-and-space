@@ -3,7 +3,8 @@
  * the same rules.
  *
  * WHAT AN ENTRY IS: somebody else's story, introduced. The headline links to
- * the source; the summary is OUR words, two or three plain sentences written
+ * the source; the headline shown is OURS, in plain words, with the source's own
+ * headline kept beside it; the summary is OUR words, two or three plain sentences written
  * from the article itself; the picture is a copy we are allowed to publish,
  * with its credit. Never paste a source's paragraph, never invent a story,
  * never use a photo whose licence is not known. */
@@ -25,6 +26,13 @@ export function checkEntry(e, { image = true } = {}) {
   if (!/^\d{4}-\d\d-\d\d$/.test(e.date || "") || Number.isNaN(Date.parse(e.date))) bad("needs a date, YYYY-MM-DD");
   if (Date.parse(e.date) > Date.now() + 864e5) bad(`is dated in the future (${e.date})`);
   for (const k of ["title", "summary", "url", "source"]) if (!String(e[k] || "").trim()) bad(`has no ${k}`);
+  /* THE LADDER. Readers are about 10 to 13, so a story may reach a little past
+     them, never leave them behind: a plain headline, one new word explained, and
+     a page on this site that teaches the idea underneath. */
+  if (!e.head || e.head.length > 90) bad("needs head: a plain headline in our words, 90 characters at most");
+  if (!e.word?.term || !e.word?.means || e.word.means.length > 110) bad("needs word: { term, means }, one new word explained in 110 characters at most");
+  if (!e.learn?.label || !/^\/[a-z0-9/?=#-]+$/.test(e.learn?.href || "")) bad("needs learn: { href, label }, a page on this site that explains the idea");
+  if (!existsSync(join(root, e.learn.href.replace(/[?#].*$/, ""), "index.html"))) bad(`learn link ${e.learn.href} is not a page on this site`);
   if (e.title.length > 140) bad("title is over 140 characters");
   if (e.summary.length < 80 || e.summary.length > 420) bad(`summary is ${e.summary.length} characters; keep it between 80 and 420`);
   if (!/^https:\/\//.test(e.url)) bad("url must be https");

@@ -258,6 +258,8 @@ html.nb-off .site-notice{display:none}
 .nav-dd .menu a{display:block;padding:7px 13px;border-radius:9px;font-size:15px;font-weight:600;
   color:var(--menu-text);text-decoration:none;white-space:nowrap}
 .nav-dd .menu a:hover{background:rgba(125,125,125,.16)}
+/* a page that sits under the row above it */
+.nav-dd .menu .menu-under a{padding:4px 13px 7px 42px;font-size:14px;font-weight:500;color:var(--muted)}
 .nav-dd .menu .menu-lab{display:block;padding:8px 13px 2px;font-size:10.5px;font-weight:800;
   letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none}
 .nav-dd .menu .menu-lab:not(:first-child){margin-top:4px;padding-top:8px;border-top:1px solid var(--border)}
@@ -2709,6 +2711,7 @@ h1{letter-spacing:-.015em}
 /* ---- /news/: a search-result shape. Source and date, headline, summary, with
    the picture on the right; on a phone the picture goes above the words. */
 /* capped, so the picture stays beside its words on a wide screen */
+.news-title{margin-top:16px}
 .news-list,.news-pager{max-width:960px}
 .news-list{list-style:none;margin:18px 0 0;padding:0}
 .news-item{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:22px;align-items:start;
@@ -2719,6 +2722,12 @@ h1{letter-spacing:-.015em}
 .news-h a:hover{text-decoration:underline}
 .news-h a:visited{color:var(--muted)}
 .news-sum{margin:0 0 9px;max-width:66ch;line-height:1.55}
+.news-word{margin:0 0 6px;max-width:66ch;font-size:15px;line-height:1.5;color:var(--muted)}
+.news-word b,.news-word dfn{color:var(--text);font-style:normal;font-weight:600}
+.news-learn{margin:0 0 10px;font-size:15px;font-weight:600}
+.news-learn a{color:var(--accent);text-decoration:none}
+.news-learn a:hover{text-decoration:underline}
+.news-item{scroll-margin-top:16px}
 .news-topic{color:var(--accent);margin-right:8px}
 .news-pic{display:block;border-radius:10px;overflow:hidden;background:var(--card)}
 .news-pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}

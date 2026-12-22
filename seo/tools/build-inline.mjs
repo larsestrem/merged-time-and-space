@@ -16,6 +16,7 @@
  * an absolute "inline" rule, decide future exceptions.
  */
 import { newsUrls } from "./news.mjs";
+import { VISIT_JS } from "./visit-beacon.mjs";
 import { skyBanner, SKYBAR_RE } from "./sky-events.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { CLASSROOM_PAUSED, MESSAGE_FORMS_PAUSED, classroomPauseNote, messageFormsNote } from "./site-flags.mjs";
@@ -299,47 +300,16 @@ function styleTagFor(html, rel) {
 }
 
 /* The only pages that render the tool widgets themselves. */
-/* main-page visit beacon: one count per browser per day via /api/views (the
- * same KV counter events use). Read back on /admin/stats. */
-const PAGEVIEW_IDS = {
-  "index.html": "pghome",
-  "time/index.html": "pgsectime",
-  "earth/index.html": "pgsecearth",
-  "space/index.html": "pgsecspace",
-  "news/index.html": "pgnews",
-  "tides/index.html": "pgtides",
-  "moon/index.html": "pgmoon",
-  "alarm-clock/index.html": "pgalarmclock",
-  "timer/index.html": "pgtimer",
-  "stopwatch/index.html": "pgstopwatch",
-  "world-clock/index.html": "pgworldclock",
-  "astronomy-countdowns/index.html": "pgcountdown",
-  /* both simulator hubs. They were the only main pages with no beacon, so
-     /admin/stats/ was blind to the two newest families' traffic. */
-  "sun-moon-earth-movement-simulator/index.html": "pgsimulator",
-  "solar-system-simulator/index.html": "pgsolar",
-  "planets/index.html": "pgplanets",
-  "classroom/index.html": "pgclassroom",
-  "sun/index.html": "pgsun",
-};
-function injectPageView(html, rel) {
-  html = html.replace(/<script data-pgv[\s\S]*?<\/script>\n?/, ""); /* idempotent */
-  const id = PAGEVIEW_IDS[rel];
-  if (!id) return html;
-  const snip = `<script data-pgv="1">(function(){try{if(localStorage.getItem("ac_notrack"))return;}catch(_){}
-var vid="";try{vid=localStorage.getItem("ac_vid")||"";if(!vid){vid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("ac_vid",vid);}}catch(_){}
-/* sendBeacon, fired at idle: this is a fire-and-forget counter whose reply the
-   page discards, so it has no business sitting in the load timeline. sendBeacon
-   hands the request to the browser to deliver out-of-band — it does not hold the
-   load event open and survives the page being navigated away from, which fetch()
-   at parse time did not. fetch is the fallback where sendBeacon is unavailable. */
-function pgv(){var u="/api/views?id=${id}"+(vid?"&v="+encodeURIComponent(vid):"");
-try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return;}catch(_){}
-try{fetch(u,{method:"POST",keepalive:true})["catch"](function(){});}catch(_){}}
-if(window.requestIdleCallback)requestIdleCallback(pgv,{timeout:3000});else setTimeout(pgv,800);})();</script>`;
-  return html.replace(/<\/body>/, snip + "\n</body>");
+/* The visitor report's script, on every page (see visit-beacon.mjs for what it
+ * does and does not send). One shared, cached file. The not-found page says so
+ * in a meta tag, which is how the report can list broken addresses. */
+function injectVisit(html, rel) {
+  html = html.replace(/<script data-pgv[\s\S]*?<\/script>\n?/, "")
+    .replace(/<script defer src="\/assets\/js\/visit\.[0-9a-f]{10}\.js"><\/script>\n?/g, "")
+    .replace(/<meta name="ac-page"[^>]*>\n?/g, "");
+  if (rel === "404.html") html = html.replace(/<\/head>/, `<meta name="ac-page" content="missing">\n</head>`);
+  return html.replace(/<\/body>/, `<script data-ac="shared" data-name="visit">${VISIT_JS}</script>\n</body>`);
 }
-
 
 /* ---- shared top navigation, injected into every page's .brand header ----
  * CSS-only dropdowns (<details>); the one-liner script just closes an open
@@ -417,12 +387,14 @@ const BRAND_SECTIONS = [
   ["/earth/", "Earth", "globe"],
   ["/space/", "Space", "solar"],
   ["/time/", "Time", "timer"],
-  ["/news/", "News", "news"],
+  ["/news/", "News", "news", [["/news/#sky", "Coming up in the sky"]]],
+  ["/questions/", "Questions", "question"],
   ["/classroom/", "Classroom", "classroom"],
 ].filter(([url]) => !(CLASSROOM_PAUSED && url === "/classroom/")); /* see site-flags.mjs */
 
 const MENU = `<details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu">` +
-  BRAND_SECTIONS.map(([url, label, icon]) => `<li><a href="${url}">${ico(icon)} ${label}</a></li>`).join("") +
+  BRAND_SECTIONS.map(([url, label, icon, under = []]) => `<li><a href="${url}">${ico(icon)} ${label}</a></li>`
+    + under.map(([u, l]) => `<li class="menu-under"><a href="${u}">${l}</a></li>`).join("")).join("") +
   `<li class="sep" aria-hidden="true"></li>` +
   /* THE ONE ACTION IN A MENU OF PLACES, and in the nav on the owner's call:
      collaborating with teachers is a primary task of the site, and a task
@@ -690,7 +662,9 @@ function injectCopyright(html) {
  * build, so a change here reaches every page that already exists.
  * ------------------------------------------------------------------------- */
 const TOPIC_LINKS = [
+  ["/questions/", "common questions"],
   ["/glossary/", "the glossary"],
+  ["/news/", "science news"],
   ["/sun-moon-earth-movement-simulator/", "the Sun, Earth &amp; Moon"],
   ["/day-night-map/", "day &amp; night on Earth"],
   ["/solar-system-simulator/", "the solar system"],
@@ -819,6 +793,9 @@ function injectPauses(html, rel) {
       ? /(<nav class="home-tabs sec-switch"[\s\S]*?<\/nav>)/ : /(<\/h1>)/;
     html = html.replace(anchor, `$1\n  ${classroomPauseNote(rel)}`);
   }
+  /* the invitations on /about/, /about/work-with-us/ and the lessons, marked in the page:
+     a "Send us something" button with nowhere to send it is a dead end */
+  html = pauseBlocks(html, CLASSROOM_PAUSED && /^(?:about|classroom\/lessons)\//.test(rel), "invite", /<!--invite-->[\s\S]*?<!--\/invite-->/g);
   /* the message forms */
   html = pauseLinks(html, MESSAGE_FORMS_PAUSED, MESSAGE_LINK);
   const formPage = /^(?:report|suggest-event)\//.test(rel);
@@ -1119,7 +1096,7 @@ for (const rel of HTML) {
   html = setHtmlOrigin(html); /* canonical / og:url origin */
   html = injectBuildStamp(html); /* deployment-consistency audit trail */
   html = stripTitleBrand(html); /* trim " | Time and Space Science" from <title> */
-  html = injectPageView(html, rel); /* main-page daily-visit beacon */
+  html = injectVisit(html, rel);    /* the visitor report */
   html = injectLogo(html, rel); /* logo menu + wordmark, breadcrumb stripped */
   html = injectHeadTags(html, rel); /* Google Analytics on every page, Bing verification on home only */
   html = injectOgImage(html);  /* working social-share image on every page */

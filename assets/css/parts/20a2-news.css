@@ -1,6 +1,7 @@
 /* ---- /news/: a search-result shape. Source and date, headline, summary, with
    the picture on the right; on a phone the picture goes above the words. */
 /* capped, so the picture stays beside its words on a wide screen */
+.news-title{margin-top:16px}
 .news-list,.news-pager{max-width:960px}
 .news-list{list-style:none;margin:18px 0 0;padding:0}
 .news-item{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:22px;align-items:start;
@@ -11,6 +12,12 @@
 .news-h a:hover{text-decoration:underline}
 .news-h a:visited{color:var(--muted)}
 .news-sum{margin:0 0 9px;max-width:66ch;line-height:1.55}
+.news-word{margin:0 0 6px;max-width:66ch;font-size:15px;line-height:1.5;color:var(--muted)}
+.news-word b,.news-word dfn{color:var(--text);font-style:normal;font-weight:600}
+.news-learn{margin:0 0 10px;font-size:15px;font-weight:600}
+.news-learn a{color:var(--accent);text-decoration:none}
+.news-learn a:hover{text-decoration:underline}
+.news-item{scroll-margin-top:16px}
 .news-topic{color:var(--accent);margin-right:8px}
 .news-pic{display:block;border-radius:10px;overflow:hidden;background:var(--card)}
 .news-pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}

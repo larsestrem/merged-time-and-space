@@ -13,7 +13,10 @@
         "label": "Day and night map"
       }
     ],
-    "relatedSlugs": [],
+    "relatedSlugs": [
+      "what-is-a-solstice",
+      "why-can-the-moon-be-up-in-the-daytime"
+    ],
     "graphicId": "day-night-map",
     "graphicCaption": "The map shades night (Sun below the horizon) and a second, paler band out to Sun altitude −18°. The ring between them is twilight. It is widest toward the poles.",
     "graphicAlt": "Day and night map with a hard night shade and a paler twilight band along the terminator.",
@@ -67,7 +70,11 @@
         "label": "Solar system simulator"
       }
     ],
-    "relatedSlugs": [],
+    "relatedSlugs": [
+      "why-do-planets-have-moons",
+      "how-are-the-planets-formed",
+      "what-is-a-synodic-month"
+    ],
     "graphicId": "orbit-live",
     "graphicCaption": "The Sun stays where it is. You change the speed on the right. The other side of the path is what moves. Gold always points at the Sun; green is always sideways.",
     "graphicAlt": "The Sun at the centre of a circular orbit. A planet on the right has a green velocity arrow pointing along the path and a gold gravity arrow pointing at the Sun. Buttons play the orbit, slow it down, or speed it up.",
@@ -130,7 +137,8 @@
       }
     ],
     "relatedSlugs": [
-      "why-does-the-moon-change-shape"
+      "why-does-the-moon-change-shape",
+      "why-does-moonrise-get-later"
     ],
     "graphicId": "day-night-map",
     "graphicCaption": "The yellow marker is the sun, straight overhead. The pale marker is the moon. They are not opposites: near a new moon they sit close together, both in daylight.",
@@ -607,7 +615,9 @@
       }
     ],
     "relatedSlugs": [
-      "why-does-the-moon-change-shape"
+      "how-are-the-planets-formed",
+      "how-does-an-orbit-work",
+      "what-is-tidal-locking"
     ],
     "graphicId": "jupiter",
     "graphicCaption": "Jupiter’s four large inner moons formed from a disc around the planet. That is one of the three ways. The tiny outer ones were mostly captured later.",
@@ -658,7 +668,10 @@
         "label": "Space"
       }
     ],
-    "relatedSlugs": [],
+    "relatedSlugs": [
+      "how-does-an-orbit-work",
+      "why-do-planets-have-moons"
+    ],
     "graphicId": "orbit",
     "graphicCaption": "One disc, one direction. That is why the planets still orbit the same way, in nearly the same plane, billions of years later.",
     "graphicAlt": "Planets on nested orbits around the Sun, all travelling the same way.",
@@ -704,7 +717,10 @@
         "label": "Sunrise and sunset"
       }
     ],
-    "relatedSlugs": [],
+    "relatedSlugs": [
+      "what-is-a-solstice",
+      "what-is-the-international-date-line"
+    ],
     "graphicId": "none",
     "graphicCaption": "The sky does not spring forward. The labels on the clock do.",
     "graphicAlt": "Daylight saving time is a clock shift, not a change in the Sun.",
@@ -746,7 +762,10 @@
         "label": "Glossary"
       }
     ],
-    "relatedSlugs": [],
+    "relatedSlugs": [
+      "what-is-an-equinox",
+      "what-is-daylight-saving-time"
+    ],
     "graphicId": "none",
     "graphicCaption": "The extra day is a correction for a year that is not a whole number of days.",
     "graphicAlt": "A leap year adds one day because Earth’s year is not a whole number of days.",
@@ -788,7 +807,10 @@
         "label": "World clock"
       }
     ],
-    "relatedSlugs": [],
+    "relatedSlugs": [
+      "what-is-daylight-saving-time",
+      "what-is-twilight"
+    ],
     "graphicId": "day-night-map",
     "graphicCaption": "Same moment, two dates. The line is not magic. It is the cut you are forced to make on a round Earth with a calendar.",
     "graphicAlt": "A world map. Somewhere on it the calendar has to jump a day.",

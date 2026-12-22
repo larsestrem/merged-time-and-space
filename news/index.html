@@ -151,6 +151,7 @@ box-shadow:0 12px 32px rgba(0,0,0,.35);list-style:none;margin:0}
 .nav-dd .menu a{display:block;padding:7px 13px;border-radius:9px;font-size:15px;font-weight:600;
 color:var(--menu-text);text-decoration:none;white-space:nowrap}
 .nav-dd .menu a:hover{background:rgba(125,125,125,.16)}
+.nav-dd .menu .menu-under a{padding:4px 13px 7px 42px;font-size:14px;font-weight:500;color:var(--muted)}
 .nav-dd .menu .menu-lab{display:block;padding:8px 13px 2px;font-size:10.5px;font-weight:800;
 letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none}
 .nav-dd .menu .menu-lab:not(:first-child){margin-top:4px;padding-top:8px;border-top:1px solid var(--border)}
@@ -409,6 +410,352 @@ html.pj body{background-image:none;background-color:#000}
 .home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
 .sec-switch{margin:2px 0 14px}
 .sec-switch .chip.is-here{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:default}
+.tool-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 26px}
+@media(min-width:560px){.tool-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.tool-grid{grid-template-columns:repeat(4,1fr)}}
+.tc-top-row{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0 14px}
+@media(min-width:900px){
+.tc-top-row{grid-template-columns:1.7fr 1fr;align-items:start}
+}
+.tc{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:16px;background:var(--card);padding:16px;text-decoration:none;color:var(--text);transition:.15s;min-height:148px}
+.tc-foot{margin-top:auto;padding-top:12px;display:flex;justify-content:center}
+.tc-open-btn{flex:0 0 auto;width:auto;padding:8px 30px;font-size:14px;white-space:nowrap}
+.tc-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.tc-presets .chip{padding:5px 11px;font-size:13px}
+.tc:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tc-head{font-weight:800;font-size:15px;margin-bottom:8px}
+.tc-big{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:44px;color:var(--accent);line-height:1.1}
+.tc-big small{font-size:22px;opacity:.8}
+.tc-tide-big{text-align:center;margin:6px auto 0}
+.tc-tide-big svg{width:100%;max-width:300px;height:auto;border-radius:10px}
+.tc-foot-2{gap:8px}
+.tc-foot-2 .tc-open-btn{flex:1 1 0;padding:8px 12px;text-align:center;justify-content:center}
+.home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
+.home-tab{width:auto;flex:0 0 auto;padding:9px 20px;font-size:15px;font-weight:700;
+line-height:1.2;cursor:pointer}
+.home-tab[aria-selected="true"]{border-color:var(--accent);color:var(--accent);
+background:rgba(252,211,77,.14)}
+@media (max-width:559px){.home-tab{padding:8px 14px;font-size:13.5px}.home-tabs{gap:6px}}
+.home-lede{margin:14px 0 6px;font-size:17px;line-height:1.5;color:var(--muted)}
+.home-lede strong{color:var(--text)}
+.home-foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--border)}
+.home-tools-row{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0 14px}
+@media(min-width:560px){.home-tools-row{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.home-tools-row{align-items:start}}
+@media(min-width:1120px){.home-tools-row.home-tools-two{grid-template-columns:repeat(3,1fr)}}
+.home-clock-row{grid-template-columns:1fr}
+@media(min-width:640px){
+.home-clock-row{grid-template-columns:1fr 1fr;align-items:start}
+.home-clock-row>:nth-child(1){grid-column:1;grid-row:1}
+.home-clock-row>:nth-child(2){grid-column:1;grid-row:2}
+.home-clock-row>:nth-child(3){grid-column:2;grid-row:1/span 2}
+}
+@media(min-width:1120px){
+.home-clock-row{grid-template-columns:repeat(3,1fr)}
+.home-clock-row>:nth-child(1),
+.home-clock-row>:nth-child(2),
+.home-clock-row>:nth-child(3){grid-column:auto;grid-row:auto}
+}
+.home-tides-card .tc-head{margin-bottom:12px}
+.home-tides-charts{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:600px){.home-tides-charts{grid-template-columns:repeat(3,1fr)}}
+.home-tides-chart{display:block;text-decoration:none;color:var(--text);text-align:center;border:1px solid var(--border);border-radius:12px;padding:12px;background:rgba(255,255,255,.02);transition:border-color .15s ease}
+.home-tides-chart:hover{border-color:var(--accent)}
+.home-tides-chart svg{width:100%;max-width:460px;height:auto;margin:8px auto 0}
+.home-tidesvg{border-radius:10px}
+.home-tides-city{font-weight:700;font-size:15px}
+.home-tides-note{font-size:11px;color:var(--muted);margin-top:6px}
+.home-tides-foot,.home-sun-foot,.home-moon-foot{display:flex;gap:8px;margin-top:14px;flex-wrap:nowrap}
+.home-tides-foot .tc-open-btn,.home-sun-foot .tc-open-btn,.home-moon-foot .tc-open-btn{flex:0 1 auto;min-width:0;padding:8px 14px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:360px){.home-tides-foot .tc-open-btn,.home-sun-foot .tc-open-btn,.home-moon-foot .tc-open-btn{padding:8px 10px;font-size:12px}}
+@media(max-width:340px){.home-tides-foot,.home-sun-foot,.home-moon-foot{gap:6px}.home-tides-foot .tc-open-btn,.home-sun-foot .tc-open-btn,.home-moon-foot .tc-open-btn{padding:8px 7px;font-size:11px}}
+.home-mini-row{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 26px}
+@media(min-width:560px){.home-moon-row{max-width:none}}
+.tc-mini{container-type:inline-size}
+.tc-big.seg-screen{display:flex;width:100%;max-width:380px;font-size:min(19cqw,104px);padding:.3em .28em;border-radius:12px;margin:8px auto 0;gap:.05em}
+.tc-work .tc-head{margin-bottom:10px}
+.wk-mini{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:520px){.wk-mini{grid-template-columns:1fr 1fr;gap:10px 22px}}
+@media(min-width:860px){.wk-mini{grid-template-columns:repeat(4,1fr);gap:10px 18px}}
+.wk-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wk-info{display:flex;flex-direction:column;min-width:0}
+.wk-row span{font-size:13px;font-weight:700;color:var(--text);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-row b{color:var(--accent);font-variant-numeric:tabular-nums;font-size:15px;line-height:1.2;white-space:nowrap}
+.btn.tiny{flex:0 0 auto;width:auto;padding:5px 13px;font-size:12px}
+.wk-all{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--accent);margin-top:14px}
+.wk-all:hover{text-decoration:underline}
+.tc-foot{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+.tc-alarm{cursor:pointer;container-type:inline-size;margin:0}
+.tc-alarm .ac-clock{max-width:none;margin:8px auto 0}
+.tc-alarm .ac-left{flex:0 1 auto;font-size:min(13cqw,84px)}
+.tc-alarm .ac-right{font-size:min(3.4cqw,20px)}
+.tc-alarm #ac-panel .ac-controls,.tc-alarm .ac-ring,.tc-alarm .ac-brand{display:none}
+.tc-alarm .ac-controls{max-width:none;margin:12px 0 0;flex-direction:row;flex-wrap:wrap;align-items:center}
+.tc-alarm .ac-ctrl-row{width:auto}
+.tc-alarm .ac-ctrl-main{flex:1 1 140px}
+.tc-alarm .ac-ctrl-icons{flex:0 0 auto}
+@supports not (container-type:inline-size){.tc-alarm .ac-left{font-size:min(11vw,64px)}.tc-alarm .ac-right{font-size:14px}.tc-big.seg-screen{font-size:44px}}
+.cd-mini{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.cd-mini>div{display:flex;justify-content:space-between;gap:10px}
+.cd-mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-mini b{color:var(--accent);white-space:nowrap}
+.home-moon-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.home-moon-top .home-moon-foot{margin-top:0}
+.home-moon{display:flex;align-items:center;gap:13px;margin:4px 0 10px}
+.home-moon-g{flex:0 0 auto;line-height:0}
+.home-moon-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.home-moon-t b{font-size:16px;font-weight:800}
+.home-moon-t span{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.home-moon-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin-top:10px;-webkit-overflow-scrolling:touch}
+.home-moon-strip .mn-day{flex:0 0 auto;width:62px;display:flex;flex-direction:column;align-items:center;gap:3px;
+padding:9px 4px;border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.03);
+text-align:center;text-decoration:none;color:inherit;
+content-visibility:auto;contain-intrinsic-size:62px 78px}
+.home-moon-strip .mn-day:hover{border-color:var(--accent);background:rgba(252,211,77,.10)}
+.home-moon-strip .mn-day-g{line-height:0}
+.home-moon-strip .mn-day-d{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.home-moon-strip .mn-day-p{font-size:10px;line-height:1.25;color:var(--muted);font-variant-numeric:tabular-nums}
+.home-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.home-nav a{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--border);
+background:rgba(0,0,0,.18);color:var(--text);text-decoration:none;white-space:nowrap}
+.home-nav a:hover{border-color:var(--accent)}
+.home-cd-block .home-search{margin:10px 0 12px}
+.home-cd-links{justify-content:flex-start;margin:10px 0 4px}
+.home-tools-two{grid-template-columns:1fr}
+@media(min-width:640px){.home-tools-two{grid-template-columns:1fr 1fr}}
+.home-simsvg{line-height:0}
+.home-simwide{width:100%;line-height:0;margin:8px 0 10px}
+.home-simwide svg{display:block;width:100%;height:auto;border-radius:10px}
+.home-simsq{width:100%;display:flex;justify-content:center;line-height:0;margin:8px 0 10px}
+.home-simsq svg{display:block;flex:0 0 auto;width:var(--sq,56.25%);height:auto;border-radius:10px}
+.home-orb{margin:6px 0 10px}
+.home-orb svg{display:block;width:100%;height:auto;border-radius:10px}
+.home-orbtxt{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted);min-height:2.6em}
+.home-orbbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 0}
+.home-orbbtns .chip{padding:5px 11px;font-size:12.5px}
+.home-simtxt{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.home-simtxt-solo{margin:6px 0 10px}
+.tc-teach .home-simtxt{margin:4px 0 10px}
+.tc-teach .tc-presets{margin:0 0 12px}
+.home-simlinks{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-top:auto}
+.home-simlinks .wk-all{margin:0}
+.hm-orbit,.hm-face{transform-box:view-box;transform-origin:var(--hm-o)}
+.hm-orbit{animation:hm-orbit 18s linear infinite}
+.hm-face{animation:hm-face 18s linear infinite}
+@keyframes hm-orbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes hm-face{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+.hs-p1,.hs-p2,.hs-p3,.hs-p4{transform-box:view-box;transform-origin:var(--hs-o,60px 60px);
+animation-name:hm-orbit;animation-timing-function:linear;animation-iteration-count:infinite}
+.hs-p1{animation-duration:9s}
+.hs-p2{animation-duration:15s}
+.hs-p3{animation-duration:23s}
+.hs-p4{animation-duration:34s}
+.hm-phase{transform-box:view-box;transform-origin:var(--hm-o);
+animation:hm-flip var(--hm-p,18s) steps(1,end) infinite;animation-delay:var(--hm-d,0s)}
+.hm-term{transform-box:view-box;transform-origin:var(--hm-o);
+animation:hm-term var(--hm-p,18s) linear infinite,hm-termfill var(--hm-p,18s) steps(1,end) infinite;
+animation-delay:var(--hm-d,0s),var(--hm-d,0s)}
+@keyframes hm-term{0%{transform:scaleX(1)}25%{transform:scaleX(0)}50%{transform:scaleX(1)}
+75%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes hm-termfill{0%{fill:#222c3d}25%{fill:#e8eef7}75%{fill:#222c3d}100%{fill:#222c3d}}
+@keyframes hm-flip{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+.hy-orbit,.hy-mo,.hy-rev,.hy-sat{transform-box:view-box;transform-origin:var(--hy-o);
+animation-name:hm-orbit;animation-timing-function:linear;animation-iteration-count:infinite}
+.hy-rev{animation-direction:reverse}
+.hy-retro{animation-direction:reverse}
+.home-moonwrap{width:100%;display:flex;justify-content:center;line-height:0;margin:8px 0 10px}
+.home-moonsvg{display:block;flex:0 0 auto;width:min(100%,300px);height:auto;border-radius:10px}
+.home-moonline{margin:8px 0 10px;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.tc-moons .wk-all{margin-top:auto}
+.tc-tdiff .tdiff-result{font-size:clamp(28px,6vw,38px);margin:14px 0 4px}
+.tc-tdiff .tdiff-sum,.tc-tdiff .tdiff-cross{font-size:12px;line-height:1.5}
+.tc-tdiff .wk-all{margin-top:auto}
+.tc-conv .cv-read{font-size:clamp(26px,6vw,34px)}
+.tc-conv .cv-say{font-size:12px;line-height:1.5;margin-top:10px}
+.tc-conv .wk-all{margin-top:auto}
+@media (prefers-reduced-motion:reduce){
+.hm-orbit,.hm-face,.hm-phase,.hm-term,.hs-p1,.hs-p2,.hs-p3,.hs-p4,
+.hy-orbit,.hy-mo,.hy-rev,.hy-sat{animation:none}
+.hm-term{transform:scaleX(0)}
+}
+.home-moonprog{display:flex;align-items:center;gap:6px;margin-top:8px;opacity:.5}
+.home-moonprog-n{font-size:10px;font-variant-numeric:tabular-nums;color:var(--muted);flex:0 0 auto}
+.home-moonprog-track{position:relative;flex:1 1 auto;height:2px;border-radius:2px;background:var(--border)}
+.home-moonprog-puck{position:absolute;top:50%;left:0;width:6px;height:6px;margin:-3px 0 0 -3px;
+border-radius:50%;background:var(--muted);animation:home-moonslide 18s linear infinite}
+@keyframes home-moonslide{from{left:0}to{left:100%}}
+.home-moonprog-lab{margin:2px 0 0;font-size:10px;text-align:center;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.home-moonprog-puck{animation:none;left:0}}
+.wk-map{line-height:0;border-radius:12px;overflow:hidden;margin:4px auto 10px;
+border:1px solid var(--border);width:100%;max-width:1000px}
+.wk-map svg{display:block;width:100%;height:auto}
+.wk-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.wk-strip{grid-template-columns:repeat(4,1fr)}}
+.wk-city{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;
+background:var(--card);border:1px solid var(--border);text-decoration:none;color:var(--text);
+transition:.15s}
+.wk-city:hover{border-color:var(--accent)}
+.wk-city span{font-size:12px;color:var(--muted)}
+.wk-city b{font-size:16px;font-variant-numeric:tabular-nums}
+.home-classlead h2{display:flex;align-items:center;gap:10px}
+.home-classcard{padding-top:14px}
+.home-classhead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.home-classhead h3{margin:0;font-size:19px}
+.home-classhead h3 a{text-decoration:none;color:var(--text)}
+.home-classhead h3 a:hover{color:var(--accent)}
+.home-classhead .nav-ico{flex:0 0 auto}
+.home-classhonest{margin:12px 0 0;padding:10px 14px;border-radius:10px;
+background:rgba(255,255,255,.05);border-left:3px solid var(--accent);
+font-size:14px;line-height:1.55;color:var(--muted)}
+.home-classhonest span{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;
+text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.home-classask{border:1.5px solid var(--accent)}
+.home-classask .btn{width:auto;display:inline-block;padding:11px 22px;margin-top:4px}
+.home-board{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 26px;align-items:start}
+.home-board>*{margin:0;min-width:0;width:100%;max-width:100%;grid-column:1/-1}
+@media(min-width:700px){
+.home-board{grid-template-columns:repeat(12,1fr)}
+.home-board>*{grid-column:span 12}
+.home-board>.sp-4,.home-board>.sp-6{grid-column:span 6}
+.home-board>.sp-8,.home-board>.sp-12{grid-column:span 12}
+}
+@media(min-width:1080px){
+.home-board>.sp-4{grid-column:span 4}
+.home-board>.sp-6{grid-column:span 6}
+.home-board>.sp-8{grid-column:span 8}
+.home-board>.sp-12{grid-column:span 12}
+}
+@media(min-width:700px){
+.home-board.hb-mas{grid-auto-rows:7px;row-gap:0}
+}
+.home-board>*{container-type:inline-size}
+@media(min-width:700px){
+.home-board>*{content-visibility:auto;contain-intrinsic-size:auto 520px}
+}
+.home-classcard,.home-classlead,.home-classask{content-visibility:auto;contain-intrinsic-size:auto 420px}
+@container (max-width:780px){
+.wk-mini{grid-template-columns:1fr 1fr}
+}
+@container (max-width:520px){
+.home-tides-charts{grid-template-columns:1fr}
+}
+@container (max-width:340px){
+.wk-mini{grid-template-columns:1fr}
+}
+.home-classgrid{margin:14px 0}
+.wk-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:14px}
+.wk-links .wk-all{margin-top:0}
+.home-hero{padding:14px 16px 16px}
+.home-hero .wk-map{margin:0}
+.home-hero-line{margin:0 0 12px;font-size:15.5px;line-height:1.55}
+.home-hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(280px,5fr);gap:18px;align-items:start}
+.home-hero-side .wk-strip{grid-template-columns:repeat(2,1fr) !important;margin-bottom:12px}
+.home-hero-side .wk-links{justify-content:flex-start}
+@media(max-width:880px){
+.home-hero-grid{display:block}
+.home-hero-map{margin-bottom:12px}
+}
+.home-q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 2px 6px}
+.home-q-lab{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--muted);margin-right:2px}
+.home-sec{margin:26px 0 0}
+.home-sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.home-sechead h2{margin:0;font-size:22px}
+.home-sechead h2 a{color:var(--text);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.home-sechead h2 a:hover{color:var(--accent)}
+.home-secall{margin:0}
+.home-secline{margin:6px 2px 12px;color:var(--muted);font-size:14.5px}
+.pc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pc-grid-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1020px){.pc-grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.pc-grid,.pc-grid-4{grid-template-columns:1fr}}
+.pc-anim{display:block;margin:0 0 8px;line-height:0;border-radius:12px;overflow:hidden}
+.pc-anim svg{display:block;width:100%;height:auto}
+.pc-anim-sol{max-width:236px;margin:0 auto 8px}
+.pc-live b{display:block;text-align:center}
+.pc-card{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--border);border-radius:14px;
+background:var(--card);color:var(--text);text-decoration:none;transition:border-color .12s}
+.pc-card:hover{border-color:var(--accent);text-decoration:none}
+.pc-card b{font-size:16.5px}
+.pc-card:hover b{color:var(--accent)}
+.pc-line{font-size:13.5px;color:var(--muted);line-height:1.5}
+.pc-ico{line-height:0}
+.home-how{margin-top:26px}
+.home-hero-map{position:relative}
+.wk-share{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;
+padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);cursor:pointer;
+background:rgba(2,6,23,.72);color:var(--text);font-size:12.5px;font-weight:700;backdrop-filter:blur(2px)}
+.wk-share:hover{background:rgba(2,6,23,.9);border-color:var(--accent)}
+.wk-grat line{stroke:rgba(255,255,255,.32);stroke-width:1}
+.wk-grat .wk-trop{stroke:rgba(252,211,77,.34);stroke-dasharray:7 6}
+.wk-grat text{fill:rgba(255,255,255,.42);font-size:10.5px;font-weight:600}
+.wk-sunline{margin:0 0 12px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.wk-sunline b{color:var(--accent);font-variant-numeric:tabular-nums}
+.wk-sunline a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.wk-sunline a:hover{color:var(--accent)}
+.wk-seasons{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.wk-seasons .chip{margin:0;padding:6px 12px;font-size:12.5px}
+.so-wrap-home{margin:10px 0 0}
+.wk-scrub{display:flex;align-items:center;gap:12px;margin-top:10px}
+.wk-scrub input{flex:1;min-width:0}
+.wk-scrub-lab{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;white-space:nowrap;color:var(--muted)}
+.wk-scrub-lab b{font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.wk-nowbtn{margin:0;padding:5px 12px}
+.home-hero .hub-qs{margin-top:16px}
+.home-board .hub-qs,.tc .hub-qs,.hub-sim .hub-qs{margin-top:12px;gap:8px}
+.home-board .hub-qs p,.tc .hub-qs p{font-size:14px}
+.home-hero > h2{margin:0 0 10px;font-size:1.35rem}
+.home-hero > h2 a{color:inherit;text-decoration:none}
+.home-hero > h2 a:hover{color:var(--accent)}
+.home-dn-link{display:block;line-height:0;border-radius:12px;color:inherit;text-decoration:none}
+.home-dn-link:hover .wk-map,.home-dn-link:focus-visible .wk-map{box-shadow:0 0 0 2px var(--accent)}
+.home-hero-side .wk-all{text-align:left;margin-top:4px}
+.hub-sim{margin:22px 0 0}
+.hub-sim .home-tides-charts{margin:10px 0 8px}
+.hub-live{margin:0 0 8px;line-height:0;border-radius:12px;overflow:hidden}
+.hub-live svg{display:block;width:100%;height:auto}
+.hub-live.pc-anim-sol{max-width:min(420px,100%);margin:0 auto 8px}
+.dir-grid{display:grid;gap:12px;margin-top:8px}
+@media(min-width:720px){.dir-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.dir-grid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.dir-grid .card{margin:0;padding:16px 18px}
+.dir-grid .card h2{margin:0 0 6px;font-size:18px}
+.dir-grid .card p{margin:0;color:var(--muted);font-size:14.5px}
+.dir-grid a.card{color:inherit;text-decoration:none}
+.dir-grid a.card:hover{border-color:var(--accent)}
+.dir-grid a.card:hover h2{color:var(--accent)}
+.home-rest{margin:28px 0 0}
+.home-rest > h2{margin:0 0 4px}
+.home-learning-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.home-learning-actions[hidden],.home-learning-panel[hidden]{display:none}
+.home-learning-actions .chip{min-height:44px;cursor:pointer}
+.home-learning-panel{margin:12px 0}
+.home-learning-panel h3{margin-top:18px}
+#ho-restart[hidden]{display:none}
+.home-impact-flash{transform-box:fill-box;transform-origin:center}
+.is-impact .home-impact-flash{animation:home-impact-burst .55s ease-out both}
+@keyframes home-impact-burst{0%{transform:scale(.25);opacity:1}65%{transform:scale(1.35);opacity:1}100%{transform:scale(.8);opacity:.8}}
+@media(prefers-reduced-motion:reduce){.is-impact .home-impact-flash{animation:none}}
+.home-activity-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:1100px;margin:18px auto}
+.home-activity-grid>*{min-width:0;margin:0}
+.home-activity-grid .home-hero-grid{display:block}
+.home-activity-grid .home-hero-side{margin-top:12px}
+.home-activity-grid>.home-q{grid-column:1/-1;margin:0;gap:8px}
+.home-activity-grid .hub-live{max-width:420px;margin:0 auto 8px}
+.home-activity-grid #home-sol{max-width:280px}
+.home-activity-grid #tj-side{max-width:380px;margin-inline:auto}
+.home-activity-grid .home-dn-link{max-width:470px;margin-inline:auto}
+.home-rest{max-width:1100px;margin-inline:auto}
+@media(min-width:760px){
+.home-activity-grid{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+.home-activity-grid>*{grid-column:span 6}
+.home-activity-grid>.home-q{grid-column:1/-1}
+#all-learning-guide,#all-teacher-notes{max-width:727px}
+}
+@media(min-width:1100px){
+.home-activity-grid>.home-how{grid-column:span 8}
+.home-activity-grid>.home-time-tools{grid-column:span 4}
+}
+@media(min-width:980px){.home-rest .dir-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ac-dialog{border:1px solid var(--border);border-radius:16px;background:var(--menu-bg,#15151b);color:var(--text);padding:0;max-width:380px;width:92%;max-height:92vh;max-height:92dvh;overflow-y:auto}
 .ac-dialog::backdrop{background:rgba(0,0,0,.55)}
 #mt-dlg{margin-top:14px;margin-bottom:auto}
@@ -540,6 +887,7 @@ border-bottom:1px solid var(--border);font-size:14px;line-height:1.35;color:var(
 .skybar-i:hover span,.skybar-all:hover{text-decoration:underline}
 .skybar-all{flex:none;color:var(--muted);padding:3px 0}
 @media (max-width:760px){.skybar-k,.skybar-i+.skybar-i{display:none}}
+.news-title{margin-top:16px}
 .news-list,.news-pager{max-width:960px}
 .news-list{list-style:none;margin:18px 0 0;padding:0}
 .news-item{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:22px;align-items:start;
@@ -550,6 +898,12 @@ padding:20px 0;border-top:1px solid var(--border)}
 .news-h a:hover{text-decoration:underline}
 .news-h a:visited{color:var(--muted)}
 .news-sum{margin:0 0 9px;max-width:66ch;line-height:1.55}
+.news-word{margin:0 0 6px;max-width:66ch;font-size:15px;line-height:1.5;color:var(--muted)}
+.news-word b,.news-word dfn{color:var(--text);font-style:normal;font-weight:600}
+.news-learn{margin:0 0 10px;font-size:15px;font-weight:600}
+.news-learn a{color:var(--accent);text-decoration:none}
+.news-learn a:hover{text-decoration:underline}
+.news-item{scroll-margin-top:16px}
 .news-topic{color:var(--accent);margin-right:8px}
 .news-pic{display:block;border-radius:10px;overflow:hidden;background:var(--card)}
 .news-pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -620,7 +974,7 @@ border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;color:v
 @media(max-width:520px){.pl-facts .wc-frow>span{flex:0 0 46%}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"News","item":"https://timeandspace.science/news/"}]}</script>
 
-<!-- build 013804a6187e · generated 2026-12-22T00:59:54.509Z -->
+<!-- build bc2c70be0579 · generated 2026-12-22T06:15:07.852Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -630,8 +984,8 @@ border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;color:v
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap" id="main" role="main">
-  <!--sky--><nav class="skybar" id="skybar" aria-label="Coming up in the sky"><span class="skybar-k">In the sky</span><span class="skybar-l"><a class="skybar-i" href="/earth-tilt-sun-seasons/"><b>Today, Dec 21</b> <span>December solstice</span></a><a class="skybar-i" href="/news/#sky"><b>Tomorrow, around Dec 22</b> <span>Ursid meteor shower peaks</span></a></span><a class="skybar-all" href="/news/#sky">All dates</a></nav><script>(function(){var B=document.getElementById("skybar"),L=[{"t":"December solstice","u":"/earth-tilt-sun-seasons/","s":1797843000000,"p":1797886200000,"e":1797929400000},{"t":"Ursid meteor shower peaks","u":"/news/#sky","s":1797934718712,"p":1797977918712,"e":1798042718712,"a":1},{"t":"Extra-high tides","u":"/tides/","s":1797989288003,"p":1798162088003,"e":1798421288003,"x":1},{"t":"Full Cold Moon, the closest of 2026","u":"/moon/supermoons/","s":1798032488003,"p":1798075688003,"e":1798118888003},{"t":"Venus farthest from the Sun in the morning sky","u":"/venus-simulator/","s":1798959594479,"p":1799002794479,"e":1799175594479,"a":1},{"t":"Quadrantid meteor shower peaks","u":"/news/#sky","s":1798990357230,"p":1799033557230,"e":1799098357230,"a":1},{"t":"Extra-high tides","u":"/tides/","s":1800533835175,"p":1800706635175,"e":1800965835175,"x":1},{"t":"Full Wolf Moon, the closest of 2027","u":"/moon/supermoons/","s":1800577035175,"p":1800620235175,"e":1800663435175}];if(!B)return;function skDay(ms,tz){var o={year:"numeric",month:"numeric",day:"numeric"};if(tz)o.timeZone=tz;var p=new Intl.DateTimeFormat("en-US",o).format(new Date(ms)).split("/");return Date.UTC(+p[2],p[0]-1,+p[1])/864e5;}function skDate(ms,tz){var o={month:"short",day:"numeric"};if(tz)o.timeZone=tz;return new Intl.DateTimeFormat("en-US",o).format(new Date(ms));}function skWhen(e,now,tz){if(e.x){if(now>=e.s)return "Now to "+skDate(e.e,tz);return skDate(e.s,tz)+" to "+skDate(e.e,tz);}var n=skDay(e.p,tz)-skDay(now,tz);return (n<0?"Just past":n===0?"Today":n===1?"Tomorrow":"In "+n+" days")+", "+(e.a?"around ":"")+skDate(e.p,tz);}function skPick(L,now){return L.filter(function(e){return e.e>now;}).slice(0,2);}function go(){var n=Date.now(),P=skPick(L,n),H=B.querySelector(".skybar-l");if(!P.length){B.hidden=true;return;}H.textContent="";P.forEach(function(e){var a=document.createElement("a"),b=document.createElement("b"),s=document.createElement("span");a.className="skybar-i";a.href=e.u;b.textContent=skWhen(e,n);s.textContent=e.t;a.appendChild(b);a.appendChild(document.createTextNode(" "));a.appendChild(s);H.appendChild(a);});}try{go();setInterval(go,6e5);}catch(x){}})();</script><!--/sky-->
-<div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><img class="logo" src="/assets/img/earth-home.webp" width="48" height="48" alt="" decoding="async"><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li><a href="/news/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M18.4 8.2H21a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2h-2z" fill="#94a3b8"/><rect x="2.4" y="3.8" width="16.4" height="16.4" rx="1.8" fill="#f8fafc"/><rect x="4.8" y="6.2" width="11.6" height="2.4" rx=".6" fill="#2563eb"/><rect x="4.8" y="10.4" width="5" height="4.6" rx=".6" fill="#f59e0b"/><path d="M11.4 11.2h5M11.4 14.2h5M4.8 17.4h11.6" stroke="#64748b" stroke-width="1.3" stroke-linecap="round"/></g></svg> News</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
+  <!--sky--><nav class="skybar" id="skybar" aria-label="Coming up in the sky"><span class="skybar-k">In the sky</span><span class="skybar-l"><a class="skybar-i" href="/earth-tilt-sun-seasons/"><b>Just past, Dec 21</b> <span>December solstice</span></a><a class="skybar-i" href="/news/#sky"><b>Today, around Dec 22</b> <span>Ursid meteor shower peaks</span></a></span><a class="skybar-all" href="/news/#sky">All dates</a></nav><script>(function(){var B=document.getElementById("skybar"),L=[{"t":"December solstice","u":"/earth-tilt-sun-seasons/","s":1797843000000,"p":1797886200000,"e":1797929400000},{"t":"Ursid meteor shower peaks","u":"/news/#sky","s":1797934718712,"p":1797977918712,"e":1798042718712,"a":1},{"t":"Extra-high tides","u":"/tides/","s":1797989288003,"p":1798162088003,"e":1798421288003,"x":1},{"t":"Full Cold Moon, the closest of 2026","u":"/moon/supermoons/","s":1798032488003,"p":1798075688003,"e":1798118888003},{"t":"Venus farthest from the Sun in the morning sky","u":"/venus-simulator/","s":1798956907815,"p":1799000107815,"e":1799172907815,"a":1},{"t":"Quadrantid meteor shower peaks","u":"/news/#sky","s":1798990357230,"p":1799033557230,"e":1799098357230,"a":1},{"t":"Extra-high tides","u":"/tides/","s":1800533835175,"p":1800706635175,"e":1800965835175,"x":1},{"t":"Full Wolf Moon, the closest of 2027","u":"/moon/supermoons/","s":1800577035175,"p":1800620235175,"e":1800663435175}];if(!B)return;function skDay(ms,tz){var o={year:"numeric",month:"numeric",day:"numeric"};if(tz)o.timeZone=tz;var p=new Intl.DateTimeFormat("en-US",o).format(new Date(ms)).split("/");return Date.UTC(+p[2],p[0]-1,+p[1])/864e5;}function skDate(ms,tz){var o={month:"short",day:"numeric"};if(tz)o.timeZone=tz;return new Intl.DateTimeFormat("en-US",o).format(new Date(ms));}function skWhen(e,now,tz){if(e.x){if(now>=e.s)return "Now to "+skDate(e.e,tz);return skDate(e.s,tz)+" to "+skDate(e.e,tz);}var n=skDay(e.p,tz)-skDay(now,tz);return (n<0?"Just past":n===0?"Today":n===1?"Tomorrow":"In "+n+" days")+", "+(e.a?"around ":"")+skDate(e.p,tz);}function skPick(L,now){return L.filter(function(e){return e.e>now;}).slice(0,2);}function go(){var n=Date.now(),P=skPick(L,n),H=B.querySelector(".skybar-l");if(!P.length){B.hidden=true;return;}H.textContent="";P.forEach(function(e){var a=document.createElement("a"),b=document.createElement("b"),s=document.createElement("span");a.className="skybar-i";a.href=e.u;b.textContent=skWhen(e,n);s.textContent=e.t;a.appendChild(b);a.appendChild(document.createTextNode(" "));a.appendChild(s);H.appendChild(a);});}try{go();setInterval(go,6e5);}catch(x){}})();</script><!--/sky-->
+<div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><img class="logo" src="/assets/img/earth-home.webp" width="48" height="48" alt="" decoding="async"><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li><a href="/news/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M18.4 8.2H21a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2h-2z" fill="#94a3b8"/><rect x="2.4" y="3.8" width="16.4" height="16.4" rx="1.8" fill="#f8fafc"/><rect x="4.8" y="6.2" width="11.6" height="2.4" rx=".6" fill="#2563eb"/><rect x="4.8" y="10.4" width="5" height="4.6" rx=".6" fill="#f59e0b"/><path d="M11.4 11.2h5M11.4 14.2h5M4.8 17.4h11.6" stroke="#64748b" stroke-width="1.3" stroke-linecap="round"/></g></svg> News</a></li><li class="menu-under"><a href="/news/#sky">Coming up in the sky</a></li><li><a href="/questions/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#7c3aed"/><path d="M8.8 9.2c.2-1.9 1.6-3 3.3-3 1.8 0 3.2 1.2 3.2 2.9 0 1.3-.7 2-1.7 2.7-.9.6-1.4 1.1-1.4 2.2v.4" fill="none" stroke="#fdf4ff" stroke-width="1.9" stroke-linecap="round"/><circle cx="12.1" cy="17.6" r="1.25" fill="#fdf4ff"/><ellipse cx="8.9" cy="7.6" rx="2.4" ry="1.4" fill="#ffffff" opacity=".25" transform="rotate(-28 8.9 7.6)"/></g></svg> Questions</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
 function sync(){var on=document.documentElement.classList.contains("pj");b.setAttribute("aria-pressed",on?"true":"false");}
 sync();b.addEventListener("click",function(){var on=document.documentElement.classList.toggle("pj");
 try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(e){}sync();});})();</script><script>(function(){
@@ -760,143 +1114,180 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
      minute, the simulators every frame) tell us to run again */
   document.addEventListener('ac:units',function(){ apply(get()); });
 })();</script></div>
-  <h1>Space and Earth science news</h1>
-  <p class="sub">Newest first. Every headline opens the original story. <a href="#sky">Coming up in the sky</a></p>
+  <nav class="home-tabs sec-switch" aria-label="Site sections">
+    <a class="chip" href="/">All</a>
+    <a class="chip" href="/earth/">Earth</a>
+    <a class="chip" href="/space/">Space</a>
+    <a class="chip" href="/time/">Time</a>
+    <span class="chip is-here" aria-current="page">News</span>
+  </nav>
+  <h1 class="news-title">Space and Earth science news</h1>
+  <p class="sub">Newest first. Each story has one new word and a page here that helps explain it. Headlines open the original story. <a href="#sky">Coming up in the sky</a></p>
   <ol class="news-list" start="1">
-    <li class="news-item">
+    <li class="news-item" id="haumea-interior">
       <div class="news-text">
         <p class="news-src">NASA · <time datetime="2026-12-21">Dec 21, 2026</time></p>
-        <h2 class="news-h"><a href="https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/" rel="noopener">NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior</a></h2>
+        <h2 class="news-h"><a href="https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/" rel="noopener">This dwarf planet is shaped like an egg. Now we know more about its inside</a></h2>
         <p class="news-sum">Haumea spins once every 3.9 hours, which has stretched it into an egg shape. By tracking its two moons in 20 years of Hubble data, astronomers found that it has layers inside, possibly a rocky core under a thick coat of ice.</p>
-        <p class="news-meta"><span class="news-topic">Planets</span> <span class="news-credit">Image: NASA, ESA, CSA, Ralf Crawford (STScI)</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Dwarf planet</dfn> means a round world that orbits the Sun but shares its path with other objects.</p>
+        <p class="news-learn"><a href="/planets/">Meet the planets and dwarf planets →</a></p>
+        <p class="news-meta"><span class="news-topic">Planets</span> <span class="news-orig">Original headline: “NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior”</span> · <span class="news-credit">Image: NASA, ESA, CSA, Ralf Crawford (STScI)</span></p>
       </div>
       <a class="news-pic" href="https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/haumea-interior.webp" alt="Artwork of the egg-shaped dwarf planet Haumea" width="640" height="360" fetchpriority="high"></a>
     </li>
-    <li class="news-item">
+    <li class="news-item" id="odyssey-final-images">
       <div class="news-text">
         <p class="news-src">NASA · <time datetime="2026-12-21">Dec 21, 2026</time></p>
-        <h2 class="news-h"><a href="https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/" rel="noopener">NASA Odyssey’s Final Images of Mars Show Cratered Landscape</a></h2>
+        <h2 class="news-h"><a href="https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/" rel="noopener">After 25 years at Mars, a spacecraft sends its last pictures</a></h2>
         <p class="news-sum">The Mars Odyssey orbiter mapped Mars for 25 years. Its last pictures, taken before it went into safe mode in November, show craters, sand dunes, and Mount Sharp, the mountain the Curiosity rover is exploring.</p>
-        <p class="news-meta"><span class="news-topic">Planets</span> <span class="news-credit">Image: NASA/JPL-Caltech/ASU</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Orbiter</dfn> means a spacecraft that circles a planet or moon instead of landing on it.</p>
+        <p class="news-learn"><a href="/mars-and-moons-simulator/">Explore Mars and its moons →</a></p>
+        <p class="news-meta"><span class="news-topic">Planets</span> <span class="news-orig">Original headline: “NASA Odyssey’s Final Images of Mars Show Cratered Landscape”</span> · <span class="news-credit">Image: NASA/JPL-Caltech/ASU</span></p>
       </div>
       <a class="news-pic" href="https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/odyssey-final-images.webp" alt="Three black-and-white strips showing craters on Mars" width="640" height="360" fetchpriority="auto"></a>
     </li>
-    <li class="news-item">
+    <li class="news-item" id="lro-fuel-until-2040">
       <div class="news-text">
         <p class="news-src">NASA · <time datetime="2026-12-21">Dec 21, 2026</time></p>
-        <h2 class="news-h"><a href="https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/" rel="noopener">NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel</a></h2>
+        <h2 class="news-h"><a href="https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/" rel="noopener">How a Moon spacecraft made its fuel last for decades</a></h2>
         <p class="news-sum">The Lunar Reconnaissance Orbiter was meant to last three years. Almost twenty years later it still has enough fuel to study the Moon until about 2040, because engineers found a way to steady it without firing its thrusters.</p>
-        <p class="news-meta"><span class="news-topic">The Moon</span> <span class="news-credit">Image: NASA</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Thruster</dfn> means a small rocket engine that turns or nudges a spacecraft.</p>
+        <p class="news-learn"><a href="/orbital-velocity-simulator/">See how speed shapes an orbit →</a></p>
+        <p class="news-meta"><span class="news-topic">The Moon</span> <span class="news-orig">Original headline: “NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel”</span> · <span class="news-credit">Image: NASA</span></p>
       </div>
       <a class="news-pic" href="https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/lro-fuel-until-2040.webp" alt="Artwork of the Lunar Reconnaissance Orbiter above the Moon" width="640" height="360" loading="lazy" decoding="async"></a>
     </li>
-    <li class="news-item">
+    <li class="news-item" id="excite-balloon-antarctica">
       <div class="news-text">
         <p class="news-src">NASA · <time datetime="2026-12-21">Dec 21, 2026</time></p>
-        <h2 class="news-h"><a href="https://www.nasa.gov/blogs/scientific-balloons/2026/12/21/nasa-launches-first-balloon-of-2026-2027-antarctic-season/" rel="noopener">NASA Launches First Balloon of 2026-2027 Antarctic Season</a></h2>
+        <h2 class="news-h"><a href="https://www.nasa.gov/blogs/scientific-balloons/2026/12/21/nasa-launches-first-balloon-of-2026-2027-antarctic-season/" rel="noopener">A giant balloon will study faraway planets from high above Antarctica</a></h2>
         <p class="news-sum">A giant balloon has carried a telescope called EXCITE to about 127,000 feet above Antarctica, higher than any airliner flies. From there it will study the air around planets that orbit other stars.</p>
-        <p class="news-meta"><span class="news-topic">Planets</span> <span class="news-credit">Image: NASA/Kyle Helson</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Exoplanet</dfn> means a planet that orbits a star other than the Sun.</p>
+        <p class="news-learn"><a href="/concepts/how-are-the-planets-formed/">How are planets formed? →</a></p>
+        <p class="news-meta"><span class="news-topic">Planets</span> <span class="news-orig">Original headline: “NASA Launches First Balloon of 2026-2027 Antarctic Season”</span> · <span class="news-credit">Image: NASA/Kyle Helson</span></p>
       </div>
       <a class="news-pic" href="https://www.nasa.gov/blogs/scientific-balloons/2026/12/21/nasa-launches-first-balloon-of-2026-2027-antarctic-season/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/excite-balloon-antarctica.webp" alt="The EXCITE telescope hanging outside its hangar in Antarctica" width="640" height="360" loading="lazy" decoding="async"></a>
     </li>
-    <li class="news-item">
+    <li class="news-item" id="star-desi-1917">
       <div class="news-text">
         <p class="news-src">ESO · <time datetime="2026-12-18">Dec 18, 2026</time></p>
-        <h2 class="news-h"><a href="https://www.eso.org/public/news/eso2616/" rel="noopener">Ancient star with unique chemistry gives clues about first stars in the Universe</a></h2>
+        <h2 class="news-h"><a href="https://www.eso.org/public/news/eso2616/" rel="noopener">This star may have formed soon after the Universe began</a></h2>
         <p class="news-sum">A star named DESI 1917 has less than one-millionth of the iron in our Sun. Iron was made inside the earliest stars, so having so little suggests this one formed more than 13 billion years ago, soon after the Universe began.</p>
-        <p class="news-meta"><span class="news-topic">Stars</span> <span class="news-credit">Image: DESI</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Element</dfn> means a basic ingredient of matter, such as hydrogen, oxygen or iron.</p>
+        <p class="news-learn"><a href="/concepts/how-are-the-planets-formed/">How stars and planets begin →</a></p>
+        <p class="news-meta"><span class="news-topic">Stars</span> <span class="news-orig">Original headline: “Ancient star with unique chemistry gives clues about first stars in the Universe”</span> · <span class="news-credit">Image: DESI</span></p>
       </div>
       <a class="news-pic" href="https://www.eso.org/public/news/eso2616/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/star-desi-1917.webp" alt="A small star marked in a field of stars and galaxies" width="640" height="360" loading="lazy" decoding="async"></a>
     </li>
-    <li class="news-item">
+    <li class="news-item" id="dragonfly-dragns">
       <div class="news-text">
         <p class="news-src">NASA · <time datetime="2026-12-18">Dec 18, 2026</time></p>
-        <h2 class="news-h"><a href="https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/" rel="noopener">NASA’s Dragonfly Gears Up to Probe Titan, Element by Element</a></h2>
+        <h2 class="news-h"><a href="https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/" rel="noopener">A flying robot is getting ready for Saturn’s moon Titan</a></h2>
         <p class="news-sum">Dragonfly is a flying robot being built to explore Titan, Saturn’s hazy moon. Engineers have now fitted the instrument that will work out what the ground is made of each time it lands. Launch is planned for July 2028, with arrival in late 2034.</p>
-        <p class="news-meta"><span class="news-topic">Moons</span> <span class="news-credit">Image: NASA/Johns Hopkins APL/Ed Whitman</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Titan</dfn> means Saturn’s largest moon, wrapped in a thick, hazy atmosphere.</p>
+        <p class="news-learn"><a href="/saturn-and-moons-simulator/">Watch Titan circle Saturn →</a></p>
+        <p class="news-meta"><span class="news-topic">Moons</span> <span class="news-orig">Original headline: “NASA’s Dragonfly Gears Up to Probe Titan, Element by Element”</span> · <span class="news-credit">Image: NASA/Johns Hopkins APL/Ed Whitman</span></p>
       </div>
       <a class="news-pic" href="https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/dragonfly-dragns.webp" alt="Engineers fitting an instrument to the Dragonfly rotorcraft" width="640" height="360" loading="lazy" decoding="async"></a>
     </li>
-    <li class="news-item">
-      <div class="news-text">
-        <p class="news-src">NASA · <time datetime="2026-12-18">Dec 18, 2026</time></p>
-        <h2 class="news-h"><a href="https://www.nasa.gov/aeronautics/quantum-communications-first/" rel="noopener">NASA Takes Quantum Communications to Skies</a></h2>
-        <p class="news-sum">Researchers sent single particles of light between a flying aircraft and a station on the ground, a first for a US team. It is an early step toward networks that send information more securely.</p>
-        <p class="news-meta"><span class="news-topic">Spaceflight</span> <span class="news-credit">Image: NASA/Jef Janis</span></p>
-      </div>
-      <a class="news-pic" href="https://www.nasa.gov/aeronautics/quantum-communications-first/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/quantum-link-aircraft.webp" alt="Laser equipment used to link an aircraft with the ground" width="640" height="360" loading="lazy" decoding="async"></a>
-    </li>
-    <li class="news-item">
+    <li class="news-item" id="pristine-galaxy">
       <div class="news-text">
         <p class="news-src">NOIRLab · <time datetime="2026-12-16">Dec 16, 2026</time></p>
-        <h2 class="news-h"><a href="https://noirlab.edu/public/news/noirlab2632/" rel="noopener">Astronomers Discover Most Chemically Pristine Galaxy Ever Observed</a></h2>
+        <h2 class="news-h"><a href="https://noirlab.edu/public/news/noirlab2632/" rel="noopener">This galaxy is made almost entirely of the first gases in the Universe</a></h2>
         <p class="news-sum">A galaxy called UMP-DLA-1 is made almost entirely of hydrogen and helium, the gases left by the Big Bang. We see it as it was when the Universe was 1.1 billion years old, before many stars had made heavier elements there.</p>
-        <p class="news-meta"><span class="news-topic">Galaxies</span> <span class="news-credit">Image: International Gemini Observatory/NOIRLab/NSF/AURA/M. Garlick</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Big Bang</dfn> means the beginning of the expanding Universe, about 13.8 billion years ago.</p>
+        <p class="news-learn"><a href="/solar-system-simulator/">Start closer to home with the solar system →</a></p>
+        <p class="news-meta"><span class="news-topic">Galaxies</span> <span class="news-orig">Original headline: “Astronomers Discover Most Chemically Pristine Galaxy Ever Observed”</span> · <span class="news-credit">Image: International Gemini Observatory/NOIRLab/NSF/AURA/M. Garlick</span></p>
       </div>
       <a class="news-pic" href="https://noirlab.edu/public/news/noirlab2632/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/pristine-galaxy.webp" alt="Artwork of a young galaxy made almost entirely of hydrogen and helium" width="640" height="360" loading="lazy" decoding="async"></a>
     </li>
-    <li class="news-item">
+    <li class="news-item" id="earth-ocean-glint">
       <div class="news-text">
         <p class="news-src">NASA · <time datetime="2026-12-16">Dec 16, 2026</time></p>
-        <h2 class="news-h"><a href="https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/" rel="noopener">Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt</a></h2>
+        <h2 class="news-h"><a href="https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/" rel="noopener">How would we spot an ocean on a faraway planet?</a></h2>
         <p class="news-sum">How could you spot an ocean on a faraway planet? Scientists tested an idea on Earth, using a spacecraft about 10 million miles away. Sunlight glinting off our oceans showed up clearly, so the same trick may work on other worlds.</p>
-        <p class="news-meta"><span class="news-topic">Earth</span> <span class="news-credit">Image: NASA/Goddard/University of Arizona/Lockheed Martin</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Glint</dfn> means a bright flash of sunlight bouncing off a smooth surface.</p>
+        <p class="news-learn"><a href="/day-night-map/">See which half of Earth is in sunlight now →</a></p>
+        <p class="news-meta"><span class="news-topic">Earth</span> <span class="news-orig">Original headline: “Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt”</span> · <span class="news-credit">Image: NASA/Goddard/University of Arizona/Lockheed Martin</span></p>
       </div>
       <a class="news-pic" href="https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/earth-ocean-glint.webp" alt="The Moon and a tiny blue Earth seen from a spacecraft" width="640" height="360" loading="lazy" decoding="async"></a>
     </li>
-    <li class="news-item">
+    <li class="news-item" id="bennu-phosphorus">
       <div class="news-text">
         <p class="news-src">NASA · <time datetime="2026-12-11">Dec 11, 2026</time></p>
-        <h2 class="news-h"><a href="https://science.nasa.gov/missions/osiris-rex/nasa-asteroid-bennu-sample-yields-phosphorous-critical-for-life/" rel="noopener">NASA’s Asteroid Bennu Sample Yields Phosphorous Critical for Life</a></h2>
+        <h2 class="news-h"><a href="https://science.nasa.gov/missions/osiris-rex/nasa-asteroid-bennu-sample-yields-phosphorous-critical-for-life/" rel="noopener">An asteroid is carrying some of the ingredients for life</a></h2>
         <p class="news-sum">Rock brought back from asteroid Bennu contains phosphorus compounds like those living cells use to store energy. This does not mean anything lived there. It shows that some ingredients of life can form in space on their own.</p>
-        <p class="news-meta"><span class="news-topic">Comets and asteroids</span> <span class="news-credit">Image: NASA/Erika Blumenfeld and Joseph Aebersold</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Asteroid</dfn> means a rocky object, smaller than a planet, that orbits the Sun.</p>
+        <p class="news-learn"><a href="/solar-system-simulator/asteroid-belt/">Explore the asteroid belt →</a></p>
+        <p class="news-meta"><span class="news-topic">Comets and asteroids</span> <span class="news-orig">Original headline: “NASA’s Asteroid Bennu Sample Yields Phosphorous Critical for Life”</span> · <span class="news-credit">Image: NASA/Erika Blumenfeld and Joseph Aebersold</span></p>
       </div>
       <a class="news-pic" href="https://science.nasa.gov/missions/osiris-rex/nasa-asteroid-bennu-sample-yields-phosphorous-critical-for-life/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/bennu-phosphorus.webp" alt="Dark crumbs of rock from asteroid Bennu in a metal tray" width="640" height="360" loading="lazy" decoding="async"></a>
     </li>
-    <li class="news-item">
+    <li class="news-item" id="dead-galaxy-gas">
       <div class="news-text">
         <p class="news-src">ESO · <time datetime="2026-12-10">Dec 10, 2026</time></p>
-        <h2 class="news-h"><a href="https://www.eso.org/public/news/eso2615/" rel="noopener">Gas found in youngest “dead” galaxy deepens cosmic mystery</a></h2>
+        <h2 class="news-h"><a href="https://www.eso.org/public/news/eso2615/" rel="noopener">Why did this galaxy stop making stars?</a></h2>
         <p class="news-sum">A galaxy that stopped making stars very early still has plenty of the gas that stars are made from. One astronomer compared it to a fire that has gone out in a room full of firewood. Nobody yet knows what switched it off.</p>
-        <p class="news-meta"><span class="news-topic">Galaxies</span> <span class="news-credit">Image: ALMA (ESO/NAOJ/NRAO)/F. Valentino et al./NASA/ESA/CSA/J. Dunlop, A. Muzzin et al.</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Galaxy</dfn> means a huge group of stars, gas and dust held together by gravity.</p>
+        <p class="news-learn"><a href="/concepts/how-does-an-orbit-work/">How gravity holds things in orbit →</a></p>
+        <p class="news-meta"><span class="news-topic">Galaxies</span> <span class="news-orig">Original headline: “Gas found in youngest “dead” galaxy deepens cosmic mystery”</span> · <span class="news-credit">Image: ALMA (ESO/NAOJ/NRAO)/F. Valentino et al./NASA/ESA/CSA/J. Dunlop, A. Muzzin et al.</span></p>
       </div>
       <a class="news-pic" href="https://www.eso.org/public/news/eso2615/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/dead-galaxy-gas.webp" alt="A distant galaxy with its gas shown in colour" width="640" height="360" loading="lazy" decoding="async"></a>
     </li>
-    <li class="news-item">
+    <li class="news-item" id="roman-milky-way">
       <div class="news-text">
         <p class="news-src">NASA · <time datetime="2026-12-07">Dec 7, 2026</time></p>
-        <h2 class="news-h"><a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/" rel="noopener">NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole</a></h2>
+        <h2 class="news-h"><a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/" rel="noopener">A new telescope sees 300 million stars at the heart of our galaxy</a></h2>
         <p class="news-sum">In less than a day, the new Roman Space Telescope took a picture of the middle of our galaxy with more than 300 million stars in it. Roman launched on August 30 and will return to this area to hunt for planets.</p>
-        <p class="news-meta"><span class="news-topic">Galaxies</span> <span class="news-credit">Image: NASA, STScI, Caltech/IPAC</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Black hole</dfn> means a place where gravity is so strong that not even light can escape.</p>
+        <p class="news-learn"><a href="/concepts/how-does-an-orbit-work/">How gravity holds things in orbit →</a></p>
+        <p class="news-meta"><span class="news-topic">Galaxies</span> <span class="news-orig">Original headline: “NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole”</span> · <span class="news-credit">Image: NASA, STScI, Caltech/IPAC</span></p>
       </div>
       <a class="news-pic" href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/roman-milky-way.webp" alt="A dense field of stars at the center of the Milky Way" width="640" height="360" loading="lazy" decoding="async"></a>
     </li>
-    <li class="news-item">
+    <li class="news-item" id="west-coast-high-tides">
       <div class="news-text">
         <p class="news-src">NOAA · <time datetime="2026-12-03">Dec 3, 2026</time></p>
-        <h2 class="news-h"><a href="https://oceanservice.noaa.gov/news/nov26/california-record-water-levels.html" rel="noopener">West Coast high tide flooding event</a></h2>
+        <h2 class="news-h"><a href="https://oceanservice.noaa.gov/news/nov26/california-record-water-levels.html" rel="noopener">Why high tides have broken records on the West Coast</a></h2>
         <p class="news-sum">Tide stations in California, Oregon and Washington have measured record high water. The Moon was full and at its closest, and warm El Niño water raised the sea further. NOAA expects more flooding around December 21–26 and January 20–28.</p>
-        <p class="news-meta"><span class="news-topic">Tides and oceans</span> <span class="news-credit">Image: NOAA</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>El Niño</dfn> means a time when the surface of the tropical Pacific Ocean is warmer than usual.</p>
+        <p class="news-learn"><a href="/concepts/what-is-a-spring-tide/">Why some high tides are extra high →</a></p>
+        <p class="news-meta"><span class="news-topic">Tides and oceans</span> <span class="news-orig">Original headline: “West Coast high tide flooding event”</span> · <span class="news-credit">Image: NOAA</span></p>
       </div>
       <a class="news-pic" href="https://oceanservice.noaa.gov/news/nov26/california-record-water-levels.html" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/west-coast-high-tides.webp" alt="High water at the La Jolla tide station in California" width="640" height="360" loading="lazy" decoding="async"></a>
     </li>
-    <li class="news-item">
+    <li class="news-item" id="kelvin-waves-california">
       <div class="news-text">
         <p class="news-src">NASA · <time datetime="2026-12-02">Dec 2, 2026</time></p>
-        <h2 class="news-h"><a href="https://www.nasa.gov/missions/swot/nasa-data-captures-el-ninos-kelvin-waves-off-california-coastline/" rel="noopener">NASA Data Captures El Niño’s Kelvin Waves Off California Coastline</a></h2>
+        <h2 class="news-h"><a href="https://www.nasa.gov/missions/swot/nasa-data-captures-el-ninos-kelvin-waves-off-california-coastline/" rel="noopener">Giant, slow waves of warm water have reached California</a></h2>
         <p class="news-sum">A satellite has watched huge, slow pulses of warm water cross the Pacific and creep up the coast to California. These Kelvin waves can be 1,000 miles long, and they lift the sea level as they pass, which makes high tides higher.</p>
-        <p class="news-meta"><span class="news-topic">Tides and oceans</span> <span class="news-credit">Image: NASA’s Scientific Visualization Studio</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Sea level</dfn> means the average height of the ocean’s surface.</p>
+        <p class="news-learn"><a href="/concepts/what-causes-tides/">What causes tides? →</a></p>
+        <p class="news-meta"><span class="news-topic">Tides and oceans</span> <span class="news-orig">Original headline: “NASA Data Captures El Niño’s Kelvin Waves Off California Coastline”</span> · <span class="news-credit">Image: NASA’s Scientific Visualization Studio</span></p>
       </div>
       <a class="news-pic" href="https://www.nasa.gov/missions/swot/nasa-data-captures-el-ninos-kelvin-waves-off-california-coastline/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/kelvin-waves-california.webp" alt="Map with raised sea level in red along the coast of California and Mexico" width="640" height="360" loading="lazy" decoding="async"></a>
     </li>
-    <li class="news-item">
+    <li class="news-item" id="betta-fish-nebula">
       <div class="news-text">
         <p class="news-src">NOIRLab · <time datetime="2026-11-23">Nov 23, 2026</time></p>
-        <h2 class="news-h"><a href="https://noirlab.edu/public/news/noirlab2629/" rel="noopener">Dark Energy Camera Captures the Betta Fish Nebula Swimming Through Space</a></h2>
+        <h2 class="news-h"><a href="https://noirlab.edu/public/news/noirlab2629/" rel="noopener">An exploded star left a cloud that looks like a betta fish</a></h2>
         <p class="news-sum">When a massive star exploded, it threw its outer layers into space. That gas still glows as thin blue ribbons that look like the tail of a betta fish. This is the most detailed picture of it so far.</p>
-        <p class="news-meta"><span class="news-topic">Stars</span> <span class="news-credit">Image: CTIO/NOIRLab/DOE/NSF/AURA. Image processing: T.A. Rector, D. de Martin &amp; M. Zamani</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>Supernova</dfn> means the explosion of a star.</p>
+        <p class="news-learn"><a href="/concepts/how-are-the-planets-formed/">What clouds of gas and dust can become →</a></p>
+        <p class="news-meta"><span class="news-topic">Stars</span> <span class="news-orig">Original headline: “Dark Energy Camera Captures the Betta Fish Nebula Swimming Through Space”</span> · <span class="news-credit">Image: CTIO/NOIRLab/DOE/NSF/AURA. Image processing: T.A. Rector, D. de Martin &amp; M. Zamani</span></p>
       </div>
       <a class="news-pic" href="https://noirlab.edu/public/news/noirlab2629/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/betta-fish-nebula.webp" alt="Wispy blue ribbons of glowing gas left by an exploded star" width="640" height="360" loading="lazy" decoding="async"></a>
+    </li>
+    <li class="news-item" id="supernova-ngc-1433">
+      <div class="news-text">
+        <p class="news-src">NOIRLab · <time datetime="2026-11-12">Nov 12, 2026</time></p>
+        <h2 class="news-h"><a href="https://noirlab.edu/public/news/noirlab2628/" rel="noopener">Astronomers are watching a star explode in another galaxy</a></h2>
+        <p class="news-sum">A star has exploded in a spiral galaxy about 50 million light-years away. A survey telescope caught it early, on November 2, so astronomers could watch it get brighter. It was a white dwarf that had pulled in gas from a neighbor.</p>
+        <p class="news-word"><b>New word:</b> <dfn>Light-year</dfn> means the distance light travels in one year, about 9.5 trillion kilometers.</p>
+        <p class="news-learn"><a href="/solar-system-simulator/">Start closer to home with the solar system →</a></p>
+        <p class="news-meta"><span class="news-topic">Stars</span> <span class="news-orig">Original headline: “NSF NOIRLab-operated Facilities Capture Brightening Nearby Supernova”</span> · <span class="news-credit">Image: International Gemini Observatory/NOIRLab/NSF/AURA. Image processing: J. Miller, M. Rodriguez, T.A. Rector, D. de Martin &amp; M. Zamani</span></p>
+      </div>
+      <a class="news-pic" href="https://noirlab.edu/public/news/noirlab2628/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/news/supernova-ngc-1433.webp" alt="A spiral galaxy with a bright new supernova" width="640" height="360" loading="lazy" decoding="async"></a>
     </li>
   </ol>
   <nav class="news-pager" aria-label="News pages">
@@ -913,14 +1304,14 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       <li data-e="1798042718712"><time datetime="2026-12-22T22:18Z" data-s="1797977918712">Tue, Dec 22</time><span><b>Ursid meteor shower peaks</b> Up to 10 meteors an hour at best, under a dark sky. A bright Moon will hide the faint ones this time.</span></li>
       <li data-e="1798421288003"><time datetime="2026-12-25T01:28Z" data-s="1797989288003" data-n="1798421288003">Tue, Dec 22 to Sun, Dec 27</time><span><a href="/tides/"><b>Extra-high tides</b></a> A full Moon near its closest point pulls the high tides higher and the low tides lower. This is astronomy only; storms and wind can add more.</span></li>
       <li data-e="1798118888003"><time datetime="2026-12-24T01:28Z" data-s="1798075688003">Wed, Dec 23</time><span><a href="/moon/supermoons/"><b>Full Cold Moon, the closest of 2026</b></a> The Moon is 356,782 km away, close enough to be called a supermoon.</span></li>
-      <li data-e="1799175593423"><time datetime="2027-01-03T18:59Z" data-s="1799002793423">Sun, Jan 3</time><span><a href="/venus-simulator/"><b>Venus farthest from the Sun in the morning sky</b></a> Look in the east before sunrise, and stop before the Sun comes up. Venus is 47° from the Sun, its widest gap this time round.</span></li>
+      <li data-e="1799172906838"><time datetime="2027-01-03T18:15Z" data-s="1799000106838">Sun, Jan 3</time><span><a href="/venus-simulator/"><b>Venus farthest from the Sun in the morning sky</b></a> Look in the east before sunrise, and stop before the Sun comes up. Venus is 47° from the Sun, its widest gap this time round.</span></li>
       <li data-e="1799098357230"><time datetime="2027-01-04T03:32Z" data-s="1799033557230">Sun, Jan 3</time><span><b>Quadrantid meteor shower peaks</b> Up to 80 meteors an hour at best, under a dark sky. The Moon is thin, so the sky will be dark.</span></li>
       <li data-e="1800965835175"><time datetime="2027-01-23T12:17Z" data-s="1800533835175" data-n="1800965835175">Thu, Jan 21 to Tue, Jan 26</time><span><a href="/tides/"><b>Extra-high tides</b></a> A full Moon near its closest point pulls the high tides higher and the low tides lower. This is astronomy only; storms and wind can add more.</span></li>
       <li data-e="1800663435175"><time datetime="2027-01-22T12:17Z" data-s="1800620235175">Fri, Jan 22</time><span><a href="/moon/supermoons/"><b>Full Wolf Moon, the closest of 2027</b></a> The Moon is 357,666 km away, close enough to be called a supermoon.</span></li>
-      <li data-e="1801810793423"><time datetime="2027-02-03T06:59Z" data-s="1801637993423">Wed, Feb 3</time><span><a href="/mercury-simulator/"><b>Mercury farthest from the Sun in the evening sky</b></a> Look low in the west after the Sun has fully set. Mercury is 18° from the Sun, its widest gap this time round.</span></li>
+      <li data-e="1801808106838"><time datetime="2027-02-03T06:15Z" data-s="1801635306838">Wed, Feb 3</time><span><a href="/mercury-simulator/"><b>Mercury farthest from the Sun in the evening sky</b></a> Look low in the west after the Sun has fully set. Mercury is 18° from the Sun, its widest gap this time round.</span></li>
       <li data-e="1801941000000"><time datetime="2027-02-06T16:00Z" data-s="1801929600000">Sat, Feb 6</time><span><a href="/concepts/why-isnt-there-an-eclipse-every-month/"><b>Annular solar eclipse</b></a> A ring of sunlight for a narrow track across Chile, Argentina and the Atlantic, and a partial eclipse for much of South America and western and southern Africa. Never look at the Sun without proper eclipse glasses.</span></li>
       <li data-e="1802260800000"><time datetime="2027-02-09T05:27Z" data-s="1802150820000">Tue, Feb 9</time><span><a href="/solar-system-simulator/comets/"><b>Comet Encke is closest to the Sun</b></a> Encke comes back every 3.3 years, the shortest orbit of any known bright comet. It is close to the Sun in the sky at this point, so do not search for it with binoculars near sunset or sunrise.</span></li>
-      <li data-e="1802501993423"><time datetime="2027-02-11T06:59Z" data-s="1802329193423">Thu, Feb 11</time><span><a href="/jupiter-and-moons-simulator/"><b>Jupiter at its brightest</b></a> Jupiter is opposite the Sun, so it is up all night and close to its nearest for the year.</span></li>
+      <li data-e="1802499306838"><time datetime="2027-02-11T06:15Z" data-s="1802326506838">Thu, Feb 11</time><span><a href="/jupiter-and-moons-simulator/"><b>Jupiter at its brightest</b></a> Jupiter is opposite the Sun, so it is up all night and close to its nearest for the year.</span></li>
     </ul>
     <script>(function(){try{var F=new Intl.DateTimeFormat("en-US",{weekday:"short",month:"short",day:"numeric"}),n=Date.now();
       [].forEach.call(document.querySelectorAll("#sky-list li"),function(li){if(+li.getAttribute("data-e")<n){li.parentNode.removeChild(li);return;}
@@ -930,20 +1321,10 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <p class="hint">Summaries are written by this site with the help of AI, from the linked source. If one is wrong, the source is right. Pictures belong to the people credited beside them and are cropped to fit.</p>
   <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
   <p class="footer copyright">© 2026 Time and Space Science. All rights reserved.</p>
-  <p class="footer sitelinks">Gravity, motion, time and space — one set of rules, seen from different sides: <a href="/glossary/">the glossary</a> · <a href="/sun-moon-earth-movement-simulator/">the Sun, Earth &amp; Moon</a> · <a href="/day-night-map/">day &amp; night on Earth</a> · <a href="/solar-system-simulator/">the solar system</a> · <a href="/planets/">the planets</a> · <a href="/orbital-velocity-simulator/">gravity &amp; orbits</a> · <a href="/sun/">sunrise &amp; sunset</a> · <a href="/moon/">moon phases</a> · <a href="/world-clock/">time zones</a></p>
+  <p class="footer sitelinks">Gravity, motion, time and space — one set of rules, seen from different sides: <a href="/questions/">common questions</a> · <a href="/glossary/">the glossary</a> · <a href="/news/">science news</a> · <a href="/sun-moon-earth-movement-simulator/">the Sun, Earth &amp; Moon</a> · <a href="/day-night-map/">day &amp; night on Earth</a> · <a href="/solar-system-simulator/">the solar system</a> · <a href="/planets/">the planets</a> · <a href="/orbital-velocity-simulator/">gravity &amp; orbits</a> · <a href="/sun/">sunrise &amp; sunset</a> · <a href="/moon/">moon phases</a> · <a href="/world-clock/">time zones</a></p>
   <p class="footer sitelinks">Built to be taken apart in a classroom, and by anyone else who is curious. <a href="/about/">About this site</a>.</p>
 </div>
-<script data-pgv="1">(function(){try{if(localStorage.getItem("ac_notrack"))return;}catch(_){}
-var vid="";try{vid=localStorage.getItem("ac_vid")||"";if(!vid){vid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("ac_vid",vid);}}catch(_){}
-/* sendBeacon, fired at idle: this is a fire-and-forget counter whose reply the
-   page discards, so it has no business sitting in the load timeline. sendBeacon
-   hands the request to the browser to deliver out-of-band — it does not hold the
-   load event open and survives the page being navigated away from, which fetch()
-   at parse time did not. fetch is the fallback where sendBeacon is unavailable. */
-function pgv(){var u="/api/views?id=pgnews"+(vid?"&v="+encodeURIComponent(vid):"");
-try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return;}catch(_){}
-try{fetch(u,{method:"POST",keepalive:true})["catch"](function(){});}catch(_){}}
-if(window.requestIdleCallback)requestIdleCallback(pgv,{timeout:3000});else setTimeout(pgv,800);})();</script>
+<script defer src="/assets/js/visit.b8269d0c23.js"></script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
   try{if(localStorage.getItem("ac_consent"))return;}catch(_){}

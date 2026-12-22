@@ -56,7 +56,7 @@ const html = `<!DOCTYPE html>
 <link rel="canonical" href="${SITE}/glossary/">
 <link rel="alternate" hreflang="en" href="${SITE}/glossary/">
 <meta property="og:title" content="Glossary of Time, Earth and Space">
-<meta property="og:description" content="Every concept as a short definition. The question is the link.">
+<meta property="og:description" content="Every idea on the site in a sentence or two, with a link to the full explanation.">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">${breadcrumbLD(SITE, [

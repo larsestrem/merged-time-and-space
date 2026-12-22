@@ -1,5 +1,5 @@
-/** Shared All / Earth / Space / Time / Classroom switcher.
- *  One copy so the four section pages and /classroom/ cannot drift. */
+/** Shared All / Earth / Space / Time / News / Classroom switcher.
+ *  One copy so the section pages, /news/ and /classroom/ cannot drift. */
 import { CLASSROOM_PAUSED } from "./site-flags.mjs";
 
 export const SECTION_LINKS = [
@@ -7,6 +7,7 @@ export const SECTION_LINKS = [
   ["/earth/", "Earth"],
   ["/space/", "Space"],
   ["/time/", "Time"],
+  ["/news/", "News"],
   ["/classroom/", "Classroom"],
 ].filter(([u]) => !(CLASSROOM_PAUSED && u === "/classroom/")); /* see site-flags.mjs */
 

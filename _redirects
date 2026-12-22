@@ -1,4 +1,7 @@
 # Retired Q&A pages approved 2026-09-17
+# the visitor report moved up a level
+/admin/stats/ /admin/ 301
+/admin/stats /admin/ 301
 /concepts/what-is-a-time-zone/ /world-clock/ 301
 /concepts/what-is-a-solar-day/ /planets/ 301
 /concepts/what-is-the-equation-of-time/ /sun/ 301

@@ -13,6 +13,7 @@ import { dirname, join } from "node:path";
 import { esc, GA_SNIPPET, brand, breadcrumbLD } from "./lib.mjs";
 import { loadNews, newsPageUrl, NEWS_PER_PAGE, NEWS_IMG_DIR } from "./news.mjs";
 import { skyList } from "./sky-events.mjs";
+import { sectionSwitcher } from "./section-nav.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SITE = JSON.parse(readFileSync(join(root, "seo/_data/site.json"), "utf8")).origin;
@@ -21,12 +22,14 @@ const pages = Math.max(1, Math.ceil(news.length / NEWS_PER_PAGE));
 /* an article's date is a calendar day, not an instant: format it in UTC */
 const day = (d) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
 
-const story = (e, i) => `    <li class="news-item">
+const story = (e, i) => `    <li class="news-item" id="${e.id}">
       <div class="news-text">
         <p class="news-src">${esc(e.source)} · <time datetime="${e.date}">${day(e.date)}</time></p>
-        <h2 class="news-h"><a href="${esc(e.url)}" rel="noopener">${esc(e.title)}</a></h2>
+        <h2 class="news-h"><a href="${esc(e.url)}" rel="noopener">${esc(e.head)}</a></h2>
         <p class="news-sum">${esc(e.summary)}</p>
-        <p class="news-meta"><span class="news-topic">${esc(e.topic)}</span> <span class="news-credit">Image: ${esc(e.image.credit)}</span></p>
+        <p class="news-word"><b>New word:</b> <dfn>${esc(e.word.term)}</dfn> means ${esc(e.word.means)}.</p>
+        <p class="news-learn"><a href="${esc(e.learn.href)}">${esc(e.learn.label)} →</a></p>
+        <p class="news-meta"><span class="news-topic">${esc(e.topic)}</span> <span class="news-orig">Original headline: “${esc(e.title)}”</span> · <span class="news-credit">Image: ${esc(e.image.credit)}</span></p>
       </div>
       <a class="news-pic" href="${esc(e.url)}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/${NEWS_IMG_DIR}/${e.id}.webp" alt="${esc(e.image.alt)}" width="640" height="360" ${i < 2 ? `fetchpriority="${i ? "auto" : "high"}"` : `loading="lazy" decoding="async"`}></a>
     </li>`;
@@ -78,8 +81,9 @@ ${GA_SNIPPET}
 <body>
 <div class="wrap">
   ${brand({ crumb: { slug: "news", url: "/news/" } })}
-  <h1>${n === 1 ? "Space and Earth science news" : `Science news, page ${n}`}</h1>
-  <p class="sub">Newest first. Every headline opens the original story.${n === 1 ? ` <a href="#sky">Coming up in the sky</a>` : ""}</p>
+${sectionSwitcher(n === 1 ? "/news/" : "")}
+  <h1 class="news-title">${n === 1 ? "Space and Earth science news" : `Science news, page ${n}`}</h1>
+  <p class="sub">Newest first. Each story has one new word and a page here that helps explain it. Headlines open the original story.${n === 1 ? ` <a href="#sky">Coming up in the sky</a>` : ""}</p>
   <ol class="news-list" start="${first + 1}">
 ${items.map(story).join("\n")}
   </ol>

@@ -5,7 +5,16 @@
       "id": "haumea-interior",
       "date": "2026-12-21",
       "title": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
+      "head": "This dwarf planet is shaped like an egg. Now we know more about its inside",
       "summary": "Haumea spins once every 3.9 hours, which has stretched it into an egg shape. By tracking its two moons in 20 years of Hubble data, astronomers found that it has layers inside, possibly a rocky core under a thick coat of ice.",
+      "word": {
+        "term": "Dwarf planet",
+        "means": "a round world that orbits the Sun but shares its path with other objects"
+      },
+      "learn": {
+        "href": "/planets/",
+        "label": "Meet the planets and dwarf planets"
+      },
       "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
       "source": "NASA",
       "topic": "Planets",
@@ -18,7 +27,16 @@
       "id": "odyssey-final-images",
       "date": "2026-12-21",
       "title": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
+      "head": "After 25 years at Mars, a spacecraft sends its last pictures",
       "summary": "The Mars Odyssey orbiter mapped Mars for 25 years. Its last pictures, taken before it went into safe mode in November, show craters, sand dunes, and Mount Sharp, the mountain the Curiosity rover is exploring.",
+      "word": {
+        "term": "Orbiter",
+        "means": "a spacecraft that circles a planet or moon instead of landing on it"
+      },
+      "learn": {
+        "href": "/mars-and-moons-simulator/",
+        "label": "Explore Mars and its moons"
+      },
       "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
       "source": "NASA",
       "topic": "Planets",
@@ -31,7 +49,16 @@
       "id": "lro-fuel-until-2040",
       "date": "2026-12-21",
       "title": "NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel",
+      "head": "How a Moon spacecraft made its fuel last for decades",
       "summary": "The Lunar Reconnaissance Orbiter was meant to last three years. Almost twenty years later it still has enough fuel to study the Moon until about 2040, because engineers found a way to steady it without firing its thrusters.",
+      "word": {
+        "term": "Thruster",
+        "means": "a small rocket engine that turns or nudges a spacecraft"
+      },
+      "learn": {
+        "href": "/orbital-velocity-simulator/",
+        "label": "See how speed shapes an orbit"
+      },
       "url": "https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
       "source": "NASA",
       "topic": "The Moon",
@@ -44,7 +71,16 @@
       "id": "excite-balloon-antarctica",
       "date": "2026-12-21",
       "title": "NASA Launches First Balloon of 2026-2027 Antarctic Season",
+      "head": "A giant balloon will study faraway planets from high above Antarctica",
       "summary": "A giant balloon has carried a telescope called EXCITE to about 127,000 feet above Antarctica, higher than any airliner flies. From there it will study the air around planets that orbit other stars.",
+      "word": {
+        "term": "Exoplanet",
+        "means": "a planet that orbits a star other than the Sun"
+      },
+      "learn": {
+        "href": "/concepts/how-are-the-planets-formed/",
+        "label": "How are planets formed?"
+      },
       "url": "https://www.nasa.gov/blogs/scientific-balloons/2026/12/21/nasa-launches-first-balloon-of-2026-2027-antarctic-season/",
       "source": "NASA",
       "topic": "Planets",
@@ -57,7 +93,16 @@
       "id": "star-desi-1917",
       "date": "2026-12-18",
       "title": "Ancient star with unique chemistry gives clues about first stars in the Universe",
+      "head": "This star may have formed soon after the Universe began",
       "summary": "A star named DESI 1917 has less than one-millionth of the iron in our Sun. Iron was made inside the earliest stars, so having so little suggests this one formed more than 13 billion years ago, soon after the Universe began.",
+      "word": {
+        "term": "Element",
+        "means": "a basic ingredient of matter, such as hydrogen, oxygen or iron"
+      },
+      "learn": {
+        "href": "/concepts/how-are-the-planets-formed/",
+        "label": "How stars and planets begin"
+      },
       "url": "https://www.eso.org/public/news/eso2616/",
       "source": "ESO",
       "topic": "Stars",
@@ -70,7 +115,16 @@
       "id": "dragonfly-dragns",
       "date": "2026-12-18",
       "title": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element",
+      "head": "A flying robot is getting ready for Saturn’s moon Titan",
       "summary": "Dragonfly is a flying robot being built to explore Titan, Saturn’s hazy moon. Engineers have now fitted the instrument that will work out what the ground is made of each time it lands. Launch is planned for July 2028, with arrival in late 2034.",
+      "word": {
+        "term": "Titan",
+        "means": "Saturn’s largest moon, wrapped in a thick, hazy atmosphere"
+      },
+      "learn": {
+        "href": "/saturn-and-moons-simulator/",
+        "label": "Watch Titan circle Saturn"
+      },
       "url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
       "source": "NASA",
       "topic": "Moons",
@@ -80,23 +134,19 @@
       }
     },
     {
-      "id": "quantum-link-aircraft",
-      "date": "2026-12-18",
-      "title": "NASA Takes Quantum Communications to Skies",
-      "summary": "Researchers sent single particles of light between a flying aircraft and a station on the ground, a first for a US team. It is an early step toward networks that send information more securely.",
-      "url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
-      "source": "NASA",
-      "topic": "Spaceflight",
-      "image": {
-        "alt": "Laser equipment used to link an aircraft with the ground",
-        "credit": "NASA/Jef Janis"
-      }
-    },
-    {
       "id": "pristine-galaxy",
       "date": "2026-12-16",
       "title": "Astronomers Discover Most Chemically Pristine Galaxy Ever Observed",
+      "head": "This galaxy is made almost entirely of the first gases in the Universe",
       "summary": "A galaxy called UMP-DLA-1 is made almost entirely of hydrogen and helium, the gases left by the Big Bang. We see it as it was when the Universe was 1.1 billion years old, before many stars had made heavier elements there.",
+      "word": {
+        "term": "Big Bang",
+        "means": "the beginning of the expanding Universe, about 13.8 billion years ago"
+      },
+      "learn": {
+        "href": "/solar-system-simulator/",
+        "label": "Start closer to home with the solar system"
+      },
       "url": "https://noirlab.edu/public/news/noirlab2632/",
       "source": "NOIRLab",
       "topic": "Galaxies",
@@ -109,7 +159,16 @@
       "id": "earth-ocean-glint",
       "date": "2026-12-16",
       "title": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt",
+      "head": "How would we spot an ocean on a faraway planet?",
       "summary": "How could you spot an ocean on a faraway planet? Scientists tested an idea on Earth, using a spacecraft about 10 million miles away. Sunlight glinting off our oceans showed up clearly, so the same trick may work on other worlds.",
+      "word": {
+        "term": "Glint",
+        "means": "a bright flash of sunlight bouncing off a smooth surface"
+      },
+      "learn": {
+        "href": "/day-night-map/",
+        "label": "See which half of Earth is in sunlight now"
+      },
       "url": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
       "source": "NASA",
       "topic": "Earth",
@@ -122,7 +181,16 @@
       "id": "bennu-phosphorus",
       "date": "2026-12-11",
       "title": "NASA’s Asteroid Bennu Sample Yields Phosphorous Critical for Life",
+      "head": "An asteroid is carrying some of the ingredients for life",
       "summary": "Rock brought back from asteroid Bennu contains phosphorus compounds like those living cells use to store energy. This does not mean anything lived there. It shows that some ingredients of life can form in space on their own.",
+      "word": {
+        "term": "Asteroid",
+        "means": "a rocky object, smaller than a planet, that orbits the Sun"
+      },
+      "learn": {
+        "href": "/solar-system-simulator/asteroid-belt/",
+        "label": "Explore the asteroid belt"
+      },
       "url": "https://science.nasa.gov/missions/osiris-rex/nasa-asteroid-bennu-sample-yields-phosphorous-critical-for-life/",
       "source": "NASA",
       "topic": "Comets and asteroids",
@@ -135,7 +203,16 @@
       "id": "dead-galaxy-gas",
       "date": "2026-12-10",
       "title": "Gas found in youngest “dead” galaxy deepens cosmic mystery",
+      "head": "Why did this galaxy stop making stars?",
       "summary": "A galaxy that stopped making stars very early still has plenty of the gas that stars are made from. One astronomer compared it to a fire that has gone out in a room full of firewood. Nobody yet knows what switched it off.",
+      "word": {
+        "term": "Galaxy",
+        "means": "a huge group of stars, gas and dust held together by gravity"
+      },
+      "learn": {
+        "href": "/concepts/how-does-an-orbit-work/",
+        "label": "How gravity holds things in orbit"
+      },
       "url": "https://www.eso.org/public/news/eso2615/",
       "source": "ESO",
       "topic": "Galaxies",
@@ -148,7 +225,16 @@
       "id": "roman-milky-way",
       "date": "2026-12-07",
       "title": "NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole",
+      "head": "A new telescope sees 300 million stars at the heart of our galaxy",
       "summary": "In less than a day, the new Roman Space Telescope took a picture of the middle of our galaxy with more than 300 million stars in it. Roman launched on August 30 and will return to this area to hunt for planets.",
+      "word": {
+        "term": "Black hole",
+        "means": "a place where gravity is so strong that not even light can escape"
+      },
+      "learn": {
+        "href": "/concepts/how-does-an-orbit-work/",
+        "label": "How gravity holds things in orbit"
+      },
       "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/",
       "source": "NASA",
       "topic": "Galaxies",
@@ -161,7 +247,16 @@
       "id": "west-coast-high-tides",
       "date": "2026-12-03",
       "title": "West Coast high tide flooding event",
+      "head": "Why high tides have broken records on the West Coast",
       "summary": "Tide stations in California, Oregon and Washington have measured record high water. The Moon was full and at its closest, and warm El Niño water raised the sea further. NOAA expects more flooding around December 21–26 and January 20–28.",
+      "word": {
+        "term": "El Niño",
+        "means": "a time when the surface of the tropical Pacific Ocean is warmer than usual"
+      },
+      "learn": {
+        "href": "/concepts/what-is-a-spring-tide/",
+        "label": "Why some high tides are extra high"
+      },
       "url": "https://oceanservice.noaa.gov/news/nov26/california-record-water-levels.html",
       "source": "NOAA",
       "topic": "Tides and oceans",
@@ -174,7 +269,16 @@
       "id": "kelvin-waves-california",
       "date": "2026-12-02",
       "title": "NASA Data Captures El Niño’s Kelvin Waves Off California Coastline",
+      "head": "Giant, slow waves of warm water have reached California",
       "summary": "A satellite has watched huge, slow pulses of warm water cross the Pacific and creep up the coast to California. These Kelvin waves can be 1,000 miles long, and they lift the sea level as they pass, which makes high tides higher.",
+      "word": {
+        "term": "Sea level",
+        "means": "the average height of the ocean’s surface"
+      },
+      "learn": {
+        "href": "/concepts/what-causes-tides/",
+        "label": "What causes tides?"
+      },
       "url": "https://www.nasa.gov/missions/swot/nasa-data-captures-el-ninos-kelvin-waves-off-california-coastline/",
       "source": "NASA",
       "topic": "Tides and oceans",
@@ -187,7 +291,16 @@
       "id": "betta-fish-nebula",
       "date": "2026-11-23",
       "title": "Dark Energy Camera Captures the Betta Fish Nebula Swimming Through Space",
+      "head": "An exploded star left a cloud that looks like a betta fish",
       "summary": "When a massive star exploded, it threw its outer layers into space. That gas still glows as thin blue ribbons that look like the tail of a betta fish. This is the most detailed picture of it so far.",
+      "word": {
+        "term": "Supernova",
+        "means": "the explosion of a star"
+      },
+      "learn": {
+        "href": "/concepts/how-are-the-planets-formed/",
+        "label": "What clouds of gas and dust can become"
+      },
       "url": "https://noirlab.edu/public/news/noirlab2629/",
       "source": "NOIRLab",
       "topic": "Stars",
@@ -200,7 +313,16 @@
       "id": "supernova-ngc-1433",
       "date": "2026-11-12",
       "title": "NSF NOIRLab-operated Facilities Capture Brightening Nearby Supernova",
+      "head": "Astronomers are watching a star explode in another galaxy",
       "summary": "A star has exploded in a spiral galaxy about 50 million light-years away. A survey telescope caught it early, on November 2, so astronomers could watch it get brighter. It was a white dwarf that had pulled in gas from a neighbor.",
+      "word": {
+        "term": "Light-year",
+        "means": "the distance light travels in one year, about 9.5 trillion kilometers"
+      },
+      "learn": {
+        "href": "/solar-system-simulator/",
+        "label": "Start closer to home with the solar system"
+      },
       "url": "https://noirlab.edu/public/news/noirlab2628/",
       "source": "NOIRLab",
       "topic": "Stars",
@@ -213,7 +335,16 @@
       "id": "oldest-quasar-pair",
       "date": "2026-11-10",
       "title": "Astronomers Discover Nāpōwawāʻenakaulua, the Oldest Compact Quasar Pair in the Universe",
+      "head": "Two giant black holes grew up surprisingly fast",
       "summary": "Two giant black holes, both pulling in gas and shining brightly, have been found close together only 900 million years after the Big Bang. Scientists cannot yet explain how they grew so big so soon.",
+      "word": {
+        "term": "Quasar",
+        "means": "the brilliant light from hot gas falling toward a giant black hole"
+      },
+      "learn": {
+        "href": "/concepts/how-does-an-orbit-work/",
+        "label": "How gravity holds things in orbit"
+      },
       "url": "https://noirlab.edu/public/news/noirlab2627/",
       "source": "NOIRLab",
       "topic": "Galaxies",
@@ -226,7 +357,16 @@
       "id": "rubin-dwarf-planet",
       "date": "2026-10-27",
       "title": "NSF–DOE Vera C. Rubin Observatory Reveals Its First Dwarf Planet Candidate in Our Solar System",
+      "head": "Is there another dwarf planet beyond Pluto?",
       "summary": "The new Rubin Observatory has spotted a large, bright object beyond Pluto, named 2026 ED138 for now. If later measurements confirm it, it would be one of the largest dwarf planets known in our solar system.",
+      "word": {
+        "term": "Dwarf planet",
+        "means": "a round world that orbits the Sun but shares its path with other objects"
+      },
+      "learn": {
+        "href": "/pluto-and-moons-simulator/",
+        "label": "Explore Pluto and its moons"
+      },
       "url": "https://noirlab.edu/public/news/noirlab2626/",
       "source": "NOIRLab",
       "topic": "Planets",
@@ -239,7 +379,16 @@
       "id": "double-debris-disc",
       "date": "2026-10-27",
       "title": "Dead star and planetary bodies: astronomers spot unique disc of debris that foretells Solar System’s future",
+      "head": "Two rings of rubble give a hint of our solar system’s future",
       "summary": "Around a dead star, astronomers found two separate rings of rubble left by planets that once orbited it. Our Sun will also swell and fade one day, so this gives a hint of what may happen to our own solar system.",
+      "word": {
+        "term": "White dwarf",
+        "means": "the small, hot core left behind when a star like the Sun runs out of fuel"
+      },
+      "learn": {
+        "href": "/solar-system-simulator/asteroid-belt/",
+        "label": "Explore the rubble in our own solar system"
+      },
       "url": "https://www.eso.org/public/news/eso2613/",
       "source": "ESO",
       "topic": "Stars",
@@ -249,23 +398,19 @@
       }
     },
     {
-      "id": "ai-moon-model",
-      "date": "2026-09-10",
-      "title": "NASA, IBM Launch AI Foundation Model for Lunar Science",
-      "summary": "NASA and IBM trained an artificial intelligence model on 17 years of pictures and data from a Moon orbiter. It can help scientists map the Moon’s surface faster, learn about its volcanic past and plan where to explore next.",
-      "url": "https://science.nasa.gov/science-research/artificial-intelligence-lunar-foundation-model/",
-      "source": "NASA",
-      "topic": "AI in science",
-      "image": {
-        "alt": "The volcanic hill Mons Rümker on the Moon",
-        "credit": "NASA/GSFC/Arizona State University"
-      }
-    },
-    {
       "id": "fastest-star-s301",
       "date": "2026-08-19",
       "title": "Milky Way’s fastest star orbits our supermassive black hole so closely it feels its spin",
+      "head": "This star races around a giant black hole at 25,000 km a second",
       "summary": "A star called S301 races around the giant black hole at the center of our galaxy. At its closest it moves at about 25,000 km a second, over 8% of the speed of light. One full orbit takes 8.7 years.",
+      "word": {
+        "term": "Orbit",
+        "means": "the path one object follows around another because of gravity"
+      },
+      "learn": {
+        "href": "/orbital-velocity-simulator/",
+        "label": "Change an orbit’s speed and see what happens"
+      },
       "url": "https://www.eso.org/public/news/eso2612/",
       "source": "ESO",
       "topic": "Stars",
@@ -278,7 +423,16 @@
       "id": "ai-sunspot-forecast",
       "date": "2026-08-14",
       "title": "NASA’s COFFIES Uses AI to Predict Storm-Causing Active Regions on Sun",
+      "head": "A computer model can spot sunspots before they appear",
       "summary": "Scientists trained a computer model to spot the places where sunspots are about to appear, up to 12 hours early. It listens for tiny changes in the waves moving through the Sun. Sunspot areas can set off storms that reach Earth.",
+      "word": {
+        "term": "Sunspot",
+        "means": "a cooler, darker patch on the Sun’s surface"
+      },
+      "learn": {
+        "href": "/solar-system-simulator/",
+        "label": "See the Sun at the center of the solar system"
+      },
       "url": "https://science.nasa.gov/science-research/heliophysics/nasas-coffies-uses-ai-to-predict-storm-causing-active-regions-on-sun/",
       "source": "NASA",
       "topic": "AI in science",
@@ -291,7 +445,16 @@
       "id": "betelgeuse-companion",
       "date": "2026-07-28",
       "title": "Astronomers find strongest evidence yet that Betelgeuse has a companion",
+      "head": "Orion’s reddish star probably has a partner",
       "summary": "Betelgeuse, the reddish star in Orion, seems to have a partner. After a hunt of about a hundred years, astronomers have a clear picture of what is probably a second star, two to three times as massive as our Sun.",
+      "word": {
+        "term": "Companion star",
+        "means": "a star held close to another by gravity"
+      },
+      "learn": {
+        "href": "/concepts/how-does-an-orbit-work/",
+        "label": "How does an orbit work?"
+      },
       "url": "https://www.eso.org/public/news/eso2611/",
       "source": "ESO",
       "topic": "Stars",
@@ -304,7 +467,16 @@
       "id": "beta-pictoris-d",
       "date": "2026-07-15",
       "title": "Faintest planet ever imaged from Earth found after more than 10 years of hide-and-seek",
+      "head": "A planet was hiding in old pictures for years",
       "summary": "A third planet has been photographed around the star Beta Pictoris. It is a gas giant 2.4 times as massive as Jupiter, and 100 times fainter than the first planet found there. It had been hiding in older pictures for years.",
+      "word": {
+        "term": "Gas giant",
+        "means": "a huge planet made mostly of hydrogen and helium, like Jupiter"
+      },
+      "learn": {
+        "href": "/jupiter-and-moons-simulator/",
+        "label": "Explore Jupiter, our own gas giant"
+      },
       "url": "https://www.eso.org/public/news/eso2609/",
       "source": "ESO",
       "topic": "Planets",
@@ -317,7 +489,16 @@
       "id": "comet-3i-atlas-origin",
       "date": "2026-07-06",
       "title": "Older than the Sun: Astronomers find new clues to the origin of interstellar comet 3I/ATLAS",
+      "head": "This visiting comet may be older than the Sun",
       "summary": "Comet 3I/ATLAS came from outside our solar system, only the third such visitor ever found. By measuring the chemistry of its gas, astronomers think it probably formed at the edge of a star system older than our Sun.",
+      "word": {
+        "term": "Comet",
+        "means": "a ball of ice, dust and rock that can grow a tail near the Sun"
+      },
+      "learn": {
+        "href": "/solar-system-simulator/comets/",
+        "label": "Follow a comet around the Sun"
+      },
       "url": "https://www.eso.org/public/news/eso2608/",
       "source": "ESO",
       "topic": "Comets and asteroids",
