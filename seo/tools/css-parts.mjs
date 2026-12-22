@@ -81,6 +81,8 @@ const SPEC = [
   /* Same story as 02: the /sun/ page furniture and the event-page media rows
    * were unconditional. The crosslink strip (20c) and the small tail (20e/20g)
    * stay core because they are shared too widely to be worth a probe. */
+  ["20a-skybar.css", "skybar"],  /* the one-line sky-events banner above the logo */
+  ["20a2-news.css", "news"],  /* /news/ stories, pager and the coming-up list */
   ["20b-sun.css", "sun"],   /* sun-* stat tiles + 7-day table */
   ["20c-xlink.css", "core"],  /* .xl-* related-astronomy strip: sun, moon AND tides */
   ["20d-sun2.css", "sun"],  /* sun dial, year chart, golden hour, hub minis */

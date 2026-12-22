@@ -10,6 +10,19 @@ output. See `CLAUDE.md` for the architecture and working rules. Deploy = push to
 `main` (Cloudflare auto-publishes).
 
 ---
+### 2026-12-22: news page, sky banner, redirects repaired
+
+- NEW `/news/` (15 a page, newest first; `news.json`, `news.mjs`, `build-news.mjs`,
+  `add-news.mjs`) with 25 stories, and `/daily-news` to add at least one a day.
+- NEW one-line sky banner on the main sky pages plus `/news/#sky`
+  (`sky-events.mjs`, `sky-events.json`). Not on timers, alarms or city pages.
+- FIXED `_redirects`: Cloudflare ignored every rule past about line 130, because
+  wildcards sat among exact rules. The new home-page redirects and older ones
+  (`/420-countdown`, `/work/`) answered 404. Wildcards now come last, with a gate.
+- Daily data commits start `[CF-Pages-Skip]` and go out with the next rebuild.
+- Open: not deployed until the owner has reviewed it; "AO" may mean AI or
+  adaptive optics, so both are allowed topics.
+
 ### 2026-12-21 (later): countdowns cut to sky and clock events
 
 - Owner's call: removed birthdays, holidays, sports, politics, graduations,

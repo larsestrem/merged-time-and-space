@@ -45,6 +45,9 @@ If you only kept those, `npm run build` regenerates the entire public site.
   uncommitted work. Deploy = push to `main` (Cloudflare auto-publishes).
 - **All digits in the UI use tabular numerals.** The 7-segment LED displays
   (alarm/timer/stopwatch) are the deliberate, digit-only exception.
+- **`_redirects`: exact rules first, wildcards last.** Cloudflare counts every line
+  after the first wildcard toward a limit of 100 and silently ignores the rest.
+  `check-pages` enforces it.
 - **Never use emoji as UI icons.** (The existing emoji nav/card icons predate
   this rule and are slated for replacement with a real icon set in the design
   round — don't add new emoji icons in the meantime.)
@@ -150,6 +153,7 @@ steps consume files/markers written by earlier ones; `build-sitemap` then
 | 19f | `build-daynight.mjs` | `/day-night-map/` — the home page's day-and-night card with time attached: a 7-day slider, Play and Now ON the map's bottom edge, jump buttons for the solstices and equinoxes (SOLVED by scanning a year of declinations, never tabulated), a location dot the page asks for ON LOAD (the My location button beside Now is only what is left when that is refused, and it is removed outright where there is no geolocation at all), and the four world-clock cities showing their local time and whether they are in daylight at the instant on show. The drawing is `daynight.mjs`, shared with the home card, so the two cannot draw different maps. Every figure in the prose — the tilt, the tropics, the polar circles, the solstice dates, the projection's stretch factor at each latitude — is derived from that same series; the only typed numbers on the page are two continent areas, which no formula produces |
 | 19f2 | (same file) | `/earth-tilt-sun-seasons/` — the seasons LESSON, split from the map: the same day/night map, the side view of the sun's angle, and the Earth–Sun–Moon orbit through one year, all three drawn for ONE instant from one clock. **Three views, chosen by a `<select>` under the map**: Compact (default, `dn-view-compact`) is the three simulators alone with ONE slider and ONE season row under the map, the select shown once, the tab row hidden, and a grid tuned to fit all three on one 900px screen (1.25fr map column, orbit figure capped at 480px); Normal (`?view=normal`) gives each view its own slider and season row back plus Things to Try and the questions; Full (`?view=full`, and the old `?view=details`) is everything. A hash into the details opens the view that can show it. `dn-lite` rides on the two non-full views so "hide the explanations" is one selector |
 | 19g | `build-moon-lab.mjs` | `/moon-simulator/` — one cacheable Moon learning engine with ten named string states (`?state=phases`, `tidal-locking`, `libration`, `eclipse-tilt`, etc.). A state selects a distinct question, task, starting value, control and observation. The same engine is embedded on the matching Moon concept pages through `data-state`, replacing the unrelated repeated Earth-orbit graphic. Its first SVG and answer are rendered at build time; the shared controller is a hashed deferred asset that only enables controls and repaints the complete first frame. The clean hub URL is canonical; query states are shareable tasks, not separate indexable copies |
+| 19i | `build-news.mjs` | `/news/` + `/news/page/<n>/`: science stories newest first, 15 to a page, from `news.json`; each is the source's headline linked to the source, a summary in our words, and a stored picture with its credit. Rules in `news.mjs`, stories added by `add-news.mjs` (`--list` reads the agency feeds), run daily by `/daily-news`. Pictures only from NASA, NOAA, ESO and NOIRLab, and never one credited to a private owner. `/news/#sky` lists coming sky events |
 | 20 | `build-sitemap.mjs` | `sitemap.xml` (date-only `<lastmod>`, from the newest git date across the generator AND every module it imports, walked transitively) + `seo/_data/sitemap-revs.json` (`url -> "date/rev"`, rev hashing those same files' content). The sources are DERIVED from the imports because hand-listing them meant a change to a shared module (`localtime.mjs`, `crosslinks.mjs`) moved no date, so IndexNow never announced the ~2,330 pages it had just changed; the rev exists because a date can't tell two edits on the same day apart |
 | 21 | `build-inline.mjs` | probes each page and inlines only its critical section CSS, inlines small page-isolated JS, hoists repeated controllers to hashed deferred assets, and injects nav/logo/GA/favicon/landmarks. It also strips unused theme palettes and refuses a CSS probe that would leave matching markup unstyled |
 | 21b | `check-crosslinks.mjs` | **gate**: walks every emitted `/sun/`, `/moon/`, `/tides/` page for `data-xlink` anchors and fails the build if any cross-link is one-way (target missing, or not linking back). `/world-clock/` pages are scanned too, target-exists-only — their strip is one-way by design, but a retired sun or moon city would still leave a dead link. A one-way link renders fine and dead-ends a crawl path silently, which is why it needed a gate rather than a convention |
@@ -306,6 +310,15 @@ NOAA publishes tide heights in feet, so tides.js holds feet and asks
 already-escaped sentence and leaves the words alone. **Never put a span in a
 meta description or anything that becomes JSON-LD** — those paths take the
 plain number.
+
+### `seo/tools/sky-events.mjs`
+What happens next in the sky: the one-line banner above the logo on the main sky
+pages (`SKYBAR_PAGES` in build-inline) and the list at `/news/#sky`. Meteor
+peaks, full moons, lunar eclipses, extra-high tides, planet dates and seasons are
+CALCULATED from the site's own modules; only comets and solar eclipse tracks are
+typed, in `sky-events.json`, with a source each. The wording runs in the browser
+too, so it uses the reader's day and drops an event once it is over. The tide
+line is astronomy only and never a flood forecast.
 
 ### `seo/tools/crosslinks.mjs`
 `astroStrip()` / `astroStripForStation()` — the single "Related astronomical
@@ -490,6 +503,7 @@ Inline SVG occasion artwork and country-flag glyphs (no external assets).
 | `events.json` | hand-written rich event landing pages |
 | `popular-countdowns.json` | the one hub (`categories[0]`) and the events on it; an event missing here stops the build |
 | `us-cities.json` | census top-1000 US cities (slug/state/lat/lon/tz/pop) for the /sun/ pages, state hubs and search index; generated by `make-us-cities.mjs` from `us-cities-top-1k.csv` |
+| `news.json` / `sky-events.json` | the `/news/` stories; the sky events that cannot be calculated |
 | `solar-facts.json` | the solar-system pages' prose, including the `overview` pair of paragraphs each body shows on `/planets/`: per body a tagline, axial tilt, temperature, atmosphere, facts, **open questions** and dated **recent findings**. Deliberately holds NOTHING derivable — diameter, mass, gravity, year, moon counts and belt positions are all computed, so this file cannot disagree with the drawing |
 | `coastal-links.json` | tide↔sun coastal mapping (station→nearest sun city ≤35 mi, same state); generated by `make-coastal-map.mjs`, read by build-tides + build-sun via `coastal.mjs` for reciprocal links |
 
@@ -729,6 +743,7 @@ finding it in a browser history?** In particular —
 ## Slash-command skills (`.claude/commands/`)
 
 - `/deploy` — build and fast-forward `main` so Cloudflare publishes.
+- `/daily-news` — add the day's science stories to `/news/` and check sky events.
 - `/sky-updates` — research and refresh meteor showers, eclipses, solstices,
   clock changes and launches from primary sources. Science only.
 - `/maintain` — full maintenance pass (verify dates, fix links, refresh, deploy).

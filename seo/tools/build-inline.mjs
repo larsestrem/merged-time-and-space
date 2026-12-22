@@ -15,6 +15,8 @@
  * paying parse/transfer cost. PageSpeed and real first-load measurements, not
  * an absolute "inline" rule, decide future exceptions.
  */
+import { newsUrls } from "./news.mjs";
+import { skyBanner, SKYBAR_RE } from "./sky-events.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { CLASSROOM_PAUSED, MESSAGE_FORMS_PAUSED, classroomPauseNote, messageFormsNote } from "./site-flags.mjs";
 import { fileURLToPath } from "node:url";
@@ -86,6 +88,8 @@ const HTML = [
      them — the planet pages are flat URLs now, so no pattern here could be
      right for long */
   ...(await import("./build-solar.mjs")).SOLAR_URLS.map((u) => `${u.slice(1)}index.html`),
+  /* page one and every older page, from the list itself */
+  ...newsUrls().map((u) => `${u.slice(1)}index.html`),
   "planets/index.html", "day-night-map/index.html", "earth-tilt-sun-seasons/index.html", "glossary/index.html", "questions/index.html",
   ...(await import("./concepts.mjs")).CONCEPT_SLUGS().map((s) => `concepts/${s}/index.html`),
   "methodology/index.html", "methodology/sunrise-sunset/index.html", "methodology/moon-phase/index.html",
@@ -237,6 +241,8 @@ const SECTION_PROBES = {
   concept: /class="[^"]*\b(kicker|hub-teaser|hub-teasers|hub-qs|hub-kicker|hub-sim|glossary-item|more-info|graphic-block)\b/,
   questionexperiments: /class="[^"]*\b(q-experiments|q-experiment)\b/,
   moonlab: /class="[^"]*\bmoon-lab\b/,
+  skybar: /class="[^"]*\bskybar\b/,
+  news: /class="[^"]*\b(news-|sky-list)/,
 };
 {
   const unknown = Object.keys(SECTION_PROBES).filter((s) => !SECTIONS.includes(s));
@@ -317,6 +323,7 @@ const PAGEVIEW_IDS = {
   "time/index.html": "pgsectime",
   "earth/index.html": "pgsecearth",
   "space/index.html": "pgsecspace",
+  "news/index.html": "pgnews",
   "tides/index.html": "pgtides",
   "moon/index.html": "pgmoon",
   "alarm-clock/index.html": "pgalarmclock",
@@ -427,6 +434,7 @@ const BRAND_SECTIONS = [
   ["/earth/", "Earth", "globe"],
   ["/space/", "Space", "solar"],
   ["/time/", "Time", "timer"],
+  ["/news/", "News", "news"],
   ["/classroom/", "Classroom", "classroom"],
 ].filter(([url]) => !(CLASSROOM_PAUSED && url === "/classroom/")); /* see site-flags.mjs */
 
@@ -451,7 +459,20 @@ const MENU = `<details class="nav-dd menu-dd"><summary class="hamburger" aria-la
   `</ul></details>${PJ_SCRIPT}${UNITS_SCRIPT}`;
 
 
-function injectNav(html) {
+/* THE SKY BANNER goes on the pages about the sky, the four section pages and
+ * the news. Not on the timers, alarms and stopwatches, where a line about a
+ * meteor shower is a distraction from the thing being timed, and not on the
+ * thousands of city pages, whose first line is already about their own sky. */
+const SKYBAR_PAGES = new Set(["index.html", "time/index.html", "earth/index.html", "space/index.html",
+  "astronomy-countdowns/index.html", "sun/index.html", "moon/index.html", "tides/index.html", "world-clock/index.html",
+  "moon/eclipses/index.html", "moon/supermoons/index.html", "moon/blue-moons/index.html", "moon/full-moon-calendar/index.html", "moon/calendar/index.html",
+  "planets/index.html", "solar-system-simulator/index.html", "sun-moon-earth-movement-simulator/index.html", "moon-simulator/index.html",
+  "day-night-map/index.html", "rocket-launch-simulator/index.html", "questions/index.html", "glossary/index.html",
+  ...newsUrls().map((u) => `${u.slice(1)}index.html`)]);
+const SKYBAR = skyBanner();
+
+function injectNav(html, rel) {
+  html = html.replace(SKYBAR_RE, "");   /* idempotent, on every page, for the same reason as the notice */
   html = html.replace(NOTICE_RE, "");   /* idempotent, and how the notice retires */
   /* class="brand" may carry a modifier — the home page's bar is .brand
      .brand-titled because it holds that page's H1. Matching the attribute
@@ -473,7 +494,7 @@ function injectNav(html) {
     /* ABOVE the bar, not in it: the notice is about the site, not about this
        page, and inside .brand it would become a third flex item competing with
        the logo and the menu. */
-    return (NOTICE_ON ? NOTICE : "") + a + b + NAV + MENU + c;
+    return (NOTICE_ON ? NOTICE : "") + (SKYBAR_PAGES.has(rel) ? SKYBAR : "") + a + b + NAV + MENU + c;
   });
 }
 
@@ -1123,7 +1144,7 @@ for (const rel of HTML) {
   html = injectHeadTags(html, rel); /* Google Analytics on every page, Bing verification on home only */
   html = injectOgImage(html);  /* working social-share image on every page */
   html = injectRobots(html);   /* max-image-preview:large so SERPs show a big thumbnail */
-  html = injectNav(html);     /* shared top navigation */
+  html = injectNav(html, rel);     /* shared top navigation */
   /* a11y: the main landmark and a skip link. This used to string-match
      '<div class="wrap">' exactly, which silently missed every page whose wrap
      carries a second class — the home page, /planets/ and all of the solar

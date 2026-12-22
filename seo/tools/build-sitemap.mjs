@@ -164,6 +164,7 @@ const families = {
     /* /planets/ — the section hub above the simulator: a card per world with
        its own picture and prose. Its sources walk to globe.mjs and planets.mjs
        through deps(), so a change to a drawing or an orbit re-announces it. */
+    ...group([["/news/", "0.7"]], ...deps("seo/tools/build-news.mjs"), "seo/_data/news.json", "seo/_data/sky-events.json"),
     ...group([[(await import("./solar-pages.mjs")).PLANETS_PATH, "0.8"]],
              ...deps("seo/tools/build-planets.mjs"), "seo/_data/solar-facts.json"),
     ...group((await import("./build-solar.mjs")).SOLAR_URLS.map((u) =>
@@ -297,6 +298,7 @@ const FAMILIES = [
   ["/rocket-launch-simulator/", "Rocket launch simulator", "When the next launch window to Mars, Jupiter and Saturn opens, what it costs, and how the real missions compare."],
   ["/concepts/", "Questions & concepts", "One question per URL, answered in the first paragraph: why we have seasons, what causes tides, why the moon changes shape, what a time zone is — each with a computed drawing."],
   ["/glossary/", "Glossary", "Every term on the site, A to Z, each linking to the question page that explains it."],
+  ["/news/", "Space and Earth science news", "New discoveries about planets, moons, stars, comets, tides and spaceflight, added daily with a summary and a link to each source, plus a list of coming sky events."],
   ["/astronomy-countdowns/", "Sky, season and clock-change countdowns", "Solstices, equinoxes, eclipses, meteor showers and daylight saving changes."],
   ["/methodology/", "Methodology", "How each figure on the site is worked out, and where it stops being reliable."],
   ["/classroom/", "Classroom", "The invitation to teachers: bring a lesson you're proud of, we develop it together — on our tools or tools we build for it — and publish it free for every teacher."],

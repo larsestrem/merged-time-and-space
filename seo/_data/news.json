@@ -1,0 +1,330 @@
+{
+  "_about": "Stories for /news/, added by node seo/tools/add-news.mjs. Titles link to the source; summaries are our own words written from the article; pictures are stored in assets/img/news/ with their credit. Rules are in seo/tools/news.mjs.",
+  "items": [
+    {
+      "id": "haumea-interior",
+      "date": "2026-12-21",
+      "title": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
+      "summary": "Haumea spins once every 3.9 hours, which has stretched it into an egg shape. By tracking its two moons in 20 years of Hubble data, astronomers found that it has layers inside, possibly a rocky core under a thick coat of ice.",
+      "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
+      "source": "NASA",
+      "topic": "Planets",
+      "image": {
+        "alt": "Artwork of the egg-shaped dwarf planet Haumea",
+        "credit": "NASA, ESA, CSA, Ralf Crawford (STScI)"
+      }
+    },
+    {
+      "id": "odyssey-final-images",
+      "date": "2026-12-21",
+      "title": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
+      "summary": "The Mars Odyssey orbiter mapped Mars for 25 years. Its last pictures, taken before it went into safe mode in November, show craters, sand dunes, and Mount Sharp, the mountain the Curiosity rover is exploring.",
+      "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
+      "source": "NASA",
+      "topic": "Planets",
+      "image": {
+        "alt": "Three black-and-white strips showing craters on Mars",
+        "credit": "NASA/JPL-Caltech/ASU"
+      }
+    },
+    {
+      "id": "lro-fuel-until-2040",
+      "date": "2026-12-21",
+      "title": "NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel",
+      "summary": "The Lunar Reconnaissance Orbiter was meant to last three years. Almost twenty years later it still has enough fuel to study the Moon until about 2040, because engineers found a way to steady it without firing its thrusters.",
+      "url": "https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
+      "source": "NASA",
+      "topic": "The Moon",
+      "image": {
+        "alt": "Artwork of the Lunar Reconnaissance Orbiter above the Moon",
+        "credit": "NASA"
+      }
+    },
+    {
+      "id": "excite-balloon-antarctica",
+      "date": "2026-12-21",
+      "title": "NASA Launches First Balloon of 2026-2027 Antarctic Season",
+      "summary": "A giant balloon has carried a telescope called EXCITE to about 127,000 feet above Antarctica, higher than any airliner flies. From there it will study the air around planets that orbit other stars.",
+      "url": "https://www.nasa.gov/blogs/scientific-balloons/2026/12/21/nasa-launches-first-balloon-of-2026-2027-antarctic-season/",
+      "source": "NASA",
+      "topic": "Planets",
+      "image": {
+        "alt": "The EXCITE telescope hanging outside its hangar in Antarctica",
+        "credit": "NASA/Kyle Helson"
+      }
+    },
+    {
+      "id": "star-desi-1917",
+      "date": "2026-12-18",
+      "title": "Ancient star with unique chemistry gives clues about first stars in the Universe",
+      "summary": "A star named DESI 1917 has less than one-millionth of the iron in our Sun. Iron was made inside the earliest stars, so having so little suggests this one formed more than 13 billion years ago, soon after the Universe began.",
+      "url": "https://www.eso.org/public/news/eso2616/",
+      "source": "ESO",
+      "topic": "Stars",
+      "image": {
+        "alt": "A small star marked in a field of stars and galaxies",
+        "credit": "DESI"
+      }
+    },
+    {
+      "id": "dragonfly-dragns",
+      "date": "2026-12-18",
+      "title": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element",
+      "summary": "Dragonfly is a flying robot being built to explore Titan, Saturn’s hazy moon. Engineers have now fitted the instrument that will work out what the ground is made of each time it lands. Launch is planned for July 2028, with arrival in late 2034.",
+      "url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
+      "source": "NASA",
+      "topic": "Moons",
+      "image": {
+        "alt": "Engineers fitting an instrument to the Dragonfly rotorcraft",
+        "credit": "NASA/Johns Hopkins APL/Ed Whitman"
+      }
+    },
+    {
+      "id": "quantum-link-aircraft",
+      "date": "2026-12-18",
+      "title": "NASA Takes Quantum Communications to Skies",
+      "summary": "Researchers sent single particles of light between a flying aircraft and a station on the ground, a first for a US team. It is an early step toward networks that send information more securely.",
+      "url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
+      "source": "NASA",
+      "topic": "Spaceflight",
+      "image": {
+        "alt": "Laser equipment used to link an aircraft with the ground",
+        "credit": "NASA/Jef Janis"
+      }
+    },
+    {
+      "id": "pristine-galaxy",
+      "date": "2026-12-16",
+      "title": "Astronomers Discover Most Chemically Pristine Galaxy Ever Observed",
+      "summary": "A galaxy called UMP-DLA-1 is made almost entirely of hydrogen and helium, the gases left by the Big Bang. We see it as it was when the Universe was 1.1 billion years old, before many stars had made heavier elements there.",
+      "url": "https://noirlab.edu/public/news/noirlab2632/",
+      "source": "NOIRLab",
+      "topic": "Galaxies",
+      "image": {
+        "alt": "Artwork of a young galaxy made almost entirely of hydrogen and helium",
+        "credit": "International Gemini Observatory/NOIRLab/NSF/AURA/M. Garlick"
+      }
+    },
+    {
+      "id": "earth-ocean-glint",
+      "date": "2026-12-16",
+      "title": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt",
+      "summary": "How could you spot an ocean on a faraway planet? Scientists tested an idea on Earth, using a spacecraft about 10 million miles away. Sunlight glinting off our oceans showed up clearly, so the same trick may work on other worlds.",
+      "url": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
+      "source": "NASA",
+      "topic": "Earth",
+      "image": {
+        "alt": "The Moon and a tiny blue Earth seen from a spacecraft",
+        "credit": "NASA/Goddard/University of Arizona/Lockheed Martin"
+      }
+    },
+    {
+      "id": "bennu-phosphorus",
+      "date": "2026-12-11",
+      "title": "NASA’s Asteroid Bennu Sample Yields Phosphorous Critical for Life",
+      "summary": "Rock brought back from asteroid Bennu contains phosphorus compounds like those living cells use to store energy. This does not mean anything lived there. It shows that some ingredients of life can form in space on their own.",
+      "url": "https://science.nasa.gov/missions/osiris-rex/nasa-asteroid-bennu-sample-yields-phosphorous-critical-for-life/",
+      "source": "NASA",
+      "topic": "Comets and asteroids",
+      "image": {
+        "alt": "Dark crumbs of rock from asteroid Bennu in a metal tray",
+        "credit": "NASA/Erika Blumenfeld and Joseph Aebersold"
+      }
+    },
+    {
+      "id": "dead-galaxy-gas",
+      "date": "2026-12-10",
+      "title": "Gas found in youngest “dead” galaxy deepens cosmic mystery",
+      "summary": "A galaxy that stopped making stars very early still has plenty of the gas that stars are made from. One astronomer compared it to a fire that has gone out in a room full of firewood. Nobody yet knows what switched it off.",
+      "url": "https://www.eso.org/public/news/eso2615/",
+      "source": "ESO",
+      "topic": "Galaxies",
+      "image": {
+        "alt": "A distant galaxy with its gas shown in colour",
+        "credit": "ALMA (ESO/NAOJ/NRAO)/F. Valentino et al./NASA/ESA/CSA/J. Dunlop, A. Muzzin et al."
+      }
+    },
+    {
+      "id": "roman-milky-way",
+      "date": "2026-12-07",
+      "title": "NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole",
+      "summary": "In less than a day, the new Roman Space Telescope took a picture of the middle of our galaxy with more than 300 million stars in it. Roman launched on August 30 and will return to this area to hunt for planets.",
+      "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/",
+      "source": "NASA",
+      "topic": "Galaxies",
+      "image": {
+        "alt": "A dense field of stars at the center of the Milky Way",
+        "credit": "NASA, STScI, Caltech/IPAC"
+      }
+    },
+    {
+      "id": "west-coast-high-tides",
+      "date": "2026-12-03",
+      "title": "West Coast high tide flooding event",
+      "summary": "Tide stations in California, Oregon and Washington have measured record high water. The Moon was full and at its closest, and warm El Niño water raised the sea further. NOAA expects more flooding around December 21–26 and January 20–28.",
+      "url": "https://oceanservice.noaa.gov/news/nov26/california-record-water-levels.html",
+      "source": "NOAA",
+      "topic": "Tides and oceans",
+      "image": {
+        "alt": "High water at the La Jolla tide station in California",
+        "credit": "NOAA"
+      }
+    },
+    {
+      "id": "kelvin-waves-california",
+      "date": "2026-12-02",
+      "title": "NASA Data Captures El Niño’s Kelvin Waves Off California Coastline",
+      "summary": "A satellite has watched huge, slow pulses of warm water cross the Pacific and creep up the coast to California. These Kelvin waves can be 1,000 miles long, and they lift the sea level as they pass, which makes high tides higher.",
+      "url": "https://www.nasa.gov/missions/swot/nasa-data-captures-el-ninos-kelvin-waves-off-california-coastline/",
+      "source": "NASA",
+      "topic": "Tides and oceans",
+      "image": {
+        "alt": "Map with raised sea level in red along the coast of California and Mexico",
+        "credit": "NASA’s Scientific Visualization Studio"
+      }
+    },
+    {
+      "id": "betta-fish-nebula",
+      "date": "2026-11-23",
+      "title": "Dark Energy Camera Captures the Betta Fish Nebula Swimming Through Space",
+      "summary": "When a massive star exploded, it threw its outer layers into space. That gas still glows as thin blue ribbons that look like the tail of a betta fish. This is the most detailed picture of it so far.",
+      "url": "https://noirlab.edu/public/news/noirlab2629/",
+      "source": "NOIRLab",
+      "topic": "Stars",
+      "image": {
+        "alt": "Wispy blue ribbons of glowing gas left by an exploded star",
+        "credit": "CTIO/NOIRLab/DOE/NSF/AURA. Image processing: T.A. Rector, D. de Martin & M. Zamani"
+      }
+    },
+    {
+      "id": "supernova-ngc-1433",
+      "date": "2026-11-12",
+      "title": "NSF NOIRLab-operated Facilities Capture Brightening Nearby Supernova",
+      "summary": "A star has exploded in a spiral galaxy about 50 million light-years away. A survey telescope caught it early, on November 2, so astronomers could watch it get brighter. It was a white dwarf that had pulled in gas from a neighbor.",
+      "url": "https://noirlab.edu/public/news/noirlab2628/",
+      "source": "NOIRLab",
+      "topic": "Stars",
+      "image": {
+        "alt": "A spiral galaxy with a bright new supernova",
+        "credit": "International Gemini Observatory/NOIRLab/NSF/AURA. Image processing: J. Miller, M. Rodriguez, T.A. Rector, D. de Martin & M. Zamani"
+      }
+    },
+    {
+      "id": "oldest-quasar-pair",
+      "date": "2026-11-10",
+      "title": "Astronomers Discover Nāpōwawāʻenakaulua, the Oldest Compact Quasar Pair in the Universe",
+      "summary": "Two giant black holes, both pulling in gas and shining brightly, have been found close together only 900 million years after the Big Bang. Scientists cannot yet explain how they grew so big so soon.",
+      "url": "https://noirlab.edu/public/news/noirlab2627/",
+      "source": "NOIRLab",
+      "topic": "Galaxies",
+      "image": {
+        "alt": "Artwork of galaxies in the early Universe, each inside a bubble of clear gas",
+        "credit": "International Gemini Observatory/NOIRLab/NSF/AURA/M. Zamani"
+      }
+    },
+    {
+      "id": "rubin-dwarf-planet",
+      "date": "2026-10-27",
+      "title": "NSF–DOE Vera C. Rubin Observatory Reveals Its First Dwarf Planet Candidate in Our Solar System",
+      "summary": "The new Rubin Observatory has spotted a large, bright object beyond Pluto, named 2026 ED138 for now. If later measurements confirm it, it would be one of the largest dwarf planets known in our solar system.",
+      "url": "https://noirlab.edu/public/news/noirlab2626/",
+      "source": "NOIRLab",
+      "topic": "Planets",
+      "image": {
+        "alt": "The path of dwarf planet candidate 2026 ED138 drawn across a field of stars",
+        "credit": "NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA"
+      }
+    },
+    {
+      "id": "double-debris-disc",
+      "date": "2026-10-27",
+      "title": "Dead star and planetary bodies: astronomers spot unique disc of debris that foretells Solar System’s future",
+      "summary": "Around a dead star, astronomers found two separate rings of rubble left by planets that once orbited it. Our Sun will also swell and fade one day, so this gives a hint of what may happen to our own solar system.",
+      "url": "https://www.eso.org/public/news/eso2613/",
+      "source": "ESO",
+      "topic": "Stars",
+      "image": {
+        "alt": "Artwork of a dead star circled by two rings of debris",
+        "credit": "ESO/L. Calçada"
+      }
+    },
+    {
+      "id": "ai-moon-model",
+      "date": "2026-09-10",
+      "title": "NASA, IBM Launch AI Foundation Model for Lunar Science",
+      "summary": "NASA and IBM trained an artificial intelligence model on 17 years of pictures and data from a Moon orbiter. It can help scientists map the Moon’s surface faster, learn about its volcanic past and plan where to explore next.",
+      "url": "https://science.nasa.gov/science-research/artificial-intelligence-lunar-foundation-model/",
+      "source": "NASA",
+      "topic": "AI in science",
+      "image": {
+        "alt": "The volcanic hill Mons Rümker on the Moon",
+        "credit": "NASA/GSFC/Arizona State University"
+      }
+    },
+    {
+      "id": "fastest-star-s301",
+      "date": "2026-08-19",
+      "title": "Milky Way’s fastest star orbits our supermassive black hole so closely it feels its spin",
+      "summary": "A star called S301 races around the giant black hole at the center of our galaxy. At its closest it moves at about 25,000 km a second, over 8% of the speed of light. One full orbit takes 8.7 years.",
+      "url": "https://www.eso.org/public/news/eso2612/",
+      "source": "ESO",
+      "topic": "Stars",
+      "image": {
+        "alt": "Two frames tracking the star S301 around the black hole at the center of the Milky Way",
+        "credit": "ESO/GRAVITY collaboration"
+      }
+    },
+    {
+      "id": "ai-sunspot-forecast",
+      "date": "2026-08-14",
+      "title": "NASA’s COFFIES Uses AI to Predict Storm-Causing Active Regions on Sun",
+      "summary": "Scientists trained a computer model to spot the places where sunspots are about to appear, up to 12 hours early. It listens for tiny changes in the waves moving through the Sun. Sunspot areas can set off storms that reach Earth.",
+      "url": "https://science.nasa.gov/science-research/heliophysics/nasas-coffies-uses-ai-to-predict-storm-causing-active-regions-on-sun/",
+      "source": "NASA",
+      "topic": "AI in science",
+      "image": {
+        "alt": "Screenshot of a model that predicts active regions on the Sun",
+        "credit": "NASA"
+      }
+    },
+    {
+      "id": "betelgeuse-companion",
+      "date": "2026-07-28",
+      "title": "Astronomers find strongest evidence yet that Betelgeuse has a companion",
+      "summary": "Betelgeuse, the reddish star in Orion, seems to have a partner. After a hunt of about a hundred years, astronomers have a clear picture of what is probably a second star, two to three times as massive as our Sun.",
+      "url": "https://www.eso.org/public/news/eso2611/",
+      "source": "ESO",
+      "topic": "Stars",
+      "image": {
+        "alt": "Betelgeuse with a faint companion star beside it",
+        "credit": "ESO/M. Montargès et al. Background: N. Rissinger (skysurvey.org)"
+      }
+    },
+    {
+      "id": "beta-pictoris-d",
+      "date": "2026-07-15",
+      "title": "Faintest planet ever imaged from Earth found after more than 10 years of hide-and-seek",
+      "summary": "A third planet has been photographed around the star Beta Pictoris. It is a gas giant 2.4 times as massive as Jupiter, and 100 times fainter than the first planet found there. It had been hiding in older pictures for years.",
+      "url": "https://www.eso.org/public/news/eso2609/",
+      "source": "ESO",
+      "topic": "Planets",
+      "image": {
+        "alt": "The planet Beta Pictoris d as a faint dot near its star",
+        "credit": "ESO/B. Sutlieff, M. Bonse et al."
+      }
+    },
+    {
+      "id": "comet-3i-atlas-origin",
+      "date": "2026-07-06",
+      "title": "Older than the Sun: Astronomers find new clues to the origin of interstellar comet 3I/ATLAS",
+      "summary": "Comet 3I/ATLAS came from outside our solar system, only the third such visitor ever found. By measuring the chemistry of its gas, astronomers think it probably formed at the edge of a star system older than our Sun.",
+      "url": "https://www.eso.org/public/news/eso2608/",
+      "source": "ESO",
+      "topic": "Comets and asteroids",
+      "image": {
+        "alt": "The interstellar comet 3I/ATLAS",
+        "credit": "ESO/O. Hainaut"
+      }
+    }
+  ]
+}

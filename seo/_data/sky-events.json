@@ -1,0 +1,29 @@
+{
+  "_about": "Events the site cannot compute for itself: comets, close pairings, solar eclipses. Meteor showers, full moons, lunar eclipses, high tides, planet dates, solstices and equinoxes are CALCULATED in seo/tools/sky-events.mjs - do not type them here. Every entry needs a primary source and the day it was checked. start/peak/end are UTC instants; an entry disappears by itself after end. url must be a page on this site.",
+  "events": [
+    {
+      "id": "annular-solar-eclipse-2027-02-06",
+      "kind": "eclipse",
+      "title": "Annular solar eclipse",
+      "text": "A ring of sunlight for a narrow track across Chile, Argentina and the Atlantic, and a partial eclipse for much of South America and western and southern Africa. Never look at the Sun without proper eclipse glasses.",
+      "start": "2027-02-06T13:00:00Z",
+      "peak": "2027-02-06T16:00:00Z",
+      "end": "2027-02-06T19:10:00Z",
+      "url": "/concepts/why-isnt-there-an-eclipse-every-month/",
+      "source": "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "encke-perihelion-2027",
+      "kind": "comet",
+      "title": "Comet Encke is closest to the Sun",
+      "text": "Encke comes back every 3.3 years, the shortest orbit of any known bright comet. It is close to the Sun in the sky at this point, so do not search for it with binoculars near sunset or sunrise.",
+      "start": "2027-02-08T12:00:00Z",
+      "peak": "2027-02-09T05:27:00Z",
+      "end": "2027-02-10T12:00:00Z",
+      "url": "/solar-system-simulator/comets/",
+      "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2P",
+      "checked": "2026-12-22"
+    }
+  ]
+}

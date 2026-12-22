@@ -1,0 +1,14 @@
+/* ---- the sky banner: one line above the logo --------------------------------
+   Reads as a note, not as an alert: no fill, one rule under it. The day is the
+   part people scan for, so it carries the accent and the event name does not.
+   On a phone it holds the next event only; the second returns with the width. */
+.skybar{display:flex;align-items:center;gap:12px;padding:8px 0;margin:0 0 4px;
+  border-bottom:1px solid var(--border);font-size:14px;line-height:1.35;color:var(--muted)}
+.skybar[hidden]{display:none}
+.skybar-k{flex:none;font-size:12px}
+.skybar-l{display:flex;flex:1;min-width:0;gap:4px 22px;flex-wrap:wrap}
+.skybar-i{color:var(--text);text-decoration:none;padding:3px 0}
+.skybar-i b{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.skybar-i:hover span,.skybar-all:hover{text-decoration:underline}
+.skybar-all{flex:none;color:var(--muted);padding:3px 0}
+@media (max-width:760px){.skybar-k,.skybar-i+.skybar-i{display:none}}

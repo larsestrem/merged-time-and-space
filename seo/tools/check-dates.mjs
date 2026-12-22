@@ -119,6 +119,12 @@ for (const c of pc.categories) { checkLinks(c.hub, c.links, c); checkLinks(c.hub
 const lj = JSON.parse(readFileSync(join(root, "seo/_data/launches.json"), "utf8"));
 const lage = Math.floor((Date.now() - Date.parse(lj.checked)) / 86400000);
 if (lage > 14) flag("launch list ageing", "launches.json", `last checked ${lj.checked}; run node seo/tools/update-launches.mjs`);
+/* /news/ promises something new every day; say so when it has gone quiet */
+{
+  const newest = JSON.parse(readFileSync(join(root, "seo/_data/news.json"), "utf8")).items.map((e) => e.date).sort().pop();
+  const nage = newest ? Math.floor((Date.now() - Date.parse(newest)) / 864e5) : 999;
+  if (nage > 3) flag("news has gone quiet", "news.json", `newest story is ${newest}; run node seo/tools/add-news.mjs --list`);
+}
 
 /* ---- output ---- */
 /* the two kinds that mean "the site is currently showing a date that is gone" */

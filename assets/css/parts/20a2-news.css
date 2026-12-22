@@ -1,0 +1,27 @@
+/* ---- /news/: a search-result shape. Source and date, headline, summary, with
+   the picture on the right; on a phone the picture goes above the words. */
+/* capped, so the picture stays beside its words on a wide screen */
+.news-list,.news-pager{max-width:960px}
+.news-list{list-style:none;margin:18px 0 0;padding:0}
+.news-item{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:22px;align-items:start;
+  padding:20px 0;border-top:1px solid var(--border)}
+.news-src,.news-meta{margin:0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.news-h{margin:5px 0 7px;font-size:20px;line-height:1.3;text-wrap:balance}
+.news-h a{color:var(--text);text-decoration:none}
+.news-h a:hover{text-decoration:underline}
+.news-h a:visited{color:var(--muted)}
+.news-sum{margin:0 0 9px;max-width:66ch;line-height:1.55}
+.news-topic{color:var(--accent);margin-right:8px}
+.news-pic{display:block;border-radius:10px;overflow:hidden;background:var(--card)}
+.news-pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.news-pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:22px 0}
+.news-gap{color:var(--muted)}
+.sky-list{list-style:none;margin:12px 0;padding:0}
+.sky-list li{display:grid;grid-template-columns:168px minmax(0,1fr);gap:4px 18px;padding:11px 0;border-top:1px solid var(--border);line-height:1.5}
+.sky-list time{color:var(--accent);font-variant-numeric:tabular-nums}
+.sky-list b{font-weight:600;margin-right:4px}
+@media (max-width:640px){
+  .news-item,.sky-list li{grid-template-columns:minmax(0,1fr)}
+  .news-item{gap:12px}
+  .news-pic{order:-1}
+}
