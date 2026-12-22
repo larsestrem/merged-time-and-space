@@ -160,7 +160,7 @@ function timerMeta(sec) {
   const d = timerSpoken(sec), v = durIsAre(sec);
   if (sec < 600) return `Start in one click. Six alarm sounds to pick from, each one previewed so you can check your volume, and a clear alert when the ${d} ${v} up.`;
   if (sec <= 2700) return `Use the countdown for ${metaUses(sec)}. Choose from six sounds and get a clear alert when the ${d} ${v} up.`;
-  return `Start a longer countdown for ${metaUses(sec)}. Press Start when you are ready, preview an alarm sound to check your volume, pause if needed, and get a clear alert after ${d}.`;
+  return `Count down ${d} for ${metaUses(sec)}. Test the alarm sound first, pause when you need to, and hear a clear alert at the end.`;
 }
 /* Durations listed in timers.json "noindex" still generate a working, linked
  * page (functional URL) but carry robots noindex and are kept out of the

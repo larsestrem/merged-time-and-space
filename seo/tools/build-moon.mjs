@@ -1338,7 +1338,7 @@ ${head({
        and full country names (place.mjs) make the labels longer still. Em
        dash to match sun, world clock and home. */
     title: fitTitle(`Moonrise and Moonset in ${label}`, " — Times & Phase", " Today"),
-    desc: `Tonight's moonrise (${today.rise ? riseTxt : "—"}) and moonset (${today.set ? setTxt : "—"}) in ${label}, with compass direction, the current phase, a 7-day table and the next full moon — in ${label} local time.`,
+    desc: `Moonrise ${today.rise ? riseTxt : "—"} and moonset ${today.set ? setTxt : "—"} today in ${label}. See tonight's phase, where to look, the next 7 days and the next full moon.`,
     path: `/moon/${c.slug}/`,
     faq,
     ld: `\n<script type="application/ld+json">${breadcrumbLD(SITE, [{ name: "Time and Space Science", url: "/" }, { name: "Moon", url: "/moon/" }, { name: label, url: `/moon/${c.slug}/` }])}</script>\n${placeLd({ ...resolvePlace(c), elevKey: c.slug, url: `${SITE}/moon/${c.slug}/` })}`,

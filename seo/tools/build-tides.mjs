@@ -1388,7 +1388,7 @@ const bigHtml = `<!DOCTYPE html>
 <head>
 ${head({
   title: "The Biggest Tides in the World (and the U.S.)",
-  desc: "Where are Earth's largest tides? Bay of Fundy's 52-foot world record, the giants of the UK, France and Argentina — and America's biggest at Cook Inlet, Alaska, with live NOAA tide charts for every U.S. entry.",
+  desc: "Where are the biggest tides on Earth? See the record 52-foot tides in Canada's Bay of Fundy, other giants around the world, and the biggest in the U.S.",
   path: "/tides/biggest-tides/",
 })}
 <script type="application/ld+json">${breadcrumbLD(SITE, [{ name: "Time and Space Science", url: "/" }, { name: "Tide Charts", url: "/tides/" }, { name: "Biggest Tides", url: "/tides/biggest-tides/" }])}</script>

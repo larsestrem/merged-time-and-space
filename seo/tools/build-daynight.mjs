@@ -161,9 +161,9 @@ const SYSTEM_BOTTOM = Math.ceil((SYS_REO * SYSTEM_COS + (SYS_RE + 35) * 1.18) * 
 const SYSTEM_Y = SYS_CY - SYSTEM_TOP, SYSTEM_HEIGHT = SYSTEM_TOP + SYSTEM_BOTTOM;
 const SYSTEM_SVG = `<svg id="dn-system-svg" class="sys-fig dn-system-fig" viewBox="0 ${SYSTEM_Y} ${SYS_W} ${SYSTEM_HEIGHT}" role="img" aria-label="Earth orbiting the Sun while the Moon orbits Earth, viewed with the orbital plane tilted ${SYSTEM_VIEW_DEG} degrees; all positions match the date on the day and night map">
   <rect y="${SYSTEM_Y}" width="${SYS_W}" height="${SYSTEM_HEIGHT}" rx="16" fill="#0a1020"/>
-  <text x="12" y="${SYS_CY - 8}" font-size="11" fill="#94a3b8">June</text>
-  <text x="${SYS_W - 12}" y="${SYS_CY - 8}" text-anchor="end" font-size="11" fill="#94a3b8">December</text>
-  <text x="${SYS_CX}" y="${SYSTEM_Y + 16}" text-anchor="middle" font-size="11" fill="#94a3b8">March equinox</text>
+  <text class="sys-s" x="12" y="${SYS_CY - 8}" font-size="11" fill="#94a3b8">June</text>
+  <text class="sys-s" x="${SYS_W - 12}" y="${SYS_CY - 8}" text-anchor="end" font-size="11" fill="#94a3b8">December</text>
+  <text class="sys-t" x="${SYS_CX}" y="${SYSTEM_Y + 16}" text-anchor="middle" font-size="11" fill="#94a3b8">March equinox</text>
   <text x="${SYS_CX}" y="${SYSTEM_Y + SYSTEM_HEIGHT - 12}" text-anchor="middle" font-size="11" fill="#94a3b8">September equinox</text>
   <g id="dn-system-scene"></g>
 </svg>`;

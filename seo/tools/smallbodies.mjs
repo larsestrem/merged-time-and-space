@@ -129,7 +129,7 @@ function smBeltLayer(ms,outer,k){
     if(b[2]!=='gap'||a>outer) continue;
     out+='<circle cx="'+SOL_CX+'" cy="'+SOL_CY+'" r="'+solF(a*k)+'" fill="none" stroke="#080d1a" stroke-opacity=".62" stroke-width="'+solF(Math.max(1.2,(ro-ri)*0.05))+'"/>';
   }
-  out+='<text x="'+SOL_CX+'" y="'+solF(SOL_CY-(ri+ro)/2+4)+'" text-anchor="middle" font-size="11" fill="#c8b48f" paint-order="stroke" stroke="#0a1020" stroke-width="3">Asteroid belt \\u2014 the dark lanes are Jupiter\\u2019s resonances</text>';
+  out+='<text class="fs" x="'+SOL_CX+'" y="'+solF(SOL_CY-(ri+ro)/2+4)+'" text-anchor="middle" font-size="11" fill="#c8b48f" paint-order="stroke" stroke="#0a1020" stroke-width="3">Asteroid belt<tspan class="fn">: Jupiter\\u2019s gravity keeps the dark gaps clear</tspan></text>';
   /* the Hildas and the Trojans are where Jupiter says they are, right now */
   var ha=smResonance(3,2);
   if(ha<=outer)
@@ -140,7 +140,7 @@ function smBeltLayer(ms,outer,k){
       var th=jlon+i*60*SM_RAD, tx=SOL_CX+k*jr*Math.cos(th), ty=SOL_CY-k*jr*Math.sin(th);
       out+='<ellipse cx="'+solF(tx)+'" cy="'+solF(ty)+'" rx="'+solF(Math.max(5,jr*k*0.14))+'" ry="'+solF(Math.max(3,jr*k*0.05))+'" fill="#8b7355" fill-opacity=".55" transform="rotate('+solF(-th/SM_RAD+(i>0?90:90))+' '+solF(tx)+' '+solF(ty)+')"/>';
     }
-    out+='<text x="'+solF(SOL_CX+k*jr*Math.cos(jlon+60*SM_RAD))+'" y="'+solF(SOL_CY-k*jr*Math.sin(jlon+60*SM_RAD)-12)+'" text-anchor="middle" font-size="11" fill="#c8b48f" paint-order="stroke" stroke="#0a1020" stroke-width="3">Trojans</text>';
+    out+='<text class="fs" x="'+solF(SOL_CX+k*jr*Math.cos(jlon+60*SM_RAD))+'" y="'+solF(SOL_CY-k*jr*Math.sin(jlon+60*SM_RAD)-12)+'" text-anchor="middle" font-size="11" fill="#c8b48f" paint-order="stroke" stroke="#0a1020" stroke-width="3">Trojans</text>';
   }
   return out;
 }
@@ -180,7 +180,7 @@ function smCometLayer(ms,outer,k){
       var d=Math.sqrt(p.x*p.x+p.y*p.y)||1, tl=Math.min(46,Math.max(10,26/Math.max(p.r,0.3)));
       out+='<line x1="'+solF(px)+'" y1="'+solF(py)+'" x2="'+solF(px+tl*p.x/d)+'" y2="'+solF(py-tl*p.y/d)+'" stroke="#7dd3fc" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>';
       out+='<circle cx="'+solF(px)+'" cy="'+solF(py)+'" r="3" fill="#e0f2fe"/>';
-      out+='<text x="'+solF(px)+'" y="'+solF(py+16)+'" text-anchor="middle" font-size="11" fill="#bae6fd" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+c[1]+'</text>';
+      out+='<text class="fd fs" x="'+solF(px)+'" y="'+solF(py+16)+'" text-anchor="middle" font-size="11" fill="#bae6fd" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+c[1]+'</text>';
     }
   }
   return out;

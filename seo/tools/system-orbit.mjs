@@ -50,11 +50,11 @@ export const SYS_EX = SYS_CX + SYS_REO, SYS_MX = SYS_EX + SYS_RMO;
 export const SYS_TILT = Math.PI * 23.4 / 180, SYS_AXL = SYS_RE + 7;
 export const sysFigure = `<svg viewBox="0 0 ${SYS_W} ${SYS_H}" role="img" aria-label="Earth going round the sun with its axis leaning one fixed way, while the moon goes round the Earth keeping one face toward it; every lit side faces the sun. A view slider tips the whole scene from overhead to a side view, where the moon's tilted orbit visibly misses the sun-Earth line." class="sys-fig">
   <rect width="${SYS_W}" height="${SYS_H}" rx="16" fill="#0a1020"/>
-  <text x="12" y="${SYS_CY - 8}" font-size="11" fill="#94a3b8">June - North</text>
-  <text x="12" y="${SYS_CY + 8}" font-size="10" fill="#64748b">leans sunward</text>
-  <text x="${SYS_W - 12}" y="${SYS_CY - 8}" text-anchor="end" font-size="11" fill="#94a3b8">December - North</text>
-  <text x="${SYS_W - 12}" y="${SYS_CY + 8}" text-anchor="end" font-size="10" fill="#64748b">leans away</text>
-  <text x="${SYS_CX}" y="16" text-anchor="middle" font-size="11" fill="#94a3b8">Sun is above the equator</text>
+  <text class="sys-s" x="12" y="${SYS_CY - 8}" font-size="11" fill="#94a3b8">June: north</text>
+  <text class="sys-s sys-s2" x="12" y="${SYS_CY + 8}" font-size="10" fill="#94a3b8">leans to Sun</text>
+  <text class="sys-s" x="${SYS_W - 12}" y="${SYS_CY - 8}" text-anchor="end" font-size="11" fill="#94a3b8">December: north</text>
+  <text class="sys-s sys-s2" x="${SYS_W - 12}" y="${SYS_CY + 8}" text-anchor="end" font-size="10" fill="#94a3b8">leans away</text>
+  <text class="sys-t" x="${SYS_CX}" y="16" text-anchor="middle" font-size="11" fill="#94a3b8">Sun is above the equator</text>
   <text x="${SYS_CX}" y="${SYS_H - 12}" text-anchor="middle" font-size="11" fill="#94a3b8">Sun is above the equator</text>
   ${/* everything that MOVES lives inside #sys-scene. Without JS it is exactly
        the old flat CSS-animated drawing; the view-tilt script clears this group

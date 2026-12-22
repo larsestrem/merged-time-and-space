@@ -1895,8 +1895,8 @@ const TIME_LEARNING_PANELS = `<div class="home-learning">
 const SECTION_PAGES = [
   {
     slug: "time", h1: "Time",
-    title: "Time — Online Alarm Clock, Timer, Stopwatch, World Clock & Countdowns",
-    desc: "Free, full-screen clock tools that run in your browser: an alarm clock, a countdown timer, a stopwatch with laps, every time zone at once, a time-difference calculator, a 12/24-hour converter and the next solstice, eclipse and clock change.",
+    title: "Alarm Clock, Timer, Stopwatch and World Clock",
+    desc: "Free online clock tools: an alarm, timer, stopwatch, world clock, time difference calculator and 24-hour clock converter. They all work full screen.",
     lede: LEDE.time,
     board: [
       [ALARM_CARD, 4], [TIMER_CARD, 4], [STOPWATCH_CARD, 4],
@@ -1982,7 +1982,7 @@ writeFileSync(join(root, "index.html"), doc({
      the address IS the name, set the way the wordmark sets it. The section
      pages carry the keyword titles now. */
   title: "TimeAndSpace.Science",
-  desc: "Free tools and simulators for gravity, motion, time and space: alarm clock, timer, stopwatch, world clock, sunrise and sunset, moon phases, tides, the day/night map and the planets on their real orbits. No sign-up, no ads.",
+  desc: "Explore the Sun, Moon, planets, tides and time with free simulators and clock tools. See why things happen, and try it yourself. No sign-up.",
   canon: "/",
   ogTitle: "TimeAndSpace.Science — Track, Record & Understand the Universe",
   body: portalBody,

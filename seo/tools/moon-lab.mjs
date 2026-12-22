@@ -147,7 +147,7 @@ function mlFrame(body,label){
     +'<g font-family="system-ui,-apple-system,Segoe UI,sans-serif">'+body+'</g></svg>';
 }
 function mlText(x,y,s,size,fill,anchor,weight){
-  return '<text x="'+x+'" y="'+y+'" font-size="'+(size||13)+'" fill="'+(fill||'#94a3b8')+'" text-anchor="'+(anchor||'middle')+'" font-weight="'+(weight||500)+'">'+s+'</text>';
+  return '<text class="'+(+size<13?'ml-t ml-xs':+size>15?'ml-t ml-b':'ml-t')+'" x="'+x+'" y="'+y+'" font-size="'+(size||13)+'" fill="'+(fill||'#94a3b8')+'" text-anchor="'+(anchor||'middle')+'" font-weight="'+(weight||500)+'">'+s+'</text>';
 }
 function mlSun(x,y,r){
   var s='<g stroke="#fbbf24" stroke-width="2" opacity=".55">';
@@ -243,7 +243,7 @@ function mlDraw(state,value,opt){
       +(full?'<path d="M 398 160 L 690 120 L 690 240 L 398 200 Z" fill="#020617" stroke="#334155" stroke-width="2"/>':'')
       +'<line x1="'+(full?398:115)+'" y1="180" x2="'+moonX+'" y2="'+(180-off)+'" stroke="#67e8f9" stroke-width="2" stroke-dasharray="5 6"/>'
       +mlMoon(moonX,180-off,19)+mlText(moonX,105-off,(full?'full moon':'new moon'),13,'#cbd5e1')
-      +mlText(500,318,'Vertical separation is exaggerated so '+mlFix(v,1)+'° can be seen',13,'#94a3b8');
+      +mlText(500,318,'Height is exaggerated so '+mlFix(v,1)+'° can be seen',13,'#94a3b8');
     result=v<.05?'At 0° the centers line up: this model produces an eclipse every new and full moon.':'At '+mlFix(v,1)+'°, the Moon passes above or below the exact line. An eclipse happens only near an orbital crossing.';
   }else if(state==='supermoon'){
     var d=near+(far-near)*v/100,scale=far/d,bright=scale*scale,r0=58,r1=r0*scale;
@@ -258,7 +258,7 @@ function mlDraw(state,value,opt){
     for(var day=1;day<=days;day++){var col=(day-1)%7,row=Math.floor((day-1)/7),cx=startX+col*cellW,cy=startY+row*cellH;
       b+='<rect x="'+(cx-30)+'" y="'+(cy-25)+'" width="60" height="38" rx="7" fill="#111827" stroke="#334155"/>'
         +mlText(cx-21,cy-10,day,10,'#94a3b8','start');
-      if(day===Math.round(v)||day===Math.floor(second)&&inside)b+='<circle cx="'+(cx+8)+'" cy="'+(cy-7)+'" r="11" fill="#f8fafc" stroke="'+(day===Math.floor(second)?'#67e8f9':'#fbbf24')+'" stroke-width="3"/>';
+      if(day===Math.round(v)||day===Math.floor(second)&&inside)b+='<circle cx="'+(cx+14)+'" cy="'+(cy-5)+'" r="11" fill="#f8fafc" stroke="'+(day===Math.floor(second)?'#67e8f9':'#fbbf24')+'" stroke-width="3"/>';
     }
     b+=mlText(360,335,inside?'Two full moons fit inside the same calendar box.':'The second full moon lands in the next month.',14,inside?'#67e8f9':'#fbbf24');
     result='First full moon on day '+v+'; the next is about day '+mlFix(second,1)+'. '+(inside?'That fits inside '+days+' days, so the second is a blue moon.':'That does not fit inside '+days+' days.');

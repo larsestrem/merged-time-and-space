@@ -188,7 +188,7 @@ function ovScene(o,t){
     var rr=auPx*stp*i;
     if(rr>OV_MAXR) break;
     s+='<circle cx="320" cy="320" r="'+rr.toFixed(1)+'" fill="none" stroke="#5b7ba8" stroke-opacity=".18" stroke-width="1"/>';
-    if(i===1||i%2===0) s+='<text x="'+(320+rr).toFixed(1)+'" y="314" font-size="10" fill="#5b7ba8" text-anchor="middle">'+(+(stp*i).toFixed(2))+' AU</text>';
+    if(i===1||i%2===0) s+='<text'+(i===1?' class="fc"':'')+' x="'+(320+rr).toFixed(1)+'" y="314" font-size="10" fill="#5b7ba8" text-anchor="middle">'+(+(stp*i).toFixed(2))+' AU</text>';
   }
   /* the path */
   if(o.escape&&track){
@@ -533,8 +533,8 @@ const hubHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
 ${head({
-  title: "Orbital Velocity Simulator — Why Planets Don't Fall Into the Sun",
-  desc: `Change a planet's distance and speed and watch the orbit answer: circle, ellipse, escape, or a fall into the sun. Shows the sun's pull per kilogram at every distance, and why Mercury must travel ${n1(MERCURY.vc)} km/s while Neptune needs only ${n1(NEPTUNE.vc)}.`,
+  title: "Orbital Velocity Simulator: Why Planets Stay in Orbit",
+  desc: "Change a planet's speed and distance, then watch what happens. Will it circle the Sun, fly away, or fall in? Find out why planets stay in orbit.",
   path: OV_PATH,
   ld: `\n<script type="application/ld+json">${breadcrumbLD(SITE, [{ name: "Time and Space Science", url: "/" }, { name: "Orbital velocity simulator", url: OV_PATH }])}</script>\n${learningLd({ name: "Orbital Velocity Simulator", url: `${SITE}${OV_PATH}`, description: "An interactive model of orbital velocity and gravity: set a distance and a sideways speed and watch whether the result is a circle, an ellipse, an escape or a fall into the sun." })}`,
   faq: FAQ,
@@ -574,7 +574,7 @@ const whyHtml = `<!DOCTYPE html>
 <head>
 ${head({
   title: "Why Don't the Planets Fall Into the Sun?",
-  desc: `They are falling — constantly. An orbit is a fall that keeps missing. Why the sun's pull is ${n1(MERCURY.gRel)}× stronger at Mercury than at Earth, why that means Mercury must travel faster rather than get dragged in, and why a planet's own mass makes no difference at all.`,
+  desc: "The Sun pulls on every planet, so why don't they fall in? They are falling, but they also move sideways fast enough to keep missing. See how it works.",
   path: OV_WHY,
   ld: `\n<script type="application/ld+json">${breadcrumbLD(SITE, [{ name: "Time and Space Science", url: "/" }, { name: "Orbital velocity simulator", url: OV_PATH }, { name: "Why planets don't fall into the sun", url: OV_WHY }])}</script>\n${learningLd({ name: "Why don't the planets fall into the sun?", url: `${SITE}${OV_WHY}`, description: "An explanation of orbits as continuous free fall, why stronger gravity closer to the sun requires greater orbital speed, and why orbital motion is independent of mass.", type: "explanation" })}`,
   faq: WHY_FAQ,

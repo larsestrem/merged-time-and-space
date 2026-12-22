@@ -139,7 +139,7 @@ const warningsHtml = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Screen Warnings — Burn-In &amp; Overnight Device Use</title>
-<meta name="description" content="Using the alarm clock in full-screen bedside mode overnight? Read about screen burn-in risk, device heat, and why you should follow your manufacturer's guidance on overnight and charging use.">
+<meta name="description" content="Leaving the bedside clock on all night? Learn how to avoid screen burn-in and heat, and how to charge your device safely.">
 <link rel="canonical" href="${SITE}/alarm-clock/warnings/">
 <meta property="og:title" content="Screen Warnings — Burn-In &amp; Overnight Device Use">
 <meta property="og:type" content="article">

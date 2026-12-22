@@ -330,7 +330,7 @@ function satView(ms,idx,opt){
   }
   /* the planet */
   out+='<circle cx="'+SOL_CX+'" cy="'+SOL_CY+'" r="'+solF(pr)+'" fill="'+(SOL_COL[plName(idx)]||'#94a3b8')+'"/>';
-  out+='<text x="'+SOL_CX+'" y="'+solF(SOL_CY+pr+18)+'" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+plName(idx)+'</text>';
+  out+='<text class="fd" x="'+SOL_CX+'" y="'+solF(SOL_CY+pr+18)+'" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+plName(idx)+'</text>';
 
   var inner=[];
   for(var s=0;s<shown.length;s++){
@@ -356,24 +356,24 @@ function satView(ms,idx,opt){
     /* the test is on the ORBITAL radius, not the drawn one, so which moons get
        a label does not change as they go round — or as the view tilts. */
     if(a>=46)
-      out+='<text x="'+solF(mx)+'" y="'+solF(my-mr-7)+'" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+m[0]+'</text>';
+      out+='<text'+(a<115&&m[0]!=='Io'?' class="fc"':'')+' x="'+solF(Math.max(58,Math.min(SOL_W-58,mx)))+'" y="'+solF(my-mr-7)+'" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+m[0]+'</text>';
     else inner.push(m[0]);
   }
   if(inner.length){
     var ir=0;
     for(var q=0;q<shown.length;q++){ var qa=sys.moons[shown[q]][1]*k; if(qa<46) ir=Math.max(ir,qa); }
     /* clears the bottom of the innermost ring, which the tilt has flattened */
-    out+='<text x="'+SOL_CX+'" y="'+solF(SOL_CY+Math.max(pr,ir*sct)+16)+'" text-anchor="middle" font-size="11" fill="#94a3b8" paint-order="stroke" stroke="#080d1a" stroke-width="3">'
+    out+='<text class="fd2" x="'+SOL_CX+'" y="'+solF(SOL_CY+Math.max(pr,ir*sct)+16)+'" text-anchor="middle" font-size="11" fill="#94a3b8" paint-order="stroke" stroke="#080d1a" stroke-width="3">'
        +(inner.length>1?inner.slice(0,-1).join(', ')+' and '+inner[inner.length-1]+' are in here':inner[0]+' is in here')+'</text>';
   }
   /* anything too far out to draw still gets said, with its real distance */
   if(off.length){
     var lab=[]; for(i=0;i<off.length;i++)
       lab.push(sys.moons[off[i]][0]+' '+Math.round(sys.moons[off[i]][1]/outer)+'x further out');
-    out+='<text x="'+SOL_PAD+'" y="'+(SOL_PAD+16)+'" font-size="12" fill="#94a3b8">Off frame: '+lab.join(', ')+'</text>';
+    out+='<text class="fn" x="'+SOL_PAD+'" y="'+(SOL_PAD+16)+'" font-size="12" fill="#94a3b8">Off frame: '+lab.join(', ')+'</text>';
   }
-  out+='<text x="'+SOL_PAD+'" y="'+(SOL_PAD+34)+'" font-size="12" fill="#94a3b8">Orbit sizes, orbit speeds and the planet\\u2019s own disc are to scale'+(mag>1?'; the moons are drawn '+mag+'x oversize to be visible at all':'')+'.</text>';
-  out+='<text x="'+SOL_PAD+'" y="'+(SOL_PAD+50)+'" font-size="12" fill="#94a3b8">Where each moon sits on its orbit is not solved for here \\u2014 watch the motion, not the position.</text>';
+  out+='<text class="fn" x="'+SOL_PAD+'" y="'+(SOL_PAD+34)+'" font-size="12" fill="#94a3b8">Orbit sizes, orbit speeds and the planet\\u2019s own disc are to scale'+(mag>1?'; the moons are drawn '+mag+'x oversize to be visible at all':'')+'.</text>';
+  out+='<text class="fn" x="'+SOL_PAD+'" y="'+(SOL_PAD+50)+'" font-size="12" fill="#94a3b8">Where each moon sits on its orbit is not solved for here \\u2014 watch the motion, not the position.</text>';
   return out;
 }
 `;

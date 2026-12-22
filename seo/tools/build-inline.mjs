@@ -225,6 +225,8 @@ const SECTION_PROBES = {
   concept: /class="[^"]*\b(kicker|hub-teaser|hub-teasers|hub-qs|hub-kicker|hub-sim|glossary-item|more-info|graphic-block)\b/,
   questionexperiments: /class="[^"]*\b(q-experiments|q-experiment)\b/,
   moonlab: /class="[^"]*\bmoon-lab\b/,
+  /* diagram labels, scaled up on phones */
+  figtext: /class="[^"]*\b(sol-fig|sol-planbelt|orr-fig|sys-figwrap|dn-svg|wk-map|ov-fig|ol-fig|ml-svg)\b|id="(home-orr|home-sol|sun-year|sun-dial)"/,
   skybar: /class="[^"]*\bskybar\b/,
   news: /class="[^"]*\b(news-|sky-list)/,
 };

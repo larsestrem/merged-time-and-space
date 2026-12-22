@@ -549,7 +549,7 @@ if (isMain) for (const c of WC_CITIES) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Current Time in ${esc(c.city)} — Time Zone &amp; UTC Offset</title>
-<meta name="description" content="The current local time in ${esc(label)}, with the date, time zone${zone ? ` (${esc(zone)})` : ""}, ${esc(off.replace("−", "-"))} offset, daylight saving status, sunrise and sunset, and the difference from other cities.">
+<meta name="description" content="See the time in ${esc(label)} right now, with today's date, UTC offset, clock changes, sunrise and sunset, and the time difference from other cities.">
 <link rel="canonical" href="${SITE}${path}">
 <meta property="og:title" content="Current Time in ${esc(c.city)}">
 <meta property="og:description" content="Live local time in ${esc(label)}, with its time zone, UTC offset, daylight saving status and sunrise and sunset.">

@@ -10,6 +10,18 @@ output. See `CLAUDE.md` for the architecture and working rules. Deploy = push to
 `main` (Cloudflare auto-publishes).
 
 ---
+### 2026-12-22 (overnight, second batch): plainer pages, readable diagrams on phones
+
+- Concept, tide, timer, stopwatch, eclipse, supermoon, blue moon and full moon
+  pages rewritten in short sentences; browser limits explained without jargon.
+- FOUND: diagram labels rendered at 2 to 6 pixels on a phone on most simulator
+  pages. New `23c-figtext.css` sizes them up under 620px, drops notes that the
+  text already gives, and hides minor map cities. `.fs` undoes the view tilt's
+  squash on belt, comet and launch labels at every width.
+- Search descriptions shortened on about 1,300 pages so results do not cut them off.
+- Alarm-time pages said "06:30 in 12-hour time"; now they give both forms.
+- `docs/TODO.md` replaced; its list was about removed pages.
+
 ### 2026-12-22 (fourth): consent wiring, titles, planets on a phone
 
 - FOUND: Zaraz sends GA4 a page view on load and Consent Management is off, so

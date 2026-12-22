@@ -136,7 +136,7 @@ function faqHtml(t) {
     <p><strong>How do I set an alarm for ${esc(disp)}?</strong> This page already has ${esc(disp)} filled in — just tap <strong>Save</strong>. It rings at ${esc(disp)} as long as this tab (or its full-screen or floating window) stays open.</p>
     <p><strong>Will it go off if I close the tab?</strong> No — it's a browser alarm, so keep the tab open. Plug your phone in and tap <strong>Full screen</strong> for a large, always-on ${esc(disp)} alarm display.</p>
     <p><strong>Can I repeat it every day?</strong> Yes — open the alarm and choose <strong>Daily</strong>, or pick specific weekdays, to ring at ${esc(disp)} each day.</p>
-    <p class="hint">Counting a length of time rather than waiting for a clock time? Use the <a href="/timer/">online timer</a> instead — set it for a number of minutes and it rings when they are up. Given this time as ${esc(t.t24)} on a 24-hour clock? That's <a href="/24-hour-clock-converter/${convSlug(t.h, t.m)}/">${esc(t.t24)} in 12-hour time</a>.</p>
+    <p class="hint">Want to count down a number of minutes instead? Use the <a href="/timer/">online timer</a>. On a 24-hour clock, ${esc(t.disp)} is written ${esc(t.t24)}. <a href="/24-hour-clock-converter/${convSlug(t.h, t.m)}/">See how ${esc(t.t24)} converts</a>.</p>
   </div>`;
 }
 
@@ -148,7 +148,7 @@ for (const t of times) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Set Alarm for ${esc(t.disp)} — Free Online Alarm Clock</title>
-<meta name="description" content="Set a free online alarm for ${esc(t.disp)}. It's already filled in — tap Save, keep the tab open, and it rings right at ${esc(t.disp)}. One-time or repeating, no app, no sign-up.">
+<meta name="description" content="Set a free online alarm for ${esc(t.disp)}. The time is already filled in, so just tap Save and keep the page open. No app and no sign-up.">
 <link rel="canonical" href="${SITE}/alarm-clock/${t.slug}/">
 <meta property="og:title" content="Set Alarm for ${esc(t.disp)}">
 <meta property="og:description" content="A free online alarm preset to ${esc(t.disp)} — tap Save and keep the tab open.">

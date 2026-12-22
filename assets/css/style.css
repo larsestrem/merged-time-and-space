@@ -4663,6 +4663,40 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
   .moon-lab figcaption { padding: 0 14px 15px; }
 }
 
+/* DIAGRAM LABELS ON A PHONE. Every figure is drawn in its own units and scales
+   to the column, so a 12-unit label in a 900-unit drawing is under 5px on a
+   phone. A CSS size outranks the SVG attribute. .fd labels sit below their dot
+   and move down to clear it; .fn notes are repeated in the text beside the
+   figure, so the phone leaves them out of the picture. */
+/* .fs labels sit inside a group that is squashed to tilt the view; undo that */
+.fs{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(var(--un,1))}
+/* the solar system frame is 900 units in a column near 530px, so its labels are
+   small on a computer too */
+.sol-fig text,#home-sol text{font-size:18px}
+.sol-fig .fd,#home-sol .fd{transform:translateY(4px) scaleY(var(--un,1))}
+.sol-fig .fd2{font-size:16px;transform:translateY(12px)}
+.sol-fig text.fn,#home-sol text.fn{display:none}
+@media (max-width:620px){
+  .sol-fig text,#home-sol text,.sol-planbelt text{font-size:26px;stroke-width:6px}
+  .sol-fig .fd,#home-sol .fd,.sol-planbelt .fd{transform:translateY(12px) scaleY(var(--un,1))}
+  .sol-planbelt text{font-size:38px}
+  .sol-planbelt .fp0,.sol-planbelt .fp1,.sol-planbelt .fp2,.sol-fig .fd2,.sol-fig .fc,.ov-fig .fc,.sol-fig .fn,#home-sol .fn,.sol-planbelt .fn{display:none}
+  .orr-fig text,#home-orr text{font-size:15px}
+  .sys-figwrap text,.dn-system-fig text{font-size:19px}
+  .sys-figwrap .sys-s,.dn-system-fig .sys-s{transform:translateY(94px)}
+  .sys-figwrap .sys-s2{transform:translateY(100px)}
+  .sys-figwrap .sys-t,.dn-system-fig .sys-t{transform:translateY(7px)}
+  .ol-fig .ol-g{transform:translateY(-16px)}
+  .dn-svg text,.wk-map text{font-size:18px}
+  .dn-svg .dn-parlab,.wk-map .dn-parlab{font-size:15px}
+  .dn-svg .dn-min,.wk-map .dn-min{display:none}
+  .ov-fig text,.ol-fig text{font-size:19px}
+  .ml-svg .ml-t{font-size:19px;paint-order:stroke;stroke:#080d1a;stroke-width:4px}
+  .ml-svg .ml-xs{font-size:17px}
+  .ml-svg .ml-b{font-size:22px}
+  #sun-year text{font-size:18px}
+}
+
 /*TOOLCSS-START*/
 /* ---- /tides/ tool (stripped from non-tide pages by build-inline) ---- */
 /* a card with an open dropdown (search results / saved) must paint above

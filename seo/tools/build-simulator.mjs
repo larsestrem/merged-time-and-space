@@ -1017,7 +1017,7 @@ function buildHub() {
 <head>
 ${head({
     title: `${TITLE}`,
-    desc: "Watch the sun and moon move around the Earth for any place and any date — scrub a day, a week or a month with a slider, see the phase, sunrise, moonrise and the lit half of the Earth. Free, runs in your browser.",
+    desc: "See how the Sun, Earth and Moon line up for any place and date. Move through a day, a week or a month and watch the Moon's phase change.",
     path: SIM_PATH,
     ld: `\n<script type="application/ld+json">${breadcrumbLD(SITE, [{ name: "Time and Space Science", url: "/" }, { name: "Sun, Moon & Earth simulator", url: SIM_PATH }])}</script>\n${learningLd({ name: TITLE, url: `${SITE}${SIM_PATH}`, description: "An interactive model of the sun, the Earth and the moon: watch day and night, the phases, the seasons and the tides from any place on Earth." })}`,
   })}

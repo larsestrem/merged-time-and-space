@@ -311,13 +311,13 @@ function olScene(k,th){
   var showHint=!g.escape && Math.abs(k-1)<0.02 && (th<0.22 || th>Math.PI*2-0.22);
   if(showHint){
     s+='<line x1="'+sx.toFixed(1)+'" y1="'+sy.toFixed(1)+'" x2="'+(sx+tx*118).toFixed(1)+'" y2="'+(sy+ty*118).toFixed(1)+'" stroke="rgba(248,250,252,.35)" stroke-width="1.4" stroke-dasharray="6 5"/>';
-    s+='<text x="'+(sx+tx*122+8).toFixed(1)+'" y="'+(sy+ty*122).toFixed(1)+'" font-size="12" fill="#94a3b8">no gravity \\u2014 a straight line</text>';
+    s+='<text x="'+(sx+tx*122+8).toFixed(1)+'" y="'+(sy+ty*122).toFixed(1)+'" font-size="12" fill="#94a3b8">without gravity</text>';
   }
   s+='<line x1="'+sx.toFixed(1)+'" y1="'+sy.toFixed(1)+'" x2="'+vx.toFixed(1)+'" y2="'+vy.toFixed(1)+'" stroke="#4ade80" stroke-width="3" marker-end="url(#ol-av)"/>';
   s+='<line x1="'+sx.toFixed(1)+'" y1="'+sy.toFixed(1)+'" x2="'+gx.toFixed(1)+'" y2="'+gy.toFixed(1)+'" stroke="#fbbf24" stroke-width="3" marker-end="url(#ol-ag)"/>';
   s+='<circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="8" fill="#60a5fa" stroke="#dbeafe" stroke-width="1.6"/>';
   s+='<text x="'+olClamp(vx+tx*10+8,16,684).toFixed(1)+'" y="'+olClamp(vy+ty*10,16,406).toFixed(1)+'" font-size="12" font-weight="700" fill="#4ade80">velocity</text>';
-  s+='<text x="'+olClamp(gx-ux*8,16,684).toFixed(1)+'" y="'+olClamp(gy-uy*8-6,16,406).toFixed(1)+'" text-anchor="end" font-size="12" font-weight="700" fill="#fbbf24">gravity</text>';
+  s+='<text class="ol-g" x="'+olClamp(gx-ux*8,16,684).toFixed(1)+'" y="'+olClamp(gy-uy*8-6,16,406).toFixed(1)+'" text-anchor="end" font-size="12" font-weight="700" fill="#fbbf24">gravity</text>';
   return s;
 }
 `;
@@ -421,7 +421,7 @@ function tidesDiagram() {
     <circle class="dns-glow" cx="540" cy="138" r="28"/><circle cx="540" cy="138" r="18" fill="#e8e0c8"/>
     <text class="dns-lab" x="300" y="143" text-anchor="middle">Earth</text>
     <text class="dns-lab" x="158" y="132" text-anchor="middle">high</text><text class="dns-lab" x="158" y="152" text-anchor="middle">tide</text>
-    <text class="dns-lab" x="430" y="112" text-anchor="middle">high tide</text>
+    <text class="dns-lab" x="444" y="112" text-anchor="middle">high tide</text>
     <text class="dns-lab" x="300" y="48" text-anchor="middle">low tide</text>
     <text class="dns-lab" x="300" y="240" text-anchor="middle">low tide</text>
     <text class="dns-lab" x="540" y="96" text-anchor="middle">Moon</text>

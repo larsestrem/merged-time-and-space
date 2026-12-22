@@ -1016,7 +1016,7 @@ function satView(ms,idx,opt){
   }
   /* the planet */
   out+='<circle cx="'+SOL_CX+'" cy="'+SOL_CY+'" r="'+solF(pr)+'" fill="'+(SOL_COL[plName(idx)]||'#94a3b8')+'"/>';
-  out+='<text x="'+SOL_CX+'" y="'+solF(SOL_CY+pr+18)+'" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+plName(idx)+'</text>';
+  out+='<text class="fd" x="'+SOL_CX+'" y="'+solF(SOL_CY+pr+18)+'" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+plName(idx)+'</text>';
 
   var inner=[];
   for(var s=0;s<shown.length;s++){
@@ -1042,29 +1042,181 @@ function satView(ms,idx,opt){
     /* the test is on the ORBITAL radius, not the drawn one, so which moons get
        a label does not change as they go round — or as the view tilts. */
     if(a>=46)
-      out+='<text x="'+solF(mx)+'" y="'+solF(my-mr-7)+'" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+m[0]+'</text>';
+      out+='<text'+(a<115&&m[0]!=='Io'?' class="fc"':'')+' x="'+solF(Math.max(58,Math.min(SOL_W-58,mx)))+'" y="'+solF(my-mr-7)+'" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+m[0]+'</text>';
     else inner.push(m[0]);
   }
   if(inner.length){
     var ir=0;
     for(var q=0;q<shown.length;q++){ var qa=sys.moons[shown[q]][1]*k; if(qa<46) ir=Math.max(ir,qa); }
     /* clears the bottom of the innermost ring, which the tilt has flattened */
-    out+='<text x="'+SOL_CX+'" y="'+solF(SOL_CY+Math.max(pr,ir*sct)+16)+'" text-anchor="middle" font-size="11" fill="#94a3b8" paint-order="stroke" stroke="#080d1a" stroke-width="3">'
+    out+='<text class="fd2" x="'+SOL_CX+'" y="'+solF(SOL_CY+Math.max(pr,ir*sct)+16)+'" text-anchor="middle" font-size="11" fill="#94a3b8" paint-order="stroke" stroke="#080d1a" stroke-width="3">'
        +(inner.length>1?inner.slice(0,-1).join(', ')+' and '+inner[inner.length-1]+' are in here':inner[0]+' is in here')+'</text>';
   }
   /* anything too far out to draw still gets said, with its real distance */
   if(off.length){
     var lab=[]; for(i=0;i<off.length;i++)
       lab.push(sys.moons[off[i]][0]+' '+Math.round(sys.moons[off[i]][1]/outer)+'x further out');
-    out+='<text x="'+SOL_PAD+'" y="'+(SOL_PAD+16)+'" font-size="12" fill="#94a3b8">Off frame: '+lab.join(', ')+'</text>';
+    out+='<text class="fn" x="'+SOL_PAD+'" y="'+(SOL_PAD+16)+'" font-size="12" fill="#94a3b8">Off frame: '+lab.join(', ')+'</text>';
   }
-  out+='<text x="'+SOL_PAD+'" y="'+(SOL_PAD+34)+'" font-size="12" fill="#94a3b8">Orbit sizes, orbit speeds and the planet\u2019s own disc are to scale'+(mag>1?'; the moons are drawn '+mag+'x oversize to be visible at all':'')+'.</text>';
-  out+='<text x="'+SOL_PAD+'" y="'+(SOL_PAD+50)+'" font-size="12" fill="#94a3b8">Where each moon sits on its orbit is not solved for here \u2014 watch the motion, not the position.</text>';
+  out+='<text class="fn" x="'+SOL_PAD+'" y="'+(SOL_PAD+34)+'" font-size="12" fill="#94a3b8">Orbit sizes, orbit speeds and the planet\u2019s own disc are to scale'+(mag>1?'; the moons are drawn '+mag+'x oversize to be visible at all':'')+'.</text>';
+  out+='<text class="fn" x="'+SOL_PAD+'" y="'+(SOL_PAD+50)+'" font-size="12" fill="#94a3b8">Where each moon sits on its orbit is not solved for here \u2014 watch the motion, not the position.</text>';
   return out;
 }
 
 /* small: not drawn on this page */
-/* transfer: not drawn on this page */
+
+var TR_GM_SUN=1.32712440018e11;      /* km^3/s^2 */
+var TR_GM_EARTH=398600.44;
+var TR_LEO=6678;                     /* km: a 300 km parking orbit, Earth radius + 300 */
+var TR_DAY=86400000;
+
+/* the targets a transfer is offered for: index, and the label used in the UI */
+var TR_TARGETS=[[3,'Mars'],[4,'Jupiter'],[5,'Saturn']];
+
+function trAU(){ return PL_AU; }
+function trR(idx,ms){ var p=plPos(idx,ms); return Math.sqrt(p.x*p.x+p.y*p.y)*PL_AU; }   /* km, in the ecliptic plane */
+function trLon(idx,ms){ var p=plPos(idx,ms); return Math.atan2(p.y,p.x); }
+function trWrapPi(a){ while(a>Math.PI) a-=2*Math.PI; while(a<-Math.PI) a+=2*Math.PI; return a; }
+
+/* the half-ellipse from Earth's radius at t0 to the target's radius on arrival.
+   Iterated because the arrival radius depends on the flight time it sets. */
+function trSolve(idx,t0){
+  var r1=trR(2,t0), a=(r1+trR(idx,t0))/2, tf=0, i;
+  for(i=0;i<8;i++){
+    tf=Math.PI*Math.sqrt(a*a*a/TR_GM_SUN)*1000;         /* ms */
+    var r2=trR(idx,t0+tf), na=(r1+r2)/2;
+    if(Math.abs(na-a)<1) { a=na; break; }
+    a=na;
+  }
+  tf=Math.PI*Math.sqrt(a*a*a/TR_GM_SUN)*1000;
+  var r2=trR(idx,t0+tf);
+  /* how far the target misses the far end of the ellipse, in radians */
+  var miss=trWrapPi(trLon(idx,t0+tf)-(trLon(2,t0)+Math.PI));
+  return { t0:t0, tf:tf, a:a, r1:r1, r2:r2, e:(r2-r1)/(r2+r1), miss:miss, lon1:trLon(2,t0) };
+}
+
+/* The next departure at or after ms. Earth laps every target, so as the
+   departure date slides forward the miss angle falls steadily — about half a
+   degree a day for Mars, a degree for Saturn — and the window is where it
+   crosses zero. Scan for that crossing, then bisect. The 6-day step is a small
+   fraction of a synodic period, so no window can be stepped over, and the
+   guard rejects the jump where the angle wraps from -180 to +180 rather than
+   crossing. */
+function trWindow(idx,ms){
+  var step=6*TR_DAY, prev=trSolve(idx,ms), t=ms, i, cur;
+  for(i=0;i<760;i++){                                   /* up to ~12.5 years */
+    t+=step; cur=trSolve(idx,t);
+    if(prev.miss>0&&cur.miss<=0&&(prev.miss-cur.miss)<Math.PI){
+      var lo=t-step, hi=t, j;
+      for(j=0;j<44;j++){
+        var mid=(lo+hi)/2;
+        if(trSolve(idx,mid).miss>0) lo=mid; else hi=mid;
+      }
+      return trSolve(idx,(lo+hi)/2);
+    }
+    prev=cur;
+  }
+  return null;
+}
+
+/* The next n windows, not just the next one. Each search restarts a fortnight
+   past the last departure found, which is far enough to clear the window it just
+   solved and far short of the synodic period, so none can be skipped. */
+function trWindows(idx,ms,n){
+  var out=[], t=ms, i, w;
+  for(i=0;i<n;i++){
+    w=trWindow(idx,t); if(!w) break;
+    out.push(w); t=w.t0+14*TR_DAY;
+  }
+  return out;
+}
+
+/* speeds, and therefore the cost of the trip */
+function trBurns(s){
+  var vDep=Math.sqrt(TR_GM_SUN*(2/s.r1-1/s.a));         /* on the transfer ellipse at departure */
+  var vE=Math.sqrt(TR_GM_SUN*(2/s.r1-1/(PL_EL[2][1]*PL_AU)));
+  var vArr=Math.sqrt(TR_GM_SUN*(2/s.r2-1/s.a));
+  return { vDep:vDep, vE:vE, dv1:vDep-vE, vArr:vArr };
+}
+/* the full accounting for one target: heliocentric burns, plus what it costs to
+   leave a low Earth orbit at all (which is most of a rocket) */
+function trCost(idx,s){
+  var b=trBurns(s);
+  var vT=Math.sqrt(TR_GM_SUN*(2/s.r2-1/(PL_EL[idx][1]*PL_AU)));
+  var dv2=vT-b.vArr;
+  var vinf=b.dv1;
+  var vLeo=Math.sqrt(TR_GM_EARTH/TR_LEO);
+  var vEsc=Math.sqrt(vinf*vinf+2*TR_GM_EARTH/TR_LEO);
+  return { dv1:b.dv1, dv2:dv2, total:b.dv1+Math.abs(dv2), vinf:vinf,
+           injection:vEsc-vLeo, vDep:b.vDep, vE:b.vE, vArr:b.vArr, vT:vT };
+}
+
+/* where the craft is at time ms, or null if it is not flying yet / already
+   arrived. Kepler on the transfer ellipse, same solver the planets use. */
+function trCraft(s,ms){
+  if(ms<s.t0||ms>s.t0+s.tf) return null;
+  var n=Math.PI/s.tf;                                    /* half a revolution over tf */
+  var M=n*(ms-s.t0), E=plKepler(M,s.e);
+  var aAU=s.a/PL_AU;
+  var xo=aAU*(Math.cos(E)-s.e), yo=aAU*Math.sqrt(1-s.e*s.e)*Math.sin(E);
+  var c=Math.cos(s.lon1), sn=Math.sin(s.lon1);           /* perihelion at the departure longitude */
+  return { x:c*xo-sn*yo, y:sn*xo+c*yo, r:Math.sqrt(xo*xo+yo*yo) };
+}
+
+/* the closest the two planets get: local minima of the real separation. Not the
+   same instant as opposition, and not the same distance every time, which is
+   the whole point of showing it. */
+function trClosest(idx,ms,count){
+  var out=[], step=TR_DAY, sep=function(t){
+    var a=plPos(2,t), b=plPos(idx,t);
+    return Math.sqrt((a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y)+(a.z-b.z)*(a.z-b.z));
+  };
+  var p0=sep(ms-step), p1=sep(ms), t=ms, i;
+  for(i=0;i<7000&&out.length<count;i++){
+    t+=step; var p2=sep(t);
+    if(p1<p0&&p1<=p2){
+      /* refine to the hour */
+      var lo=t-2*step, hi=t, j;
+      for(j=0;j<30;j++){
+        var m1=lo+(hi-lo)/3, m2=hi-(hi-lo)/3;
+        if(sep(m1)<sep(m2)) hi=m2; else lo=m1;
+      }
+      var tm=(lo+hi)/2;
+      out.push({ t:tm, au:sep(tm) });
+    }
+    p0=p1; p1=p2;
+  }
+  return out;
+}
+
+/* ---- drawing ------------------------------------------------------------- */
+/* the flight path: the half ellipse, where the planets are when it leaves and
+   when it lands, and the craft itself if the clock is inside the flight. */
+function trLayer(ms,idx,outer,k,s){
+  if(!s) return '';
+  var out='', i, pts=[];
+  var aAU=s.a/PL_AU, c=Math.cos(s.lon1), sn=Math.sin(s.lon1);
+  for(i=0;i<=120;i++){
+    var E=i/120*Math.PI;
+    var xo=aAU*(Math.cos(E)-s.e), yo=aAU*Math.sqrt(1-s.e*s.e)*Math.sin(E);
+    pts.push(solF(SOL_CX+k*(c*xo-sn*yo))+','+solF(SOL_CY-k*(sn*xo+c*yo)));
+  }
+  out+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#facc15" stroke-opacity=".85" stroke-width="2"/>';
+  /* departure and arrival, as hollow markers on the two orbits */
+  var e0=plPos(2,s.t0), p1=plPos(idx,s.t0+s.tf);
+  out+='<circle cx="'+solF(SOL_CX+k*e0.x)+'" cy="'+solF(SOL_CY-k*e0.y)+'" r="7" fill="none" stroke="#facc15" stroke-width="1.5"/>';
+  out+='<circle cx="'+solF(SOL_CX+k*p1.x)+'" cy="'+solF(SOL_CY-k*p1.y)+'" r="9" fill="none" stroke="#facc15" stroke-width="1.5" stroke-dasharray="3 3"/>';
+  out+='<text class="fd fs" x="'+solF(SOL_CX+k*e0.x)+'" y="'+solF(SOL_CY-k*e0.y+22)+'" text-anchor="middle" font-size="11" fill="#fde68a" paint-order="stroke" stroke="#0a1020" stroke-width="3">launch</text>';
+  out+='<text class="fd fs" x="'+solF(SOL_CX+k*p1.x)+'" y="'+solF(SOL_CY-k*p1.y+24)+'" text-anchor="middle" font-size="11" fill="#fde68a" paint-order="stroke" stroke="#0a1020" stroke-width="3">arrive</text>';
+  var cr=trCraft(s,ms);
+  if(cr){
+    var cx=SOL_CX+k*cr.x, cy=SOL_CY-k*cr.y;
+    out+='<circle cx="'+solF(cx)+'" cy="'+solF(cy)+'" r="4" fill="#fef9c3"/>';
+    out+='<circle cx="'+solF(cx)+'" cy="'+solF(cy)+'" r="9" fill="none" stroke="#facc15" stroke-opacity=".7"/>';
+  }
+  return out;
+}
+
 
 var SOL_RUNGS=[["moon","Earth & the Moon",0,0,"em",2],["inner","The inner planets",1.62,4,"sys",-1],["mars","Out to Mars",1.72,4,"sys",-1],["belt","Out to the asteroid belt",3.75,4,"sys",-1],["jupiter","Out to Jupiter",5.75,5,"sys",-1],["saturn","Out to Saturn",10.3,6,"sys",-1],["neptune","Out to Neptune",31.5,8,"sys",-1],["pluto","Out to Pluto (a dwarf planet)",50,9,"sys",-1],["mars-moons","Mars: Phobos & Deimos",0,0,"moons",3],["jupiter-moons","Jupiter: the Galilean moons",0,0,"moons",4],["saturn-moons","Saturn: the rings & Titan",0,0,"moons",5],["uranus-moons","Uranus: Titania & Miranda",0,0,"moons",6],["neptune-moons","Neptune: Triton",0,0,"moons",7],["pluto-moons","Pluto: Charon & the small four",0,0,"moons",8]];
 var SOL_SPANS=[['month','Month',30],['year','Year',365.25],['decade','Decade',3652.5],['century','Century',36525]];
@@ -1219,11 +1371,11 @@ function solMoonView(ms,tl){
   out+='<circle cx="'+solF(mx)+'" cy="'+solF(my)+'" r="9" fill="none" stroke="#cbd5e1" stroke-opacity=".38" stroke-dasharray="2 3"/>'
      + '<circle cx="'+solF(mx)+'" cy="'+solF(my)+'" r="'+solF(mr)+'" fill="#4b5563"/>'
      + '<path d="M'+solF(mx+mr*K)+' '+solF(my-mr*K)+'A'+solF(mr)+' '+solF(mr)+' 0 0 0 '+solF(mx-mr*K)+' '+solF(my+mr*K)+'Z" fill="#e8eef7"/>';
-  out+='<text x="'+SOL_CX+'" y="'+(SOL_CY+38)+'" text-anchor="middle" font-size="13" fill="#e2e8f0">Earth</text>';
+  out+='<text class="fd" x="'+SOL_CX+'" y="'+(SOL_CY+38)+'" text-anchor="middle" font-size="13" fill="#e2e8f0">Earth</text>';
   out+='<text x="'+solF(mx)+'" y="'+solF(my-22)+'" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Moon</text>';
-  out+='<text x="'+SOL_PAD+'" y="'+(SOL_PAD+4)+'" font-size="13" fill="#fcd34d">Sunlight arrives from here</text>';
-  out+='<text x="'+SOL_PAD+'" y="'+(SOL_PAD+24)+'" font-size="12" fill="#94a3b8">Both bodies AND the gap between them are to scale here \u2014 the only view on this page that is.</text>';
-  out+='<text x="'+SOL_PAD+'" y="'+(SOL_PAD+40)+'" font-size="12" fill="#94a3b8">That is why they are so small: the moon sits about 30 Earth-diameters away. The dashed ring is only a pointer to the moon, not its size.</text>';
+  out+='<text class="fn" x="'+SOL_PAD+'" y="'+(SOL_PAD+4)+'" font-size="13" fill="#fcd34d">Sunlight arrives from here</text>';
+  out+='<text class="fn" x="'+SOL_PAD+'" y="'+(SOL_PAD+24)+'" font-size="12" fill="#94a3b8">Both bodies AND the gap between them are to scale here \u2014 the only view on this page that is.</text>';
+  out+='<text class="fn" x="'+SOL_PAD+'" y="'+(SOL_PAD+40)+'" font-size="12" fill="#94a3b8">That is why they are so small: the moon sits about 30 Earth-diameters away. The dashed ring is only a pointer to the moon, not its size.</text>';
   return out;
 }
 
@@ -1245,7 +1397,7 @@ function solSystemView(ms,rung,opt){
   /* The belt, the comets and the flight path are all drawn IN the plane, so one
      vertical squash about the centre tilts them exactly — no per-layer maths,
      and they cannot fall out of step with the orbits. */
-  var flat0='<g transform="translate(0 '+solF(SOL_CY*(1-ct))+') scale(1 '+solF(ct)+')">', flat1='</g>';
+  var flat0='<g style="--un:'+solF(1/Math.max(ct,.2))+'" transform="translate(0 '+solF(SOL_CY*(1-ct))+') scale(1 '+solF(ct)+')">', flat1='</g>';
   if(opt.belt) out+=(tilted?flat0:'')+smBeltLayer(ms,outer,k)+(tilted?flat1:'');
   /* the plane itself, faintly: a set of tilted rings needs something to be
      tilted AGAINST or it reads as a pile of ellipses */
@@ -1253,7 +1405,7 @@ function solSystemView(ms,rung,opt){
     out+='<ellipse cx="'+SOL_CX+'" cy="'+SOL_CY+'" rx="'+solF(k*outer*i/4)+'" ry="'+solF(k*outer*i/4*ct)+'" fill="none" stroke="#e2e8f0" stroke-opacity=".07"/>';
   out+='<circle cx="'+SOL_CX+'" cy="'+SOL_CY+'" r="'+(SOL_R.Sun+11)+'" fill="#fcd34d" fill-opacity=".18"/>';
   out+='<circle cx="'+SOL_CX+'" cy="'+SOL_CY+'" r="'+SOL_R.Sun+'" fill="'+SOL_COL.Sun+'"/>';
-  out+='<text x="'+SOL_CX+'" y="'+(SOL_CY+SOL_R.Sun+18)+'" text-anchor="middle" font-size="12" fill="#fcd34d">Sun</text>';
+  out+='<text class="fd" x="'+SOL_CX+'" y="'+(SOL_CY+SOL_R.Sun+18)+'" text-anchor="middle" font-size="12" fill="#fcd34d">Sun</text>';
   var marks=[];
   /* one radial gradient per planet, always — a highlight near the upper-left
      and a darker rim, so the body reads as a lit sphere instead of a flat
@@ -1289,14 +1441,14 @@ function solSystemView(ms,rung,opt){
     /* labels only where they will not pile up: on the crowded rungs the inner
        four share one label rather than four overlapping ones */
     if(n<=5||m[4]>=4)
-      out+='<text x="'+solF(px)+'" y="'+solF(py-SOL_R[nm2]-8)+'" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+nm2+'</text>';
+      out+='<text class="fp'+m[4]+'" x="'+solF(Math.max(58,Math.min(SOL_W-58,px)))+'" y="'+solF(py-SOL_R[nm2]-8)+'" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+nm2+'</text>';
   }
   if(n>5){
     var inr=k*1.55;
     out+='<ellipse cx="'+SOL_CX+'" cy="'+SOL_CY+'" rx="'+solF(inr)+'" ry="'+solF(inr*ct)+'" fill="none" stroke="#e2e8f0" stroke-opacity=".25" stroke-dasharray="2 3"/>';
     /* clear of the sun even when the ring is squashed almost flat: at a steep
        view inr*ct goes to nearly nothing and this line landed on the planets */
-    out+='<text x="'+SOL_CX+'" y="'+solF(SOL_CY+Math.max(inr*ct,44)+14)+'" text-anchor="middle" font-size="11" fill="#94a3b8" paint-order="stroke" stroke="#080d1a" stroke-width="3">Mercury, Venus, Earth and Mars are all inside this ring</text>';
+    out+='<text class="fd" x="'+SOL_CX+'" y="'+solF(SOL_CY+Math.max(inr*ct,44)+14)+'" text-anchor="middle" font-size="11" fill="#94a3b8" paint-order="stroke" stroke="#080d1a" stroke-width="3">Mercury, Venus, Earth and Mars are all inside this ring</text>';
   }
   if(opt.comets) out+=(tilted?flat0:'')+smCometLayer(ms,outer,k)+(tilted?flat1:'');
   if(opt.transfer) out+=(tilted?flat0:'')+trLayer(ms,opt.transfer,outer,k,opt.transferSolution)+(tilted?flat1:'');
@@ -1316,11 +1468,11 @@ function solSvg(ms,rungId,opt){
   /* WHAT THIS PAGE CAN DRAW. Every optional module's entry points are behind
      one of these, so a URL parameter or a stray button cannot ask for a layer
      whose code was left out of this file. */
-  var SOL_HAS={"core":1,"globe":1,"moon":0,"sat":1,"small":0,"transfer":0};
+  var SOL_HAS={"core":1,"globe":1,"moon":0,"sat":1,"small":0,"transfer":1};
   /* The page's own configuration, baked in rather than read from a
      window.AC_SOL the surrounding page had to set: this file is unique to this
      page now, so its config belongs in it. */
-  var CFG={"rung":"neptune-moons","path":"/neptune-and-moons-simulator/","tilt":50};
+  var CFG={"rung":"mars-moons","path":"/mars-and-moons-simulator/","tilt":50};
   var RUNG=CFG.rung||'inner', START=null, OFF=0, SPAN='year', PLAY=0, SPEED=15;
   /* THE VIEW OPENS TILTED. Straight down is the exact view and stays one drag
    away, but the page's job is to make people look, and a disc seen at an angle

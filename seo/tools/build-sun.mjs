@@ -971,7 +971,9 @@ const PAGE_BODY_JS = `
     var svg=document.getElementById('sun-year'); if(!svg) return;
     function hodTz(ms){ var p=new Intl.DateTimeFormat('en-GB',{timeZone:C.tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms)).split(':'); return +p[0]+p[1]/60; }
     function unwrap(h,ref){ while(h-ref>12) h-=24; while(ref-h>12) h+=24; return h; }
-    var W=640,H=260,padL=46,padR=12,padT=14,padB=26,iw=W-padL-padR,ih=H-padT-padB;
+    /* a phone draws the labels at twice the size, so they need more margin */
+    var ph=window.matchMedia('(max-width:620px)').matches;
+    var W=640,H=260,padL=ph?68:46,padR=ph?24:12,padT=ph?24:14,padB=26,iw=W-padL-padR,ih=H-padT-padB;
     var yr=new Date().getFullYear(), y0=new Date(yr,0,1), rise=[], set=[], longest=null, shortest=null;
     for(var d=0;d<365;d+=3){
       var t=new Date(y0.getTime()+d*86400e3+12*3600e3), sc=sunCalc(t,C.lat,C.lon,-0.833);
@@ -1032,17 +1034,17 @@ const PAGE_BODY_JS = `
       } else if(dd%2===0){ dd++; } /* coarse scan: offsets only change twice a year */
     }
     /* solstice markers */
+    var tdy=Math.floor((Date.now()-y0.getTime())/86400e3);
     [[longest,'Summer solstice'],[shortest,'Winter solstice']].forEach(function(pair){
       var p=pair[0]; if(!p) return;
       out+='<line x1="'+X(p.d).toFixed(1)+'" y1="'+padT+'" x2="'+X(p.d).toFixed(1)+'" y2="'+(H-padB)+'" stroke="#fb923c" stroke-width="1.4" stroke-dasharray="4 4"/>'
-        +'<text x="'+X(p.d).toFixed(1)+'" y="'+(padT-3)+'" text-anchor="middle" font-size="9.5" fill="#fb923c">'+md(p.t)+'</text>';
+        +(Math.abs(p.d-tdy)<(ph?45:22)?'':'<text x="'+X(p.d).toFixed(1)+'" y="'+(padT-3)+'" text-anchor="middle" font-size="9.5" fill="#fb923c">'+md(p.t)+'</text>');
     });
     out+='<path d="'+line(rise)+'" fill="none" stroke="#7dd3fc" stroke-width="2"/>'
       +'<path d="'+line(set)+'" fill="none" stroke="#fcd34d" stroke-width="2"/>'
       +'<text x="'+(padL+6)+'" y="'+(padT+12)+'" font-size="10.5" fill="#7dd3fc">Sunrise</text>'
       +'<text x="'+(padL+6)+'" y="'+(H-padB-6)+'" font-size="10.5" fill="#fcd34d">Sunset</text>';
     /* today's date, marked with a dotted vertical line */
-    var tdy=Math.floor((Date.now()-y0.getTime())/86400e3);
     if(tdy>=0&&tdy<365){
       out+='<line x1="'+X(tdy).toFixed(1)+'" y1="'+padT+'" x2="'+X(tdy).toFixed(1)+'" y2="'+(H-padB)+'" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="2 3" opacity=".85"/>'
         +'<text x="'+X(tdy).toFixed(1)+'" y="'+(padT-3)+'" text-anchor="middle" font-size="9.5" fill="#e2e8f0">Today</text>';

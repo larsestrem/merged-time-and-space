@@ -846,13 +846,38 @@ font-weight: 750;
 .ml-stage { padding: 14px 8px 0; }
 .ml-controls { padding: 14px; }
 .moon-lab figcaption { padding: 0 14px 15px; }
+}
+.fs{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(var(--un,1))}
+.sol-fig text,#home-sol text{font-size:18px}
+.sol-fig .fd,#home-sol .fd{transform:translateY(4px) scaleY(var(--un,1))}
+.sol-fig .fd2{font-size:16px;transform:translateY(12px)}
+.sol-fig text.fn,#home-sol text.fn{display:none}
+@media (max-width:620px){
+.sol-fig text,#home-sol text,.sol-planbelt text{font-size:26px;stroke-width:6px}
+.sol-fig .fd,#home-sol .fd,.sol-planbelt .fd{transform:translateY(12px) scaleY(var(--un,1))}
+.sol-planbelt text{font-size:38px}
+.sol-planbelt .fp0,.sol-planbelt .fp1,.sol-planbelt .fp2,.sol-fig .fd2,.sol-fig .fc,.ov-fig .fc,.sol-fig .fn,#home-sol .fn,.sol-planbelt .fn{display:none}
+.orr-fig text,#home-orr text{font-size:15px}
+.sys-figwrap text,.dn-system-fig text{font-size:19px}
+.sys-figwrap .sys-s,.dn-system-fig .sys-s{transform:translateY(94px)}
+.sys-figwrap .sys-s2{transform:translateY(100px)}
+.sys-figwrap .sys-t,.dn-system-fig .sys-t{transform:translateY(7px)}
+.ol-fig .ol-g{transform:translateY(-16px)}
+.dn-svg text,.wk-map text{font-size:18px}
+.dn-svg .dn-parlab,.wk-map .dn-parlab{font-size:15px}
+.dn-svg .dn-min,.wk-map .dn-min{display:none}
+.ov-fig text,.ol-fig text{font-size:19px}
+.ml-svg .ml-t{font-size:19px;paint-order:stroke;stroke:#080d1a;stroke-width:4px}
+.ml-svg .ml-xs{font-size:17px}
+.ml-svg .ml-b{font-size:22px}
+#sun-year text{font-size:18px}
 }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://timeandspace.science/glossary/"},{"@type":"ListItem","position":3,"name":"Supermoon","item":"https://timeandspace.science/concepts/what-is-a-supermoon/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"What is a supermoon?","url":"https://timeandspace.science/concepts/what-is-a-supermoon/","description":"A supermoon is a full moon near the Moon’s closest approach to Earth. It looks slightly larger and brighter than a full moon near the farthest part of the orbit. There is no single official distance cutoff.","learningResourceType":"explanation","educationalUse":["instruction","self-study"],"educationalLevel":"beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"isAccessibleForFree":true,"inLanguage":"en"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a supermoon?","acceptedAnswer":{"@type":"Answer","text":"A supermoon is a full moon near the Moon’s closest approach to Earth. It looks slightly larger and brighter than a full moon near the farthest part of the orbit. There is no single official distance cutoff."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Supermoon","description":"A supermoon is a full moon near the Moon’s closest approach to Earth. It looks slightly larger and brighter than a full moon near the farthest part of the orbit. There is no single official distance cutoff.","url":"https://timeandspace.science/concepts/what-is-a-supermoon/","inDefinedTermSet":"https://timeandspace.science/glossary/"}</script>
 
-<!-- build 3e38093d8aca · generated 2026-12-22T08:06:59.723Z -->
+<!-- build e2243150066c · generated 2026-12-22T08:22:15.224Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1004,7 +1029,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <p class="ml-task" data-ml-task>Move from the closest to the farthest part of the orbit. Compare apparent width and brightness side by side.</p>
   </div>
   <div class="ml-grid">
-    <div class="ml-stage" data-ml-stage><svg class="ml-svg" viewBox="0 0 720 360" role="img" aria-label="The Moon on its orbit around Earth, with the Sun’s direction setting the phase."><rect width="720" height="360" rx="18" fill="#080d1a"/><g font-family="system-ui,-apple-system,Segoe UI,sans-serif"><circle cx="205" cy="175" r="58" fill="#dbe4ee" stroke="#f8fafc" stroke-width="2"/><circle cx="500" cy="175" r="66.1" fill="#f8fafc" stroke="#fbbf24" stroke-width="2"/><text x="205" y="270" font-size="14" fill="#94a3b8" text-anchor="middle" font-weight="500">Farthest comparison</text><text x="500" y="270" font-size="14" fill="#fbbf24" text-anchor="middle" font-weight="500">Selected distance</text><text x="205" y="298" font-size="13" fill="#cbd5e1" text-anchor="middle" font-weight="500">406,600 km</text><text x="500" y="298" font-size="13" fill="#f8fafc" text-anchor="middle" font-weight="500">356,700 km</text></g></svg></div>
+    <div class="ml-stage" data-ml-stage><svg class="ml-svg" viewBox="0 0 720 360" role="img" aria-label="The Moon on its orbit around Earth, with the Sun’s direction setting the phase."><rect width="720" height="360" rx="18" fill="#080d1a"/><g font-family="system-ui,-apple-system,Segoe UI,sans-serif"><circle cx="205" cy="175" r="58" fill="#dbe4ee" stroke="#f8fafc" stroke-width="2"/><circle cx="500" cy="175" r="66.1" fill="#f8fafc" stroke="#fbbf24" stroke-width="2"/><text class="ml-t" x="205" y="270" font-size="14" fill="#94a3b8" text-anchor="middle" font-weight="500">Farthest comparison</text><text class="ml-t" x="500" y="270" font-size="14" fill="#fbbf24" text-anchor="middle" font-weight="500">Selected distance</text><text class="ml-t" x="205" y="298" font-size="13" fill="#cbd5e1" text-anchor="middle" font-weight="500">406,600 km</text><text class="ml-t" x="500" y="298" font-size="13" fill="#f8fafc" text-anchor="middle" font-weight="500">356,700 km</text></g></svg></div>
     <div class="ml-controls">
 
       <label class="ml-field"><span data-ml-control>Position from closest to farthest</span>
@@ -1061,7 +1086,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <p class="footer sitelinks">Built to be taken apart in a classroom, and by anyone else who is curious. <a href="/about/">About this site</a>.</p>
 </div>
 
-<script defer src="/assets/js/moon-lab.2116372989.js"></script>
+<script defer src="/assets/js/moon-lab.2b8a09f779.js"></script>
 <script defer src="/assets/js/visit.b8269d0c23.js"></script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){

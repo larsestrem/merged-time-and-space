@@ -113,6 +113,7 @@ const SPEC = [
   ["23-concept.css", "concept"],
   ["23a-question-experiments.css", "questionexperiments"],
   ["23b-moon-lab.css", "moonlab"],  /* only pages that render a Moon experiment */
+  ["23c-figtext.css", "figtext"],  /* bigger diagram labels on phones; attributes in the SVGs set the desktop size */
   ["21-tides.css", "tides"],
   ["22-moon.css", "moon"],
 ];

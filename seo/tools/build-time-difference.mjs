@@ -40,7 +40,7 @@ const html = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Time Difference Calculator — Hours Between Two Times</title>
-<meta name="description" content="Find the time between two clock times, each in its own time zone — flight times, shift lengths, what time it is on the other coast. Handles daylight saving and midnight. Free, no sign-up.">
+<meta name="description" content="Find how much time is between two clock times, even in different time zones. It works past midnight and through clock changes. Free, no sign-up.">
 <link rel="canonical" href="${SITE}/time-difference-calculator/">
 <meta property="og:title" content="Time Difference Calculator">
 <meta property="og:description" content="Find the hours and minutes between two clock times, each in its own time zone.">

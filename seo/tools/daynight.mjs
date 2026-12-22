@@ -305,6 +305,11 @@ export const DN_MAP_BIG = [
   { slug: "sydney", city: "Sydney", tz: "Australia/Sydney" },
 ];
 
+/* On a phone the map is half its drawn width, so its labels are drawn twice the
+   size (23c-figtext.css) and only these cities keep theirs. */
+const DN_MAP_PHONE = new Set(["America/Los_Angeles", "America/New_York", "America/Sao_Paulo", "Europe/London",
+  "Africa/Lagos", "Africa/Cairo", "Africa/Johannesburg", "Asia/Kolkata", "Asia/Singapore", "Asia/Tokyo", "Australia/Sydney"]);
+
 /** one labelled dot for a city, given the world-clock registry list */
 export function cityMark(list, tz, big, esc) {
   const g = list.find((x) => x.tz === tz);
@@ -314,8 +319,8 @@ export function cityMark(list, tz, big, esc) {
   /* a label centred on a city near the edge runs off it — Auckland lost its
      last three letters — so the ones close to either side anchor inward */
   const anc = x > DN_W * 0.92 ? "end" : x < DN_W * 0.08 ? "start" : "middle";
-  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#0b0e1c" stroke-width="1.6"/>`
-    + `<text x="${anc === "end" ? dnF(x + r + 2) : anc === "start" ? dnF(x - r - 2) : x}" y="${dnF(y - r - 4)}" text-anchor="${anc}" font-size="${fs}" font-weight="${big ? 700 : 600}" fill="${col}" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">${esc(g.city)}</text>`;
+  return `<g class="${DN_MAP_PHONE.has(tz) ? "dn-city" : "dn-city dn-min"}"><circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#0b0e1c" stroke-width="1.6"/>`
+    + `<text x="${anc === "end" ? dnF(x + r + 2) : anc === "start" ? dnF(x - r - 2) : x}" y="${dnF(y - r - 4)}" text-anchor="${anc}" font-size="${fs}" font-weight="${big ? 700 : 600}" fill="${col}" paint-order="stroke" stroke="#0b0e1c" stroke-width="3">${esc(g.city)}</text></g>`;
 }
 
 /** the page this map's own explanation and simulator live on */

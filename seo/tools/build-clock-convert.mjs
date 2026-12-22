@@ -105,7 +105,7 @@ const HUB_HTML = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>24-Hour Clock Converter — 12-Hour and Military Time</title>
-<meta name="description" content="Convert between the 12-hour clock and the 24-hour clock (military time), both ways, with a full conversion chart, the rules for doing it in your head, and the midnight and noon traps. Free, no sign-up.">
+<meta name="description" content="Change 12-hour time to 24-hour time (military time) or back again. Includes a full chart, simple rules, and help with noon and midnight.">
 <link rel="canonical" href="${SITE}${HUB}">
 <meta property="og:title" content="12-Hour and 24-Hour Clock Converter">
 <meta property="og:description" content="Convert between the 12-hour clock and the 24-hour clock (military time), both ways — with a full chart and the midnight and noon rules.">
@@ -200,7 +200,7 @@ for (const t of CONV_TIMES) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t.t24)} in 12-Hour Time &mdash; ${esc(t.disp)}</title>
-<meta name="description" content="${esc(t.t24)} on the 24-hour clock is ${esc(t.disp)}. Written ${t.hhmm} in military time and said &quot;${esc(spoken24(t.h, t.m))}&quot;. Convert any other time both ways, free and with no sign-up.">
+<meta name="description" content="${esc(t.t24)} on the 24-hour clock is ${esc(t.disp)}. Written ${t.hhmm} in military time and said &quot;${esc(spoken24(t.h, t.m))}&quot;. Convert any other time, both ways.">
 <link rel="canonical" href="${SITE}${url}">
 <meta property="og:title" content="${esc(t.t24)} is ${esc(t.disp)}">
 <meta property="og:description" content="${esc(t.t24)} on the 24-hour clock is ${esc(t.disp)} — ${t.hhmm} in military time.">
