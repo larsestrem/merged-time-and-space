@@ -2,6 +2,72 @@
   "_about": "Stories for /news/, added by node seo/tools/add-news.mjs. Titles link to the source; summaries are our own words written from the article; pictures are stored in assets/img/news/ with their credit. Rules are in seo/tools/news.mjs.",
   "items": [
     {
+      "id": "bepicolombo-two-orbiters",
+      "date": "2026-12-10",
+      "title": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
+      "head": "For the first time, one mission has two spacecraft circling Mercury",
+      "summary": "After an eight-year trip, a European spacecraft and a Japanese one let go of each other above Mercury on December 9. One will map the ground and look for ice in craters at the poles. The other will study its magnetic field.",
+      "word": {
+        "term": "Magnetic field",
+        "means": "the invisible space around a magnet or a planet where its magnetic pull can be felt"
+      },
+      "learn": {
+        "href": "/mercury-simulator/",
+        "label": "Explore Mercury"
+      },
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+      "source": "ESA",
+      "topic": "Planets",
+      "image": {
+        "alt": "The gray, cratered planet Mercury, photographed by the earlier MESSENGER spacecraft",
+        "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington"
+      }
+    },
+    {
+      "id": "hera-boulder-swarm",
+      "date": "2026-12-21",
+      "title": "Hera asteroid mission versus boulders: what next?",
+      "head": "A spacecraft visited two asteroids and found hundreds of boulders around them",
+      "summary": "The Hera spacecraft found hundreds of boulders moving around the asteroids Didymos and Dimorphos. Some are the size of a football and some are as big as a washing machine. NASA crashed a spacecraft into Dimorphos four years ago, but scientists do not know yet if that set the boulders loose.",
+      "word": {
+        "term": "Moonlet",
+        "means": "a very small moon, such as Dimorphos, which circles the bigger asteroid Didymos"
+      },
+      "learn": {
+        "href": "/concepts/how-does-an-orbit-work/",
+        "label": "Find out how an orbit works"
+      },
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-asteroid-mission-versus-boulders-what-next",
+      "source": "ESA",
+      "topic": "Comets and asteroids",
+      "image": {
+        "alt": "The small, boulder-covered asteroid Dimorphos, photographed in 2022 before NASA's spacecraft hit it",
+        "credit": "NASA"
+      }
+    },
+    {
+      "id": "perseverance-rock-marks",
+      "date": "2026-12-18",
+      "title": "Perseverance Update: The Martian Graffiti Artist",
+      "head": "Why is a Mars rover leaving strange marks on rocks?",
+      "summary": "The Perseverance rover grinds away the top of rocks so scientists can see the fresh rock inside. Outside Jezero crater the rocks are old and bumpy, so the tool touches only some parts and leaves odd patterns. One rock may be made of pieces from a violent crash long ago.",
+      "word": {
+        "term": "Breccia",
+        "means": "a rock made of sharp, broken pieces of other rocks stuck together"
+      },
+      "learn": {
+        "href": "/mars-and-moons-simulator/",
+        "label": "Explore Mars and its moons"
+      },
+      "url": "https://science.nasa.gov/blog/perseverance-update-the-martian-graffiti-artist/",
+      "source": "NASA",
+      "topic": "Planets",
+      "image": {
+        "alt": "A round, ground-down patch on a Martian rock, crossed by three dark bands",
+        "credit": "NASA/JPL-Caltech"
+      }
+    },
+    {
       "id": "haumea-interior",
       "date": "2026-12-21",
       "title": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
