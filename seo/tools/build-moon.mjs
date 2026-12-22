@@ -511,7 +511,7 @@ ${tiles}
 
   <div class="card">
     <h2>The next 30 days</h2>
-    <div class="mn-strip" id="mn-strip">${stripHtml(NOW)}</div>
+    <div class="mn-strip" id="mn-strip" tabindex="0" role="region" aria-label="Moon phases day by day: scroll sideways to see more">${stripHtml(NOW)}</div>
     <p class="hint">Each disc is that day's phase at 12:00 UTC. Primary phases are labelled. For a month at a time, see the <a href="/moon/calendar/">moon phase calendar</a>.</p>
   </div>
   </div>
@@ -763,7 +763,7 @@ ${grid}
 
   <div class="card">
     <h2>Primary phases in ${esc(mn)}</h2>
-    ${list.length ? `<div class="mn-tablewrap"><table class="mn-table">
+    ${list.length ? `<div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more"><table class="mn-table">
       <thead><tr><th></th><th>Phase</th><th>When</th><th>Name</th></tr></thead>
       <tbody>
 ${list.map((p) => `        <tr>
@@ -872,7 +872,7 @@ function buildFullMoonCalendar() {
         </tr>`).join("\n");
     return `  <div class="card">
     <h2>Full moons in ${y}</h2>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table">
         <thead><tr><th></th><th>Date</th><th>Name</th><th>Distance</th></tr></thead>
         <tbody>
@@ -1016,7 +1016,7 @@ ${head({
 
   <div class="card">
     <h2>Every phase in ${year}</h2>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table">
         <thead><tr><th></th><th>Phase</th><th>Date</th><th>Name</th></tr></thead>
         <tbody>
@@ -1390,7 +1390,7 @@ ${PHASE_ORDER.map((kind) => { const t = nextPhase(NOW, kind); return `      <div
 
   <div class="card">
     <h2>The next 30 days</h2>
-    <div class="mn-strip" id="mn-strip">${stripHtml(NOW, c.lat < 0)}</div>
+    <div class="mn-strip" id="mn-strip" tabindex="0" role="region" aria-label="Moon phases day by day: scroll sideways to see more">${stripHtml(NOW, c.lat < 0)}</div>
     <p class="hint">Each disc is that day's phase, from the date selected above.</p>
   </div>
   </div>
@@ -1400,7 +1400,7 @@ ${searchCard({ placeholder: "Search another city \u2014 Miami, Canby, Oregon\u20
     <div class="mn-cardhead">
       <h2>Next 7 days</h2>
 ${dateBox("From")}    </div>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table" id="mnc-week">
         <thead><tr><th>Day</th><th>Moonrise</th><th>Moonset</th><th></th><th>Lit</th></tr></thead>
         <tbody>
@@ -1726,7 +1726,7 @@ ${dateBox("Date")}${nearBox()}        </div>
 ${moonNowCard({ ms: null, place: "", slug: null })}
     <div class="card">
       <h2>The next 30 days</h2>
-      <div class="mn-strip" id="mn-strip"></div>
+      <div class="mn-strip" id="mn-strip" tabindex="0" role="region" aria-label="Moon phases day by day: scroll sideways to see more"></div>
       <p class="hint">Each disc is that day's phase, from the date selected above.</p>
     </div>
 
@@ -1734,7 +1734,7 @@ ${moonNowCard({ ms: null, place: "", slug: null })}
       <div class="mn-cardhead">
         <h2>Next 7 days</h2>
 ${dateBox("From")}      </div>
-      <div class="mn-tablewrap">
+      <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
         <table class="mn-table" id="mnc-week">
           <thead><tr><th>Day</th><th>Moonrise</th><th>Moonset</th><th></th><th>Lit</th></tr></thead>
           <tbody></tbody>

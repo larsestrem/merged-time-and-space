@@ -1081,7 +1081,7 @@ const simCard = (rung = "inner", launch = 0, self = "", hub = 0, tilt = TILT_DEF
             <select class="sim-span" id="sol-span" aria-label="How much time the slider covers" data-sol-inert disabled>${spanOptions}</select>
           </div>
         </div>
-        ${hub ? `<details class="lesson-readings"><summary>Planet distances &amp; angles</summary>` : ""}<div class="sim-rows sol-rows" id="sol-rows"></div>${hub ? `<p>AU means Earth’s average distance from the Sun. The angle marks a planet’s place around its orbit.</p></details>` : ""}
+        ${hub ? `<details class="lesson-readings"><summary>Planet distances &amp; angles</summary>` : ""}<div class="sim-rows sol-rows" id="sol-rows" tabindex="0" role="region" aria-label="Positions and distances for the date shown"></div>${hub ? `<p>AU means Earth’s average distance from the Sun. The angle marks a planet’s place around its orbit.</p></details>` : ""}
         ${launch ? `<div class="sim-rows sol-rows sol-mission" id="sol-mission"></div>` : ""}
 
         ${launch || hub ? "" : (layers ? jumpLinks(self)
@@ -1200,7 +1200,7 @@ const moonsCard = (idx) => {
   return `  <div class="card">
     <h2>The moons of ${esc(name)}</h2>
     <p>${esc(name)} has <strong>${num(st.moons)} known moon${st.moons === 1 ? "" : "s"}</strong>. ${st.moons > st.drawn ? `The ${num(st.drawn)} below are the ones we draw. Most of the others are small, dark and far out. ` : ""}Look down the list: the farther out a moon is, the longer its trip takes.</p>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table sol-table">
         <thead><tr><th>Moon</th><th>Distance</th><th>Orbit</th><th>Width</th><th></th></tr></thead>
         <tbody>
@@ -1565,7 +1565,7 @@ function buildBelt(b) {
     <p>The belt lies between Mars and Jupiter, from about <strong>${inner.toFixed(2)} to ${outer.toFixed(2)} AU</strong> from the Sun. (One AU is the distance from Earth to the Sun.) It has gaps with very few asteroids in them, and Jupiter made those gaps.</p>
     <p>Think of pushing a friend on a swing. Small pushes at the right moment add up. An asteroid that goes around exactly three times for every one trip of Jupiter gets a tug at the same place each time. The tugs add up until its path changes.</p>
     <p>Scientists call this a <strong>resonance</strong>. In the table, 3:1 means three trips for the asteroid and one for Jupiter.</p>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table sol-table">
         <thead><tr><th>Resonance</th><th>Distance</th><th>What is there</th></tr></thead>
         <tbody>
@@ -1593,7 +1593,7 @@ ${gapRows}
     + `  <div class="card">
     <h2>The four largest</h2>
     <p>These four hold about half the mass of the whole belt. Ceres alone has about a third.</p>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table sol-table">
         <thead><tr><th>Object</th><th>Distance</th><th>Width</th><th></th></tr></thead>
         <tbody>
@@ -1640,7 +1640,7 @@ function buildComets(b) {
     + `  <div class="card">
     <h2>The comets drawn here, and when they come back</h2>
     <p>The picture above shows each of these comets on its own path. Each tail points away from the Sun, as real tails do.</p>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table sol-table">
         <thead><tr><th>Comet</th><th>Orbit</th><th>Closest to the sun</th><th>Furthest</th><th>Next perihelion</th><th>Direction</th></tr></thead>
         <tbody>
@@ -1730,7 +1730,7 @@ function buildWindows() {
     + `  <div class="card" id="windows">
     <h2>The next window to each planet</h2>
     <p>When should you leave? These are the next good times to launch, worked out from where the planets will be.</p>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table sol-table">
         <thead><tr><th>Target</th><th>Leave</th><th>Arrive</th><th>Flight</th><th>Speed change</th><th>Burn from low Earth orbit</th></tr></thead>
         <tbody>
@@ -1745,7 +1745,7 @@ ${rows}
     <h2>What the real missions did instead</h2>
     <p>All of these missions really flew. The “cheapest route” column shows how long the lowest-fuel path would have taken.</p>
     <p>Some arrived much <strong>faster</strong>. They used a bigger push, or gained speed by flying past a planet. Others took much longer. They went the long way round, because no rocket could give them enough speed to go directly.</p>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table sol-table">
         <thead><tr><th>Mission</th><th>To</th><th>Launched</th><th>Arrived</th><th>Actual flight</th><th>Cheapest route</th><th>Difference</th><th>Flybys on the way</th></tr></thead>
         <tbody>
@@ -1819,7 +1819,7 @@ const launchesCard = () => {
   return `  <div class="card" id="launches">
     <h2>Upcoming science and crewed launches</h2>
     <p>Real missions on the schedule. Launch dates move often, so each is shown only as exactly as it is known.</p>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table sol-table">
         <thead><tr><th>Mission</th><th>Date</th><th>Countdown</th><th>Rocket</th><th>Launch site</th></tr></thead>
         <tbody>
@@ -1887,7 +1887,7 @@ function buildLaunchDest(d, win, hubFaq) {
     + `  <div class="card" id="windows">
     <h2>The next windows to ${esc(name)}</h2>
     <p>The next good time to leave is around <strong>${esc(dateShort(w.depart))}</strong>. The trip takes about <strong>${num(w.flightDays)} days</strong>, arriving ${esc(dateShort(w.arrive))}. Miss it, and you wait about <strong>${num(synodic, 0)} months</strong> for the next one.</p>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table sol-table">
         <thead><tr><th></th><th>Leave</th><th>Arrive</th><th>Flight</th><th>Speed change</th><th>Burn from low Earth orbit</th></tr></thead>
         <tbody>
@@ -1902,7 +1902,7 @@ function buildLaunchDest(d, win, hubFaq) {
     + (missionRows ? `  <div class="card" id="missions">
     <h2>What the real missions to ${esc(name)} did</h2>
     <p>The “cheapest route” column shows how long the lowest-fuel path would have taken. Missions that beat it used a bigger push or gained speed from another planet.</p>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table sol-table">
         <thead><tr><th>Mission</th><th>Launched</th><th>Arrived</th><th>Actual flight</th><th>Cheapest route</th><th>Difference</th><th>Flybys on the way</th></tr></thead>
         <tbody>
@@ -1989,7 +1989,7 @@ function buildSysView(v) {
     <p>${v.slug === "inner-planets"
       ? `Mercury, Venus, Earth and Mars are the four small, rocky planets. They sit close to the Sun and close to each other. Mars is only about <strong>${spread.toFixed(1)} times</strong> as far from the Sun as Mercury. On a drawing big enough to reach Neptune, all four would be squeezed into a tiny knot in the middle.`
       : `Jupiter, Saturn, Uranus and Neptune are the giant planets, and the space between them is enormous. Neptune is about <strong>${spread.toFixed(1)} times</strong> as far from the Sun as Jupiter. Jupiter itself is more than ${num(Math.floor(axis(PLANET.JUPITER) / axis(PLANET.MARS)))} times as far out as Mars.`}</p>
-    <div class="mn-tablewrap">
+    <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table sol-table">
         <thead><tr><th>Planet</th><th>Distance from the sun</th><th>Year</th><th>Diameter</th><th>Moons drawn</th></tr></thead>
         <tbody>

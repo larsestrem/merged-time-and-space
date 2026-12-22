@@ -58,7 +58,7 @@
    belong together, above the slider they share. See .orr-play up with .orr-now. */
 .orr-slider{display:block;width:100%;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
 .orr-slider:disabled{opacity:.5;cursor:default}
-.orr-scrub-lab{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.orr-scrub-lab{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
 
 /* ---- /orbital-velocity-simulator/ (seo/tools/build-orbital.mjs) ------------
    Picture left, controls and read-out right — the same stage shape as the
@@ -137,11 +137,11 @@
   padding:10px 12px;border:1px solid var(--border);border-radius:12px;
   background:rgba(255,255,255,.03);text-decoration:none;color:var(--text)}
 a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
-.sys-vlad-k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.sys-vlad-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
 .sys-vlad-tile b{font-size:14.5px;line-height:1.3}
 .sys-vlad-what{font-size:12px;color:var(--muted);line-height:1.45}
 .sys-vlad-tile.is-here{border-color:rgba(252,211,77,.55);background:rgba(252,211,77,.07)}
-.sys-vlad-here{position:absolute;top:8px;right:10px;font-size:10px;font-weight:700;
+.sys-vlad-here{position:absolute;top:8px;right:10px;font-size:11px;font-weight:700;
   text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
 /* ON A PHONE the ladder compresses to one line per view — the numbered label
    and the name, with the what-it-teaches sentence dropped (the names carry
@@ -165,7 +165,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
 /* the numeral is a desktop-invisible affordance: on a wide screen the kicker
    already carries "1 · …", so a second copy would be noise */
 .sys-vlad-n{display:none;flex:0 0 auto;width:20px;height:20px;border-radius:50%;
-  align-items:center;justify-content:center;font-size:11px;font-weight:800;
+  align-items:center;justify-content:center;font-size:12px;font-weight:800;
   background:rgba(252,211,77,.16);color:var(--accent)}
 
 /* ---- /sun-moon-earth-movement-simulator/ --------------------------------
@@ -252,7 +252,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
    inside is one column, because it is three fields and a pair of buttons. */
 .sim-dlg form{padding:16px}
 .sim-dlg h3{margin:0 0 12px;font-size:16px}
-.sim-flab{display:block;margin:12px 0 4px;font-size:11px;font-weight:700;
+.sim-flab{display:block;margin:12px 0 4px;font-size:12px;font-weight:700;
   text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .sim-flab:first-of-type{margin-top:0}
 .sim-dlg .orr-at,.sim-dlg .sim-span{width:100%;margin:0;padding:7px 9px;font-size:13px}
@@ -378,7 +378,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
   .sim-stage:fullscreen ~ .sim-dlg[open]{transform:rotate(90deg);
     width:min(420px,86vh);max-width:none;max-height:96vw}
 }
-.sim-ends{display:flex;justify-content:space-between;margin-top:3px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sim-ends{display:flex;justify-content:space-between;margin-top:3px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 /* phase disc left, numbers right; one column when there is no room for two */
 .sim-read{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
 @media (min-width:620px){.sim-read{grid-template-columns:150px 1fr;align-items:start}}
@@ -397,7 +397,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
   .sim-moonbox .sim-glyph{grid-row:1/4}
   .sim-glyph svg{width:68px;height:68px}
 }
-.sim-moonlab{font-size:11px;line-height:1.35}
+.sim-moonlab{font-size:12px;line-height:1.35}
 .sim-glyph{line-height:0}
 /* same reasoning as .wc-facts: a label-and-value row gets a readable width */
 .sim-rows{display:grid;grid-template-columns:1fr;gap:6px;max-width:760px}
@@ -441,7 +441,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
 @media (min-width:520px){.sim-form{grid-template-columns:1fr 1fr}}
 @media (min-width:820px){.sim-form{grid-template-columns:2fr 1fr 1fr 1fr}}
 .sim-fld{display:flex;flex-direction:column;gap:3px;min-width:0}
-.sim-fld > span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sim-fld > span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .sim-fld select,.sim-fld input{width:100%;margin:0;padding:7px 9px;font-size:13px}
 .sim-formrow{margin:0 0 12px}
 /* the verification sentence: the URL above it is for machines, this is for the
@@ -559,7 +559,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
    sentence on its own line beneath — it changes length by band and would drag
    the slider about if it shared the row. */
 .sys-tiltrow{display:flex;align-items:center;gap:10px;max-width:620px;margin:12px auto 0}
-.sys-tiltrow label{margin:0;flex:0 0 auto;font-size:11px;font-weight:700;
+.sys-tiltrow label{margin:0;flex:0 0 auto;font-size:12px;font-weight:700;
   text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
 .sys-tiltrow input[type=range]{flex:1 1 auto;width:auto;min-width:80px;margin:0;padding:0;
   accent-color:var(--accent);cursor:pointer}
@@ -745,7 +745,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
 .sol-tosel{flex:1 1 auto;min-width:0;font-size:15px;padding:7px 9px}
 /* "Show:" in front of the layer switches, so the two checkboxes read as a set
    with a name rather than as two loose options */
-.sol-toglab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+.sol-toglab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
   color:var(--muted);flex:0 0 auto}
 
 /* ---- the zoom ladder as buttons ----
@@ -1053,7 +1053,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
 @media(max-width:600px){
   .dn-season-comparison{gap:8px}
   .dn-season-comparison strong{font-size:16px}
-  .dn-season-comparison span{font-size:11px}
+  .dn-season-comparison span{font-size:12px}
   .dn-evidence th,.dn-evidence td{padding:8px 5px}
   .dn-date-fields label{flex:1 1 125px}
 }
@@ -1110,15 +1110,15 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 .so-axis{stroke:rgba(226,232,240,.85);stroke-width:1.6;stroke-dasharray:5 4}
 .so-n,.so-elab,.so-season,.so-today,.so-sunlab{
   fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
-.so-n{font-size:11px}
+.so-n{font-size:12px}
 .so-elab{font-size:13px}
 .so-season{font-size:14px;fill:#fcd34d;stroke-width:4}
-.so-today{font-size:11px;fill:#fde68a}
+.so-today{font-size:12px;fill:#fde68a}
 .so-sunlab{font-size:12px;fill:#fde68a}
 .so-earth{cursor:pointer}
 .so-earth:hover circle{stroke:#fde68a;stroke-width:2}
 @media(max-width:620px){
-  .so-elab{font-size:11px}
+  .so-elab{font-size:12px}
   .so-season{font-size:13px}
 }
 /* On a phone the whole 700-unit frame shrinks to about 330px and every label

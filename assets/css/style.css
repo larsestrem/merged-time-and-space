@@ -247,7 +247,7 @@ html.nb-off .site-notice{display:none}
 .nav-dd summary{list-style:none;cursor:pointer;user-select:none;font-size:14px;font-weight:600;
   padding:8px 10px;border-radius:10px;color:var(--text);display:flex;align-items:center;gap:5px}
 .nav-dd summary::-webkit-details-marker{display:none}
-.nav-dd summary::after{content:"▾";font-size:10px;opacity:.7}
+.nav-dd summary::after{content:"▾";font-size:11px;opacity:.7}
 .nav-dd summary:hover,.nav-dd[open] summary{background:var(--card)}
 /* hamburger: a touch smaller than the + button, bigger glyph, no ▾ arrow */
 .menu-dd summary{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;font-size:30px;line-height:1;border-radius:10px;gap:0}
@@ -260,7 +260,7 @@ html.nb-off .site-notice{display:none}
 .nav-dd .menu a:hover{background:rgba(125,125,125,.16)}
 /* a page that sits under the row above it */
 .nav-dd .menu .menu-under a{padding:4px 13px 7px 42px;font-size:14px;font-weight:500;color:var(--muted)}
-.nav-dd .menu .menu-lab{display:block;padding:8px 13px 2px;font-size:10.5px;font-weight:800;
+.nav-dd .menu .menu-lab{display:block;padding:8px 13px 2px;font-size:11.5px;font-weight:800;
   letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none}
 .nav-dd .menu .menu-lab:not(:first-child){margin-top:4px;padding-top:8px;border-top:1px solid var(--border)}
 .nav-dd .menu .sep{height:1px;background:var(--border);margin:5px 8px}
@@ -341,7 +341,7 @@ a.brand-word:hover .wm-j{color:var(--accent);opacity:.55}
 .copy-dd summary svg{display:block}
 .copy-dd[open] summary,.copy-dd summary:hover{color:var(--text)}
 .copy-dd .menu{left:0;right:auto;min-width:200px}
-.copy-menu .menu-h{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+.copy-menu .menu-h{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
   padding:4px 12px 6px;font-weight:700}
 .copy-item{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;
   padding:9px 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--menu-text);
@@ -445,7 +445,7 @@ textarea{resize:vertical;min-height:64px}
 /* schematic tide-pattern curve on tide station pages */
 .tide-figure{margin:12px 0 0;text-align:center}
 .tide-curve{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
-.tide-figure figcaption{font-size:11px;color:var(--muted);margin-top:4px}
+.tide-figure figcaption{font-size:12px;color:var(--muted);margin-top:4px}
 /* "Tides near me" geolocation CTA on the tides hub */
 .td-nearme{border:1.5px solid var(--accent);box-shadow:0 0 0 4px rgba(125,211,252,.06)}
 .td-nearme .btn{margin-top:4px}
@@ -536,8 +536,8 @@ textarea{resize:vertical;min-height:64px}
   text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:2px}
 .sortbtn:hover{color:var(--text)}
 .sortbtn[data-dir]{color:var(--accent)}
-.sortbtn[data-dir="asc"]::after{content:" ▲";font-size:9px}
-.sortbtn[data-dir="desc"]::after{content:" ▼";font-size:9px}
+.sortbtn[data-dir="asc"]::after{content:" ▲";font-size:10.5px}
+.sortbtn[data-dir="desc"]::after{content:" ▼";font-size:10.5px}
 .toplist{list-style:none;margin:0;padding:0}
 .toplist li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
   padding:9px 2px;border-bottom:1px solid var(--border)}
@@ -691,7 +691,7 @@ html.pj body{background-image:none;background-color:#000}
 .unit{background:rgba(0,0,0,.32);border:1px solid rgba(0,0,0,.25);border-radius:16px;padding:14px 6px;min-width:74px;text-align:center}
 .unit .num{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;
   color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
-.unit .lab{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.unit .lab{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
 .cd-localtime{text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0}
 /* small view count: under the countdown on mobile, to its right on desktop */
 .cd-views{text-align:center;color:var(--muted);font-size:12px;margin:2px 0 0;min-height:1em;opacity:.85}
@@ -746,7 +746,7 @@ html.pj body{background-image:none;background-color:#000}
 /* solid (opaque) background — the theme's --card is semi-transparent, which
  * let the text below show through where the menu overlaps it. */
 .cd420-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;min-width:200px;max-width:calc(100vw - 24px);max-height:min(64vh,440px);overflow:auto;background:#171a26;border:1px solid var(--border);border-radius:12px;padding:8px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
-.cd420-menu-h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 8px}
+.cd420-menu-h{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 8px}
 .cd420-opt{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;background:none;border:0;border-radius:8px;cursor:pointer;color:var(--text);text-align:left}
 .cd420-opt:hover{background:rgba(255,255,255,.08)}
 .cd420-opt.on{background:rgba(255,255,255,.07)}
@@ -760,7 +760,7 @@ html.pj body{background-image:none;background-color:#000}
 .cd420-cart-menu{min-width:220px}
 .cd420-cart-item{display:block;padding:8px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 .cd420-cart-item:hover{background:rgba(255,255,255,.08)}
-.cd420-cart-note{font-size:10px;line-height:1.4;color:var(--muted);padding:8px 8px 2px;margin-top:4px;border-top:1px solid var(--border);white-space:normal}
+.cd420-cart-note{font-size:11px;line-height:1.4;color:var(--muted);padding:8px 8px 2px;margin-top:4px;border-top:1px solid var(--border);white-space:normal}
 /* full screen: black, centred, huge digits (readable across the room) */
 .cd420-stage:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;width:100vw;height:100vh;gap:min(3vh,26px)}
 .cd420-stage:fullscreen .cd420-label{font-size:min(3.6vw,30px);margin:0}
@@ -777,7 +777,7 @@ html.pj body{background-image:none;background-color:#000}
 .cd420-stage:fullscreen .cd420-menu{top:auto;bottom:calc(100% + 8px)}
 /* pop-out (documentPictureInPicture) — compact clock in the floating window */
 .mc-pip .cd420-stage{padding:6px}
-.mc-pip .cd420-label{font-size:11px;margin:0 0 6px}
+.mc-pip .cd420-label{font-size:12px;margin:0 0 6px}
 .mc-pip .cd420-stage .unit{min-width:0;padding:6px 3px}
 .mc-pip .cd420-stage .unit .num{font-size:22px}
 .mc-pip .cd420-stage .unit .lab{font-size:8px}
@@ -851,7 +851,7 @@ body[data-c="orange"] .mc-widget .unit .num{color:#fb923c;text-shadow:0 1px 3px 
 .mc-set-row{display:flex;align-items:center;gap:10px;margin:8px 0}
 .mc-set-row label{flex:0 0 84px;width:84px;margin:0;font-size:13px;font-weight:600}
 .mc-set-row select{flex:1 1 auto;margin:0}
-.mc-set-hint{font-size:11px;color:var(--muted);margin:10px 0 0;text-align:center}
+.mc-set-hint{font-size:12px;color:var(--muted);margin:10px 0 0;text-align:center}
 .mc-open-link{display:block;text-align:center;font-size:13px;margin-top:12px}
 .mc-hub-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0}
 .mc-ctrl{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -865,10 +865,10 @@ body[data-c="orange"] .mc-widget .unit .num{color:#fb923c;text-shadow:0 1px 3px 
 .mc-cart-dd summary{list-style:none;cursor:pointer}
 .mc-cart-dd summary::-webkit-details-marker{display:none}
 .mc-cart-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;min-width:210px;max-width:calc(100vw - 24px);max-height:min(60vh,420px);overflow:auto;background:#171a26;border:1px solid var(--border);border-radius:12px;padding:8px;box-shadow:0 12px 34px rgba(0,0,0,.55);text-align:left}
-.mc-cart-menu-h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 8px}
+.mc-cart-menu-h{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 8px}
 .mc-cart-item{display:block;padding:8px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 .mc-cart-item:hover{background:rgba(255,255,255,.08)}
-.mc-cart-note{font-size:10px;line-height:1.4;color:var(--muted);padding:8px 8px 2px;margin-top:4px;border-top:1px solid var(--border);white-space:normal}
+.mc-cart-note{font-size:11px;line-height:1.4;color:var(--muted);padding:8px 8px 2px;margin-top:4px;border-top:1px solid var(--border);white-space:normal}
 .mc-close-tl{position:fixed;top:16px;left:16px;width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:rgba(0,0,0,.78);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;cursor:pointer;z-index:10001}
 .mc-widget:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;border:0;border-radius:0;padding:0;width:100vw;height:100vh;transform:translate(var(--burn-x,0px),var(--burn-y,0px))}
 .mc-widget:fullscreen .mc-label{font-size:min(3.2vw,28px);margin-bottom:min(3vh,24px)}
@@ -932,14 +932,14 @@ body[data-c="orange"] .mc-widget .unit .num{color:#fb923c;text-shadow:0 1px 3px 
 .mc-pip{background:#0b0b0c;margin:0;padding:10px}
 .mc-pip .mc-hub-grid{grid-template-columns:repeat(3,1fr);gap:6px;margin:0}
 .mc-pip .mc-widget{padding:8px 4px;border-radius:10px}
-.mc-pip .mc-label{font-size:9px;margin-bottom:4px}
+.mc-pip .mc-label{font-size:10.5px;margin-bottom:4px}
 .mc-pip .unit{padding:6px 2px;min-width:0}
 .mc-pip .unit .num{font-size:16px}
 .mc-pip .unit .lab{font-size:8px}
 /* pop-out window: hide every control except a small "Boss!" button */
 .mc-pip .mc-ctrl{display:flex;justify-content:center;gap:6px;margin:5px 0 0}
 .mc-pip .mc-ctrl .btn:not(.mc-ctrl-boss){display:none}
-.mc-pip .mc-widget:not(:fullscreen) .mc-ctrl-boss{display:inline-flex;width:auto;height:auto;padding:2px 12px;font-size:11px;font-weight:700}
+.mc-pip .mc-widget:not(:fullscreen) .mc-ctrl-boss{display:inline-flex;width:auto;height:auto;padding:2px 12px;font-size:12px;font-weight:700}
 /* keep the shopping cart visible in the pop-out (the other icons hide); compact */
 .mc-pip .mc-ctrl .mc-cart-dd .btn.mc-cart-btn{display:inline-flex;width:auto;height:auto;padding:2px 6px}
 .mc-pip .mc-cart-menu{min-width:150px}
@@ -1031,7 +1031,7 @@ body[data-c="orange"] .mc-widget .unit .num{color:#fb923c;text-shadow:0 1px 3px 
 .timer-set{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin:8px 0 2px}
 .timer-set div{width:84px}
 .timer-set input{width:100%;text-align:center;font-size:26px;font-variant-numeric:tabular-nums;padding:10px 4px}
-.timer-set .u{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:5px}
+.timer-set .u{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:5px}
 /* keep the H/M/S digits big & centered when the set form sits inside a dialog
  * (the generic .ac-form number-input rule would otherwise shrink them) */
 .ac-form .timer-set{margin:4px 0 2px}
@@ -1071,7 +1071,7 @@ body[data-c="orange"] .mc-widget .unit .num{color:#fb923c;text-shadow:0 1px 3px 
 /* on a phone the /timer/ hub's button sits near the right edge, so a centred
  * menu ran off the screen: line its right side up with the button instead */
 @media (max-width:480px){.mt-sound .t-sound-menu{left:auto;right:0;transform:none}}
-.t-sound-menu-h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 6px}
+.t-sound-menu-h{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 6px}
 .t-sound-opt{display:block;width:100%;text-align:left;padding:8px 10px;border:0;background:none;border-radius:8px;color:var(--text);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .t-sound-opt:hover{background:rgba(255,255,255,.08)}
 .t-sound-opt.on{background:rgba(255,255,255,.1);color:var(--accent)}
@@ -1090,9 +1090,9 @@ body[data-c="orange"] .mc-widget .unit .num{color:#fb923c;text-shadow:0 1px 3px 
 .lap-fast{color:#4ade80}.lap-fast .lap-n,.lap-slow .lap-n{color:inherit;opacity:.85}
 .lap-slow{color:#f87171}
 /* the always-present "next lap" skeleton row (dim until it fills in) */
-.lap-row.lap-pending{color:var(--muted);opacity:.5}.lap-row.lap-pending .lap-tot{color:var(--muted)}
+.lap-row.lap-pending{color:var(--muted);opacity:.8}.lap-row.lap-pending .lap-tot{color:var(--muted)}
 /* column header above the lap list */
-.lap-head{display:flex;justify-content:space-between;gap:10px;max-width:420px;margin:16px auto 0;padding:0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.lap-head{display:flex;justify-content:space-between;gap:10px;max-width:420px;margin:16px auto 0;padding:0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
 .lap-head span{flex:1 1 0}.lap-head span:first-child{flex:0 0 64px}.lap-head span:last-child{text-align:right}
 /* The +/- column: each lap against the one before it, which is the comparison
    a runner actually makes mid-session — "am I holding pace" is about the last
@@ -1207,7 +1207,7 @@ body.sw-fs-open{overflow:hidden}
 .tc-sw .lap-stats{gap:6px;margin-top:14px}
 .tc-sw .lap-stat{flex:1 1 0;min-width:0;padding:8px 3px;font-size:clamp(8.5px,3.4cqw,13px);white-space:nowrap}
 .tc-sw .lap-stat b{font-size:clamp(9.5px,4cqw,15px)}
-.tc-sw .lap-head{margin-top:12px;font-size:10px;letter-spacing:.02em}
+.tc-sw .lap-head{margin-top:12px;font-size:11px;letter-spacing:.02em}
 .tc-sw .lap-head span:nth-child(2){text-align:center}
 .tc-sw .lap-head span:first-child,.tc-sw .laps li>span:first-child{flex:0 0 40px}
 .tc-sw .laps{max-height:none}
@@ -1276,7 +1276,7 @@ body.t-fs-open{overflow:hidden}
 .td-qgo svg{pointer-events:none}
 .td-saved-wrap{position:relative;display:inline-flex;gap:8px}
 .td-panel{position:absolute;top:calc(100% + 6px);left:0;z-index:70;min-width:260px;max-width:min(330px,88vw);background:#171a26;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.55);padding:12px}
-.td-myhead{display:flex;justify-content:space-between;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+.td-myhead{display:flex;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
 .td-myitem{display:flex;align-items:center;gap:8px}
 .td-myitem input[type=radio]{width:auto;margin:0 6px;accent-color:var(--accent);cursor:pointer}
 .td-myfoot{display:flex;gap:8px;margin-top:8px}
@@ -1624,12 +1624,12 @@ body.mt-fs-open{overflow:hidden}
 .home-tides-chart svg{width:100%;max-width:460px;height:auto;margin:8px auto 0}
 .home-tidesvg{border-radius:10px}
 .home-tides-city{font-weight:700;font-size:15px}
-.home-tides-note{font-size:11px;color:var(--muted);margin-top:6px}
+.home-tides-note{font-size:12px;color:var(--muted);margin-top:6px}
 .home-tides-foot,.home-sun-foot,.home-moon-foot{display:flex;gap:8px;margin-top:14px;flex-wrap:nowrap}
 /* trim the roomy 30px side padding so both buttons sit on one line on mobile */
 .home-tides-foot .tc-open-btn,.home-sun-foot .tc-open-btn,.home-moon-foot .tc-open-btn{flex:0 1 auto;min-width:0;padding:8px 14px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:360px){.home-tides-foot .tc-open-btn,.home-sun-foot .tc-open-btn,.home-moon-foot .tc-open-btn{padding:8px 10px;font-size:12px}}
-@media(max-width:340px){.home-tides-foot,.home-sun-foot,.home-moon-foot{gap:6px}.home-tides-foot .tc-open-btn,.home-sun-foot .tc-open-btn,.home-moon-foot .tc-open-btn{padding:8px 7px;font-size:11px}}
+@media(max-width:340px){.home-tides-foot,.home-sun-foot,.home-moon-foot{gap:6px}.home-tides-foot .tc-open-btn,.home-sun-foot .tc-open-btn,.home-moon-foot .tc-open-btn{padding:8px 7px;font-size:12px}}
 /* compact work + 420 row below the countdown grid (not full width) */
 .home-mini-row{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 26px}
 /* A LONE CARD FILLS THE ROW. These were capped at 420px, so a single card sat
@@ -1728,8 +1728,8 @@ body.mt-fs-open{overflow:hidden}
   content-visibility:auto;contain-intrinsic-size:62px 78px}
 .home-moon-strip .mn-day:hover{border-color:var(--accent);background:rgba(252,211,77,.10)}
 .home-moon-strip .mn-day-g{line-height:0}
-.home-moon-strip .mn-day-d{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-.home-moon-strip .mn-day-p{font-size:10px;line-height:1.25;color:var(--muted);font-variant-numeric:tabular-nums}
+.home-moon-strip .mn-day-d{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.home-moon-strip .mn-day-p{font-size:11px;line-height:1.25;color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* homepage: the eight-hub link row under the hero */
 .home-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
@@ -1897,13 +1897,13 @@ body.mt-fs-open{overflow:hidden}
    out of step with the moon actually going round, and "linear infinite"
    snapping back to 0% the instant it reaches 100% is exactly "0 to 27 and
    starts over" — no JS needed to loop it. */
-.home-moonprog{display:flex;align-items:center;gap:6px;margin-top:8px;opacity:.5}
-.home-moonprog-n{font-size:10px;font-variant-numeric:tabular-nums;color:var(--muted);flex:0 0 auto}
+.home-moonprog{display:flex;align-items:center;gap:6px;margin-top:8px;opacity:.8}
+.home-moonprog-n{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);flex:0 0 auto}
 .home-moonprog-track{position:relative;flex:1 1 auto;height:2px;border-radius:2px;background:var(--border)}
 .home-moonprog-puck{position:absolute;top:50%;left:0;width:6px;height:6px;margin:-3px 0 0 -3px;
   border-radius:50%;background:var(--muted);animation:home-moonslide 18s linear infinite}
 @keyframes home-moonslide{from{left:0}to{left:100%}}
-.home-moonprog-lab{margin:2px 0 0;font-size:10px;text-align:center;color:var(--muted)}
+.home-moonprog-lab{margin:4px 0 0;font-size:12px;text-align:center;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.home-moonprog-puck{animation:none;left:0}}
 
 /* ---- the day-and-night world map ------------------------------------------
@@ -1941,7 +1941,7 @@ body.mt-fs-open{overflow:hidden}
 .home-classhonest{margin:12px 0 0;padding:10px 14px;border-radius:10px;
   background:rgba(255,255,255,.05);border-left:3px solid var(--accent);
   font-size:14px;line-height:1.55;color:var(--muted)}
-.home-classhonest span{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;
+.home-classhonest span{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;
   text-transform:uppercase;color:var(--accent);margin-bottom:3px}
 .home-classask{border:1.5px solid var(--accent)}
 .home-classask .btn{width:auto;display:inline-block;padding:11px 22px;margin-top:4px}
@@ -2182,7 +2182,7 @@ body.mt-fs-open{overflow:hidden}
 .egg-intro{margin:0 0 16px}
 .egg-intro .sub{margin:0}
 .egg-more-link{color:var(--accent);font-weight:600;cursor:pointer}
-.egg-more-link::after{content:"\00a0▾";font-size:10px}
+.egg-more-link::after{content:"\00a0▾";font-size:11px}
 .egg-more-toggle{position:absolute;width:1px;height:1px;opacity:0;clip:rect(0 0 0 0)}
 .egg-more-toggle:checked~.sub .egg-more-link::after{content:"\00a0▴"}
 .egg-more-body{display:none;font-size:14px;color:var(--muted);line-height:1.5;margin-top:8px}
@@ -2226,7 +2226,7 @@ body.mt-fs-open{overflow:hidden}
 .wc-time{font-variant-numeric:tabular-nums;font-weight:700;font-size:19px;white-space:nowrap;flex:0 0 auto}
 .wc-card.wc-night{background:rgba(40,55,82,.32)}
 .wc-card.wc-you{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.wc-sun{font-size:11px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+.wc-sun{font-size:12px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
 .wc-sun-i{font-size:15px;font-weight:700;line-height:1}
 /* the hub's city name links to that city's own page; the card is not itself a
    link, so this is the only anchor in it */
@@ -2291,7 +2291,7 @@ body.mt-fs-open{overflow:hidden}
 .wc-card:hover{border-color:rgba(255,255,255,.34)}
 .wc-card:focus-within{border-color:var(--accent)}
 .wc-astro{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
-.wc-astro a{font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;
+.wc-astro a{font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;
   border:1px solid var(--border);color:var(--muted);text-decoration:none;background:rgba(0,0,0,.18)}
 .wc-astro a:hover{color:var(--text);border-color:var(--accent)}
 /*TOOLCSS-END*/
@@ -2473,7 +2473,7 @@ body.ac-fs .ac-ctrl-icons{flex:0 0 auto}
  * row at the very bottom, so it's still there once .ac-controls fades away
  * and it's "just the clock" — unlike .ac-controls this never hides. */
 .ac-fs-legal{display:none}
-body.ac-fs .ac-fs-legal{display:block;position:fixed;left:50%;bottom:5px;transform:translateX(-50%);z-index:9999;margin:0;font-size:11px;letter-spacing:.2px;color:rgba(255,255,255,.35);text-align:center;white-space:nowrap}
+body.ac-fs .ac-fs-legal{display:block;position:fixed;left:50%;bottom:5px;transform:translateX(-50%);z-index:9999;margin:0;font-size:12px;letter-spacing:.2px;color:rgba(255,255,255,.35);text-align:center;white-space:nowrap}
 body.ac-fs .ac-fs-legal a{color:rgba(255,255,255,.45);text-decoration:none}
 body.ac-fs .ac-fs-legal a:hover{color:rgba(255,255,255,.75);text-decoration:underline}
 /* while the clock is popped out, the page keeps a live display-only clone */
@@ -2492,7 +2492,7 @@ body.ac-fs .ac-fs-legal a:hover{color:rgba(255,255,255,.75);text-decoration:unde
 .ac-pip .ac-controls{position:static;width:100%;max-width:none;margin:8px 0 0;gap:5px}
 .ac-pip .ac-controls .btn{font-size:13px;padding:7px 3px}
 /* popup-clock branding + disclaimer link (compact + pip only) */
-.ac-brand{display:none;justify-content:center;gap:12px;margin-top:9px;font-size:11px;letter-spacing:.3px}
+.ac-brand{display:none;justify-content:center;gap:12px;margin-top:9px;font-size:12px;letter-spacing:.3px}
 .ac-brand a{color:#a05a5a;text-decoration:none}
 .ac-brand a:hover{color:#ff2b2b;text-decoration:underline}
 /* ?popout=1 tap prompt (PiP needs a user gesture) */
@@ -2502,7 +2502,7 @@ body.ac-fs .ac-fs-legal a:hover{color:rgba(255,255,255,.75);text-decoration:unde
 .ac-pohint .ac-bedside-skip{width:auto;padding:10px 20px;font-size:14px;font-weight:600;background:none;color:#cfd2da;border:1px solid rgba(255,255,255,.3);border-radius:10px}
 .ac-pohint .ac-bedside-skip:hover{color:#fff;border-color:#fff}
 .ac-pohint-box p{font-size:14px;font-weight:400;color:#cfd2da;line-height:1.55;margin:0}
-.tc-alarm-note{font-size:11px;color:var(--muted);text-align:center;margin:8px 0 0}
+.tc-alarm-note{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0}
 .tc-alarm-note svg{width:1.05em;height:1.05em;vertical-align:-.16em;margin:0 1px}
 /* edit-dialog list scrolls if long */
 #ac-editlist{max-height:50vh;overflow:auto;margin-bottom:12px}
@@ -2751,7 +2751,7 @@ h1{letter-spacing:-.015em}
 /* /sun/ pages: stat tiles + 7-day table */
 .sun-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .sun-tile{border:1px solid var(--border);border-radius:12px;padding:12px 10px;text-align:center;background:rgba(255,255,255,.03)}
-.sun-tile .sun-lab{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.sun-tile .sun-lab{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
 .sun-tile b{font-size:20px;font-variant-numeric:tabular-nums}
 .sun-main{border-color:rgba(252,211,77,.5)}
 .sun-main b{color:var(--accent)}
@@ -2789,7 +2789,7 @@ h1{letter-spacing:-.015em}
 .xl-tile{display:flex;flex-direction:column;gap:2px;padding:12px 13px;border:1px solid var(--border);
   border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;color:var(--text)}
 .xl-tile:hover{border-color:var(--accent)}
-.xl-lab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.xl-lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .xl-val{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
 .xl-sub{font-size:13px;color:var(--muted)}
 .xl-cta{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--accent)}
@@ -2818,7 +2818,7 @@ h1{letter-spacing:-.015em}
    decide once the layout mode has changed. */
 @media (max-width:560px){
   .sun-yt{left:0!important;right:0;transform:none!important;top:0;width:100%;min-width:0;
-    flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:1px 10px;padding:6px 8px;font-size:11px}
+    flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:1px 10px;padding:6px 8px;font-size:12px}
   .sun-yt span{gap:5px}
 }
 .sun-yt em{font-style:normal;color:var(--muted)}
@@ -2829,7 +2829,7 @@ h1{letter-spacing:-.015em}
 .sun-dial-wrap svg{width:100%;height:auto}
 .sun-side{flex:1 1 230px;min-width:220px;display:flex;flex-direction:column;gap:6px}
 .sun-srow{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:10px;padding:6px 11px;font-size:13px}
-.sun-srow span{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.sun-srow span{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .sun-srow b{font-size:16px;font-variant-numeric:tabular-nums}
 .sun-srow.sun-main{border-color:rgba(252,211,77,.5)}
 .sun-srow.sun-main b{color:var(--accent)}
@@ -2912,7 +2912,7 @@ h2:has(> .sun-hdate){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
    single-time size they dwarfed their labels and wrapped on phones */
 .sun-gb .sun-srow b{font-size:13.5px}
 @media (max-width:560px){.sun-gb .sun-srow{flex-direction:column;align-items:flex-start;gap:1px}}
-.sun-gbh{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sun-gbh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 /* the moon line under the sun read-out. A sentence, not a stat row — it is
    context for the card it sits in, and it carries the whole weight of that
    card at night, when the sun has nothing to say. */
@@ -2965,8 +2965,8 @@ h2:has(> .sun-hdate){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 @container (max-width:430px){#home-sun-grid{grid-template-columns:repeat(2,1fr)}}
 #home-sun-grid .sun-mini-card{padding:6px}
 #home-sun-grid .sun-mini-card svg{max-width:72px}
-#home-sun-grid .sun-mini-name,#home-sun-grid .sun-mini-link .sun-mini-name{font-size:11px;margin-top:4px}
-#home-sun-grid .sun-mini-times{font-size:10.5px;margin-top:1px}
+#home-sun-grid .sun-mini-name,#home-sun-grid .sun-mini-link .sun-mini-name{font-size:12px;margin-top:4px}
+#home-sun-grid .sun-mini-times{font-size:11.5px;margin-top:1px}
 .td-none{padding:4px 2px;color:var(--muted);font-size:13px;margin:0}
 /* lift the card while a sun panel/dropdown is open (cards are stacking
 /* The Sun-Earth-Moon view (seo/tools/orrery.mjs), shared by the /sun/ and
@@ -3029,7 +3029,7 @@ h2:has(> .sun-hdate){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
    belong together, above the slider they share. See .orr-play up with .orr-now. */
 .orr-slider{display:block;width:100%;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
 .orr-slider:disabled{opacity:.5;cursor:default}
-.orr-scrub-lab{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.orr-scrub-lab{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
 
 /* ---- /orbital-velocity-simulator/ (seo/tools/build-orbital.mjs) ------------
    Picture left, controls and read-out right — the same stage shape as the
@@ -3108,11 +3108,11 @@ h2:has(> .sun-hdate){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   padding:10px 12px;border:1px solid var(--border);border-radius:12px;
   background:rgba(255,255,255,.03);text-decoration:none;color:var(--text)}
 a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
-.sys-vlad-k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.sys-vlad-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
 .sys-vlad-tile b{font-size:14.5px;line-height:1.3}
 .sys-vlad-what{font-size:12px;color:var(--muted);line-height:1.45}
 .sys-vlad-tile.is-here{border-color:rgba(252,211,77,.55);background:rgba(252,211,77,.07)}
-.sys-vlad-here{position:absolute;top:8px;right:10px;font-size:10px;font-weight:700;
+.sys-vlad-here{position:absolute;top:8px;right:10px;font-size:11px;font-weight:700;
   text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
 /* ON A PHONE the ladder compresses to one line per view — the numbered label
    and the name, with the what-it-teaches sentence dropped (the names carry
@@ -3136,7 +3136,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
 /* the numeral is a desktop-invisible affordance: on a wide screen the kicker
    already carries "1 · …", so a second copy would be noise */
 .sys-vlad-n{display:none;flex:0 0 auto;width:20px;height:20px;border-radius:50%;
-  align-items:center;justify-content:center;font-size:11px;font-weight:800;
+  align-items:center;justify-content:center;font-size:12px;font-weight:800;
   background:rgba(252,211,77,.16);color:var(--accent)}
 
 /* ---- /sun-moon-earth-movement-simulator/ --------------------------------
@@ -3223,7 +3223,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
    inside is one column, because it is three fields and a pair of buttons. */
 .sim-dlg form{padding:16px}
 .sim-dlg h3{margin:0 0 12px;font-size:16px}
-.sim-flab{display:block;margin:12px 0 4px;font-size:11px;font-weight:700;
+.sim-flab{display:block;margin:12px 0 4px;font-size:12px;font-weight:700;
   text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .sim-flab:first-of-type{margin-top:0}
 .sim-dlg .orr-at,.sim-dlg .sim-span{width:100%;margin:0;padding:7px 9px;font-size:13px}
@@ -3349,7 +3349,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
   .sim-stage:fullscreen ~ .sim-dlg[open]{transform:rotate(90deg);
     width:min(420px,86vh);max-width:none;max-height:96vw}
 }
-.sim-ends{display:flex;justify-content:space-between;margin-top:3px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sim-ends{display:flex;justify-content:space-between;margin-top:3px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 /* phase disc left, numbers right; one column when there is no room for two */
 .sim-read{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
 @media (min-width:620px){.sim-read{grid-template-columns:150px 1fr;align-items:start}}
@@ -3368,7 +3368,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
   .sim-moonbox .sim-glyph{grid-row:1/4}
   .sim-glyph svg{width:68px;height:68px}
 }
-.sim-moonlab{font-size:11px;line-height:1.35}
+.sim-moonlab{font-size:12px;line-height:1.35}
 .sim-glyph{line-height:0}
 /* same reasoning as .wc-facts: a label-and-value row gets a readable width */
 .sim-rows{display:grid;grid-template-columns:1fr;gap:6px;max-width:760px}
@@ -3412,7 +3412,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
 @media (min-width:520px){.sim-form{grid-template-columns:1fr 1fr}}
 @media (min-width:820px){.sim-form{grid-template-columns:2fr 1fr 1fr 1fr}}
 .sim-fld{display:flex;flex-direction:column;gap:3px;min-width:0}
-.sim-fld > span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sim-fld > span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .sim-fld select,.sim-fld input{width:100%;margin:0;padding:7px 9px;font-size:13px}
 .sim-formrow{margin:0 0 12px}
 /* the verification sentence: the URL above it is for machines, this is for the
@@ -3530,7 +3530,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
    sentence on its own line beneath — it changes length by band and would drag
    the slider about if it shared the row. */
 .sys-tiltrow{display:flex;align-items:center;gap:10px;max-width:620px;margin:12px auto 0}
-.sys-tiltrow label{margin:0;flex:0 0 auto;font-size:11px;font-weight:700;
+.sys-tiltrow label{margin:0;flex:0 0 auto;font-size:12px;font-weight:700;
   text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
 .sys-tiltrow input[type=range]{flex:1 1 auto;width:auto;min-width:80px;margin:0;padding:0;
   accent-color:var(--accent);cursor:pointer}
@@ -3716,7 +3716,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
 .sol-tosel{flex:1 1 auto;min-width:0;font-size:15px;padding:7px 9px}
 /* "Show:" in front of the layer switches, so the two checkboxes read as a set
    with a name rather than as two loose options */
-.sol-toglab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+.sol-toglab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
   color:var(--muted);flex:0 0 auto}
 
 /* ---- the zoom ladder as buttons ----
@@ -4024,7 +4024,7 @@ a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
 @media(max-width:600px){
   .dn-season-comparison{gap:8px}
   .dn-season-comparison strong{font-size:16px}
-  .dn-season-comparison span{font-size:11px}
+  .dn-season-comparison span{font-size:12px}
   .dn-evidence th,.dn-evidence td{padding:8px 5px}
   .dn-date-fields label{flex:1 1 125px}
 }
@@ -4081,15 +4081,15 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 .so-axis{stroke:rgba(226,232,240,.85);stroke-width:1.6;stroke-dasharray:5 4}
 .so-n,.so-elab,.so-season,.so-today,.so-sunlab{
   fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
-.so-n{font-size:11px}
+.so-n{font-size:12px}
 .so-elab{font-size:13px}
 .so-season{font-size:14px;fill:#fcd34d;stroke-width:4}
-.so-today{font-size:11px;fill:#fde68a}
+.so-today{font-size:12px;fill:#fde68a}
 .so-sunlab{font-size:12px;fill:#fde68a}
 .so-earth{cursor:pointer}
 .so-earth:hover circle{stroke:#fde68a;stroke-width:2}
 @media(max-width:620px){
-  .so-elab{font-size:11px}
+  .so-elab{font-size:12px}
   .so-season{font-size:13px}
 }
 /* On a phone the whole 700-unit frame shrinks to about 330px and every label
@@ -4715,10 +4715,10 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 }
 @media(max-width:360px){
   .td-datenav{gap:4px}
-  .td-datenav .chip{font-size:11px;padding:7px 2px}
+  .td-datenav .chip{font-size:12px;padding:7px 2px}
 }
 .td-chartset{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:10px}
-.td-chartset .td-cs-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.td-chartset .td-cs-l{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .td-chartset label{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:600;color:var(--muted)}
 .td-chartset select{width:auto;margin:0;padding:6px 10px;font-size:14px}
 .td-chartset input[type=checkbox]{width:auto;margin:0}
@@ -4735,7 +4735,7 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 .td-beta{margin:14px 0;font-size:13px;line-height:1.55}
 .td-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
 .td-next{background:rgba(0,0,0,.22);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
-.td-next span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.td-next span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .td-next b{display:block;font-size:24px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .td-next em{display:block;font-style:normal;font-size:13px;color:var(--muted)}
 .td-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}
@@ -4750,16 +4750,16 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 .td-morerow .btn{width:auto;display:inline-flex;padding:10px 18px}
 .td-quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:12px}
 .td-quick:empty{display:none}
-.td-quick-h{grid-column:1/-1;margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.td-quick-h{grid-column:1/-1;margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .td-quick-row{display:flex;justify-content:space-between;align-items:center}
 .td-viewall{background:none;border:0;padding:0;color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;text-transform:none;letter-spacing:0}
 .td-qcard{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:10px 12px;background:rgba(0,0,0,.22);border:1px solid var(--border);border-radius:12px;color:var(--text);cursor:pointer;font-family:inherit}
 .td-qcard:hover{border-color:var(--accent)}
 .td-qcard strong{font-size:14px}
 .td-qcard em{font-style:normal;font-size:12px;color:var(--muted)}
-.td-qbadge{font-size:11px;color:var(--accent);font-weight:700}
+.td-qbadge{font-size:12px;color:var(--accent);font-weight:700}
 .td-mini{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--accent);color:#0b1026;font-weight:700;font-size:12px;line-height:1;vertical-align:-3px;margin:0 1px}
-.td-mini-edge{background:#0b1026;color:var(--accent);border:1px solid var(--accent);font-size:11px}
+.td-mini-edge{background:#0b1026;color:var(--accent);border:1px solid var(--accent);font-size:12px}
 .td-edge-flip svg{transform:scaleX(-1)}
 .td-edge{position:absolute;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0b1026;color:var(--accent);border:2px solid var(--accent);box-shadow:0 1px 6px rgba(0,0,0,.4);pointer-events:none;z-index:3}
 /* THE CHART IS DRAWN AT A FIXED 700×600 — already twice the home page's mini
@@ -4831,7 +4831,7 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 .td-controls .td-chk input{width:auto;margin:0 6px 0 0}
 .td-controls .btn{width:auto;padding:10px 18px}
 .td-upd{width:42px;height:42px}
-@media (max-width:480px){.td-controls{gap:8px}.td-controls label{font-size:11px}.td-controls input[type=date]{padding:8px 5px;font-size:13px;max-width:122px}.td-upd{width:38px;height:38px}}
+@media (max-width:480px){.td-controls{gap:8px}.td-controls label{font-size:12px}.td-controls input[type=date]{padding:8px 5px;font-size:13px;max-width:122px}.td-upd{width:38px;height:38px}}
 .td-tablewrap{overflow-x:auto;margin-top:8px}
 .td-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .td-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--border)}
@@ -4889,7 +4889,7 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
   body:has(#td-table) .td-finder-card h2{color:#000}
   body:has(#td-table) .td-tablewrap{overflow:visible}
   body:has(#td-table) .td-table,body:has(#td-table) .td-table th,body:has(#td-table) .td-table td{color:#000!important;border-color:#aaa!important;background:#fff!important}
-  .td-print-note{display:block!important;font-size:11px;color:#000!important;margin-top:10px;border-top:1px solid #aaa;padding-top:8px}
+  .td-print-note{display:block!important;font-size:12px;color:#000!important;margin-top:10px;border-top:1px solid #aaa;padding-top:8px}
 }
 /* the moon phase row: the shared SVG glyph replaced an emoji, so it needs to
    sit on the text baseline the way the emoji did */
@@ -4925,7 +4925,7 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 .mn-illum b{color:var(--accent);font-size:20px}
 .mn-stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0}
 .mn-stats>div{min-width:88px}
-.mn-stats dt{margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.mn-stats dt{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .mn-stats dd{margin:2px 0 0;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
 .mn-stats-wide>div{min-width:110px}
 
@@ -4934,7 +4934,7 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 .mn-nextgrid{display:flex;flex-wrap:wrap;gap:10px}
 .mn-next{flex:1 1 150px;display:flex;flex-direction:column;gap:2px;padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.04)}
 .mn-next-ico{line-height:0;margin-bottom:4px}
-.mn-next-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.mn-next-l{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .mn-next-d{font-size:16px;font-weight:700}
 .mn-next-t{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .mn-next-c{margin-top:4px;font-size:13px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -4944,7 +4944,7 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 /* Moonrise / moonset rows */
 .mn-rise{display:flex;flex-wrap:wrap;gap:10px}
 .mn-rise-row{flex:1 1 140px;display:flex;flex-direction:column;gap:3px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.04)}
-.mn-rise-row span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.mn-rise-row span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .mn-rise-row b{font-size:18px;font-variant-numeric:tabular-nums}
 
 /* The 30-day strip scrolls sideways rather than forcing the page to. */
@@ -4956,15 +4956,15 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 .mn-day{flex:0 0 auto;width:62px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.03);text-align:center}
 .mn-day.is-primary{border-color:var(--accent);background:rgba(252,211,77,.10)}
 .mn-day-g{line-height:0}
-.mn-day-d{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-.mn-day-p{font-size:10px;line-height:1.25;color:var(--muted);font-variant-numeric:tabular-nums}
+.mn-day-d{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.mn-day-p{font-size:11px;line-height:1.25;color:var(--muted);font-variant-numeric:tabular-nums}
 .mn-day.is-primary .mn-day-p{color:var(--accent);font-weight:700}
 
 /* Phase tables (calendar + year pages) */
 .mn-tablewrap{overflow-x:auto;margin-top:6px}
 .mn-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .mn-table th,.mn-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
-.mn-table thead th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
+.mn-table thead th{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
 .mn-table .mn-mrow th{padding-top:16px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);border-bottom-color:var(--accent)}
 .mn-table .mn-t-g{width:1%;line-height:0;padding-right:0}
 .mn-table .mn-t-km{white-space:nowrap;color:var(--muted)}
@@ -4972,7 +4972,7 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 .mn-t-time{display:block;font-size:12px;color:var(--muted)}
 .mn-table tr.is-next{background:rgba(252,211,77,.10)}
 .mn-table tr.is-next b{color:var(--accent)}
-.mn-badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+.mn-badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:1px}
 .mn-blue{background:rgba(96,165,250,.18);color:#93c5fd;border:1px solid rgba(96,165,250,.45)}
 .mn-super{background:rgba(252,211,77,.16);color:var(--accent);border:1px solid rgba(252,211,77,.45)}
 
@@ -5070,7 +5070,7 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 .mn-cal-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .mn-cal-title{font-size:16px;font-weight:800}
 .mn-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.mn-cal-dow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:center;padding-bottom:2px}
+.mn-cal-dow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:center;padding-bottom:2px}
 .mn-cal-day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;min-width:0;
   border:1px solid var(--border);border-radius:10px;color:var(--text);text-decoration:none}
 .mn-cal-day:hover{border-color:var(--accent)}
@@ -5082,13 +5082,13 @@ html.pj .dn-lesson-page .dn-sim-pair>.card{background:#000}
 /* the label is a percentage most days and a phase name four times a month —
    the name is the longer string, so it sets the size and wraps rather than
    overflowing a 1/7th-width cell */
-.mn-cal-p{font-size:9.5px;font-weight:700;text-align:center;line-height:1.15;color:var(--muted);
+.mn-cal-p{font-size:11px;font-weight:700;text-align:center;line-height:1.15;color:var(--muted);
   font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .mn-cal-day.is-primary .mn-cal-p{color:var(--accent)}
 @media (max-width:520px){
   .mn-cal{gap:3px}
   .mn-cal-day{padding:5px 1px}
-  .mn-cal-p{font-size:8.5px}
+  .mn-cal-p{font-size:10px}
 }
 /*TOOLCSS-END*/
 

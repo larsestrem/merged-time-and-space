@@ -148,7 +148,7 @@ font-size:clamp(19px,4.6vw,32px)}
 .nav-dd summary{list-style:none;cursor:pointer;user-select:none;font-size:14px;font-weight:600;
 padding:8px 10px;border-radius:10px;color:var(--text);display:flex;align-items:center;gap:5px}
 .nav-dd summary::-webkit-details-marker{display:none}
-.nav-dd summary::after{content:"▾";font-size:10px;opacity:.7}
+.nav-dd summary::after{content:"▾";font-size:11px;opacity:.7}
 .nav-dd summary:hover,.nav-dd[open] summary{background:var(--card)}
 .menu-dd summary{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;font-size:30px;line-height:1;border-radius:10px;gap:0}
 .menu-dd summary::after{content:none}
@@ -159,7 +159,7 @@ box-shadow:0 12px 32px rgba(0,0,0,.35);list-style:none;margin:0}
 color:var(--menu-text);text-decoration:none;white-space:nowrap}
 .nav-dd .menu a:hover{background:rgba(125,125,125,.16)}
 .nav-dd .menu .menu-under a{padding:4px 13px 7px 42px;font-size:14px;font-weight:500;color:var(--muted)}
-.nav-dd .menu .menu-lab{display:block;padding:8px 13px 2px;font-size:10.5px;font-weight:800;
+.nav-dd .menu .menu-lab{display:block;padding:8px 13px 2px;font-size:11.5px;font-weight:800;
 letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none}
 .nav-dd .menu .menu-lab:not(:first-child){margin-top:4px;padding-top:8px;border-top:1px solid var(--border)}
 .nav-dd .menu .sep{height:1px;background:var(--border);margin:5px 8px}
@@ -198,7 +198,7 @@ min-width:0;padding:0 2px 2px}
 .copy-dd summary svg{display:block}
 .copy-dd[open] summary,.copy-dd summary:hover{color:var(--text)}
 .copy-dd .menu{left:0;right:auto;min-width:200px}
-.copy-menu .menu-h{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+.copy-menu .menu-h{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
 padding:4px 12px 6px;font-weight:700}
 .copy-item{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;
 padding:9px 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--menu-text);
@@ -255,7 +255,7 @@ textarea{resize:vertical;min-height:64px}
 .more-times>summary:hover{text-decoration:underline}
 .tide-figure{margin:12px 0 0;text-align:center}
 .tide-curve{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
-.tide-figure figcaption{font-size:11px;color:var(--muted);margin-top:4px}
+.tide-figure figcaption{font-size:12px;color:var(--muted);margin-top:4px}
 .td-nearme{border:1.5px solid var(--accent);box-shadow:0 0 0 4px rgba(125,211,252,.06)}
 .td-nearme .btn{margin-top:4px}
 .nm-status{margin:0 0 10px;color:var(--muted)}
@@ -324,8 +324,8 @@ background:rgba(0,0,0,.18);transition:.15s;font-size:13px;color:var(--text);text
 text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:2px}
 .sortbtn:hover{color:var(--text)}
 .sortbtn[data-dir]{color:var(--accent)}
-.sortbtn[data-dir="asc"]::after{content:" ▲";font-size:9px}
-.sortbtn[data-dir="desc"]::after{content:" ▼";font-size:9px}
+.sortbtn[data-dir="asc"]::after{content:" ▲";font-size:10.5px}
+.sortbtn[data-dir="desc"]::after{content:" ▼";font-size:10.5px}
 .toplist{list-style:none;margin:0;padding:0}
 .toplist li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
 padding:9px 2px;border-bottom:1px solid var(--border)}
@@ -425,7 +425,7 @@ font-size:14px;color:var(--text)}
 .unit{background:rgba(0,0,0,.32);border:1px solid rgba(0,0,0,.25);border-radius:16px;padding:14px 6px;min-width:74px;text-align:center}
 .unit .num{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;
 color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
-.unit .lab{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.unit .lab{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
 .cd-localtime{text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0}
 .cd-views{text-align:center;color:var(--muted);font-size:12px;margin:2px 0 0;min-height:1em;opacity:.85}
 .cd-clockrow{display:flex;flex-direction:column;align-items:center;margin-bottom:8px}
@@ -464,7 +464,7 @@ color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
 .cd420-dd[open]>summary{border-color:var(--accent)}
 .cd420-sq{width:24px;height:24px;border-radius:6px;background:var(--g420,#2ecc71);box-shadow:0 0 8px var(--g420-glow,rgba(46,204,113,.5))}
 .cd420-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;min-width:200px;max-width:calc(100vw - 24px);max-height:min(64vh,440px);overflow:auto;background:#171a26;border:1px solid var(--border);border-radius:12px;padding:8px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
-.cd420-menu-h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 8px}
+.cd420-menu-h{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 8px}
 .cd420-opt{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;background:none;border:0;border-radius:8px;cursor:pointer;color:var(--text);text-align:left}
 .cd420-opt:hover{background:rgba(255,255,255,.08)}
 .cd420-opt.on{background:rgba(255,255,255,.07)}
@@ -477,7 +477,7 @@ color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
 .cd420-cart-menu{min-width:220px}
 .cd420-cart-item{display:block;padding:8px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 .cd420-cart-item:hover{background:rgba(255,255,255,.08)}
-.cd420-cart-note{font-size:10px;line-height:1.4;color:var(--muted);padding:8px 8px 2px;margin-top:4px;border-top:1px solid var(--border);white-space:normal}
+.cd420-cart-note{font-size:11px;line-height:1.4;color:var(--muted);padding:8px 8px 2px;margin-top:4px;border-top:1px solid var(--border);white-space:normal}
 .cd420-stage:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;width:100vw;height:100vh;gap:min(3vh,26px)}
 .cd420-stage:fullscreen .cd420-label{font-size:min(3.6vw,30px);margin:0}
 .cd420-stage:fullscreen .clock{gap:min(3vw,3vh)}
@@ -489,7 +489,7 @@ color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
 .cd420-stage:fullscreen #cd-fs,.cd420-stage:fullscreen #cd-pop{display:none}
 .cd420-stage:fullscreen .cd420-menu{top:auto;bottom:calc(100% + 8px)}
 .mc-pip .cd420-stage{padding:6px}
-.mc-pip .cd420-label{font-size:11px;margin:0 0 6px}
+.mc-pip .cd420-label{font-size:12px;margin:0 0 6px}
 .mc-pip .cd420-stage .unit{min-width:0;padding:6px 3px}
 .mc-pip .cd420-stage .unit .num{font-size:22px}
 .mc-pip .cd420-stage .unit .lab{font-size:8px}
@@ -527,7 +527,7 @@ color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
 .td-qgo svg{pointer-events:none}
 .td-saved-wrap{position:relative;display:inline-flex;gap:8px}
 .td-panel{position:absolute;top:calc(100% + 6px);left:0;z-index:70;min-width:260px;max-width:min(330px,88vw);background:#171a26;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.55);padding:12px}
-.td-myhead{display:flex;justify-content:space-between;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+.td-myhead{display:flex;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
 .td-myitem{display:flex;align-items:center;gap:8px}
 .td-myitem input[type=radio]{width:auto;margin:0 6px;accent-color:var(--accent);cursor:pointer}
 .td-myfoot{display:flex;gap:8px;margin-top:8px}
@@ -667,7 +667,7 @@ box-shadow:0 0 0 1px var(--accent) inset}
 .xl-tile{display:flex;flex-direction:column;gap:2px;padding:12px 13px;border:1px solid var(--border);
 border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;color:var(--text)}
 .xl-tile:hover{border-color:var(--accent)}
-.xl-lab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.xl-lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .xl-val{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
 .xl-sub{font-size:13px;color:var(--muted)}
 .xl-cta{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--accent)}
@@ -729,10 +729,10 @@ border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;color:v
 }
 @media(max-width:360px){
 .td-datenav{gap:4px}
-.td-datenav .chip{font-size:11px;padding:7px 2px}
+.td-datenav .chip{font-size:12px;padding:7px 2px}
 }
 .td-chartset{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:10px}
-.td-chartset .td-cs-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.td-chartset .td-cs-l{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .td-chartset label{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:600;color:var(--muted)}
 .td-chartset select{width:auto;margin:0;padding:6px 10px;font-size:14px}
 .td-chartset input[type=checkbox]{width:auto;margin:0}
@@ -749,7 +749,7 @@ border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;color:v
 .td-beta{margin:14px 0;font-size:13px;line-height:1.55}
 .td-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
 .td-next{background:rgba(0,0,0,.22);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
-.td-next span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.td-next span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .td-next b{display:block;font-size:24px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .td-next em{display:block;font-style:normal;font-size:13px;color:var(--muted)}
 .td-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}
@@ -764,16 +764,16 @@ border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;color:v
 .td-morerow .btn{width:auto;display:inline-flex;padding:10px 18px}
 .td-quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:12px}
 .td-quick:empty{display:none}
-.td-quick-h{grid-column:1/-1;margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.td-quick-h{grid-column:1/-1;margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .td-quick-row{display:flex;justify-content:space-between;align-items:center}
 .td-viewall{background:none;border:0;padding:0;color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;text-transform:none;letter-spacing:0}
 .td-qcard{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:10px 12px;background:rgba(0,0,0,.22);border:1px solid var(--border);border-radius:12px;color:var(--text);cursor:pointer;font-family:inherit}
 .td-qcard:hover{border-color:var(--accent)}
 .td-qcard strong{font-size:14px}
 .td-qcard em{font-style:normal;font-size:12px;color:var(--muted)}
-.td-qbadge{font-size:11px;color:var(--accent);font-weight:700}
+.td-qbadge{font-size:12px;color:var(--accent);font-weight:700}
 .td-mini{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--accent);color:#0b1026;font-weight:700;font-size:12px;line-height:1;vertical-align:-3px;margin:0 1px}
-.td-mini-edge{background:#0b1026;color:var(--accent);border:1px solid var(--accent);font-size:11px}
+.td-mini-edge{background:#0b1026;color:var(--accent);border:1px solid var(--accent);font-size:12px}
 .td-edge-flip svg{transform:scaleX(-1)}
 .td-edge{position:absolute;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0b1026;color:var(--accent);border:2px solid var(--accent);box-shadow:0 1px 6px rgba(0,0,0,.4);pointer-events:none;z-index:3}
 .td-chart-head,.td-chartwrap,.td-chartset{max-width:700px;margin-left:auto;margin-right:auto}
@@ -801,7 +801,7 @@ border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;color:v
 .td-controls .td-chk input{width:auto;margin:0 6px 0 0}
 .td-controls .btn{width:auto;padding:10px 18px}
 .td-upd{width:42px;height:42px}
-@media (max-width:480px){.td-controls{gap:8px}.td-controls label{font-size:11px}.td-controls input[type=date]{padding:8px 5px;font-size:13px;max-width:122px}.td-upd{width:38px;height:38px}}
+@media (max-width:480px){.td-controls{gap:8px}.td-controls label{font-size:12px}.td-controls input[type=date]{padding:8px 5px;font-size:13px;max-width:122px}.td-upd{width:38px;height:38px}}
 .td-tablewrap{overflow-x:auto;margin-top:8px}
 .td-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .td-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--border)}
@@ -846,7 +846,7 @@ body:has(#td-table) #td-tbl-note{display:none!important}
 body:has(#td-table) .td-finder-card h2{color:#000}
 body:has(#td-table) .td-tablewrap{overflow:visible}
 body:has(#td-table) .td-table,body:has(#td-table) .td-table th,body:has(#td-table) .td-table td{color:#000!important;border-color:#aaa!important;background:#fff!important}
-.td-print-note{display:block!important;font-size:11px;color:#000!important;margin-top:10px;border-top:1px solid #aaa;padding-top:8px}
+.td-print-note{display:block!important;font-size:12px;color:#000!important;margin-top:10px;border-top:1px solid #aaa;padding-top:8px}
 }
 .td-moon{display:inline-flex;align-items:center;gap:7px}
 .td-moon svg{flex:0 0 auto}
@@ -863,7 +863,7 @@ color:var(--muted);padding:7px 2px;border-top:1px solid var(--border)}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do the Coos Bay, OR tide times come from?","acceptedAnswer":{"@type":"Answer","text":"Coos Bay has no NOAA station of its own, so these predictions come from the nearest one, Charleston (Charleston), about 5 miles away. Tides shift only slightly along an open coast, so they're a close guide — confirm with NOAA for anything safety-critical."}},{"@type":"Question","name":"How many tides a day does Coos Bay get?","acceptedAnswer":{"@type":"Answer","text":"Coos Bay typically gets two high tides and two low tides each day — a mixed pattern. Exact times for today are in the table above."}},{"@type":"Question","name":"Where does the tide data come from?","acceptedAnswer":{"@type":"Answer","text":"Straight from NOAA CO-OPS, the official U.S. source for tide predictions — for Coos Bay, OR it uses the NOAA station listed above. Heights are in feet above MLLW (mean lower low water, the standard chart datum) and times are shown in the station's own local time."}},{"@type":"Question","name":"How far ahead can I see the tides?","acceptedAnswer":{"@type":"Answer","text":"About a year. The Sun and Moon follow paths we can work out in advance, so tides can be predicted. Pick two dates to see every high tide between them. Weather can change the real water level, so check NOAA and local warnings before you go on or near the water."}},{"@type":"Question","name":"What is a king tide?","acceptedAnswer":{"@type":"Answer","text":"It is an everyday name for the highest tides of the year. They come when a new or full moon happens while the Moon is close to Earth. In the finder, a crown marks the highest 10% of tides between your dates."}},{"@type":"Question","name":"What makes some tides bigger than others?","acceptedAnswer":{"@type":"Answer","text":"The Moon and Sun both pull on the ocean. At new moon and full moon they pull along the same line, so tides are bigger. These are called spring tides. At the quarter moons their pulls partly cancel, so tides are smaller. These are called neap tides. The shape of the coast matters too. Wind, storms and rivers can also raise or lower the real water level, and this prediction does not include them."}},{"@type":"Question","name":"Where are the highest tides?","acceptedAnswer":{"@type":"Answer","text":"The biggest in the world are in the Bay of Fundy in Canada, where the water can rise more than 50 feet. NOAA does not cover Canada, so it is not listed here. In the U.S., Anchorage in Alaska sees changes of around 26 to 30 feet. On the East Coast, Eastport in Maine gets about 18 feet."}},{"@type":"Question","name":"Can I save my favorite beaches?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap ＋ Add to Saved Stations beside a station's name. Your saved places then appear on the main tides page. They are kept on your device, so you don't need an account."}},{"@type":"Question","name":"Is this free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Completely free, no sign-up. It's built on public NOAA data and works on any device."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Tide Charts","item":"https://timeandspace.science/tides/"},{"@type":"ListItem","position":3,"name":"Oregon","item":"https://timeandspace.science/tides/oregon/"},{"@type":"ListItem","position":4,"name":"Coos Bay, OR","item":"https://timeandspace.science/tides/coos-bay-or/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Coos Bay (tides via NOAA 9432780)","geo":{"@type":"GeoCoordinates","latitude":43.37,"longitude":-124.22},"address":{"@type":"PostalAddress","addressLocality":"Coos Bay","addressRegion":"OR","addressCountry":"US"}}</script>
-<!-- build f762a9fca1b6 · generated 2026-12-22T08:25:27.973Z -->
+<!-- build 9c972f2ac9cd · generated 2026-12-22T08:30:32.160Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1005,7 +1005,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <h1>Coos Bay, OR Tide Chart</h1>
   <p class="sub">See predicted high and low tides near Coos Bay for the date shown below. Predictions use NOAA’s Charleston station, 5 miles away. Choose another date to compare.</p>
   <p class="sub td-answer">On Tuesday, December 22, Coos Bay has high tides at <b>9:41 AM</b> (9.2 ft) and <b>11:41 PM</b> (6.6 ft), and low tides at <b>3:31 AM</b> (3.6 ft) and <b>4:54 PM</b> (−1.5 ft). These are estimated from the nearest NOAA station, Charleston (5 mi away), in local time.</p>
-  <p class="lt-line" data-lt-tz="America/Los_Angeles">It's <a href="/world-clock/los-angeles/"><b class="lt-now">12:24 AM</b> Pacific Standard Time</a> in Coos Bay, OR.</p>
+  <p class="lt-line" data-lt-tz="America/Los_Angeles">It's <a href="/world-clock/los-angeles/"><b class="lt-now">12:29 AM</b> Pacific Standard Time</a> in Coos Bay, OR.</p>
 <script>window.TIDE_BAKED={"id":"9432780","ev":[["2026-12-21 02:33",3.5,0],["2026-12-21 08:52",8.8,1],["2026-12-21 16:05",-0.78,0],["2026-12-21 22:48",6.19,1],["2026-12-22 03:31",3.61,0],["2026-12-22 09:41",9.2,1],["2026-12-22 16:54",-1.46,0],["2026-12-22 23:41",6.56,1],["2026-12-23 04:27",3.57,0],["2026-12-23 10:32",9.49,1],["2026-12-23 17:42",-1.9,0],["2026-12-24 00:30",6.87,1],["2026-12-24 05:22",3.43,0],["2026-12-24 11:23",9.6,1],["2026-12-24 18:30",-2.05,0],["2026-12-25 01:18",7.11,1],["2026-12-25 06:16",3.25,0],["2026-12-25 12:16",9.49,1],["2026-12-25 19:16",-1.91,0],["2026-12-26 02:04",7.31,1],["2026-12-26 07:11",3.07,0],["2026-12-26 13:09",9.11,1],["2026-12-26 20:02",-1.49,0],["2026-12-27 02:50",7.48,1],["2026-12-27 08:08",2.92,0],["2026-12-27 14:03",8.48,1],["2026-12-27 20:48",-0.83,0],["2026-12-28 03:35",7.62,1],["2026-12-28 09:10",2.76,0],["2026-12-28 15:01",7.66,1],["2026-12-28 21:34",0.01,0],["2026-12-29 04:21",7.74,1],["2026-12-29 10:18",2.55,0],["2026-12-29 16:04",6.75,1],["2026-12-29 22:21",0.94,0],["2026-12-30 05:08",7.82,1],["2026-12-30 11:31",2.22,0],["2026-12-30 17:17",5.94,1],["2026-12-30 23:11",1.88,0],["2026-12-31 05:56",7.87,1],["2026-12-31 12:43",1.76,0],["2026-12-31 18:39",5.38,1],["2027-01-01 00:00",2.73,0],["2027-01-01 06:42",7.94,1],["2027-01-01 13:48",1.21,0],["2027-01-01 20:09",5.25,1],["2027-01-02 01:00",3.39,0],["2027-01-02 07:32",7.92,1],["2027-01-02 14:48",0.73,0],["2027-01-02 21:30",5.44,1],["2027-01-03 02:02",3.82,0],["2027-01-03 08:21",7.93,1],["2027-01-03 15:39",0.33,0],["2027-01-03 22:31",5.72,1],["2027-01-04 03:01",4.02,0],["2027-01-04 09:08",7.96,1],["2027-01-04 16:24",0.02,0],["2027-01-04 23:18",5.99,1],["2027-01-05 03:54",4.04,0],["2027-01-05 09:52",8.02,1],["2027-01-05 17:04",-0.2,0],["2027-01-05 23:56",6.19,1],["2027-01-06 04:40",3.95,0],["2027-01-06 10:33",8.09,1],["2027-01-06 17:40",-0.34,0]]};</script>
 <div class="td-hero">
 

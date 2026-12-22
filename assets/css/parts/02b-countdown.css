@@ -45,7 +45,7 @@
 .unit{background:rgba(0,0,0,.32);border:1px solid rgba(0,0,0,.25);border-radius:16px;padding:14px 6px;min-width:74px;text-align:center}
 .unit .num{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;
   color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
-.unit .lab{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.unit .lab{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
 .cd-localtime{text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0}
 /* small view count: under the countdown on mobile, to its right on desktop */
 .cd-views{text-align:center;color:var(--muted);font-size:12px;margin:2px 0 0;min-height:1em;opacity:.85}
@@ -100,7 +100,7 @@
 /* solid (opaque) background — the theme's --card is semi-transparent, which
  * let the text below show through where the menu overlaps it. */
 .cd420-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;min-width:200px;max-width:calc(100vw - 24px);max-height:min(64vh,440px);overflow:auto;background:#171a26;border:1px solid var(--border);border-radius:12px;padding:8px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
-.cd420-menu-h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 8px}
+.cd420-menu-h{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 8px}
 .cd420-opt{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;background:none;border:0;border-radius:8px;cursor:pointer;color:var(--text);text-align:left}
 .cd420-opt:hover{background:rgba(255,255,255,.08)}
 .cd420-opt.on{background:rgba(255,255,255,.07)}
@@ -114,7 +114,7 @@
 .cd420-cart-menu{min-width:220px}
 .cd420-cart-item{display:block;padding:8px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 .cd420-cart-item:hover{background:rgba(255,255,255,.08)}
-.cd420-cart-note{font-size:10px;line-height:1.4;color:var(--muted);padding:8px 8px 2px;margin-top:4px;border-top:1px solid var(--border);white-space:normal}
+.cd420-cart-note{font-size:11px;line-height:1.4;color:var(--muted);padding:8px 8px 2px;margin-top:4px;border-top:1px solid var(--border);white-space:normal}
 /* full screen: black, centred, huge digits (readable across the room) */
 .cd420-stage:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;width:100vw;height:100vh;gap:min(3vh,26px)}
 .cd420-stage:fullscreen .cd420-label{font-size:min(3.6vw,30px);margin:0}
@@ -131,7 +131,7 @@
 .cd420-stage:fullscreen .cd420-menu{top:auto;bottom:calc(100% + 8px)}
 /* pop-out (documentPictureInPicture) — compact clock in the floating window */
 .mc-pip .cd420-stage{padding:6px}
-.mc-pip .cd420-label{font-size:11px;margin:0 0 6px}
+.mc-pip .cd420-label{font-size:12px;margin:0 0 6px}
 .mc-pip .cd420-stage .unit{min-width:0;padding:6px 3px}
 .mc-pip .cd420-stage .unit .num{font-size:22px}
 .mc-pip .cd420-stage .unit .lab{font-size:8px}

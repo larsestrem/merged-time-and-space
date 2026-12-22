@@ -96,12 +96,12 @@
 .home-tides-chart svg{width:100%;max-width:460px;height:auto;margin:8px auto 0}
 .home-tidesvg{border-radius:10px}
 .home-tides-city{font-weight:700;font-size:15px}
-.home-tides-note{font-size:11px;color:var(--muted);margin-top:6px}
+.home-tides-note{font-size:12px;color:var(--muted);margin-top:6px}
 .home-tides-foot,.home-sun-foot,.home-moon-foot{display:flex;gap:8px;margin-top:14px;flex-wrap:nowrap}
 /* trim the roomy 30px side padding so both buttons sit on one line on mobile */
 .home-tides-foot .tc-open-btn,.home-sun-foot .tc-open-btn,.home-moon-foot .tc-open-btn{flex:0 1 auto;min-width:0;padding:8px 14px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:360px){.home-tides-foot .tc-open-btn,.home-sun-foot .tc-open-btn,.home-moon-foot .tc-open-btn{padding:8px 10px;font-size:12px}}
-@media(max-width:340px){.home-tides-foot,.home-sun-foot,.home-moon-foot{gap:6px}.home-tides-foot .tc-open-btn,.home-sun-foot .tc-open-btn,.home-moon-foot .tc-open-btn{padding:8px 7px;font-size:11px}}
+@media(max-width:340px){.home-tides-foot,.home-sun-foot,.home-moon-foot{gap:6px}.home-tides-foot .tc-open-btn,.home-sun-foot .tc-open-btn,.home-moon-foot .tc-open-btn{padding:8px 7px;font-size:12px}}
 /* compact work + 420 row below the countdown grid (not full width) */
 .home-mini-row{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 26px}
 /* A LONE CARD FILLS THE ROW. These were capped at 420px, so a single card sat
@@ -200,8 +200,8 @@
   content-visibility:auto;contain-intrinsic-size:62px 78px}
 .home-moon-strip .mn-day:hover{border-color:var(--accent);background:rgba(252,211,77,.10)}
 .home-moon-strip .mn-day-g{line-height:0}
-.home-moon-strip .mn-day-d{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-.home-moon-strip .mn-day-p{font-size:10px;line-height:1.25;color:var(--muted);font-variant-numeric:tabular-nums}
+.home-moon-strip .mn-day-d{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.home-moon-strip .mn-day-p{font-size:11px;line-height:1.25;color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* homepage: the eight-hub link row under the hero */
 .home-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
@@ -369,13 +369,13 @@
    out of step with the moon actually going round, and "linear infinite"
    snapping back to 0% the instant it reaches 100% is exactly "0 to 27 and
    starts over" — no JS needed to loop it. */
-.home-moonprog{display:flex;align-items:center;gap:6px;margin-top:8px;opacity:.5}
-.home-moonprog-n{font-size:10px;font-variant-numeric:tabular-nums;color:var(--muted);flex:0 0 auto}
+.home-moonprog{display:flex;align-items:center;gap:6px;margin-top:8px;opacity:.8}
+.home-moonprog-n{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);flex:0 0 auto}
 .home-moonprog-track{position:relative;flex:1 1 auto;height:2px;border-radius:2px;background:var(--border)}
 .home-moonprog-puck{position:absolute;top:50%;left:0;width:6px;height:6px;margin:-3px 0 0 -3px;
   border-radius:50%;background:var(--muted);animation:home-moonslide 18s linear infinite}
 @keyframes home-moonslide{from{left:0}to{left:100%}}
-.home-moonprog-lab{margin:2px 0 0;font-size:10px;text-align:center;color:var(--muted)}
+.home-moonprog-lab{margin:4px 0 0;font-size:12px;text-align:center;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.home-moonprog-puck{animation:none;left:0}}
 
 /* ---- the day-and-night world map ------------------------------------------
@@ -413,7 +413,7 @@
 .home-classhonest{margin:12px 0 0;padding:10px 14px;border-radius:10px;
   background:rgba(255,255,255,.05);border-left:3px solid var(--accent);
   font-size:14px;line-height:1.55;color:var(--muted)}
-.home-classhonest span{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;
+.home-classhonest span{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;
   text-transform:uppercase;color:var(--accent);margin-bottom:3px}
 .home-classask{border:1.5px solid var(--accent)}
 .home-classask .btn{width:auto;display:inline-block;padding:11px 22px;margin-top:4px}

@@ -18,7 +18,7 @@
 .wc-time{font-variant-numeric:tabular-nums;font-weight:700;font-size:19px;white-space:nowrap;flex:0 0 auto}
 .wc-card.wc-night{background:rgba(40,55,82,.32)}
 .wc-card.wc-you{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.wc-sun{font-size:11px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+.wc-sun{font-size:12px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
 .wc-sun-i{font-size:15px;font-weight:700;line-height:1}
 /* the hub's city name links to that city's own page; the card is not itself a
    link, so this is the only anchor in it */
@@ -83,7 +83,7 @@
 .wc-card:hover{border-color:rgba(255,255,255,.34)}
 .wc-card:focus-within{border-color:var(--accent)}
 .wc-astro{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
-.wc-astro a{font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;
+.wc-astro a{font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;
   border:1px solid var(--border);color:var(--muted);text-decoration:none;background:rgba(0,0,0,.18)}
 .wc-astro a:hover{color:var(--text);border-color:var(--accent)}
 /*TOOLCSS-END*/

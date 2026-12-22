@@ -11,7 +11,7 @@
 .egg-intro{margin:0 0 16px}
 .egg-intro .sub{margin:0}
 .egg-more-link{color:var(--accent);font-weight:600;cursor:pointer}
-.egg-more-link::after{content:"\00a0▾";font-size:10px}
+.egg-more-link::after{content:"\00a0▾";font-size:11px}
 .egg-more-toggle{position:absolute;width:1px;height:1px;opacity:0;clip:rect(0 0 0 0)}
 .egg-more-toggle:checked~.sub .egg-more-link::after{content:"\00a0▴"}
 .egg-more-body{display:none;font-size:14px;color:var(--muted);line-height:1.5;margin-top:8px}

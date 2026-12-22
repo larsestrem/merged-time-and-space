@@ -17,7 +17,7 @@
 .timer-set{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin:8px 0 2px}
 .timer-set div{width:84px}
 .timer-set input{width:100%;text-align:center;font-size:26px;font-variant-numeric:tabular-nums;padding:10px 4px}
-.timer-set .u{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:5px}
+.timer-set .u{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:5px}
 /* keep the H/M/S digits big & centered when the set form sits inside a dialog
  * (the generic .ac-form number-input rule would otherwise shrink them) */
 .ac-form .timer-set{margin:4px 0 2px}
@@ -57,7 +57,7 @@
 /* on a phone the /timer/ hub's button sits near the right edge, so a centred
  * menu ran off the screen: line its right side up with the button instead */
 @media (max-width:480px){.mt-sound .t-sound-menu{left:auto;right:0;transform:none}}
-.t-sound-menu-h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 6px}
+.t-sound-menu-h{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 6px}
 .t-sound-opt{display:block;width:100%;text-align:left;padding:8px 10px;border:0;background:none;border-radius:8px;color:var(--text);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .t-sound-opt:hover{background:rgba(255,255,255,.08)}
 .t-sound-opt.on{background:rgba(255,255,255,.1);color:var(--accent)}
@@ -76,9 +76,9 @@
 .lap-fast{color:#4ade80}.lap-fast .lap-n,.lap-slow .lap-n{color:inherit;opacity:.85}
 .lap-slow{color:#f87171}
 /* the always-present "next lap" skeleton row (dim until it fills in) */
-.lap-row.lap-pending{color:var(--muted);opacity:.5}.lap-row.lap-pending .lap-tot{color:var(--muted)}
+.lap-row.lap-pending{color:var(--muted);opacity:.8}.lap-row.lap-pending .lap-tot{color:var(--muted)}
 /* column header above the lap list */
-.lap-head{display:flex;justify-content:space-between;gap:10px;max-width:420px;margin:16px auto 0;padding:0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.lap-head{display:flex;justify-content:space-between;gap:10px;max-width:420px;margin:16px auto 0;padding:0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
 .lap-head span{flex:1 1 0}.lap-head span:first-child{flex:0 0 64px}.lap-head span:last-child{text-align:right}
 /* The +/- column: each lap against the one before it, which is the comparison
    a runner actually makes mid-session — "am I holding pace" is about the last
@@ -193,7 +193,7 @@ body.sw-fs-open{overflow:hidden}
 .tc-sw .lap-stats{gap:6px;margin-top:14px}
 .tc-sw .lap-stat{flex:1 1 0;min-width:0;padding:8px 3px;font-size:clamp(8.5px,3.4cqw,13px);white-space:nowrap}
 .tc-sw .lap-stat b{font-size:clamp(9.5px,4cqw,15px)}
-.tc-sw .lap-head{margin-top:12px;font-size:10px;letter-spacing:.02em}
+.tc-sw .lap-head{margin-top:12px;font-size:11px;letter-spacing:.02em}
 .tc-sw .lap-head span:nth-child(2){text-align:center}
 .tc-sw .lap-head span:first-child,.tc-sw .laps li>span:first-child{flex:0 0 40px}
 .tc-sw .laps{max-height:none}

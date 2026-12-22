@@ -148,7 +148,7 @@ font-size:clamp(19px,4.6vw,32px)}
 .nav-dd summary{list-style:none;cursor:pointer;user-select:none;font-size:14px;font-weight:600;
 padding:8px 10px;border-radius:10px;color:var(--text);display:flex;align-items:center;gap:5px}
 .nav-dd summary::-webkit-details-marker{display:none}
-.nav-dd summary::after{content:"▾";font-size:10px;opacity:.7}
+.nav-dd summary::after{content:"▾";font-size:11px;opacity:.7}
 .nav-dd summary:hover,.nav-dd[open] summary{background:var(--card)}
 .menu-dd summary{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;font-size:30px;line-height:1;border-radius:10px;gap:0}
 .menu-dd summary::after{content:none}
@@ -159,7 +159,7 @@ box-shadow:0 12px 32px rgba(0,0,0,.35);list-style:none;margin:0}
 color:var(--menu-text);text-decoration:none;white-space:nowrap}
 .nav-dd .menu a:hover{background:rgba(125,125,125,.16)}
 .nav-dd .menu .menu-under a{padding:4px 13px 7px 42px;font-size:14px;font-weight:500;color:var(--muted)}
-.nav-dd .menu .menu-lab{display:block;padding:8px 13px 2px;font-size:10.5px;font-weight:800;
+.nav-dd .menu .menu-lab{display:block;padding:8px 13px 2px;font-size:11.5px;font-weight:800;
 letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none}
 .nav-dd .menu .menu-lab:not(:first-child){margin-top:4px;padding-top:8px;border-top:1px solid var(--border)}
 .nav-dd .menu .sep{height:1px;background:var(--border);margin:5px 8px}
@@ -198,7 +198,7 @@ min-width:0;padding:0 2px 2px}
 .copy-dd summary svg{display:block}
 .copy-dd[open] summary,.copy-dd summary:hover{color:var(--text)}
 .copy-dd .menu{left:0;right:auto;min-width:200px}
-.copy-menu .menu-h{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+.copy-menu .menu-h{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
 padding:4px 12px 6px;font-weight:700}
 .copy-item{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;
 padding:9px 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--menu-text);
@@ -255,7 +255,7 @@ textarea{resize:vertical;min-height:64px}
 .more-times>summary:hover{text-decoration:underline}
 .tide-figure{margin:12px 0 0;text-align:center}
 .tide-curve{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
-.tide-figure figcaption{font-size:11px;color:var(--muted);margin-top:4px}
+.tide-figure figcaption{font-size:12px;color:var(--muted);margin-top:4px}
 .td-nearme{border:1.5px solid var(--accent);box-shadow:0 0 0 4px rgba(125,211,252,.06)}
 .td-nearme .btn{margin-top:4px}
 .nm-status{margin:0 0 10px;color:var(--muted)}
@@ -324,8 +324,8 @@ background:rgba(0,0,0,.18);transition:.15s;font-size:13px;color:var(--text);text
 text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:2px}
 .sortbtn:hover{color:var(--text)}
 .sortbtn[data-dir]{color:var(--accent)}
-.sortbtn[data-dir="asc"]::after{content:" ▲";font-size:9px}
-.sortbtn[data-dir="desc"]::after{content:" ▼";font-size:9px}
+.sortbtn[data-dir="asc"]::after{content:" ▲";font-size:10.5px}
+.sortbtn[data-dir="desc"]::after{content:" ▼";font-size:10.5px}
 .toplist{list-style:none;margin:0;padding:0}
 .toplist li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
 padding:9px 2px;border-bottom:1px solid var(--border)}
@@ -425,7 +425,7 @@ font-size:14px;color:var(--text)}
 .unit{background:rgba(0,0,0,.32);border:1px solid rgba(0,0,0,.25);border-radius:16px;padding:14px 6px;min-width:74px;text-align:center}
 .unit .num{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;
 color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
-.unit .lab{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.unit .lab{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
 .cd-localtime{text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0}
 .cd-views{text-align:center;color:var(--muted);font-size:12px;margin:2px 0 0;min-height:1em;opacity:.85}
 .cd-clockrow{display:flex;flex-direction:column;align-items:center;margin-bottom:8px}
@@ -464,7 +464,7 @@ color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
 .cd420-dd[open]>summary{border-color:var(--accent)}
 .cd420-sq{width:24px;height:24px;border-radius:6px;background:var(--g420,#2ecc71);box-shadow:0 0 8px var(--g420-glow,rgba(46,204,113,.5))}
 .cd420-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;min-width:200px;max-width:calc(100vw - 24px);max-height:min(64vh,440px);overflow:auto;background:#171a26;border:1px solid var(--border);border-radius:12px;padding:8px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
-.cd420-menu-h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 8px}
+.cd420-menu-h{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 8px}
 .cd420-opt{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;background:none;border:0;border-radius:8px;cursor:pointer;color:var(--text);text-align:left}
 .cd420-opt:hover{background:rgba(255,255,255,.08)}
 .cd420-opt.on{background:rgba(255,255,255,.07)}
@@ -477,7 +477,7 @@ color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
 .cd420-cart-menu{min-width:220px}
 .cd420-cart-item{display:block;padding:8px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 .cd420-cart-item:hover{background:rgba(255,255,255,.08)}
-.cd420-cart-note{font-size:10px;line-height:1.4;color:var(--muted);padding:8px 8px 2px;margin-top:4px;border-top:1px solid var(--border);white-space:normal}
+.cd420-cart-note{font-size:11px;line-height:1.4;color:var(--muted);padding:8px 8px 2px;margin-top:4px;border-top:1px solid var(--border);white-space:normal}
 .cd420-stage:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;width:100vw;height:100vh;gap:min(3vh,26px)}
 .cd420-stage:fullscreen .cd420-label{font-size:min(3.6vw,30px);margin:0}
 .cd420-stage:fullscreen .clock{gap:min(3vw,3vh)}
@@ -489,7 +489,7 @@ color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
 .cd420-stage:fullscreen #cd-fs,.cd420-stage:fullscreen #cd-pop{display:none}
 .cd420-stage:fullscreen .cd420-menu{top:auto;bottom:calc(100% + 8px)}
 .mc-pip .cd420-stage{padding:6px}
-.mc-pip .cd420-label{font-size:11px;margin:0 0 6px}
+.mc-pip .cd420-label{font-size:12px;margin:0 0 6px}
 .mc-pip .cd420-stage .unit{min-width:0;padding:6px 3px}
 .mc-pip .cd420-stage .unit .num{font-size:22px}
 .mc-pip .cd420-stage .unit .lab{font-size:8px}
@@ -527,7 +527,7 @@ color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
 .td-qgo svg{pointer-events:none}
 .td-saved-wrap{position:relative;display:inline-flex;gap:8px}
 .td-panel{position:absolute;top:calc(100% + 6px);left:0;z-index:70;min-width:260px;max-width:min(330px,88vw);background:#171a26;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.55);padding:12px}
-.td-myhead{display:flex;justify-content:space-between;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+.td-myhead{display:flex;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
 .td-myitem{display:flex;align-items:center;gap:8px}
 .td-myitem input[type=radio]{width:auto;margin:0 6px;accent-color:var(--accent);cursor:pointer}
 .td-myfoot{display:flex;gap:8px;margin-top:8px}
@@ -555,7 +555,7 @@ color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
 .wc-time{font-variant-numeric:tabular-nums;font-weight:700;font-size:19px;white-space:nowrap;flex:0 0 auto}
 .wc-card.wc-night{background:rgba(40,55,82,.32)}
 .wc-card.wc-you{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.wc-sun{font-size:11px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+.wc-sun{font-size:12px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
 .wc-sun-i{font-size:15px;font-weight:700;line-height:1}
 .wc-city a{color:inherit;text-decoration:none}
 .wc-city a:hover{text-decoration:underline}
@@ -604,7 +604,7 @@ background:var(--menu-bg);border:1px solid var(--border);border-radius:12px;box-
 .wc-card:hover{border-color:rgba(255,255,255,.34)}
 .wc-card:focus-within{border-color:var(--accent)}
 .wc-astro{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
-.wc-astro a{font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;
+.wc-astro a{font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;
 border:1px solid var(--border);color:var(--muted);text-decoration:none;background:rgba(0,0,0,.18)}
 .wc-astro a:hover{color:var(--text);border-color:var(--accent)}
 .ac-dialog{border:1px solid var(--border);border-radius:16px;background:var(--menu-bg,#15151b);color:var(--text);padding:0;max-width:380px;width:92%;max-height:92vh;max-height:92dvh;overflow-y:auto}
@@ -732,7 +732,7 @@ box-shadow:0 0 0 1px var(--accent) inset}
 .xl-tile{display:flex;flex-direction:column;gap:2px;padding:12px 13px;border:1px solid var(--border);
 border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;color:var(--text)}
 .xl-tile:hover{border-color:var(--accent)}
-.xl-lab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.xl-lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .xl-val{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
 .xl-sub{font-size:13px;color:var(--muted)}
 .xl-cta{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--accent)}
@@ -758,7 +758,7 @@ background:rgba(252,211,77,.14)}
 .orr-scrub{max-width:440px;margin:8px auto 0;text-align:center}
 .orr-slider{display:block;width:100%;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
 .orr-slider:disabled{opacity:.5;cursor:default}
-.orr-scrub-lab{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.orr-scrub-lab{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
 .ov-stage{display:grid;grid-template-columns:1fr;gap:18px}
 @media (min-width:1000px){.ov-stage{grid-template-columns:minmax(0,1fr) minmax(300px,380px);align-items:start}}
 .ov-figwrap{min-width:0}
@@ -812,11 +812,11 @@ letter-spacing:.01em;line-height:1.4}
 padding:10px 12px;border:1px solid var(--border);border-radius:12px;
 background:rgba(255,255,255,.03);text-decoration:none;color:var(--text)}
 a.sys-vlad-tile:hover,a.sys-vlad-tile:focus-visible{border-color:var(--accent)}
-.sys-vlad-k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.sys-vlad-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
 .sys-vlad-tile b{font-size:14.5px;line-height:1.3}
 .sys-vlad-what{font-size:12px;color:var(--muted);line-height:1.45}
 .sys-vlad-tile.is-here{border-color:rgba(252,211,77,.55);background:rgba(252,211,77,.07)}
-.sys-vlad-here{position:absolute;top:8px;right:10px;font-size:10px;font-weight:700;
+.sys-vlad-here{position:absolute;top:8px;right:10px;font-size:11px;font-weight:700;
 text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
 @media (max-width:759px){
 .sys-vlad-row{gap:6px}
@@ -828,7 +828,7 @@ text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
 }
 @media (min-width:760px){.sys-vlad-note{display:none}}
 .sys-vlad-n{display:none;flex:0 0 auto;width:20px;height:20px;border-radius:50%;
-align-items:center;justify-content:center;font-size:11px;font-weight:800;
+align-items:center;justify-content:center;font-size:12px;font-weight:800;
 background:rgba(252,211,77,.16);color:var(--accent)}
 .sim-title{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
 .sim-geo{font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;
@@ -870,7 +870,7 @@ margin:10px auto 0;max-width:640px}
 .sim-q{width:100%;margin:0;padding:7px 10px;font-size:13px}
 .sim-dlg form{padding:16px}
 .sim-dlg h3{margin:0 0 12px;font-size:16px}
-.sim-flab{display:block;margin:12px 0 4px;font-size:11px;font-weight:700;
+.sim-flab{display:block;margin:12px 0 4px;font-size:12px;font-weight:700;
 text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .sim-flab:first-of-type{margin-top:0}
 .sim-dlg .orr-at,.sim-dlg .sim-span{width:100%;margin:0;padding:7px 9px;font-size:13px}
@@ -922,7 +922,7 @@ max-width:none;width:100%;margin-left:0;margin-right:0}
 .sim-stage:fullscreen ~ .sim-dlg[open]{transform:rotate(90deg);
 width:min(420px,86vh);max-width:none;max-height:96vw}
 }
-.sim-ends{display:flex;justify-content:space-between;margin-top:3px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sim-ends{display:flex;justify-content:space-between;margin-top:3px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .sim-read{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
 @media (min-width:620px){.sim-read{grid-template-columns:150px 1fr;align-items:start}}
 .sim-moonbox{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
@@ -933,7 +933,7 @@ align-items:center;justify-content:center;justify-items:start;text-align:left}
 .sim-moonbox .sim-glyph{grid-row:1/4}
 .sim-glyph svg{width:68px;height:68px}
 }
-.sim-moonlab{font-size:11px;line-height:1.35}
+.sim-moonlab{font-size:12px;line-height:1.35}
 .sim-glyph{line-height:0}
 .sim-rows{display:grid;grid-template-columns:1fr;gap:6px;max-width:760px}
 @media (min-width:520px){.sim-rows{grid-template-columns:1fr 1fr}}
@@ -954,7 +954,7 @@ gap:20px;align-items:center}
 @media (min-width:520px){.sim-form{grid-template-columns:1fr 1fr}}
 @media (min-width:820px){.sim-form{grid-template-columns:2fr 1fr 1fr 1fr}}
 .sim-fld{display:flex;flex-direction:column;gap:3px;min-width:0}
-.sim-fld > span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sim-fld > span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .sim-fld select,.sim-fld input{width:100%;margin:0;padding:7px 9px;font-size:13px}
 .sim-formrow{margin:0 0 12px}
 .sim-sum{margin:8px 0 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;
@@ -1007,7 +1007,7 @@ margin:0;flex:0 0 auto;display:block}
 @keyframes sys-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.sys-eorbit,.sys-mo,.sys-rev{animation:none}}
 .sys-tiltrow{display:flex;align-items:center;gap:10px;max-width:620px;margin:12px auto 0}
-.sys-tiltrow label{margin:0;flex:0 0 auto;font-size:11px;font-weight:700;
+.sys-tiltrow label{margin:0;flex:0 0 auto;font-size:12px;font-weight:700;
 text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
 .sys-tiltrow input[type=range]{flex:1 1 auto;width:auto;min-width:80px;margin:0;padding:0;
 accent-color:var(--accent);cursor:pointer}
@@ -1090,7 +1090,7 @@ background:radial-gradient(120% 160% at 20% 100%,rgba(5,10,22,.82) 40%,rgba(5,10
 .sol-torow{display:flex;align-items:center;gap:10px;margin:0}
 .sol-tolab{margin:0;flex:0 0 auto}
 .sol-tosel{flex:1 1 auto;min-width:0;font-size:15px;padding:7px 9px}
-.sol-toglab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+.sol-toglab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
 color:var(--muted);flex:0 0 auto}
 .sol-zooms{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;flex:1 1 auto;
 justify-content:flex-start}
@@ -1324,7 +1324,7 @@ margin:8px 0 10px;font-size:13px;line-height:1.45}
 @media(max-width:600px){
 .dn-season-comparison{gap:8px}
 .dn-season-comparison strong{font-size:16px}
-.dn-season-comparison span{font-size:11px}
+.dn-season-comparison span{font-size:12px}
 .dn-evidence th,.dn-evidence td{padding:8px 5px}
 .dn-date-fields label{flex:1 1 125px}
 }
@@ -1367,15 +1367,15 @@ background:#0a1428;padding:4px;line-height:0;overflow:hidden}
 .so-axis{stroke:rgba(226,232,240,.85);stroke-width:1.6;stroke-dasharray:5 4}
 .so-n,.so-elab,.so-season,.so-today,.so-sunlab{
 fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
-.so-n{font-size:11px}
+.so-n{font-size:12px}
 .so-elab{font-size:13px}
 .so-season{font-size:14px;fill:#fcd34d;stroke-width:4}
-.so-today{font-size:11px;fill:#fde68a}
+.so-today{font-size:12px;fill:#fde68a}
 .so-sunlab{font-size:12px;fill:#fde68a}
 .so-earth{cursor:pointer}
 .so-earth:hover circle{stroke:#fde68a;stroke-width:2}
 @media(max-width:620px){
-.so-elab{font-size:11px}
+.so-elab{font-size:12px}
 .so-season{font-size:13px}
 }
 @media(max-width:620px){
@@ -1665,10 +1665,10 @@ font-weight: 700;
 }
 @media(max-width:360px){
 .td-datenav{gap:4px}
-.td-datenav .chip{font-size:11px;padding:7px 2px}
+.td-datenav .chip{font-size:12px;padding:7px 2px}
 }
 .td-chartset{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:10px}
-.td-chartset .td-cs-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.td-chartset .td-cs-l{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .td-chartset label{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:600;color:var(--muted)}
 .td-chartset select{width:auto;margin:0;padding:6px 10px;font-size:14px}
 .td-chartset input[type=checkbox]{width:auto;margin:0}
@@ -1685,7 +1685,7 @@ font-weight: 700;
 .td-beta{margin:14px 0;font-size:13px;line-height:1.55}
 .td-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
 .td-next{background:rgba(0,0,0,.22);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
-.td-next span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.td-next span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .td-next b{display:block;font-size:24px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .td-next em{display:block;font-style:normal;font-size:13px;color:var(--muted)}
 .td-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}
@@ -1700,16 +1700,16 @@ font-weight: 700;
 .td-morerow .btn{width:auto;display:inline-flex;padding:10px 18px}
 .td-quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:12px}
 .td-quick:empty{display:none}
-.td-quick-h{grid-column:1/-1;margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.td-quick-h{grid-column:1/-1;margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .td-quick-row{display:flex;justify-content:space-between;align-items:center}
 .td-viewall{background:none;border:0;padding:0;color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;text-transform:none;letter-spacing:0}
 .td-qcard{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:10px 12px;background:rgba(0,0,0,.22);border:1px solid var(--border);border-radius:12px;color:var(--text);cursor:pointer;font-family:inherit}
 .td-qcard:hover{border-color:var(--accent)}
 .td-qcard strong{font-size:14px}
 .td-qcard em{font-style:normal;font-size:12px;color:var(--muted)}
-.td-qbadge{font-size:11px;color:var(--accent);font-weight:700}
+.td-qbadge{font-size:12px;color:var(--accent);font-weight:700}
 .td-mini{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--accent);color:#0b1026;font-weight:700;font-size:12px;line-height:1;vertical-align:-3px;margin:0 1px}
-.td-mini-edge{background:#0b1026;color:var(--accent);border:1px solid var(--accent);font-size:11px}
+.td-mini-edge{background:#0b1026;color:var(--accent);border:1px solid var(--accent);font-size:12px}
 .td-edge-flip svg{transform:scaleX(-1)}
 .td-edge{position:absolute;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0b1026;color:var(--accent);border:2px solid var(--accent);box-shadow:0 1px 6px rgba(0,0,0,.4);pointer-events:none;z-index:3}
 .td-chart-head,.td-chartwrap,.td-chartset{max-width:700px;margin-left:auto;margin-right:auto}
@@ -1737,7 +1737,7 @@ font-weight: 700;
 .td-controls .td-chk input{width:auto;margin:0 6px 0 0}
 .td-controls .btn{width:auto;padding:10px 18px}
 .td-upd{width:42px;height:42px}
-@media (max-width:480px){.td-controls{gap:8px}.td-controls label{font-size:11px}.td-controls input[type=date]{padding:8px 5px;font-size:13px;max-width:122px}.td-upd{width:38px;height:38px}}
+@media (max-width:480px){.td-controls{gap:8px}.td-controls label{font-size:12px}.td-controls input[type=date]{padding:8px 5px;font-size:13px;max-width:122px}.td-upd{width:38px;height:38px}}
 .td-tablewrap{overflow-x:auto;margin-top:8px}
 .td-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .td-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--border)}
@@ -1782,7 +1782,7 @@ body:has(#td-table) #td-tbl-note{display:none!important}
 body:has(#td-table) .td-finder-card h2{color:#000}
 body:has(#td-table) .td-tablewrap{overflow:visible}
 body:has(#td-table) .td-table,body:has(#td-table) .td-table th,body:has(#td-table) .td-table td{color:#000!important;border-color:#aaa!important;background:#fff!important}
-.td-print-note{display:block!important;font-size:11px;color:#000!important;margin-top:10px;border-top:1px solid #aaa;padding-top:8px}
+.td-print-note{display:block!important;font-size:12px;color:#000!important;margin-top:10px;border-top:1px solid #aaa;padding-top:8px}
 }
 .td-moon{display:inline-flex;align-items:center;gap:7px}
 .td-moon svg{flex:0 0 auto}
@@ -1799,7 +1799,7 @@ color:var(--muted);padding:7px 2px;border-top:1px solid var(--border)}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many tides a day does Jacksonville, FL get?","acceptedAnswer":{"@type":"Answer","text":"Jacksonville typically gets two high tides and two low tides each day — a semidiurnal pattern. Exact times for today are on the live chart above."}},{"@type":"Question","name":"What is the tidal range at Jacksonville, FL?","acceptedAnswer":{"@type":"Answer","text":"The range between low and high water at Jacksonville is moderate, generally 3 to 5 feet on the Atlantic side. The chart above shows the exact predicted heights for the days you pick, straight from NOAA station 8720218."}},{"@type":"Question","name":"Where does the tide data come from?","acceptedAnswer":{"@type":"Answer","text":"Straight from NOAA CO-OPS, the official U.S. source for tide predictions — for Jacksonville, FL it uses the NOAA station listed above. Heights are in feet above MLLW (mean lower low water, the standard chart datum) and times are shown in the station's own local time."}},{"@type":"Question","name":"How far ahead can I see the tides?","acceptedAnswer":{"@type":"Answer","text":"About a year. The Sun and Moon follow paths we can work out in advance, so tides can be predicted. Pick two dates to see every high tide between them. Weather can change the real water level, so check NOAA and local warnings before you go on or near the water."}},{"@type":"Question","name":"What is a king tide?","acceptedAnswer":{"@type":"Answer","text":"It is an everyday name for the highest tides of the year. They come when a new or full moon happens while the Moon is close to Earth. In the finder, a crown marks the highest 10% of tides between your dates."}},{"@type":"Question","name":"What makes some tides bigger than others?","acceptedAnswer":{"@type":"Answer","text":"The Moon and Sun both pull on the ocean. At new moon and full moon they pull along the same line, so tides are bigger. These are called spring tides. At the quarter moons their pulls partly cancel, so tides are smaller. These are called neap tides. The shape of the coast matters too. Wind, storms and rivers can also raise or lower the real water level, and this prediction does not include them."}},{"@type":"Question","name":"Where are the highest tides?","acceptedAnswer":{"@type":"Answer","text":"The biggest in the world are in the Bay of Fundy in Canada, where the water can rise more than 50 feet. NOAA does not cover Canada, so it is not listed here. In the U.S., Anchorage in Alaska sees changes of around 26 to 30 feet. On the East Coast, Eastport in Maine gets about 18 feet."}},{"@type":"Question","name":"Can I save my favorite beaches?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap ＋ Add to Saved Stations beside a station's name. Your saved places then appear on the main tides page. They are kept on your device, so you don't need an account."}},{"@type":"Question","name":"Is this free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Completely free, no sign-up. It's built on public NOAA data and works on any device."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Tide Charts","item":"https://timeandspace.science/tides/"},{"@type":"ListItem","position":3,"name":"Jacksonville, FL","item":"https://timeandspace.science/tides/jacksonville-fl/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Mayport (Bar Pilots Dock) tide station (NOAA 8720218)","url":"https://timeandspace.science/tides/jacksonville-fl/","geo":{"@type":"GeoCoordinates","latitude":30.4,"longitude":-81.43},"address":{"@type":"PostalAddress","addressLocality":"Jacksonville","addressRegion":"Florida","addressCountry":"US"},"containedInPlace":[{"@type":"AdministrativeArea","name":"Duval County"},{"@type":"AdministrativeArea","name":"Florida"},{"@type":"Country","name":"United States"}]}</script>
-<!-- build f762a9fca1b6 · generated 2026-12-22T08:25:27.973Z -->
+<!-- build 9c972f2ac9cd · generated 2026-12-22T08:30:32.160Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1941,7 +1941,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <h1>Jacksonville, FL Tide Chart</h1>
   <p class="sub">See NOAA’s predicted high and low tides for Jacksonville, FL for the date shown below. Check the next tide, compare water heights or choose another date.</p>
   <p class="sub td-answer">On Tuesday, December 22, Jacksonville has high tides at <b>6:39 AM</b> (5.4 ft) and <b>7:00 PM</b> (4.3 ft), and low tide at <b>12:47 PM</b> (−0.1 ft). These are NOAA astronomical predictions in Jacksonville local time, with heights in feet above MLLW.</p>
-  <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/new-york/"><b class="lt-now">3:24 AM</b> Eastern Standard Time</a> in Jacksonville, FL.</p>
+  <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/new-york/"><b class="lt-now">3:29 AM</b> Eastern Standard Time</a> in Jacksonville, FL.</p>
 <script>window.TIDE_BAKED={"id":"8720218","ev":[["2026-12-21 05:43",5.08,1],["2026-12-21 11:51",0.13,0],["2026-12-21 18:03",4.13,1],["2026-12-21 23:49",-0.5,0],["2026-12-22 06:39",5.36,1],["2026-12-22 12:47",-0.13,0],["2026-12-22 19:00",4.29,1],["2026-12-23 00:44",-0.72,0],["2026-12-23 07:34",5.58,1],["2026-12-23 13:40",-0.35,0],["2026-12-23 19:56",4.44,1],["2026-12-24 01:38",-0.87,0],["2026-12-24 08:29",5.69,1],["2026-12-24 14:31",-0.49,0],["2026-12-24 20:51",4.56,1],["2026-12-25 02:31",-0.92,0],["2026-12-25 09:22",5.68,1],["2026-12-25 15:21",-0.54,0],["2026-12-25 21:46",4.63,1],["2026-12-26 03:25",-0.84,0],["2026-12-26 10:14",5.56,1],["2026-12-26 16:12",-0.51,0],["2026-12-26 22:40",4.65,1],["2026-12-27 04:21",-0.64,0],["2026-12-27 11:06",5.32,1],["2026-12-27 17:05",-0.41,0],["2026-12-27 23:35",4.61,1],["2026-12-28 05:20",-0.36,0],["2026-12-28 11:58",5,1],["2026-12-28 18:00",-0.3,0],["2026-12-29 00:31",4.53,1],["2026-12-29 06:24",-0.07,0],["2026-12-29 12:50",4.64,1],["2026-12-29 18:56",-0.18,0],["2026-12-30 01:30",4.44,1],["2026-12-30 07:28",0.16,0],["2026-12-30 13:45",4.27,1],["2026-12-30 19:52",-0.08,0],["2026-12-31 02:32",4.37,1],["2026-12-31 08:31",0.32,0],["2026-12-31 14:44",3.96,1],["2026-12-31 20:42",-0.03,0],["2027-01-01 03:31",4.38,1],["2027-01-01 09:28",0.39,0],["2027-01-01 15:40",3.76,1],["2027-01-01 21:35",0.06,0],["2027-01-02 04:30",4.39,1],["2027-01-02 10:26",0.42,0],["2027-01-02 16:38",3.64,1],["2027-01-02 22:26",0.11,0],["2027-01-03 05:24",4.43,1],["2027-01-03 11:20",0.38,0],["2027-01-03 17:32",3.6,1],["2027-01-03 23:16",0.12,0],["2027-01-04 06:13",4.49,1],["2027-01-04 12:11",0.29,0],["2027-01-04 18:20",3.63,1],["2027-01-05 00:04",0.08,0],["2027-01-05 06:58",4.54,1],["2027-01-05 12:57",0.19,0],["2027-01-05 19:05",3.68,1],["2027-01-06 00:49",0.02,0],["2027-01-06 07:40",4.58,1],["2027-01-06 13:39",0.1,0],["2027-01-06 19:47",3.75,1]]};</script>
 <div class="td-hero">
 

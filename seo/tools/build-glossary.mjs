@@ -27,10 +27,10 @@ let letter = "";
 const items = rows.map((c) => {
   const L = c.term[0].toUpperCase();
   const head = L !== letter ? ((letter = L), `<h2 class="letter" id="${L}">${L}</h2>\n`) : "";
-  return `${head}<li class="glossary-item" id="${esc(c.slug)}">
+  return `${head}<div class="glossary-item" id="${esc(c.slug)}">
 <h3>${esc(c.term)}</h3>
 <p>${esc(c.definition)} <a href="${esc(c.href)}">${esc(c.label)}</a></p>
-</li>`;
+</div>`;
 }).join("\n");
 
 const jsonLd = {
@@ -73,7 +73,7 @@ ${GA_SNIPPET}
   <p class="sub">Find short definitions of words used in the simulations. Search for a term, then open its question for a fuller explanation.</p>
   <label class="sr-only visually-hidden" for="glossary-q">Filter glossary</label>
   <input class="search" id="glossary-q" type="search" placeholder="Filter by term or question" aria-controls="glossary-list">
-  <ul class="glossary-list" id="glossary-list">${items}</ul>
+  <div class="glossary-list" id="glossary-list">${items}</div>
   <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
 </div>
 <script>

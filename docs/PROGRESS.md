@@ -21,6 +21,10 @@ output. See `CLAUDE.md` for the architecture and working rules. Deploy = push to
 - Search descriptions shortened on about 1,300 pages so results do not cut them off.
 - Alarm-time pages said "06:30 in 12-hour time"; now they give both forms.
 - `docs/TODO.md` replaced; its list was about removed pages.
+- Methodology pages open with "The short version" (`short` in build-methodology).
+- An axe-core WCAG 2.1 AA pass over 51 page types found six faults, all fixed:
+  sideways-scrolling tables reachable by keyboard, two low-contrast labels, and the
+  glossary's list markup. Captions of 10 to 11 pixels raised one step sitewide.
 
 ### 2026-12-22 (fourth): consent wiring, titles, planets on a phone
 

@@ -11,7 +11,7 @@
 .mn-illum b{color:var(--accent);font-size:20px}
 .mn-stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0}
 .mn-stats>div{min-width:88px}
-.mn-stats dt{margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.mn-stats dt{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .mn-stats dd{margin:2px 0 0;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
 .mn-stats-wide>div{min-width:110px}
 
@@ -20,7 +20,7 @@
 .mn-nextgrid{display:flex;flex-wrap:wrap;gap:10px}
 .mn-next{flex:1 1 150px;display:flex;flex-direction:column;gap:2px;padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.04)}
 .mn-next-ico{line-height:0;margin-bottom:4px}
-.mn-next-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.mn-next-l{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .mn-next-d{font-size:16px;font-weight:700}
 .mn-next-t{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .mn-next-c{margin-top:4px;font-size:13px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -30,7 +30,7 @@
 /* Moonrise / moonset rows */
 .mn-rise{display:flex;flex-wrap:wrap;gap:10px}
 .mn-rise-row{flex:1 1 140px;display:flex;flex-direction:column;gap:3px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.04)}
-.mn-rise-row span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.mn-rise-row span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .mn-rise-row b{font-size:18px;font-variant-numeric:tabular-nums}
 
 /* The 30-day strip scrolls sideways rather than forcing the page to. */
@@ -42,15 +42,15 @@
 .mn-day{flex:0 0 auto;width:62px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.03);text-align:center}
 .mn-day.is-primary{border-color:var(--accent);background:rgba(252,211,77,.10)}
 .mn-day-g{line-height:0}
-.mn-day-d{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-.mn-day-p{font-size:10px;line-height:1.25;color:var(--muted);font-variant-numeric:tabular-nums}
+.mn-day-d{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.mn-day-p{font-size:11px;line-height:1.25;color:var(--muted);font-variant-numeric:tabular-nums}
 .mn-day.is-primary .mn-day-p{color:var(--accent);font-weight:700}
 
 /* Phase tables (calendar + year pages) */
 .mn-tablewrap{overflow-x:auto;margin-top:6px}
 .mn-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .mn-table th,.mn-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
-.mn-table thead th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
+.mn-table thead th{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
 .mn-table .mn-mrow th{padding-top:16px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);border-bottom-color:var(--accent)}
 .mn-table .mn-t-g{width:1%;line-height:0;padding-right:0}
 .mn-table .mn-t-km{white-space:nowrap;color:var(--muted)}
@@ -58,7 +58,7 @@
 .mn-t-time{display:block;font-size:12px;color:var(--muted)}
 .mn-table tr.is-next{background:rgba(252,211,77,.10)}
 .mn-table tr.is-next b{color:var(--accent)}
-.mn-badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+.mn-badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:1px}
 .mn-blue{background:rgba(96,165,250,.18);color:#93c5fd;border:1px solid rgba(96,165,250,.45)}
 .mn-super{background:rgba(252,211,77,.16);color:var(--accent);border:1px solid rgba(252,211,77,.45)}
 
@@ -156,7 +156,7 @@
 .mn-cal-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .mn-cal-title{font-size:16px;font-weight:800}
 .mn-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.mn-cal-dow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:center;padding-bottom:2px}
+.mn-cal-dow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:center;padding-bottom:2px}
 .mn-cal-day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;min-width:0;
   border:1px solid var(--border);border-radius:10px;color:var(--text);text-decoration:none}
 .mn-cal-day:hover{border-color:var(--accent)}
@@ -168,13 +168,13 @@
 /* the label is a percentage most days and a phase name four times a month —
    the name is the longer string, so it sets the size and wraps rather than
    overflowing a 1/7th-width cell */
-.mn-cal-p{font-size:9.5px;font-weight:700;text-align:center;line-height:1.15;color:var(--muted);
+.mn-cal-p{font-size:11px;font-weight:700;text-align:center;line-height:1.15;color:var(--muted);
   font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .mn-cal-day.is-primary .mn-cal-p{color:var(--accent)}
 @media (max-width:520px){
   .mn-cal{gap:3px}
   .mn-cal-day{padding:5px 1px}
-  .mn-cal-p{font-size:8.5px}
+  .mn-cal-p{font-size:10px}
 }
 /*TOOLCSS-END*/
 

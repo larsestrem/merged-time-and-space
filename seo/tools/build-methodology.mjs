@@ -61,7 +61,7 @@ const mmss = (s) => (Math.abs(s) < 60 ? `${Math.abs(s)} seconds` : `${(Math.abs(
 const signed = (ms) => `${ms < 0 ? "\u2212" : ""}${Math.abs(ms)} ms`;
 
 /* ---------------------------------------------------------------- shell ---- */
-function page({ slug, title, desc, h1, sub, icon, body, faq = [], related = [] }) {
+function page({ slug, title, desc, h1, sub, icon, body, short = [], faq = [], related = [] }) {
   const url = slug ? `${HUB}${slug}/` : HUB;
   const crumbs = [{ name: "Time and Space Science", url: "/" }, { name: "Methodology", url: HUB }];
   if (slug) crumbs.push({ name: h1, url });
@@ -91,7 +91,7 @@ ${GA_SNIPPET}
     : { crumb: { slug: "methodology", url: HUB } })}
   <h1>${icon ? `${ico(icon)} ` : ""}${esc(h1)}</h1>
   <p class="sub">${sub}</p>
-${body}${rel}
+${short.length ? `  <div class="card">\n    <h2>The short version</h2>\n${short.map((p) => `    <p>${p}</p>`).join("\n")}\n    <p class="hint">The rest of this page has the full details, for older students and anyone who likes the math.</p>\n  </div>` : ""}${body}${rel}
   <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
 </div>
 </body>
@@ -116,6 +116,7 @@ const SUN_FAQ = [
 ];
 
 const sunUrl = page({
+  short: ["Sunrise is the moment the top edge of the Sun appears. To find it, we work out where the Sun is on your date, then find when it reaches the horizon at your place.", "Air bends sunlight, so you see the Sun slightly before it has really risen. The calculation allows for that. It does not know about hills, buildings or clouds near you."],
   slug: "sunrise-sunset", icon: "sunrise",
   title: "How Sunrise & Sunset Times Are Calculated",
   desc: "The exact solar-position method behind the sunrise, sunset and twilight times on this site — the horizon angle, the simplifications, and a measured bound on the error.",
@@ -197,6 +198,7 @@ const MOON_FAQ = [
 ];
 
 const moonUrl = page({
+  short: ["The phase depends on the angle between the Sun and the Moon as we see them from Earth. When they are in the same direction, it is new moon. When they are opposite each other, it is full moon.", "We work out both positions for the exact time, then use the angle to find the phase and how much of the Moon looks lit."],
   slug: "moon-phase", icon: "moon",
   title: "How the Moon Phase & Moonrise Are Calculated",
   desc: "The Meeus periodic-term series behind the moon phase, illumination, moonrise and moonset on this site — and where the truncated version stops being exact.",
@@ -263,6 +265,7 @@ const TIDE_FAQ = [
 ];
 
 const tideUrl = page({
+  short: ["NOAA, a U.S. government science agency, has measured the sea at each station for many years. The Moon and Sun pull on the ocean in a pattern that repeats, so NOAA can predict future tides.", "Our pages show those predictions. They do not include wind, storms or rain, so the real water can be higher or lower."],
   slug: "tide-predictions", icon: "wave",
   title: "Where the Tide Predictions Come From",
   desc: "The NOAA CO-OPS source behind every tide chart on this site, what MLLW heights mean, and the weather effects these astronomical predictions deliberately exclude.",
@@ -326,6 +329,7 @@ const TZ_FAQ = [
 ];
 
 const tzUrl = page({
+  short: ["We don’t keep a list of how many hours apart places are, because governments can change the rules. Instead, we store the name of each time zone. Your own device then tells us the current time there.", "When a country changes its clocks, our pages are right as soon as your device has the new rules."],
   slug: "time-zones", icon: "globe",
   title: "How Time Zones & Daylight Saving Are Handled",
   desc: "Why this site stores IANA zone names instead of UTC offsets, how daylight saving is detected, and what happens when a country changes its rules.",
@@ -392,6 +396,7 @@ const BT_FAQ = [
 ];
 
 const timUrl = page({
+  short: ["When the page is on your screen, a browser timer is very good. In our one-minute test, it finished within a few thousandths of a second.", "The bigger problem is a page you can’t see. Browsers slow down hidden pages to save power, and we could not measure that in our tests. For anything important, keep the page open and on your screen."],
   slug: "browser-timing", icon: "timer",
   title: "How Accurate Is a Browser Timer? Measured Results",
   desc: `Measured setInterval drift, tick error under CPU load, and the nested-setTimeout clamp in Chromium ${eng.version} — plus the three behaviours that could not be measured and why.`,

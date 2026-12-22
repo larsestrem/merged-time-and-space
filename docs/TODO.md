@@ -11,8 +11,6 @@ sports, holiday and celebrity pages, all removed in December 2026.
 - What "AO discoveries" should mean on `/news/`.
 
 ## Content
-- Methodology pages: add a two-sentence plain summary at the top of each. The
-  detail below is for older readers and can stay.
 - `/terms` and `/privacy` are long. Any rewrite needs the owner's review.
 
 ## Layout

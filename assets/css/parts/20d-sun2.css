@@ -23,7 +23,7 @@
    decide once the layout mode has changed. */
 @media (max-width:560px){
   .sun-yt{left:0!important;right:0;transform:none!important;top:0;width:100%;min-width:0;
-    flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:1px 10px;padding:6px 8px;font-size:11px}
+    flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:1px 10px;padding:6px 8px;font-size:12px}
   .sun-yt span{gap:5px}
 }
 .sun-yt em{font-style:normal;color:var(--muted)}
@@ -34,7 +34,7 @@
 .sun-dial-wrap svg{width:100%;height:auto}
 .sun-side{flex:1 1 230px;min-width:220px;display:flex;flex-direction:column;gap:6px}
 .sun-srow{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:10px;padding:6px 11px;font-size:13px}
-.sun-srow span{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.sun-srow span{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .sun-srow b{font-size:16px;font-variant-numeric:tabular-nums}
 .sun-srow.sun-main{border-color:rgba(252,211,77,.5)}
 .sun-srow.sun-main b{color:var(--accent)}
@@ -117,7 +117,7 @@ h2:has(> .sun-hdate){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
    single-time size they dwarfed their labels and wrapped on phones */
 .sun-gb .sun-srow b{font-size:13.5px}
 @media (max-width:560px){.sun-gb .sun-srow{flex-direction:column;align-items:flex-start;gap:1px}}
-.sun-gbh{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sun-gbh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 /* the moon line under the sun read-out. A sentence, not a stat row — it is
    context for the card it sits in, and it carries the whole weight of that
    card at night, when the sun has nothing to say. */
@@ -170,7 +170,7 @@ h2:has(> .sun-hdate){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 @container (max-width:430px){#home-sun-grid{grid-template-columns:repeat(2,1fr)}}
 #home-sun-grid .sun-mini-card{padding:6px}
 #home-sun-grid .sun-mini-card svg{max-width:72px}
-#home-sun-grid .sun-mini-name,#home-sun-grid .sun-mini-link .sun-mini-name{font-size:11px;margin-top:4px}
-#home-sun-grid .sun-mini-times{font-size:10.5px;margin-top:1px}
+#home-sun-grid .sun-mini-name,#home-sun-grid .sun-mini-link .sun-mini-name{font-size:12px;margin-top:4px}
+#home-sun-grid .sun-mini-times{font-size:11.5px;margin-top:1px}
 .td-none{padding:4px 2px;color:var(--muted);font-size:13px;margin:0}
 /* lift the card while a sun panel/dropdown is open (cards are stacking

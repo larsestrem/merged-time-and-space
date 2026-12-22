@@ -125,7 +125,7 @@ body.ac-fs .ac-ctrl-icons{flex:0 0 auto}
  * row at the very bottom, so it's still there once .ac-controls fades away
  * and it's "just the clock" — unlike .ac-controls this never hides. */
 .ac-fs-legal{display:none}
-body.ac-fs .ac-fs-legal{display:block;position:fixed;left:50%;bottom:5px;transform:translateX(-50%);z-index:9999;margin:0;font-size:11px;letter-spacing:.2px;color:rgba(255,255,255,.35);text-align:center;white-space:nowrap}
+body.ac-fs .ac-fs-legal{display:block;position:fixed;left:50%;bottom:5px;transform:translateX(-50%);z-index:9999;margin:0;font-size:12px;letter-spacing:.2px;color:rgba(255,255,255,.35);text-align:center;white-space:nowrap}
 body.ac-fs .ac-fs-legal a{color:rgba(255,255,255,.45);text-decoration:none}
 body.ac-fs .ac-fs-legal a:hover{color:rgba(255,255,255,.75);text-decoration:underline}
 /* while the clock is popped out, the page keeps a live display-only clone */
@@ -144,7 +144,7 @@ body.ac-fs .ac-fs-legal a:hover{color:rgba(255,255,255,.75);text-decoration:unde
 .ac-pip .ac-controls{position:static;width:100%;max-width:none;margin:8px 0 0;gap:5px}
 .ac-pip .ac-controls .btn{font-size:13px;padding:7px 3px}
 /* popup-clock branding + disclaimer link (compact + pip only) */
-.ac-brand{display:none;justify-content:center;gap:12px;margin-top:9px;font-size:11px;letter-spacing:.3px}
+.ac-brand{display:none;justify-content:center;gap:12px;margin-top:9px;font-size:12px;letter-spacing:.3px}
 .ac-brand a{color:#a05a5a;text-decoration:none}
 .ac-brand a:hover{color:#ff2b2b;text-decoration:underline}
 /* ?popout=1 tap prompt (PiP needs a user gesture) */
@@ -154,7 +154,7 @@ body.ac-fs .ac-fs-legal a:hover{color:rgba(255,255,255,.75);text-decoration:unde
 .ac-pohint .ac-bedside-skip{width:auto;padding:10px 20px;font-size:14px;font-weight:600;background:none;color:#cfd2da;border:1px solid rgba(255,255,255,.3);border-radius:10px}
 .ac-pohint .ac-bedside-skip:hover{color:#fff;border-color:#fff}
 .ac-pohint-box p{font-size:14px;font-weight:400;color:#cfd2da;line-height:1.55;margin:0}
-.tc-alarm-note{font-size:11px;color:var(--muted);text-align:center;margin:8px 0 0}
+.tc-alarm-note{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0}
 .tc-alarm-note svg{width:1.05em;height:1.05em;vertical-align:-.16em;margin:0 1px}
 /* edit-dialog list scrolls if long */
 #ac-editlist{max-height:50vh;overflow:auto;margin-bottom:12px}
