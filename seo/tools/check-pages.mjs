@@ -239,6 +239,7 @@ for (const f of files) {
     .replace(/<details class="nav-dd[\s\S]*?<\/details>/g, "")
     .replace(/<!--bd-->[\s\S]*?<!--\/bd-->/g, "")
     .replace(/<nav class="brand-crumbs"[\s\S]*?<\/nav>/g, "")
+    .replace(/<nav class="skybar"[\s\S]*?<\/nav>/g, "")   /* site chrome, and its links change with the date */
     .replace(/<nav class="sol-crumbs"[\s\S]*?<\/nav>/g, "")
     .replace(/<nav class="(?:home-tabs|sec-switch)[^"]*"[\s\S]*?<\/nav>/g, "")
     .replace(/<p class="footer[\s\S]*?<\/p>/g, "");
