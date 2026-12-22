@@ -541,6 +541,7 @@ color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
 .home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
 .sec-switch{margin:2px 0 14px}
 .sec-switch .chip.is-here{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:default}
+.chip-wrap{white-space:normal;max-width:100%}
 .wc-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
 .wc-grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:560px){.wc-grid{grid-template-columns:1fr 1fr}}
@@ -1146,6 +1147,7 @@ background:rgba(252,211,77,.14)}
 .sol-planrow{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:26px}
 }
 .sol-planart{line-height:0;max-width:340px;width:100%;margin:0 auto}
+@media (max-width:600px){.sol-planart{max-width:190px}}
 .sol-planart a{display:block;border-radius:16px}
 .sol-planart svg{display:block;width:100%;height:auto;border-radius:16px}
 .sol-planbelt{display:block;line-height:0}
@@ -1413,7 +1415,7 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .lesson-model>summary::-webkit-details-marker{display:none}
 .lesson-model[open]>summary{border-color:var(--accent)}
 .lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
-.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body h2{font-size:18px;margin:0 0 8px}
 .lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
 .lesson-model-body li{margin:8px 0}
 .lesson-model-body ul{padding-left:20px}
@@ -1648,6 +1650,9 @@ font-weight: 700;
 .ol-status.is-warn { color: #fbbf24; }
 .ol-status.is-bad { color: #f87171; }
 .ol-note { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); min-height: 3.2em; font-variant-numeric: tabular-nums; }
+.graphic-block .dns-svg.dns-fit{min-width:0;max-width:620px;margin:0 auto}
+.dns-fit .dns-lab{font-size:15px}
+@media(max-width:620px){.dns-fit .dns-lab{font-size:18px}}
 .card:has(#td-results:not([hidden])),.card:has(#nm-results:not([hidden])),.card:has(#td-mypanel:not([hidden])){position:relative;z-index:40}
 .td-search{position:relative;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #td-mypanel{min-width:280px}
@@ -1794,7 +1799,7 @@ color:var(--muted);padding:7px 2px;border-top:1px solid var(--border)}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many tides a day does Portsmouth, NH get?","acceptedAnswer":{"@type":"Answer","text":"Portsmouth typically gets two high tides and two low tides each day — a semidiurnal pattern. Exact times for today are on the live chart above."}},{"@type":"Question","name":"What is the tidal range at Portsmouth, NH?","acceptedAnswer":{"@type":"Answer","text":"The range between low and high water at Portsmouth is moderate to large, commonly 8 to 9 feet. The chart above shows the exact predicted heights for the days you pick, straight from NOAA station 8423898."}},{"@type":"Question","name":"Where does the tide data come from?","acceptedAnswer":{"@type":"Answer","text":"Straight from NOAA CO-OPS, the official U.S. source for tide predictions — for Portsmouth, NH it uses the NOAA station listed above. Heights are in feet above MLLW (mean lower low water, the standard chart datum) and times are shown in the station's own local time."}},{"@type":"Question","name":"How far ahead can I see the tides?","acceptedAnswer":{"@type":"Answer","text":"Tide predictions are computed from astronomy (the positions of the moon and sun), so they're available about a year ahead. Use the date-range finder to list every high tide between any two dates — for general reference and low-risk scheduling only. Before any marine or shoreline activity, confirm conditions with official local forecasts, alerts, harbor guidance, and NOAA."}},{"@type":"Question","name":"What is a king tide?","acceptedAnswer":{"@type":"Answer","text":"An informal name for the highest tides of the year, which happen when a new or full moon lines up with the moon's closest approach to Earth. In the finder, the top 10% highest tides in your range are marked with a crown — periods with some of the highest predicted astronomical tides of the year."}},{"@type":"Question","name":"What actually makes the tide bigger or smaller?","acceptedAnswer":{"@type":"Answer","text":"The engine is gravity: the moon and sun pull the ocean into bulges. When they line up at a new or full moon you get the biggest swings (spring tides); at quarter moons their pulls partly cancel (neap tides), and the moon's closest approach (perigee) super-sizes things further — that's a king tide. River flow, the shape of the bay, and long-term sea-level cycles can also affect the actual water level, which is why real conditions can differ from the astronomical prediction shown here."}},{"@type":"Question","name":"What are the highest tides in the world — and in the U.S.?","acceptedAnswer":{"@type":"Answer","text":"The world's largest tides are in Canada's Bay of Fundy, where the range between low and high can top 50 feet (it's outside NOAA's network, so it isn't listed here). In the U.S., the giants are Alaska's Cook Inlet — Anchorage sees swings around 26–30 feet — along with Southeast Alaska ports like Skagway, and on the East Coast, Eastport, Maine at roughly 18 feet. All of those have dedicated pages here."}},{"@type":"Question","name":"Can I save my home beach and other spots I follow?","acceptedAnswer":{"@type":"Answer","text":"Yes — tap ＋ Add to Saved Stations next to any station's name (it turns into a green Saved note), or ＋ Add nearest inside the Saved Stations dropdown to add the station closest to you (allow location access). Your saved spots appear as one-tap cards on the tides home page, the Default column's radio button picks your primary station, and Edit removes stations. Everything is stored on your device; no account needed."}},{"@type":"Question","name":"Is this free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Completely free, no sign-up. It's built on public NOAA data and works on any device."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Tide Charts","item":"https://timeandspace.science/tides/"},{"@type":"ListItem","position":3,"name":"Portsmouth, NH","item":"https://timeandspace.science/tides/portsmouth-nh/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Fort Point tide station (NOAA 8423898)","url":"https://timeandspace.science/tides/portsmouth-nh/","geo":{"@type":"GeoCoordinates","latitude":43.07,"longitude":-70.71},"address":{"@type":"PostalAddress","addressLocality":"Portsmouth","addressRegion":"New Hampshire","addressCountry":"US"},"containedInPlace":[{"@type":"AdministrativeArea","name":"Rockingham County"},{"@type":"AdministrativeArea","name":"New Hampshire"},{"@type":"Country","name":"United States"}]}</script>
-<!-- build bc2c70be0579 · generated 2026-12-22T06:15:07.852Z -->
+<!-- build c96dcdacaa31 · generated 2026-12-22T08:01:14.408Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1936,7 +1941,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <h1>Portsmouth, NH Tide Chart</h1>
   <p class="sub">See NOAA’s predicted high and low tides for Portsmouth, NH for the date shown below. Check the next tide, compare water heights or choose another date.</p>
   <p class="sub td-answer">On Tuesday, December 22, Portsmouth has high tides at <b>8:50 AM</b> (10.3 ft) and <b>9:34 PM</b> (8.7 ft), and low tides at <b>2:30 AM</b> (0.4 ft) and <b>3:19 PM</b> (−0.9 ft). These are NOAA astronomical predictions in Portsmouth local time, with heights in feet above MLLW.</p>
-  <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/new-york/"><b class="lt-now">1:14 AM</b> Eastern Standard Time</a> in Portsmouth, NH.</p>
+  <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/new-york/"><b class="lt-now">3:00 AM</b> Eastern Standard Time</a> in Portsmouth, NH.</p>
 <script>window.TIDE_BAKED={"id":"8423898","ev":[["2026-12-21 01:36",0.64,0],["2026-12-21 07:57",9.76,1],["2026-12-21 14:25",-0.35,0],["2026-12-21 20:39",8.36,1],["2026-12-22 02:30",0.36,0],["2026-12-22 08:50",10.26,1],["2026-12-22 15:19",-0.88,0],["2026-12-22 21:34",8.65,1],["2026-12-23 03:24",0.05,0],["2026-12-23 09:44",10.67,1],["2026-12-23 16:13",-1.29,0],["2026-12-23 22:29",8.93,1],["2026-12-24 04:18",-0.21,0],["2026-12-24 10:38",10.94,1],["2026-12-24 17:06",-1.56,0],["2026-12-24 23:23",9.13,1],["2026-12-25 05:12",-0.39,0],["2026-12-25 11:32",11.03,1],["2026-12-25 17:59",-1.64,0],["2026-12-26 00:17",9.26,1],["2026-12-26 06:07",-0.43,0],["2026-12-26 12:27",10.9,1],["2026-12-26 18:52",-1.52,0],["2026-12-27 01:11",9.3,1],["2026-12-27 07:03",-0.33,0],["2026-12-27 13:23",10.55,1],["2026-12-27 19:45",-1.22,0],["2026-12-28 02:06",9.27,1],["2026-12-28 08:01",-0.11,0],["2026-12-28 14:20",10.02,1],["2026-12-28 20:39",-0.79,0],["2026-12-29 03:02",9.18,1],["2026-12-29 09:02",0.15,0],["2026-12-29 15:20",9.39,1],["2026-12-29 21:35",-0.27,0],["2026-12-30 04:00",9.07,1],["2026-12-30 10:06",0.4,0],["2026-12-30 16:22",8.75,1],["2026-12-30 22:32",0.25,0],["2026-12-31 04:58",8.95,1],["2026-12-31 11:11",0.57,0],["2026-12-31 17:27",8.2,1],["2026-12-31 23:28",0.63,0],["2027-01-01 05:54",8.98,1],["2027-01-01 12:14",0.55,0],["2027-01-01 18:30",7.88,1],["2027-01-02 00:26",1.01,0],["2027-01-02 06:52",8.91,1],["2027-01-02 13:16",0.55,0],["2027-01-02 19:34",7.68,1],["2027-01-03 01:23",1.24,0],["2027-01-03 07:48",8.9,1],["2027-01-03 14:14",0.46,0],["2027-01-03 20:31",7.64,1],["2027-01-04 02:17",1.31,0],["2027-01-04 08:39",8.94,1],["2027-01-04 15:05",0.35,0],["2027-01-04 21:21",7.68,1],["2027-01-05 03:06",1.29,0],["2027-01-05 09:25",9.02,1],["2027-01-05 15:51",0.24,0],["2027-01-05 22:06",7.76,1],["2027-01-06 03:50",1.21,0],["2027-01-06 10:08",9.1,1],["2027-01-06 16:33",0.15,0],["2027-01-06 22:48",7.84,1]]};</script>
 <div class="td-hero">
 
@@ -2102,19 +2107,33 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 <script defer src="/assets/js/visit.b8269d0c23.js"></script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
-  try{if(localStorage.getItem("ac_consent"))return;}catch(_){}
+  var saved="";try{saved=localStorage.getItem("ac_consent")||"";}catch(_){}
+  /* tells Zaraz, which delivers GA4, whether it may run. setAll, not set():
+     purpose ids are generated in the Cloudflare dashboard, and this file cannot
+     know them. Skipped when Zaraz already holds the same answer. */
+  function analytics(ok){
+    function tell(){try{
+      var c=window.zaraz.consent,now=c.getAll(),same=true;for(var k in now)if(now[k]!==ok)same=false;
+      if(same)return;c.setAll(ok);c.modal=false;if(ok)c.sendQueuedEvents();}catch(_){}}
+    if(window.zaraz&&zaraz.consent&&zaraz.consent.APIReady)tell();else document.addEventListener("zarazConsentAPIReady",tell);
+  }
+  if(navigator.globalPrivacyControl||saved==="denied"){analytics(false);return;}
+  if(saved==="granted"){analytics(true);return;}
   var GDPR=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
   /* "dismissed" stores the choice-not-to-choose: the strip stops nagging, no
    * consent is recorded (so under GDPR analytics consent stays not-granted). */
   function setConsent(v){
     try{localStorage.setItem("ac_consent",v);}catch(_){}
-    try{if(v!=="dismissed"&&window.zaraz&&zaraz.consent){zaraz.consent.set({analytics:v==="granted"});zaraz.consent.sendQueuedEvents&&zaraz.consent.sendQueuedEvents();}}catch(_){}
+    if(v!=="dismissed")analytics(v==="granted");
     var el=document.getElementById("ac-privacy");if(el)el.hidden=true;
   }
   function show(g){
     if(!g||!g.country)return;
     var isGdpr=GDPR.indexOf(g.country)>-1, isCcpa=g.country==="US"&&g.region==="CA";
-    if(!isGdpr&&!isCcpa)return;
+    /* Zaraz holds analytics back from everyone until told otherwise. Only where
+       the law asks first does it stay held; an unknown place stays held too. */
+    if(!isGdpr)analytics(true);
+    if((!isGdpr&&!isCcpa)||saved)return;
     var el=document.getElementById("ac-privacy"),txt=document.getElementById("ac-privacy-text"),act=document.getElementById("ac-privacy-actions");
     if(!el)return;
     if(isGdpr){

@@ -819,25 +819,39 @@ function injectPauses(html, rel) {
  * GA4 itself is delivered via Cloudflare Zaraz (edge-side, configured in the
  * Cloudflare dashboard, not in this repo — see lib.mjs's GA_SNIPPET comment),
  * so the accept/reject/opt-out handlers call Zaraz's consent API
- * (window.zaraz.consent), guarded to a no-op if Zaraz or its Consent
- * Management feature isn't present/enabled — same defensive pattern already
- * used for zaraz.track() elsewhere on the site. */
+ * (window.zaraz.consent). THAT API EXISTS ONLY WHILE "Consent Management" IS ON
+ * in Cloudflare (Tag Management > Consent) with GA4 assigned to a purpose. While
+ * it is off GA4 runs for everyone at once and these buttons cannot stop it. */
 const GDPR_REGIONS = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
 const PRIVACY_HTML = `<div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>`;
 const PRIVACY_JS = `<script data-ac="privacy">(function(){
-  try{if(localStorage.getItem("ac_consent"))return;}catch(_){}
+  var saved="";try{saved=localStorage.getItem("ac_consent")||"";}catch(_){}
+  /* tells Zaraz, which delivers GA4, whether it may run. setAll, not set():
+     purpose ids are generated in the Cloudflare dashboard, and this file cannot
+     know them. Skipped when Zaraz already holds the same answer. */
+  function analytics(ok){
+    function tell(){try{
+      var c=window.zaraz.consent,now=c.getAll(),same=true;for(var k in now)if(now[k]!==ok)same=false;
+      if(same)return;c.setAll(ok);c.modal=false;if(ok)c.sendQueuedEvents();}catch(_){}}
+    if(window.zaraz&&zaraz.consent&&zaraz.consent.APIReady)tell();else document.addEventListener("zarazConsentAPIReady",tell);
+  }
+  if(navigator.globalPrivacyControl||saved==="denied"){analytics(false);return;}
+  if(saved==="granted"){analytics(true);return;}
   var GDPR=${JSON.stringify(GDPR_REGIONS)};
   /* "dismissed" stores the choice-not-to-choose: the strip stops nagging, no
    * consent is recorded (so under GDPR analytics consent stays not-granted). */
   function setConsent(v){
     try{localStorage.setItem("ac_consent",v);}catch(_){}
-    try{if(v!=="dismissed"&&window.zaraz&&zaraz.consent){zaraz.consent.set({analytics:v==="granted"});zaraz.consent.sendQueuedEvents&&zaraz.consent.sendQueuedEvents();}}catch(_){}
+    if(v!=="dismissed")analytics(v==="granted");
     var el=document.getElementById("ac-privacy");if(el)el.hidden=true;
   }
   function show(g){
     if(!g||!g.country)return;
     var isGdpr=GDPR.indexOf(g.country)>-1, isCcpa=g.country==="US"&&g.region==="CA";
-    if(!isGdpr&&!isCcpa)return;
+    /* Zaraz holds analytics back from everyone until told otherwise. Only where
+       the law asks first does it stay held; an unknown place stays held too. */
+    if(!isGdpr)analytics(true);
+    if((!isGdpr&&!isCcpa)||saved)return;
     var el=document.getElementById("ac-privacy"),txt=document.getElementById("ac-privacy-text"),act=document.getElementById("ac-privacy-actions");
     if(!el)return;
     if(isGdpr){

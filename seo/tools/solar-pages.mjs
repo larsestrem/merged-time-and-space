@@ -108,14 +108,14 @@ export const SYS_VIEWS = [
   {
     slug: "inner-planets", rung: "inner", needs: ["core"],
     name: "The inner planets",
-    title: "Inner Planets Simulator — Mercury, Venus, Earth & Mars on Their Real Orbits",
-    desc: "Watch Mercury, Venus, Earth and Mars move on their real orbits, to scale with each other, solved when the page loads. See why the four rocky planets are packed into the innermost tenth of the solar system.",
+    title: "Inner Planets Simulator — Mercury, Venus, Earth & Mars",
+    desc: "Watch Mercury, Venus, Earth and Mars circle the Sun. Compare how fast they go, how long their years are, and how close together the four rocky planets are.",
   },
   {
     slug: "outer-planets", rung: "neptune", needs: ["core"],
     name: "The outer planets",
-    title: "Outer Planets Simulator — Jupiter, Saturn, Uranus & Neptune to Scale",
-    desc: "Jupiter, Saturn, Uranus and Neptune on their real orbits, at the scale that shows how far apart the giants actually are — and how small the inner four look from out here.",
+    title: "Outer Planets Simulator — Jupiter to Neptune",
+    desc: "Watch Jupiter, Saturn, Uranus and Neptune circle the Sun. See how far apart the giant planets are, and why their years are so long.",
   },
 ];
 

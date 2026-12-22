@@ -36,7 +36,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { CLASSROOM_PAUSED } from "./site-flags.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { esc, GA_SNIPPET, brand, faqLd, breadcrumbLD, appLd, learningLd } from "./lib.mjs";
+import { esc, fitTitle, GA_SNIPPET, brand, faqLd, breadcrumbLD, appLd, learningLd } from "./lib.mjs";
 /* every distance and speed below is emitted metric and converted in the reader's
    browser if their units are imperial — see units.mjs */
 import { kmSig, km, kmPerS, temps } from "./units.mjs";
@@ -1135,16 +1135,16 @@ ${/* the facts carry temperatures in prose; temps() wraps the figures so they
  * facts teaches that science is a list of answers. */
 const questionsCard = (qs, what) => `  <div class="card sol-open">
     <h2>What we still don’t know about ${esc(what)}</h2>
-    <p class="sub">Every one of these is genuinely unsettled — not simplified for the page, not waiting on a textbook update.</p>
+    <p class="sub">Scientists are still working on these. Maybe one day you will help answer one.</p>
 ${qs.map((q) => `    <h3>${esc(q.q)}</h3>\n    <p>${q.a}</p>`).join("\n")}
   </div>
 `;
 const findingsCard = (fs, what) => `  <div class="card">
-    <h2>Recently learned about ${esc(what)}</h2>
+    <h2>What’s new about ${esc(what)}</h2>
     <div class="wc-facts">
 ${fs.map((f) => `      <div class="wc-frow"><span>${esc(f.when)}</span><b>${f.what}</b></div>`).join("\n")}
     </div>
-    <p class="hint">Findings reviewed ${esc(FACTS.reviewed === "2026-08" ? "August 2026" : FACTS.reviewed)}. Space science moves; a date on a finding is part of the finding.</p>
+    <p class="hint">Last checked ${new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(FACTS.reviewed + "-01T00:00:00Z"))}. New missions can change what we know.</p>
   </div>
 `;
 
@@ -1176,14 +1176,14 @@ const moonCards = (idx) => {
       <div class="wc-frow"><span>Found</span><b>${esc(e.found)}</b></div>
     </div>
 ${e.facts ? `    <ul class="sol-facts">\n${e.facts.map((x) => `      <li>${x}</li>`).join("\n")}\n    </ul>` : ""}
-${e.questions ? `    <h3>Still unsettled</h3>\n${e.questions.map((q) => `    <p>${q}</p>`).join("\n")}` : ""}
+${e.questions ? `    <h3>What we don’t know yet</h3>\n${e.questions.map((q) => `    <p>${q}</p>`).join("\n")}` : ""}
   </div>
 `;
   }).filter(Boolean).join("");
   if (!cards) return "";
   return `  <div class="card sol-moonlead">
     <h2>The moons of ${esc(planetName(idx))}, one at a time</h2>
-    <p>The table above has every figure — how far out, how long a lap takes, how wide. What follows is what those figures cannot tell you: what each one is actually like, who found it and when, and what is still argued about it.</p>
+    <p>What is each moon like, who found it, and what do scientists still want to know? Meet them one at a time.</p>
   </div>
 ${cards}`;
 };
@@ -1199,7 +1199,7 @@ const moonsCard = (idx) => {
   }).join("\n");
   return `  <div class="card">
     <h2>The moons of ${esc(name)}</h2>
-    <p>${esc(name)} has <strong>${num(st.moons)} confirmed moons</strong>${st.moons > st.drawn ? `, of which the ${num(st.drawn)} below are large enough to be worth drawing. The rest are mostly a few kilometres of captured rubble on distant, tilted orbits` : ""}. Every distance and period here is real, and they are not independent: each pair has to satisfy Kepler’s third law against ${esc(name)}’s mass, which is how this table is checked rather than trusted.</p>
+    <p>${esc(name)} has <strong>${num(st.moons)} known moon${st.moons === 1 ? "" : "s"}</strong>. ${st.moons > st.drawn ? `The ${num(st.drawn)} below are the ones we draw. Most of the others are small, dark and far out. ` : ""}Look down the list: the farther out a moon is, the longer its trip takes.</p>
     <div class="mn-tablewrap">
       <table class="mn-table sol-table">
         <thead><tr><th>Moon</th><th>Distance</th><th>Orbit</th><th>Width</th><th></th></tr></thead>
@@ -1208,7 +1208,7 @@ ${rows}
         </tbody>
       </table>
     </div>
-    <p class="hint">↺ marks a moon going round backwards. This system is the picture at the top of this page — press Play and watch these periods run.</p>
+    <p class="hint">↺ means the moon orbits backwards. d = Earth days, h = hours. Press Play on the picture at the top to watch them race.</p>
   </div>
 `;
 };
@@ -1236,7 +1236,7 @@ const statsCard = (idx, b) => {
     <div class="wc-facts">
 ${rows.map(([k, v]) => `      <div class="wc-frow"><span>${esc(k)}</span><b>${v}</b></div>`).join("\n")}
     </div>
-    <p class="hint">The mass is worked out from ${esc(b.name)}’s gravitational parameter and the gravity from that and its radius; the year comes from Kepler’s third law and the width is the same figure the simulator draws with. None of them is typed in beside the picture, so none of them can disagree with it.</p>
+    <p class="hint">New words: <strong>mass</strong> is how much stuff something is made of. <strong>Axial tilt</strong> is how far a planet leans. An <strong>AU</strong> is the distance from Earth to the Sun, about 150 million km.</p>
   </div>
 `;
 };
@@ -1256,11 +1256,11 @@ const closeCard = (idx) => {
   const spread = list.map((c) => c.au);
   return `  <div class="card">
     <h2>When Earth and ${esc(name)} are next closest</h2>
-    <p>Both planets are moving, so the gap between them swings enormously — and the closest approaches are not all equal, because the orbits are ellipses rather than circles. These are the next four, solved from the orbits rather than looked up${Math.max(...spread) / Math.min(...spread) > 1.2 ? `, and the widest is ${num(Math.max(...spread) / Math.min(...spread), 1)}× the distance of the closest` : ""}.</p>
+    <p>Earth and ${esc(name)} are both moving, so the distance between them keeps changing. Their orbits are slightly oval, so some close passes are closer than others${Math.max(...spread) / Math.min(...spread) > 1.2 ? `. The farthest of these four is ${num(Math.max(...spread) / Math.min(...spread), 1)} times the distance of the nearest` : ""}. Here are the next four.</p>
     <div class="wc-facts">
 ${rows}
     </div>
-    <p class="hint">Click a date to take the simulator there. These are minimum-distance moments, which fall near — but not exactly on — opposition.</p>
+    <p class="hint">Choose a date to see it in the simulator. One AU is the distance from Earth to the Sun.</p>
   </div>
 `;
 };
@@ -1274,7 +1274,8 @@ const windowCard = (idx) => {
   const w2 = launchWindow(idx, +w.depart + 30 * 86400000);
   return `  <div class="card sol-mission-card">
     <h2>Flying to ${esc(name)}: when to leave</h2>
-    <p>A rocket cannot point at ${esc(name)} and fire. It has to leave Earth on an orbit around the <em>sun</em> whose far side touches ${esc(name)}’s orbit — half an ellipse — and it has to leave at the moment when ${esc(name)} will have arrived at that far side by the time the ship gets there. That is what a launch window is, and it is why they come round only every ${num((w2.depart - w.depart) / 86400000 / 30.4369, 1)} months.</p>
+    <p>${esc(name)} keeps moving while a spacecraft travels. So you can’t aim at where it is now. You aim at where it <em>will be</em> when you arrive.</p>
+    <p>That only works when the two planets are lined up the right way. The short time when you can leave is called a <strong>launch window</strong>. For ${esc(name)}, one comes about every ${num((w2.depart - w.depart) / 86400000 / 30.4369, 1)} months.</p>
     <div class="wc-facts">
       <div class="wc-frow"><span>Next window opens</span><b><a href="${LAUNCH_PATH}?date=${w.depart.toISOString().slice(0, 10)}&to=${idx}" data-sol-date="${w.depart.toISOString().slice(0, 10)}" data-sol-target="${idx}">${esc(dateLong(w.depart))}</a></b></div>
       <div class="wc-frow"><span>Arrives</span><b>${esc(dateLong(w.arrive))}</b></div>
@@ -1284,23 +1285,28 @@ const windowCard = (idx) => {
       <div class="wc-frow"><span>Slowing down to stay at ${esc(name)}</span><b>${kmPerS(Math.abs(c.dv2))}</b></div>
       <div class="wc-frow"><span>The window after that</span><b>${esc(dateLong(w2.depart))}</b></div>
     </div>
-    <p class="hint">Set <strong>Launch to: ${esc(name)}</strong> on <a href="${LAUNCH_PATH}">the rocket launches page</a> to see the ellipse, where ${esc(name)} is on launch day, and where it will be on arrival. Click the date to fly it.</p>
+    <p class="hint">To watch the flight, open the <a href="${LAUNCH_PATH}">rocket launch simulator</a> and set <strong>Launch to: ${esc(name)}</strong>.</p>
   </div>
 `;
 };
 
 /* ---- the shared honesty note about the transfer model -------------------- */
 const TRANSFER_NOTE = `  <div class="card">
-    <h2>What the flight path is, and is not</h2>
-    <p>It is a <strong>minimum-energy transfer</strong>: the cheapest possible path, half an ellipse with Earth’s orbit at one end and the target’s at the other, solved against where the planets really are — so the arrival lands on the planet’s real distance from the sun and its real position on the day it gets there, not on a circle standing in for its orbit.</p>
-    <p>It is <strong>not</strong> a mission plan, and three things are left out on purpose. The orbits are treated as flat, so the real inclinations — Mars is tilted 1.85°, Jupiter 1.3° — cost a plane change this ignores. Real missions trade fuel for a faster arrival, so they leave within days or weeks of these dates rather than exactly on them. And anything going past Jupiter usually steals speed from a planet on the way instead of buying it with fuel, which changes both the date and the path.</p>
-    <p>What it gets right is the thing worth teaching: <em>why</em> the window exists, why it comes round on the cadence it does, and why the cost of the trip is set by where two planets happen to be rather than by how far apart they are.</p>
+    <h2>How real is this flight path?</h2>
+    <p>This is the route that uses the least fuel. The spacecraft follows half of an oval around the Sun. One end touches Earth’s path and the other touches the planet it is going to. Engineers call it a <strong>Hohmann transfer</strong>. The planets’ positions here are real.</p>
+    <p>Real missions are more complicated:</p>
+    <ul>
+      <li>Planets’ orbits are tilted a little. Matching the tilt takes extra fuel, and this model leaves that out.</li>
+      <li>Many missions use extra fuel to get there sooner, so they leave days or weeks before or after these dates.</li>
+      <li>Trips to the outer planets often fly past another planet to gain speed.</li>
+    </ul>
+    <p>The big idea is still true. You have to leave at the right time, and the timing depends on where both planets are.</p>
   </div>
 `;
 
 const shareCard = (path = SOLAR_PATH) => `  <div class="card">
     <h2>Make a link to a particular view</h2>
-    <p>The date, the zoom, the span, the speed, the layers and any flight path are all in the address bar, so copying the URL shares exactly what is on screen. Set it up above, then take the link — it is the quickest way to hand a class one specific thing to look at.</p>
+    <p>The link below opens the simulator exactly as you have it now, with the same date and view. Set it up, then copy the link to share it with a friend or a class.</p>
     <p class="sim-urlrow">
       <input type="text" id="sol-url" class="sim-url" readonly aria-label="Link to this view" value="${esc(SITE + path)}">
       <button type="button" class="chip chip-alt" id="sol-copy" data-sol-inert disabled>Copy link</button>
@@ -1310,9 +1316,9 @@ const shareCard = (path = SOLAR_PATH) => `  <div class="card">
 `;
 
 const elsewhereCard = (extra = "") => `  <div class="card">
-    <h2>The other simulator</h2>
-    <p>This one is about the whole system. If the question is where the sun and the moon are <em>from where you are standing</em> — what time the sun comes up, why tonight's moon is the shape it is — that is the <a href="${SIM_PATH}">Sun, Earth &amp; Moon movement simulator</a>, which has a page for every city and a slider over a day, a week or a month. Between the two is <a href="${SYS_PATH}">the three bodies moving together</a> — Earth going round the sun, the moon going round the Earth, on one screen and openly not to scale, keeping only the real ratio between the two periods.</p>
-    <p>And for <em>why</em> any of it stays up: the <a href="/orbital-velocity-simulator/">orbital velocity simulator</a> takes one planet and lets you set its distance and its sideways speed by hand, so you can watch the balance that holds every orbit here — and break it, into an ellipse, an escape, or a fall into the sun.</p>
+    <h2>Try another simulator</h2>
+    <p>Want to know where the Sun and Moon are in <em>your</em> sky? Try the <a href="${SIM_PATH}">Sun, Earth &amp; Moon movement simulator</a>. You can pick your own city. To see Earth circle the Sun while the Moon circles Earth, open <a href="${SYS_PATH}">the three moving together</a>.</p>
+    <p>Why don’t planets fall into the Sun? In the <a href="/orbital-velocity-simulator/">orbital velocity simulator</a> you choose a planet’s speed and see whether it stays in orbit, flies away or falls in.</p>
     <p class="hint">${extra}Also: <a href="/classroom/">the classroom guide</a> · <a href="/sun/">sunrise &amp; sunset by city</a> · <a href="/moon/">moon phase &amp; moonrise</a> · <a href="/moon/eclipses/">lunar eclipses</a> · <a href="/methodology/moon-phase/">how the positions are worked out</a></p>
   </div>
 `;
@@ -1418,7 +1424,7 @@ const globeCard = (b) => {
         }<div class="sun-srow"><span>Turns per year</span><b>${(yr * 24 / hrs).toFixed(1)}</b></div>
       </div>
     </div>
-    <p class="hint">Turning here at one rotation every ${secPerTurn} seconds, which is ${nm === "Jupiter" ? "about 3,000" : Math.round(hrs * 3600 / secPerTurn).toLocaleString("en-US")} times real speed. What is not sped up: which way it turns${retro ? " — backwards, and that is real" : ""}, how far the axis leans, and how its day compares with every other planet's. ${globeCaption(nm)}</p>
+    <p class="hint">The globe is sped up: it turns once every ${secPerTurn} seconds, ${nm === "Jupiter" ? "about 3,000" : Math.round(hrs * 3600 / secPerTurn).toLocaleString("en-US")} times faster than the real planet. The way it leans and the direction it turns are real${retro ? ", and yes, it really does turn backwards" : ""}. ${globeCaption(nm)}</p>
   </div>
 `;
 };
@@ -1428,7 +1434,7 @@ const globeCard = (b) => {
    globe, where the picture used to be, so the route onward is in the same
    place on every planet page. */
 const systemLink = (name) => `  <div class="card sol-syslink">
-    <p>${esc(name)} has no moons, so there is no system of its own to watch here — the globe above is the planet itself, turning at its real rate. To see where it is in the solar system today, and how fast it goes round compared with everything else:</p>
+    <p>${esc(name)} has no moons. To see where it is today, and how fast it goes around the Sun compared with the other planets, open the simulator:</p>
     <p class="sim-jump sol-jump">
       <a class="chip chip-alt" href="${SOLAR_PATH}">${esc(name)} in the solar system simulator &rarr;</a>
       <a class="chip" href="${PLANETS_PATH}">All the planets</a>
@@ -1474,14 +1480,14 @@ function buildBody(b, prev, next) {
     + findingsCard(b.findings, name)
     + `  <div class="card">
     <h2>The rest of the system</h2>
-    <p>${prev ? `Inward: <a href="${planetPath(prev.slug, prev.idx)}">${esc(prev.name)}</a>. ` : ""}${next ? `Outward: <a href="${planetPath(next.slug, next.idx)}">${esc(next.name)}</a>. ` : ""}Or step out: <a href="${PLANETS_PATH}">all the planets</a>, a picture and a paragraph each, and the <a href="${SOLAR_PATH}">solar system simulator</a>, where every orbit runs at once.</p>
+    <p>${prev ? `Next planet toward the Sun: <a href="${planetPath(prev.slug, prev.idx)}">${esc(prev.name)}</a>. ` : ""}${next ? `Next one out: <a href="${planetPath(next.slug, next.idx)}">${esc(next.name)}</a>. ` : ""}You can also compare <a href="${PLANETS_PATH}">all the planets</a> side by side.</p>
     <div class="chips">
 ${FACTS.bodies.filter((x) => x.slug !== b.slug).map((x) => `      <a class="chip" href="${planetPath(x.slug, x.idx)}">${esc(x.name)}</a>`).join("\n")}
 ${FACTS.extras.map((x) => `      <a class="chip" href="${SOLAR_PATH}${x.slug}/">${esc(x.name)}</a>`).join("\n")}
     </div>
   </div>
 `
-    + (hasSim ? shareCard(path) : "") + elsewhereCard() + faqCard(faq, `${name}: questions without settled answers`);
+    + (hasSim ? shareCard(path) : "") + elsewhereCard() + faqCard(faq, `${name}: what scientists still want to know`);
 
   /* THE TITLE NAMES WHAT IS ON THE PAGE. /jupiter-and-moons-simulator/ is a
      simulator of Jupiter and its moons, so the title says so — and a title
@@ -1497,10 +1503,10 @@ ${FACTS.extras.map((x) => `      <a class="chip" href="${SOLAR_PATH}${x.slug}/">
 
   const html = page({
     /* raw "&" — head() escapes. See check-pages.mjs's double-escape gate. */
-    title: `${simTitle} — Orbit, Facts & What We Still Don’t Know`,
+    title: fitTitle(simTitle, " — Orbit, Facts & What We Still Don’t Know", " — Orbit, Size & Facts", " — Facts"),
     desc: hasSim
-      ? `Watch ${name} on its real orbit${nMoons ? `, zoom in on ${s.drawn === 1 ? "the Moon" : `its ${num(s.drawn)} largest moons`}` : ""}, and see its size, mass, day, year and temperature worked out rather than copied — plus the questions about ${name} that science has not answered.`
-      : `Watch ${name} turn on its axis at its real rate, and see its size, mass, day, year and temperature worked out rather than copied — plus the questions about ${name} that science has not answered.`,
+      ? `Watch ${name}${nMoons ? ` and ${s.drawn === 1 ? "its moon" : `its ${num(s.drawn)} largest moons`}` : ""} move. See its size, day, year and temperature, plus the questions scientists still can’t answer.`
+      : `Watch ${name} spin, and see its size, day, year and temperature, plus the questions about it that scientists still can’t answer.`,
     path,
     trail: solarTrail(name, path),
     ld: trailLd(solarTrail(name, path)),
@@ -1555,9 +1561,10 @@ function buildBelt(b) {
   const faq = b.questions.map((q) => [q.q, q.a.replace(/<[^>]+>/g, "")]);
   const cards = simCard("belt", 0, path, 0, TILT_DEF, 1)
     + `  <div class="card">
-    <h2>Where the belt is, and where its gaps are</h2>
-    <p>The main belt runs from about <strong>${inner.toFixed(2)} AU to ${outer.toFixed(2)} AU</strong> — between Mars and Jupiter — and it is not evenly filled. Every edge and every clean lane in it is a resonance with Jupiter: an asteroid whose orbital period is a simple fraction of Jupiter’s year gets the same gravitational tug at the same point over and over, and is eventually pushed somewhere else.</p>
-    <p>That means the whole structure can be <em>calculated</em> rather than remembered. A body in a p:q resonance orbits at Jupiter’s distance times (q/p)<sup>2/3</sup>, and the table below is that formula applied to Jupiter’s own semi-major axis — the same number the simulator draws Jupiter with. Change one and the other moves.</p>
+    <h2>Where is the belt, and why does it have gaps?</h2>
+    <p>The belt lies between Mars and Jupiter, from about <strong>${inner.toFixed(2)} to ${outer.toFixed(2)} AU</strong> from the Sun. (One AU is the distance from Earth to the Sun.) It has gaps with very few asteroids in them, and Jupiter made those gaps.</p>
+    <p>Think of pushing a friend on a swing. Small pushes at the right moment add up. An asteroid that goes around exactly three times for every one trip of Jupiter gets a tug at the same place each time. The tugs add up until its path changes.</p>
+    <p>Scientists call this a <strong>resonance</strong>. In the table, 3:1 means three trips for the asteroid and one for Jupiter.</p>
     <div class="mn-tablewrap">
       <table class="mn-table sol-table">
         <thead><tr><th>Resonance</th><th>Distance</th><th>What is there</th></tr></thead>
@@ -1566,26 +1573,26 @@ ${gapRows}
         </tbody>
       </table>
     </div>
-    <p class="hint">The belt is already switched on in the picture above — jump to the belt or the Jupiter view to see it drawn, gaps and all. The Trojan clouds move with Jupiter, so they are wherever Jupiter is on the date you have chosen.</p>
+    <p class="hint">Use the view buttons on the picture above to jump to the belt and look for the gaps.</p>
   </div>
 `
     + `  <div class="card">
     <h2>Why the belt doesn’t fall into the sun</h2>
-    <p>The sun pulls on every asteroid in the belt, hard, without a break, and has done for four and a half billion years. Nothing holds them up. What keeps them out there is the same thing that keeps a planet out there: <strong>they are moving sideways fast enough to keep missing.</strong> An orbit is a fall that never arrives, and an asteroid obeys that rule exactly as Jupiter does — it is not too small to fall in, and its own mass appears nowhere in the calculation.</p>
-    <p>The speed is not a choice. At a given distance from the sun there is exactly one speed that turns a fall into a circle, and every rock still out there is travelling close to it — anything that was not either left long ago or is on its way somewhere else. From the sun’s gravity and the belt’s own edges:</p>
+    <p>The Sun’s gravity pulls on every asteroid, all the time. They don’t fall in because <strong>they are also moving sideways, fast enough to keep missing</strong>. Planets stay in orbit for the same reason. The size of the rock makes no difference.</p>
+    <p>How fast must they go? It depends on how far they are from the Sun. Closer in, gravity is stronger, so an asteroid has to move faster.</p>
     <div class="wc-facts">
-      <div class="wc-frow"><span>Inner edge, ${inner.toFixed(2)} AU</span><b>${kmPerS(beltVIn, 1)} to hold a circle — one lap of the sun every ${num(beltTIn, 1)} years</b></div>
-      <div class="wc-frow"><span>Outer edge, ${outer.toFixed(2)} AU</span><b>${kmPerS(beltVOut, 1)} — one lap every ${num(beltTOut, 1)} years</b></div>
-      <div class="wc-frow"><span>Earth, for comparison</span><b>${kmPerS(beltVEarth, 1)} at 1 AU — closer in means pulled harder, and pulled harder means faster</b></div>
-      <div class="wc-frow"><span>Stop one dead</span><b>It would reach the sun about ${num(beltFall)} days later. That is the only way in, and nothing out there is slowing down.</b></div>
+      <div class="wc-frow"><span>Inner edge of the belt</span><b>${kmPerS(beltVIn, 1)}, once around in ${num(beltTIn, 1)} years</b></div>
+      <div class="wc-frow"><span>Outer edge of the belt</span><b>${kmPerS(beltVOut, 1)}, once around in ${num(beltTOut, 1)} years</b></div>
+      <div class="wc-frow"><span>Earth</span><b>${kmPerS(beltVEarth, 1)}, once around in 1 year</b></div>
+      <div class="wc-frow"><span>If an asteroid at the inner edge stopped</span><b>It would fall into the Sun in about ${num(beltFall)} days</b></div>
     </div>
-    <p><strong>The belt does not turn as one thing.</strong> Every asteroid keeps its own orbit and its own year, and the inner ones go round faster than the outer ones — ${num(beltTIn, 1)} years against ${num(beltTOut, 1)} — so the belt shears past itself rather than rotating like a wheel. That difference is exactly why the resonances above matter: it decides which asteroids keep meeting Jupiter in the same place, and those are the ones that get removed.</p>
-    <p><a href="${ORBITAL_PATH}">The orbital velocity simulator</a> lets you set a distance and a sideways speed and watch what gravity makes of it — a circle, a long ellipse, an escape, or a fall into the sun. Set it out at the belt and try to drop a rock into the sun: it takes shedding almost all of that ${kmPerS(beltVIn, 1)} before the near end of the new orbit reaches the sun at all.</p>
+    <p><strong>The belt does not turn like a wheel.</strong> The inner asteroids go around faster than the outer ones, so they are always passing each other.</p>
+    <p>Try it: in <a href="${ORBITAL_PATH}">the orbital velocity simulator</a>, change an object’s speed and see whether it stays in orbit, escapes or falls.</p>
   </div>
 `
     + `  <div class="card">
     <h2>The four largest</h2>
-    <p>Between them these hold about half the mass of the entire belt, and Ceres alone is roughly a third of it.</p>
+    <p>These four hold about half the mass of the whole belt. Ceres alone has about a third.</p>
     <div class="mn-tablewrap">
       <table class="mn-table sol-table">
         <thead><tr><th>Object</th><th>Distance</th><th>Width</th><th></th></tr></thead>
@@ -1594,7 +1601,7 @@ ${bigRows}
         </tbody>
       </table>
     </div>
-    <p class="hint">The simulator draws the belt as a band and never as individual dots. The orbit of an asteroid is a fact that needs no date; where it sits on that orbit today is something this site does not solve for, and a dot in an invented place would be exactly the kind of confident wrongness these pages are built to avoid.</p>
+    <p class="hint">The simulator draws the belt as a band, not as separate dots. There are far too many asteroids to show where each one is today.</p>
   </div>
 `
     + factsCard("The belt: things worth knowing", b.facts)
@@ -1602,11 +1609,11 @@ ${bigRows}
     + questionsCard(b.questions, "the asteroid belt")
     + findingsCard(b.findings, "the asteroid belt")
     + shareCard(path) + elsewhereCard(`<a href="${SOLAR_PATH}comets/">Comets</a> · <a href="${planetUrl("jupiter")}">Jupiter, which made the belt what it is</a> · `)
-    + faqCard(faq, "The asteroid belt: questions without settled answers");
+    + faqCard(faq, "The asteroid belt: what scientists still want to know");
 
   writePage(path, page({
-    title: "The Asteroid Belt — Where It Is, Why It Has Gaps, What Is In It",
-    desc: "See the asteroid belt drawn between Mars and Jupiter, with the Kirkwood gaps and the Trojan clouds worked out from Jupiter's own orbit — plus what the belt is made of and why it never became a planet.",
+    title: "The Asteroid Belt: Where It Is and Why It Has Gaps",
+    desc: "See where the asteroid belt lies between Mars and Jupiter, find out how Jupiter made its gaps, and learn why it never became a planet.",
     path,
     trail: solarTrail(b.name, path),
     ld: trailLd(solarTrail(b.name, path)),
@@ -1632,7 +1639,7 @@ function buildComets(b) {
   const cards = simCard("saturn", 0, path, 0, TILT_DEF, 1)
     + `  <div class="card">
     <h2>The comets drawn here, and when they come back</h2>
-    <p>Each of these is already drawn on its own orbit in the picture above, with a tail pointing away from the sun — which is the direction a real tail points, whatever the comet is doing. On the way out, a comet travels tail first.</p>
+    <p>The picture above shows each of these comets on its own path. Each tail points away from the Sun, as real tails do.</p>
     <div class="mn-tablewrap">
       <table class="mn-table sol-table">
         <thead><tr><th>Comet</th><th>Orbit</th><th>Closest to the sun</th><th>Furthest</th><th>Next perihelion</th><th>Direction</th></tr></thead>
@@ -1641,25 +1648,25 @@ ${rows}
         </tbody>
       </table>
     </div>
-    <p class="hint">Every date in that column is computed from the comet’s orbit, not looked up — which is exactly why it should be read with care. Halley’s next perihelion comes out of this two-body model at ${esc(dateShort(nextPerihelion(halley, +NOW)))}; the published figure, which accounts for the tug of the planets over a whole 75-year lap, is 28 July 2061. Two months of drift over three quarters of a century is what the simplification costs, and it is worth knowing the size of it.</p>
+    <p class="hint"><strong>Perihelion</strong> is the point where a comet is closest to the Sun. These dates are estimates, because the planets tug on comets and this model leaves that out. For Halley’s comet it gives ${esc(dateShort(nextPerihelion(halley, +NOW)))}. Astronomers who include the planets say 28 July 2061.</p>
   </div>
 `
     + `  <div class="card">
-    <h2>Why a comet’s tail is not behind it</h2>
-    <p>A tail is not exhaust. It is the comet being blown apart slowly: sunlight and the solar wind strip gas and dust off the nucleus and push them <em>directly away from the sun</em>. So the tail swings around as the comet passes perihelion, and on the outbound leg it leads rather than follows.</p>
-    <p>There are usually two of them. The <strong>ion tail</strong> is gas, ionised by sunlight and carried straight out along the magnetic field of the solar wind — narrow, blue, and pointing exactly anti-sunward. The <strong>dust tail</strong> is heavier grains that keep some of the comet’s own orbital motion and fall behind, curving. The drawing here shows the anti-sunward direction only, because that is the part that is a geometric fact rather than a photograph.</p>
-    <p>That dust does not disappear. It stays strung out along the orbit, and when Earth crosses one of those trails we get a meteor shower on the same dates every year — the Perseids in August from 109P/Swift-Tuttle, the Leonids in November from 55P/Tempel-Tuttle. Both of those orbits are drawn on this page.</p>
+    <h2>Why does a comet’s tail point away from the Sun?</h2>
+    <p>A comet’s tail is not like smoke behind a train. Sunlight and the solar wind push gas and dust off the comet, <em>straight away from the Sun</em>. (The solar wind is a stream of tiny particles from the Sun.) So when a comet heads back out, its tail goes first.</p>
+    <p>Most comets have two tails. The <strong>gas tail</strong> is bluish and straight. The <strong>dust tail</strong> is whiter and curves, because dust is heavier and lags behind. The drawing here shows only the direction away from the Sun.</p>
+    <p>The dust stays along the comet’s path. When Earth passes through it, we see a <a href="/astronomy-countdowns/">meteor shower</a>. August’s Perseids come from comet Swift-Tuttle, and November’s Leonids come from Tempel-Tuttle. Both are on the picture above.</p>
   </div>
 `
     + factsCard("Comets: things worth knowing", b.facts)
     + questionsCard(b.questions, "comets")
     + findingsCard(b.findings, "comets")
     + shareCard(path) + elsewhereCard(`<a href="${SOLAR_PATH}asteroid-belt/">The asteroid belt</a> · `)
-    + faqCard(faq, "Comets: questions without settled answers");
+    + faqCard(faq, "Comets: what scientists still want to know");
 
   writePage(path, page({
     title: "Comets — Where They Are Now and When They Come Back",
-    desc: "Watch Halley, Encke, Swift-Tuttle and five more comets on their real orbits through the solar system, with the next perihelion of each worked out from its orbit — and why a comet's tail points away from the sun.",
+    desc: "Watch Halley, Encke, Swift-Tuttle and other comets on their paths, find out when each one returns, and learn why a comet's tail points away from the Sun.",
     path,
     trail: solarTrail(b.name, path),
     ld: trailLd(solarTrail(b.name, path)),
@@ -1687,15 +1694,15 @@ function buildWindows() {
     `        <tr><th><a href="${LAUNCH_PATH}?date=${w.depart.toISOString().slice(0, 10)}&to=${idx}" data-sol-date="${w.depart.toISOString().slice(0, 10)}" data-sol-target="${idx}">${esc(name)}</a></th><td>${esc(dateShort(w.depart))}</td><td>${esc(dateShort(w.arrive))}</td><td>${num(w.flightDays)} d</td><td>${kmPerS(c.dv1)}</td><td>${kmPerS(c.injection)}</td></tr>`).join("\n");
   const faq = [
     ["Why can't a rocket just fly straight at Mars?",
-      "Because it is already moving at about 30 km/s sideways, along with the Earth. A spacecraft does not leave the solar system's rules when it leaves the launch pad: it stays in orbit around the sun, and the only thing an engine can do is change the shape of that orbit. Getting to Mars means enlarging the orbit until its far side reaches Mars's — and then arranging to be there when Mars is."],
+      "Because Earth is moving, and so is everything on it. Earth goes around the Sun at about 30 km every second, and a spacecraft keeps that speed when it leaves. The engine can only change the shape of the path around the Sun. To reach Mars, the path has to stretch out until it touches Mars's orbit, and Mars has to be there when the spacecraft arrives."],
     ["Doesn't the curved path cost more fuel than a straight one?",
-      "It costs far less — the curve is the free part. A rocket only spends fuel when it changes its speed or direction, and on this route the engine fires twice: once to leave, once to arrive. In between it is switched off for months, and the sun's gravity does all of the turning. A straight line is what an object does when NO force acts on it, and the sun is pulling the whole time, so holding a straight line to Mars would mean thrusting continuously for the entire trip just to cancel that pull — and cancelling the 30 km/s sideways motion the spacecraft inherited from Earth before it even started. The curve is not a detour. It is the shape of falling."],
+      "No, it costs far less. The engine fires once to leave and once to slow down at the other end. For months in between it is off, and the Sun's gravity bends the path for free. To fly in a straight line, the engine would have to fight the Sun's pull the whole way."],
     ["Why do launch windows come round every 26 months for Mars?",
-      "Earth goes round the sun faster than Mars, so it laps it. The time between one lap and the next — the synodic period — is about 26 months for Mars, and only then are the two planets in the right relative position again for a minimum-energy transfer. For Jupiter it is 13 months and for Saturn about 12.5, because the outer planets barely move while Earth goes round."],
+      "Earth goes around the Sun faster than Mars, like a runner on an inside track. It takes about 26 months for Earth to catch up and get back to the same position compared with Mars. For Jupiter it takes about 13 months, and for Saturn about 12 and a half, because those planets move so slowly."],
     ["Is the next window on this page the date NASA would use?",
-      "Close, but not identical. This is the cheapest possible path with no plane change and no gravity assist, so it is the reference every real plan starts from. Real missions leave within days or weeks of it, trading extra fuel for a better arrival geometry, a shorter flight or a launch site's constraints."],
+      "Close, but not exactly the same. This page finds the path that uses the least energy. Real missions often leave a few days or weeks before or after, because they may want a shorter trip, a better arrival or a certain launch site."],
     ["Why is Saturn so much more expensive than Mars?",
-      `Because the change in speed you need is set by how much you have to enlarge your orbit around the sun, not by the distance. Leaving Earth's orbit for Mars costs about ${num(wins[0].c.dv1, 1)} km/s; for Saturn it is about ${num(wins[2].c.dv1, 1)} km/s, and the flight takes ${num(wins[2].w.flightDays / wins[0].w.flightDays, 0)} times as long. That is why almost everything sent to the outer solar system steals speed from a planet on the way instead of buying it.`],
+      `Because the spacecraft needs a much bigger push. Leaving Earth's orbit around the Sun for Mars takes a speed change of about ${num(wins[0].c.dv1, 1)} km/s. For Saturn it is about ${num(wins[2].c.dv1, 1)} km/s, and the trip takes about ${num(wins[2].w.flightDays / wins[0].w.flightDays, 0)} times as long. Most missions to the outer planets fly past another planet on the way to gain speed.`],
   ];
   /* WHAT THE REAL MISSIONS ACTUALLY DID, against what the cheapest route would
      have taken from the same window. The launch and arrival dates are history
@@ -1722,7 +1729,7 @@ function buildWindows() {
   const cards = simCard("mars", 1)
     + `  <div class="card" id="windows">
     <h2>The next window to each planet</h2>
-    <p>None of these dates is written into this page. Each one is solved when the page is built, and again in your browser when it loads, by asking a single question of the real orbits: when is the target positioned such that, after the time a minimum-energy transfer takes, it will have arrived at the far end of that transfer?</p>
+    <p>When should you leave? These are the next good times to launch, worked out from where the planets will be.</p>
     <div class="mn-tablewrap">
       <table class="mn-table sol-table">
         <thead><tr><th>Target</th><th>Leave</th><th>Arrive</th><th>Flight</th><th>Speed change</th><th>Burn from low Earth orbit</th></tr></thead>
@@ -1731,12 +1738,13 @@ ${rows}
         </tbody>
       </table>
     </div>
-    <p class="hint">Click a planet to fly it in the simulator above. The last column is what the rocket actually has to do from a parking orbit ${num(300)} km up — always less than the middle column, because you are already moving fast up there.</p>
+    <p class="hint">Choose a planet to watch the flight in the simulator above. <strong>Burn</strong> means firing the engine. The last column is the push needed when starting from ${num(300)} km above Earth. It can be smaller than the speed change beside it, because a spacecraft there is already moving fast.</p>
   </div>
 `
     + `  <div class="card" id="missions">
     <h2>What the real missions did instead</h2>
-    <p>Every row here launched. The <em>cheapest route</em> column is what a minimum-energy transfer from the same window would have taken, solved from the orbits — so the last two columns together are the whole argument for gravity assists. A mission that arrived far <strong>faster</strong> than the cheapest route bought that time somewhere: from a bigger burn, or, far more often, by taking speed off a planet on the way. A mission that took much longer went the long way round on purpose, because the burn the direct route needs is bigger than any rocket that has ever flown.</p>
+    <p>All of these missions really flew. The “cheapest route” column shows how long the lowest-fuel path would have taken.</p>
+    <p>Some arrived much <strong>faster</strong>. They used a bigger push, or gained speed by flying past a planet. Others took much longer. They went the long way round, because no rocket could give them enough speed to go directly.</p>
     <div class="mn-tablewrap">
       <table class="mn-table sol-table">
         <thead><tr><th>Mission</th><th>To</th><th>Launched</th><th>Arrived</th><th>Actual flight</th><th>Cheapest route</th><th>Difference</th><th>Flybys on the way</th></tr></thead>
@@ -1745,35 +1753,40 @@ ${missionRows}
         </tbody>
       </table>
     </div>
-    <p class="hint">Cassini is the clearest case: four flybys, nearly seven years, and it still could not have gone direct — the speed change for a straight minimum-energy run to Saturn is about ${num(wins[2].c.injection, 1)} km/s from a low Earth orbit, and that is before anything is left over for slowing down at the far end. Voyager 2 is the opposite case: Jupiter threw it at Saturn, and it arrived in less than two thirds of the time the cheapest route would have taken.</p>
+    <p class="hint">Cassini flew past planets four times and took nearly seven years to reach Saturn. Voyager 2 got a boost from Jupiter and reached Saturn in less than two thirds of the time the cheapest route takes.</p>
   </div>
 `
     + launchesCard()
     + `  <div class="card sim-teach" id="learn">
-    <h2>Why a flyby speeds a spacecraft up</h2>
-    <p>Seen from the planet, a flyby changes nothing: the ship comes in at some speed, swings round, and leaves at exactly that speed in a new direction. Nothing is gained. Seen from the <em>sun</em>, though, the planet is moving — Jupiter at about 13 km/s — and the ship's new direction is measured against a target that has been dragging it along. Turn the ship so it leaves pointing the way Jupiter is already going and it keeps some of Jupiter's motion. The energy is real and it is conserved: the planet loses exactly as much, slowed in its orbit by an amount too small ever to measure.</p>
-    <p>The cost is time and arithmetic. Every flyby has to be aimed years ahead, and the planets have to line up for the whole chain — which is why Galileo went <em>inward</em> to Venus first on its way to Jupiter, and why Voyager's route past all four outer planets needed an alignment that comes round every 175 years.</p>
+    <h2>How can flying past a planet speed you up?</h2>
+    <p>Imagine throwing a tennis ball at the front of a moving train. It bounces off faster than you threw it, because the train was moving. A spacecraft can do something similar with a planet, using gravity and no touching. It swings around the moving planet and leaves with some of the planet’s speed.</p>
+    <p>This is called a <strong>gravity assist</strong>. The planet slows down too, but by far too little to notice.</p>
+    <p>Planets have to be in the right places for it to work. The Galileo spacecraft flew <em>toward</em> the Sun first, past Venus, to get to Jupiter. Voyager 2 visited all four giant planets because they lined up in a way that happens only about every 175 years.</p>
   </div>
 `
     + `  <div class="card">
-    <h2>Why the picture above does not draw a flyby</h2>
-    <p>The flight paths drawn on this page are the minimum-energy ones, so they do not show a flyby. Adding one honestly means solving each leg between its own two planets and matching the speeds where they join, which this page does not do — and a curve drawn past Jupiter without that solved underneath it would be a picture of nothing. What is here is the reference every real plan is measured against, and the table above is the measurement.</p>
+    <h2>What the picture leaves out</h2>
+    <p>The simulator shows only the lowest-fuel path, with no flybys. Real routes that swing past other planets are harder to work out, so this page does not draw them.</p>
   </div>
 `
     + wins.map(({ idx }) => windowCard(idx)).join("")
     + TRANSFER_NOTE
     + `  <div class="card sim-teach">
-    <h2>The idea in one paragraph, for a class</h2>
-    <p>Draw two circles round the sun: Earth’s orbit and Mars’s. Now draw the smallest ellipse that touches both — it touches Earth’s circle at one end and Mars’s at the other, and that half-ellipse is the cheapest route between them. Fire the engine once, at the right moment, and you coast the whole way. The catch is that the trip takes ${num(wins[0].w.flightDays)} days, and Mars has to be at the far end when you arrive, not where it was when you left. Mars moves about ${Math.round(travel(3, wins[0].w.flightDays))}° while you are in flight, so it has to start roughly ${Math.round(180 - travel(3, wins[0].w.flightDays))}° ahead of you — and it is only in that position for a few weeks every ${num((wins[0].w2.depart - wins[0].w.depart) / 86400000 / 30.4369, 0)} months.</p>
-    <p>Everything else about interplanetary flight is a refinement of that picture, including the reason a probe to Saturn usually goes past Venus first.</p>
+    <h2>Draw it yourself</h2>
+    <ol>
+      <li>Draw a dot for the Sun, with a circle around it for Earth’s path and a bigger circle for Mars’s path.</li>
+      <li>Draw half an oval that starts on Earth’s circle and ends on Mars’s circle, on the opposite side of the Sun. That is the lowest-fuel route.</li>
+      <li>The trip takes about ${num(wins[0].w.flightDays)} days. In that time Mars moves about ${Math.round(travel(3, wins[0].w.flightDays))}° around its circle. So Mars must start about ${Math.round(180 - travel(3, wins[0].w.flightDays))}° ahead of Earth.</li>
+    </ol>
+    <p>Earth and Mars line up like that for only a few weeks every ${num((wins[0].w2.depart - wins[0].w.depart) / 86400000 / 30.4369, 0)} months. That is why Mars missions all seem to launch around the same time.</p>
   </div>
 `
     + destLinksCard()
     + shareCard(path) + elsewhereCard() + faqCard(faq, "Launch windows: common questions");
 
   writePage(path, page({
-    title: "Rocket Launch Simulator — Launch Windows to Mars, Jupiter & Saturn",
-    desc: "When the next rocket launch window to Mars, Jupiter and Saturn opens, how long the flight takes, what it costs in speed, and how the real missions — Cassini, Galileo, Juno, Perseverance — compare. Solved from the real orbits, with the flight path drawn and flyable.",
+    title: "Rocket Launch Simulator — Fly to Mars, Jupiter & Saturn",
+    desc: "Fly a spacecraft to Mars, Jupiter or Saturn. See when the next launch window opens, how long the trip takes, and how real missions like Cassini and Perseverance got there.",
     path,
     trail: LAUNCH_TRAIL,
     ld: trailLd(LAUNCH_TRAIL),
@@ -1823,7 +1836,7 @@ ${list.map((l) => `          <tr${exact(l) ? ` data-net="${esc(l.net)}"` : ""}><
 /* the row of children, on the hub — one link per destination */
 const destLinksCard = () => `  <div class="card">
     <h2>A page for each destination</h2>
-    <p>The window, the flight time, the burn and the path, worked out for one planet at a time and framed on that flight.</p>
+    <p>Choose a planet to see when to leave, how long it takes and which missions have made the trip.</p>
     <div class="chips">
 ${LAUNCH_DESTS.map((d) => `      <a class="chip" href="${LAUNCH_PATH}${d.slug}/">Launch to ${esc(d.name)}</a>`).join("\n")}
     </div>
@@ -1831,7 +1844,7 @@ ${LAUNCH_DESTS.map((d) => `      <a class="chip" href="${LAUNCH_PATH}${d.slug}/"
          to guess about. Every other destination on this page is solved by the
          same sun-centred transfer; a lunar trip is not that problem, and this
          site does not publish a number it has not worked out. */""
-    }<p class="hint">There is no page here for a flight to the Moon. Everything above is a transfer between two orbits <em>around the sun</em>, and a trip to the Moon is a departure from orbit around the <em>Earth</em> — a different problem with different arithmetic, which this site does not yet solve. Rather than dress one up as the other, it is left out until it can be done properly.</p>
+    }<p class="hint">Looking for the Moon? It circles Earth, not the Sun, so a trip there works differently and is not in this simulator.</p>
   </div>
 `;
 
@@ -1863,23 +1876,23 @@ function buildLaunchDest(d, win, hubFaq) {
 
   const faq = [
     [`When is the next launch window to ${name}?`,
-      `The next minimum-energy window opens around ${dateShort(w.depart)}, with arrival about ${dateShort(w.arrive)} — a flight of roughly ${num(w.flightDays)} days. That date is not written into this page: it is solved from the real orbits when the page is built and again in your browser when it loads.`],
+      `Around ${dateShort(w.depart)}, arriving about ${dateShort(w.arrive)}. The trip would take roughly ${num(w.flightDays)} days. This is an estimate from the planets' positions. Real missions may leave a few days or weeks before or after.`],
     [`How often does a window to ${name} come round?`,
-      `About every ${num(synodic, 0)} months. That is the synodic period — how long Earth takes to lap ${name} — and only at that point are the two planets positioned for the cheapest transfer again.`],
+      `About every ${num(synodic, 0)} months. That is how long Earth takes to catch up with ${name} and get back into the right position.`],
     [`How much speed does it take to reach ${name}?`,
-      `About ${num(c.dv1, 2)} km/s of change to leave Earth's orbit around the sun, or about ${num(c.injection, 2)} km/s as a burn from a 300 km parking orbit — less, because up there you are already moving fast.`],
+      `About ${num(c.injection, 2)} km/s, starting from an orbit 300 km above Earth. That changes the spacecraft's speed around the Sun by about ${num(c.dv1, 2)} km/s.`],
   ].concat(hubFaq.slice(0, 2));
 
   const cards = simCard(d.rung, 1, path)
     + `  <div class="card" id="windows">
     <h2>The next windows to ${esc(name)}</h2>
-    <p>The next one opens around <strong>${esc(dateShort(w.depart))}</strong> and the crossing takes about <strong>${num(w.flightDays)} days</strong>, arriving ${esc(dateShort(w.arrive))}. After that you wait roughly <strong>${num(synodic, 0)} months</strong> for the next one — that is how long Earth takes to lap ${esc(name)}.</p>
+    <p>The next good time to leave is around <strong>${esc(dateShort(w.depart))}</strong>. The trip takes about <strong>${num(w.flightDays)} days</strong>, arriving ${esc(dateShort(w.arrive))}. Miss it, and you wait about <strong>${num(synodic, 0)} months</strong> for the next one.</p>
     <div class="mn-tablewrap">
       <table class="mn-table sol-table">
         <thead><tr><th></th><th>Leave</th><th>Arrive</th><th>Flight</th><th>Speed change</th><th>Burn from low Earth orbit</th></tr></thead>
         <tbody>
         <tr><th>Next window</th><td>${esc(dateShort(w.depart))}</td><td>${esc(dateShort(w.arrive))}</td><td>${num(w.flightDays)} d</td><td>${kmPerS(c.dv1)}</td><td>${kmPerS(c.injection)}</td></tr>
-        <tr><th>The one after</th><td>${esc(dateShort(w2.depart))}</td><td>${esc(dateShort(w2.arrive))}</td><td>${num(w2.flightDays)} d</td><td colspan="2" class="hint">roughly the same — the geometry repeats</td></tr>
+        <tr><th>The one after</th><td>${esc(dateShort(w2.depart))}</td><td>${esc(dateShort(w2.arrive))}</td><td>${num(w2.flightDays)} d</td><td colspan="2" class="hint">about the same</td></tr>
         </tbody>
       </table>
     </div>
@@ -1888,7 +1901,7 @@ function buildLaunchDest(d, win, hubFaq) {
     + windowCard(d.idx) + TRANSFER_NOTE
     + (missionRows ? `  <div class="card" id="missions">
     <h2>What the real missions to ${esc(name)} did</h2>
-    <p>The <em>cheapest route</em> column is what a minimum-energy transfer from the same window would have taken, solved from the orbits rather than looked up — so the difference is the whole argument for gravity assists.</p>
+    <p>The “cheapest route” column shows how long the lowest-fuel path would have taken. Missions that beat it used a bigger push or gained speed from another planet.</p>
     <div class="mn-tablewrap">
       <table class="mn-table sol-table">
         <thead><tr><th>Mission</th><th>Launched</th><th>Arrived</th><th>Actual flight</th><th>Cheapest route</th><th>Difference</th><th>Flybys on the way</th></tr></thead>
@@ -1901,7 +1914,7 @@ ${missionRows}
 ` : "")
     + `  <div class="card">
     <h2>The rest of the journey</h2>
-    <p>This is the flight. <a href="${planetPath(body.slug, d.idx)}">${esc(name)} itself</a> — how big, how heavy, what goes round it and what is still unexplained — is its own page. Or see <a href="${LAUNCH_PATH}">every destination and how they compare</a>.</p>
+    <p>Now find out what is waiting there: <a href="${planetPath(body.slug, d.idx)}">explore ${esc(name)}</a>. Or <a href="${LAUNCH_PATH}">compare all the destinations</a>.</p>
     <div class="chips">
 ${LAUNCH_DESTS.filter((x) => x.slug !== d.slug).map((x) => `      <a class="chip" href="${LAUNCH_PATH}${x.slug}/">Launch to ${esc(x.name)}</a>`).join("\n")}
       <a class="chip" href="${planetPath(body.slug, d.idx)}">${esc(name)}, the planet</a>
@@ -1911,8 +1924,8 @@ ${LAUNCH_DESTS.filter((x) => x.slug !== d.slug).map((x) => `      <a class="chip
     + shareCard(path) + elsewhereCard() + faqCard(faq, `Launching to ${name}: common questions`);
 
   writePage(path, page({
-    title: `Rocket Launch to ${name} — Next Launch Window, Flight Time & Burn`,
-    desc: `When the next launch window to ${name} opens (around ${dateShort(w.depart)}), how long the crossing takes, what it costs in speed, and how the real missions compare — all solved from the real orbits, with the flight path drawn.`,
+    title: fitTitle(`Rocket Launch to ${name}`, " — Next Window & Flight Time"),
+    desc: `When is the next launch window to ${name}, and how long is the trip? See the flight path, the next dates to leave, and how real missions got there.`,
     path,
     trail: [...LAUNCH_TRAIL, { name: `To ${name}`, url: path }],
     ld: trailLd([...LAUNCH_TRAIL, { name: `To ${name}`, url: path }]),
@@ -1972,10 +1985,10 @@ function buildSysView(v) {
 
   const cards = simCard(v.rung, 0, path)
     + `  <div class="card" id="learn">
-    <h2>${esc(v.name)}, and how far apart they really are</h2>
+    <h2>How far apart are they?</h2>
     <p>${v.slug === "inner-planets"
-      ? `All four rocky planets fit inside <strong>${rung.outer} AU</strong> — the outermost, Mars, orbits only <strong>${spread.toFixed(1)}×</strong> further from the sun than the innermost, Mercury. That is why a diagram of the whole solar system shows them as a knot in the middle: on the scale that reaches Neptune, this entire picture is the first few percent of the width.`
-      : `From Jupiter out to Neptune the sun's distance multiplies by <strong>${spread.toFixed(1)}×</strong>, and this frame reaches <strong>${rung.outer} AU</strong>. The gaps between the giants are larger than the whole of the inner solar system — Jupiter alone sits further out than ${num(axis(PLANET.JUPITER) / axis(PLANET.MARS), 1)} times Mars's orbit.`}</p>
+      ? `Mercury, Venus, Earth and Mars are the four small, rocky planets. They sit close to the Sun and close to each other. Mars is only about <strong>${spread.toFixed(1)} times</strong> as far from the Sun as Mercury. On a drawing big enough to reach Neptune, all four would be squeezed into a tiny knot in the middle.`
+      : `Jupiter, Saturn, Uranus and Neptune are the giant planets, and the space between them is enormous. Neptune is about <strong>${spread.toFixed(1)} times</strong> as far from the Sun as Jupiter. Jupiter itself is more than ${num(Math.floor(axis(PLANET.JUPITER) / axis(PLANET.MARS)))} times as far out as Mars.`}</p>
     <div class="mn-tablewrap">
       <table class="mn-table sol-table">
         <thead><tr><th>Planet</th><th>Distance from the sun</th><th>Year</th><th>Diameter</th><th>Moons drawn</th></tr></thead>
@@ -1984,16 +1997,16 @@ ${rows}
         </tbody>
       </table>
     </div>
-    <p class="hint">Every figure is worked out from the same orbital elements the picture is drawn with — the year from Kepler's third law, the distance from the semi-major axis — so the table and the drawing cannot disagree. ${inFrame.length ? `This frame holds ${num(inFrame.length)} of the nine bodies the simulator draws.` : ""}</p>
+    <p class="hint">Look down the “Year” column. The farther a planet is from the Sun, the longer its year. It has farther to go, and it moves more slowly.</p>
   </div>
 `
     + `  <div class="card">
-    <h2>Each one on its own</h2>
-    <p>The planet itself — turning on its axis, with its moons, its mass and gravity worked out from its own GM rather than copied in, and what has been learned about it lately.</p>
+    <h2>Visit one planet</h2>
+    <p>See it spin, meet its moons and find out what scientists still want to know.</p>
     <div class="chips">
 ${group.map((b) => `      <a class="chip" href="${planetPath(b.slug, b.idx)}">${esc(b.name)}</a>`).join("\n")}
     </div>
-    <p>Or climb the whole ladder on the <a href="${SOLAR_PATH}">solar system simulator</a>, which is the page about how much the scale changes between these two views.</p>
+    <p>Or see all eight at once in the <a href="${SOLAR_PATH}">solar system simulator</a>.</p>
   </div>
 `
     + shareCard(path) + elsewhereCard();

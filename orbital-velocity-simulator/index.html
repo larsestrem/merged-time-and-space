@@ -408,6 +408,7 @@ html.pj body{background-image:none;background-color:#000}
 .home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
 .sec-switch{margin:2px 0 14px}
 .sec-switch .chip.is-here{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:default}
+.chip-wrap{white-space:normal;max-width:100%}
 .ac-dialog{border:1px solid var(--border);border-radius:16px;background:var(--menu-bg,#15151b);color:var(--text);padding:0;max-width:380px;width:92%;max-height:92vh;max-height:92dvh;overflow-y:auto}
 .ac-dialog::backdrop{background:rgba(0,0,0,.55)}
 #mt-dlg{margin-top:14px;margin-bottom:auto}
@@ -1075,6 +1076,7 @@ background:rgba(252,211,77,.14)}
 .sol-planrow{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:26px}
 }
 .sol-planart{line-height:0;max-width:340px;width:100%;margin:0 auto}
+@media (max-width:600px){.sol-planart{max-width:190px}}
 .sol-planart a{display:block;border-radius:16px}
 .sol-planart svg{display:block;width:100%;height:auto;border-radius:16px}
 .sol-planbelt{display:block;line-height:0}
@@ -1342,7 +1344,7 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .lesson-model>summary::-webkit-details-marker{display:none}
 .lesson-model[open]>summary{border-color:var(--accent)}
 .lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
-.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body h2{font-size:18px;margin:0 0 8px}
 .lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
 .lesson-model-body li{margin:8px 0}
 .lesson-model-body ul{padding-left:20px}
@@ -1576,13 +1578,16 @@ font-weight: 700;
 .ol-status.is-good { color: #4ade80; }
 .ol-status.is-warn { color: #fbbf24; }
 .ol-status.is-bad { color: #f87171; }
-.ol-note { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); min-height: 3.2em; font-variant-numeric: tabular-nums; }</style>
+.ol-note { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); min-height: 3.2em; font-variant-numeric: tabular-nums; }
+.graphic-block .dns-svg.dns-fit{min-width:0;max-width:620px;margin:0 auto}
+.dns-fit .dns-lab{font-size:15px}
+@media(max-width:620px){.dns-fit .dns-lab{font-size:18px}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Orbital Velocity Simulator — Why Planets Don't Fall Into the Sun","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","url":"https://timeandspace.science/orbital-velocity-simulator/","description":"Change a planet's distance and speed and watch the orbit answer: circle, ellipse, escape, or a fall into the sun. Shows the sun's pull per kilogram at every distance, and why Mercury must travel 47.9 km/s while Neptune needs only 5.4.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","isAccessibleForFree":true}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Orbital velocity simulator","item":"https://timeandspace.science/orbital-velocity-simulator/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Orbital Velocity Simulator","url":"https://timeandspace.science/orbital-velocity-simulator/","description":"An interactive model of orbital velocity and gravity: set a distance and a sideways speed and watch whether the result is a circle, an ellipse, an escape or a fall into the sun.","learningResourceType":"simulation","educationalUse":["instruction","self-study"],"educationalLevel":"beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"isAccessibleForFree":true,"inLanguage":"en"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why doesn't the sun's gravity pull the planets into it?","acceptedAnswer":{"@type":"Answer","text":"It does pull them — every planet is falling toward the sun at every moment. They miss because they are also moving sideways fast enough that the sun is no longer directly ahead by the time they have fallen. An orbit is a continuous fall that keeps missing, not a balance between gravity and some outward force."}},{"@type":"Question","name":"Does Mercury have to travel faster than the other planets?","acceptedAnswer":{"@type":"Answer","text":"Yes. The sun's pull on each kilogram at Mercury's distance is about 6.7 times what it is at Earth and about 181 times what it is at Jupiter, because gravity falls off as the square of distance. To keep missing a pull that strong, Mercury must move sideways at about 47.9 km/s, against Earth's 29.8 and Jupiter's 13.1. Closer in means pulled harder and moving faster — the speed goes as one over the square root of the distance."}},{"@type":"Question","name":"Does a heavier planet orbit differently from a lighter one?","acceptedAnswer":{"@type":"Answer","text":"No. The planet's mass cancels out completely: it is pulled harder in exact proportion to how much harder it is to turn. At a given distance every object needs the same orbital speed, whether it is Jupiter, a satellite or a speck of dust. That is why the simulator has no mass control."}},{"@type":"Question","name":"What would actually happen if a planet slowed down?","acceptedAnswer":{"@type":"Answer","text":"It would not spiral in. It would drop onto a more elongated ellipse — swinging closer to the sun, speeding up as it fell, then climbing back out to where it started. To actually hit the sun from Earth's distance you would have to cut the speed from 29.8 km/s to roughly 2.9 km/s, because anything faster still has enough sideways motion to miss."}},{"@type":"Question","name":"What if a planet sped up instead?","acceptedAnswer":{"@type":"Answer","text":"It swings further out and slows down as it climbs, then falls back — a longer ellipse. Past 42.1 km/s at Earth's distance (the circular speed times the square root of two) it never comes back at all: that is escape velocity, and the orbit stops being a closed loop."}},{"@type":"Question","name":"Why don't the planets gradually slow down and fall in?","acceptedAnswer":{"@type":"Answer","text":"Because there is nothing to slow them. Space has no meaningful air resistance, and gravity — being always at right angles to the motion on a circular orbit — does no work on them. With no friction there is nothing to bleed away the sideways speed, so the fall keeps missing indefinitely."}},{"@type":"Question","name":"Where did the sideways motion come from in the first place?","acceptedAnswer":{"@type":"Answer","text":"From the cloud of gas and dust the solar system condensed out of, which was already turning slightly. As it collapsed it spun faster, for the same reason a skater speeds up when they pull their arms in, and it flattened into a disc. The planets formed inside that already-orbiting disc, and inherited its motion."}},{"@type":"Question","name":"Is this simulator accurate?","acceptedAnswer":{"@type":"Answer","text":"The physics is exact for the case it models: one body orbiting a much heavier one, with the sun's real gravitational parameter and no other planets pulling. Closed orbits are solved rather than stepped, so they do not drift. What it does not include is the pull of the other planets on each other, or the tiny relativistic effect that shifts Mercury's orbit; the drawing's sun is also far larger than scale, which the caption states."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why doesn't the Sun's gravity pull the planets in?","acceptedAnswer":{"@type":"Answer","text":"It does pull them. Every planet is falling toward the Sun all the time. But each one is also moving sideways so fast that it keeps missing. That is what an orbit is."}},{"@type":"Question","name":"Does Mercury have to travel faster than the other planets?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mercury is the closest, so the Sun pulls on it hardest. To keep missing the Sun, it must move at about 47.9 km every second. Earth needs only 29.8, and Jupiter 13.1."}},{"@type":"Question","name":"Does a heavier planet orbit differently from a lighter one?","acceptedAnswer":{"@type":"Answer","text":"No. A heavier planet is pulled harder, but it is also harder to turn, and the two cancel out. At the same distance, Jupiter, a satellite and a speck of dust would all need the same speed."}},{"@type":"Question","name":"What would happen if a planet slowed down?","acceptedAnswer":{"@type":"Answer","text":"It would not spiral in. Its path would become an oval that swings closer to the Sun and then back out. To hit the Sun, Earth would have to slow from 29.8 km/s to about 2.9 km/s."}},{"@type":"Question","name":"What if a planet sped up instead?","acceptedAnswer":{"@type":"Answer","text":"Its path would stretch farther out. If Earth went faster than about 42.1 km/s, it would leave the Sun and never come back. That speed is called escape velocity."}},{"@type":"Question","name":"Why don't the planets slow down over time?","acceptedAnswer":{"@type":"Answer","text":"On Earth, things slow down because they rub against air or the ground. Space is almost empty, so there is nothing for a planet to rub against."}},{"@type":"Question","name":"Where did the sideways motion come from?","acceptedAnswer":{"@type":"Answer","text":"From the cloud of gas and dust that made the solar system. It was already turning slowly. As gravity pulled it together it spun faster, like a skater pulling in their arms. The planets formed in that spinning disc and have kept moving ever since."}},{"@type":"Question","name":"Is this simulator accurate?","acceptedAnswer":{"@type":"Answer","text":"Yes, for one planet going around the Sun. It leaves out the small tugs that planets give each other, and the Sun is drawn much bigger than it should be."}}]}</script>
 
-<!-- build bc2c70be0579 · generated 2026-12-22T06:15:07.852Z -->
+<!-- build c96dcdacaa31 · generated 2026-12-22T08:01:14.408Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1774,22 +1779,22 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
         <p class="ov-jump">Set it to a real planet: <button type="button" class="chip ov-preset" data-ov-au="0.3871">Mercury</button><button type="button" class="chip ov-preset" data-ov-au="1.0000">Earth</button><button type="button" class="chip ov-preset" data-ov-au="1.5237">Mars</button><button type="button" class="chip ov-preset" data-ov-au="5.2029">Jupiter</button><button type="button" class="chip ov-preset" data-ov-au="30.0699">Neptune</button></p>
       </div>
     </div>
-    <p class="hint">Each tap of a planet sets that planet's distance <em>and</em> the speed that distance actually requires — the two always move together, which is the whole point. The sun is drawn far larger than scale (at this size its true disc would be a fraction of a pixel, and you could not see whether an orbit hits it); the rings are one AU apart, and the arrows are indicative in length — the exact figures are the numbers beside them.</p>
+    <p class="hint">Choosing a planet sets its real distance and the speed it needs there. The Sun is drawn much too big, so you can see it. Each ring is one AU apart. (One AU is the distance from Earth to the Sun.)</p>
   </div>
   <div class="card">
-    <h2>What this is, and how it works</h2>
-    <p>This is a working model of one planet around the Sun. The <strong class="ov-ink-v">green arrow</strong> is the way it is already moving. The <strong class="ov-ink-g">amber arrow</strong> is the Sun’s pull, always straight inward. Set the distance and the sideways speed, then watch: a circle, a long ellipse, an escape, or a fall into the Sun.</p>
-    <p><strong>Distance</strong> is how far out. <strong>Sideways speed</strong> is a percentage of the speed a circle at that distance needs. <strong>Make it circular</strong> sets the two together, which is the whole point. Planet chips set a real planet’s distance and the speed that distance actually requires.</p>
-    <p>A heavier planet is pulled harder, and is harder to turn, in exact proportion — so mass never appears on the sliders. The table below is the comparison the page exists for: the pull per kilogram at each planet, and the speed that answers it.</p>
+    <h2>How it works</h2>
+    <p>The <strong class="ov-ink-v">green arrow</strong> shows which way the planet is moving. The <strong class="ov-ink-g">amber arrow</strong> shows the Sun’s gravity pulling it inward. Together they decide what happens: a circle, a long oval, an escape, or a fall into the Sun.</p>
+    <p><strong>Sideways speed</strong> is shown as a percentage. At 100% the planet goes around in a circle. Lose your place? Press <strong>Make it circular</strong>.</p>
+    <p>There is no slider for the planet’s mass, because mass makes no difference. A heavy planet is pulled harder, but it is also harder to turn. The two cancel out.</p>
   </div>
   <div class="card">
     <h2>Things to try</h2>
     <ul class="facts">
-      <li><strong>Break the circle, gently.</strong> Press <strong>Make it circular</strong>, then drag the speed down to about <strong>90%</strong>. The point where you slowed it stays put, and the far side of the orbit drops closer to the sun. Slowing down doesn't make a planet spiral in — it reshapes the loop.</li>
-      <li><strong>Raise an orbit by pushing forwards.</strong> Back to circular, then up to about <strong>110%</strong>. Now the far side lifts away. This is how real spacecraft climb: they don't point up, they speed up.</li>
-      <li><strong>Find escape.</strong> Keep adding speed and watch the ellipse stretch — somewhere around <strong>141%</strong> of circular it stops being a loop at all and the planet leaves. That number is no accident: escape speed is always the circular speed times the square root of two.</li>
-      <li><strong>Try to hit the sun.</strong> Drag the speed as low as it goes. Even at a crawl, the planet whips around the sun and comes back — to actually fall straight in you would have to shed nearly all of it. Falling into the sun is one of the hardest trips in the solar system.</li>
-      <li><strong>Move house.</strong> Use the presets to jump to Mercury's distance, then Neptune's, and watch two read-outs together: the sun's pull per kilogram, and the speed a circle needs. Closer means pulled harder means faster — the race the solar system simulator shows, explained by two numbers.</li>
+      <li><strong>Slow it down a little.</strong> Press <strong>Make it circular</strong>, then drag the speed to about <strong>90%</strong>. Does the planet fall in? Watch the far side of its path.</li>
+      <li><strong>Speed it up a little.</strong> Go back to a circle, then try <strong>110%</strong>. The far side of the path moves outward. Spacecraft climb to higher orbits this way.</li>
+      <li><strong>Escape!</strong> Keep adding speed. At about <strong>141%</strong>, the planet flies away and never comes back. This is called <strong>escape velocity</strong>.</li>
+      <li><strong>Try to hit the Sun.</strong> Drag the speed as low as it goes. It is harder than you might think, because even a slow planet can swing past and miss.</li>
+      <li><strong>Visit two planets.</strong> Choose Mercury, then Neptune. Which one feels a stronger pull? Which one has to go faster?</li>
     </ul>
 
   </div>
@@ -1801,8 +1806,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     </ul>
   </div>
   <div class="card">
-    <h2>Every planet: the pull it feels, and the speed that answers it</h2>
-    <p>This is the comparison the whole page is about. The third column is <strong>the sun's pull on one kilogram</strong> at that planet's distance — the same kilogram, moved further out each row. It collapses as the square of the distance: Mercury's kilogram is pulled <strong>6.7× stronger</strong> than Earth's and <strong>181× stronger</strong> than Jupiter's. The speed columns are what each planet does about it.</p>
+    <h2>Closer planets are pulled harder and move faster</h2>
+    <p>The third column shows how hard the Sun pulls on one kilogram at each planet’s distance. At Mercury the pull is <strong>6.7× stronger</strong> than at Earth. Now compare the speeds. What pattern do you see?</p>
     <div class="ov-tablewrap">
       <table class="ov-table">
         <thead><tr>
@@ -1885,8 +1890,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
         </tbody>
       </table>
     </div>
-    <p class="hint">Every figure is computed from two things only: the sun's gravitational parameter and each planet's semi-major axis. Nothing here is typed in, so nothing can drift from the simulator above.</p>
-    <p class="hint"><strong>Why two speed columns.</strong> "Circular speed" is what a perfect circle at that distance needs — the number the simulator uses. "Mean actual speed" is the average around the real, slightly squashed orbit, and it is the figure reference books print. They agree for the near-circular orbits and part company for Mercury (47.9 against 47.4), whose orbit is the most eccentric of the eight: it actually runs <strong><span data-u="km/s" data-v="58.97666775883256" data-s="-1">59.0 km/s</span></strong> at its closest and <strong><span data-u="km/s" data-v="38.85828604655472" data-s="-1">38.9 km/s</span></strong> at its furthest. That swing inside one orbit is the same law again — closer means faster.</p>
+    <p class="hint"><strong>N</strong> stands for newton, a unit for measuring a push or a pull. A small apple pulls down on your hand with about one newton.</p>
+    <p class="hint"><strong>Why two speeds?</strong> “Circular speed” is what a perfect circle would need. Real orbits are slightly oval, so a planet’s speed changes along the way. Mercury’s changes most: <strong><span data-u="km/s" data-v="58.97666775883256" data-s="-1">59.0 km/s</span></strong> when it is closest to the Sun and <strong><span data-u="km/s" data-v="38.85828604655472" data-s="-1">38.9 km/s</span></strong> when it is farthest.</p>
   </div>
   <div class="card">
     <h2>Keep going</h2>
@@ -2126,19 +2131,33 @@ requestAnimationFrame(frame);
 <script defer src="/assets/js/visit.b8269d0c23.js"></script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
-  try{if(localStorage.getItem("ac_consent"))return;}catch(_){}
+  var saved="";try{saved=localStorage.getItem("ac_consent")||"";}catch(_){}
+  /* tells Zaraz, which delivers GA4, whether it may run. setAll, not set():
+     purpose ids are generated in the Cloudflare dashboard, and this file cannot
+     know them. Skipped when Zaraz already holds the same answer. */
+  function analytics(ok){
+    function tell(){try{
+      var c=window.zaraz.consent,now=c.getAll(),same=true;for(var k in now)if(now[k]!==ok)same=false;
+      if(same)return;c.setAll(ok);c.modal=false;if(ok)c.sendQueuedEvents();}catch(_){}}
+    if(window.zaraz&&zaraz.consent&&zaraz.consent.APIReady)tell();else document.addEventListener("zarazConsentAPIReady",tell);
+  }
+  if(navigator.globalPrivacyControl||saved==="denied"){analytics(false);return;}
+  if(saved==="granted"){analytics(true);return;}
   var GDPR=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
   /* "dismissed" stores the choice-not-to-choose: the strip stops nagging, no
    * consent is recorded (so under GDPR analytics consent stays not-granted). */
   function setConsent(v){
     try{localStorage.setItem("ac_consent",v);}catch(_){}
-    try{if(v!=="dismissed"&&window.zaraz&&zaraz.consent){zaraz.consent.set({analytics:v==="granted"});zaraz.consent.sendQueuedEvents&&zaraz.consent.sendQueuedEvents();}}catch(_){}
+    if(v!=="dismissed")analytics(v==="granted");
     var el=document.getElementById("ac-privacy");if(el)el.hidden=true;
   }
   function show(g){
     if(!g||!g.country)return;
     var isGdpr=GDPR.indexOf(g.country)>-1, isCcpa=g.country==="US"&&g.region==="CA";
-    if(!isGdpr&&!isCcpa)return;
+    /* Zaraz holds analytics back from everyone until told otherwise. Only where
+       the law asks first does it stay held; an unknown place stays held too. */
+    if(!isGdpr)analytics(true);
+    if((!isGdpr&&!isCcpa)||saved)return;
     var el=document.getElementById("ac-privacy"),txt=document.getElementById("ac-privacy-text"),act=document.getElementById("ac-privacy-actions");
     if(!el)return;
     if(isGdpr){

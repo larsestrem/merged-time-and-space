@@ -10,6 +10,17 @@ output. See `CLAUDE.md` for the architecture and working rules. Deploy = push to
 `main` (Cloudflare auto-publishes).
 
 ---
+### 2026-12-22 (fourth): consent wiring, titles, planets on a phone
+
+- FOUND: Zaraz sends GA4 a page view on load and Consent Management is off, so
+  Accept, Reject and "Do Not Sell" did nothing to Google Analytics. The notice now
+  drives `zaraz.consent.setAll` by location, and a Global Privacy Control signal
+  counts as no. It takes effect when the owner turns Consent Management on.
+- `/api/` was unblocked by the owner; notices and counting confirmed reachable.
+- `fitTitle()` in lib.mjs keeps city page titles within 60 characters.
+- `/planets/`: jump list, smaller globes on phones. Admin key form explains itself.
+- `check-daynight` failed at random (limit finer than asin can resolve); now 1e-5.
+
 ### 2026-12-22 (third): visitor report, news for younger readers, better next steps
 
 - `/admin/` rebuilt as a visitor report (who, from where, what they did). New
@@ -4873,6 +4884,19 @@ earlier drags landed outside the viewport): live picker updates mid-drag,
 30-day push, 4-day floor on overlap attempts, padded fetch (today−1→+5),
 screenshot shows bright window between dashed bounds with dimmed context.
 Files: tides.js, build-tides.mjs, style.css.
+
+**Overnight, same day.** Rewrote the planets, moons, asteroid belt, comets, rocket
+launch and orbit pages for ages 10 to 13 (`solar-facts.json`, `build-solar`,
+`build-planets`, `build-orbital`, the notes in `satellites`, `smallbodies`,
+`globe`). Dated facts checked against NASA, ESA, JAXA and DLR: BepiColombo in
+Mercury orbit (21 Nov 2026) and split in two (9 Dec), MMX launched (20 Oct 2026),
+Artemis II flown (Apr 2026), Venus missions now early 2030s, Titan's ocean in
+doubt, moon counts Jupiter 115, Saturn 293, Uranus 29 (NASA, August 2026).
+Rule kept from here: page copy teaches the reader, never explains how the page
+was built. Also cropped the orbit diagram and redrew the tide one for phones,
+fixed skipped heading levels, the clipped timer sound menu and a duplicate id.
+**Open:** the analytics notice does nothing until Consent Management is switched
+on in Cloudflare Zaraz and assigned to Google Analytics.
 
 ## 2026-07-09 — Tide chart card totally reimagined: the chart IS the control
 The dual slider + From/To date pickers are gone. The bright 3–7-day selection

@@ -25,7 +25,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { esc, GA_SNIPPET, brand, faqLd, breadcrumbLD, appLd, learningLd, nSunCalc, nSunPos } from "./lib.mjs";
+import { esc, fitTitle, GA_SNIPPET, brand, faqLd, breadcrumbLD, appLd, learningLd, nSunCalc, nSunPos } from "./lib.mjs";
 import { MOON_CORE, moonIllum, moonName, moonTimes, moonPos, moonGlyph, compass } from "./moon.mjs";
 import { ORRERY_JS, ORR_GEOM, orrerySvg, orreryNote, orreryLocalValue, orreryCalc } from "./orrery.mjs";
 import { ico } from "./icons.mjs";
@@ -1016,7 +1016,7 @@ function buildHub() {
 <html lang="en">
 <head>
 ${head({
-    title: `${TITLE} — Sun & Moon Positions Over a Day, Week or Month`,
+    title: `${TITLE}`,
     desc: "Watch the sun and moon move around the Earth for any place and any date — scrub a day, a week or a month with a slider, see the phase, sunrise, moonrise and the lit half of the Earth. Free, runs in your browser.",
     path: SIM_PATH,
     ld: `\n<script type="application/ld+json">${breadcrumbLD(SITE, [{ name: "Time and Space Science", url: "/" }, { name: "Sun, Moon & Earth simulator", url: SIM_PATH }])}</script>\n${learningLd({ name: TITLE, url: `${SITE}${SIM_PATH}`, description: "An interactive model of the sun, the Earth and the moon: watch day and night, the phases, the seasons and the tides from any place on Earth." })}`,
@@ -1078,7 +1078,7 @@ ${head({
     /* raw "&" — head() escapes it. A pre-escaped one here shipped
        "Sun, Moon &amp;amp; Earth" into the title, og:title and the JSON-LD
        name on all 1,103 city pages. check-pages.mjs now gates the pattern. */
-    title: `Sun, Moon & Earth Simulator for ${label} — Any Date or Time`,
+    title: fitTitle(`Sun, Moon & Earth Simulator for ${label}`, " — Any Date or Time", " — Any Date"),
     desc: `Explore day, night and Moon phases in ${label}. Try short activities, move through a day or month, and see Sun and Moon times for your chosen date.`,
     path,
     ld: `\n<script type="application/ld+json">${breadcrumbLD(SITE, [{ name: "Time and Space Science", url: "/" }, { name: "Sun, Moon & Earth simulator", url: SIM_PATH }, { name: label, url: path }])}</script>\n${placeLd({ ...resolvePlace(c), elevKey: c.slug, url: `${SITE}${path}` })}`,

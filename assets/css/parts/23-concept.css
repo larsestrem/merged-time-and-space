@@ -171,3 +171,8 @@
 .ol-status.is-warn { color: #fbbf24; }
 .ol-status.is-bad { color: #f87171; }
 .ol-note { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); min-height: 3.2em; font-variant-numeric: tabular-nums; }
+/* a labelled sketch cropped to its own drawing: it fits a phone whole, so it
+   takes neither the 520px floor nor the sideways scroll of the wide views */
+.graphic-block .dns-svg.dns-fit{min-width:0;max-width:620px;margin:0 auto}
+.dns-fit .dns-lab{font-size:15px}
+@media(max-width:620px){.dns-fit .dns-lab{font-size:18px}}

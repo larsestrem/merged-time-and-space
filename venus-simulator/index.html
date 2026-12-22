@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Venus — Orbit, Facts &amp; What We Still Don’t Know</title>
-<meta name="description" content="Watch Venus turn on its axis at its real rate, and see its size, mass, day, year and temperature worked out rather than copied — plus the questions about Venus that science has not answered.">
+<meta name="description" content="Watch Venus spin, and see its size, day, year and temperature, plus the questions about it that scientists still can’t answer.">
 <link rel="canonical" href="https://timeandspace.science/venus-simulator/">
 <meta property="og:title" content="Venus — Orbit, Facts &amp; What We Still Don’t Know">
-<meta property="og:description" content="Watch Venus turn on its axis at its real rate, and see its size, mass, day, year and temperature worked out rather than copied — plus the questions about Venus that science has not answered.">
+<meta property="og:description" content="Watch Venus spin, and see its size, day, year and temperature, plus the questions about it that scientists still can’t answer.">
 <meta property="og:type" content="website">
 <style data-ac="css">:root{
 --bg:url("/assets/img/starfield.webp");
@@ -408,6 +408,7 @@ html.pj body{background-image:none;background-color:#000}
 .home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
 .sec-switch{margin:2px 0 14px}
 .sec-switch .chip.is-here{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:default}
+.chip-wrap{white-space:normal;max-width:100%}
 .wc-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
 .wc-grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:560px){.wc-grid{grid-template-columns:1fr 1fr}}
@@ -1140,6 +1141,7 @@ background:rgba(252,211,77,.14)}
 .sol-planrow{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:26px}
 }
 .sol-planart{line-height:0;max-width:340px;width:100%;margin:0 auto}
+@media (max-width:600px){.sol-planart{max-width:190px}}
 .sol-planart a{display:block;border-radius:16px}
 .sol-planart svg{display:block;width:100%;height:auto;border-radius:16px}
 .sol-planbelt{display:block;line-height:0}
@@ -1407,7 +1409,7 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .lesson-model>summary::-webkit-details-marker{display:none}
 .lesson-model[open]>summary{border-color:var(--accent)}
 .lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
-.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body h2{font-size:18px;margin:0 0 8px}
 .lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
 .lesson-model-body li{margin:8px 0}
 .lesson-model-body ul{padding-left:20px}
@@ -1474,11 +1476,11 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 @media (min-width:560px){ h1{font-size:32px} }
 .pl-facts .wc-frow>span{flex:0 0 42%}
 @media(max-width:520px){.pl-facts .wc-frow>span{flex:0 0 46%}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Venus — Orbit, Facts & What We Still Don’t Know","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","url":"https://timeandspace.science/venus-simulator/","description":"Watch Venus turn on its axis at its real rate, and see its size, mass, day, year and temperature worked out rather than copied — plus the questions about Venus that science has not answered.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Venus — Orbit, Facts & What We Still Don’t Know","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","url":"https://timeandspace.science/venus-simulator/","description":"Watch Venus spin, and see its size, day, year and temperature, plus the questions about it that scientists still can’t answer.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","isAccessibleForFree":true}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Planets","item":"https://timeandspace.science/planets/"},{"@type":"ListItem","position":3,"name":"Venus","item":"https://timeandspace.science/venus-simulator/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does it spin backwards, and so slowly?","acceptedAnswer":{"@type":"Answer","text":"Either a giant impact flipped it, or the thick atmosphere did it: solar tides in an atmosphere that heavy, working against friction between core and mantle, can in principle turn a planet over and stall its spin without hitting it. The two histories are hard to tell apart from the outside, and the answer decides whether Venus was violently rearranged or just slowly wound down."}},{"@type":"Question","name":"Did Venus ever have oceans?","acceptedAnswer":{"@type":"Answer","text":"Its deuterium-to-hydrogen ratio is about 150 times Earth's, which is the signature of a planet that has lost an enormous amount of ordinary water to space. How much, and when the last of it went — early, or as recently as a billion years ago — is unresolved, and the answer changes whether Venus was ever habitable."}},{"@type":"Question","name":"Is anything happening in the clouds?","acceptedAnswer":{"@type":"Answer","text":"A 2020 claim of phosphine in the cloud deck, where the temperature is mild even though the surface is not, has been argued about ever since; later observations have both supported and failed to reproduce it, and there is no accepted abiotic or biological explanation. Treat it as an open measurement question, not as a discovery."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does it spin backwards?","acceptedAnswer":{"@type":"Answer","text":"A giant crash may have flipped it over. Or its heavy air may have slowed and turned it little by little, as the Sun’s gravity pulled on it. We cannot tell yet which one happened."}},{"@type":"Question","name":"Did Venus ever have oceans?","acceptedAnswer":{"@type":"Answer","text":"It may have. The air holds a clue that Venus lost a lot of water to space long ago. How much water there was, and when it disappeared, is still a mystery."}},{"@type":"Question","name":"Is anything happening in the clouds?","acceptedAnswer":{"@type":"Answer","text":"High in the clouds, the temperature is mild. In 2020 a team said they had found a gas there called phosphine, which on Earth is often made by living things. Other teams have looked and do not all agree. It is an open question, not a discovery of life."}}]}</script>
 
-<!-- build bc2c70be0579 · generated 2026-12-22T06:15:07.852Z -->
+<!-- build c96dcdacaa31 · generated 2026-12-22T08:01:14.408Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1627,7 +1629,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <h2>Venus on its axis</h2>
     <div class="sol-globewrap">
       <div class="sol-globe" id="pl-globe" data-hours="5832.5" data-retro="1" data-name="Venus" data-sec="12">
-        <svg viewBox="0 0 400 400" width="100%" aria-hidden="true"><rect width="400" height="400" rx="16" fill="#080d1a"/><defs><radialGradient id="gVenusf0"><stop offset="0" stop-color="#d9c084" stop-opacity="1"/><stop offset=".55" stop-color="#d9c084" stop-opacity=".85"/><stop offset="1" stop-color="#d9c084" stop-opacity="0"/></radialGradient><radialGradient id="gVenusf1"><stop offset="0" stop-color="#f4e6bd" stop-opacity="1"/><stop offset=".55" stop-color="#f4e6bd" stop-opacity=".85"/><stop offset="1" stop-color="#f4e6bd" stop-opacity="0"/></radialGradient><radialGradient id="gVenusl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8d5a0"/><stop offset=".62" stop-color="#e8d5a0"/><stop offset=".88" stop-color="#c9ab68"/><stop offset="1" stop-color="#c9ab68"/></radialGradient><linearGradient id="gVenusn" gradientUnits="objectBoundingBox" x1="0.19" y1="0.89" x2="0.81" y2="0.11"><stop offset=".3" stop-color="#000000" stop-opacity="0"/><stop offset=".72" stop-color="#04060e" stop-opacity=".2"/><stop offset="1" stop-color="#04060e" stop-opacity=".5"/></linearGradient><radialGradient id="gVenuss" cx="0.34" cy="0.7" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity="0.3"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><clipPath id="gVenusc"><ellipse cx="0" cy="0" rx="157.38" ry="157.38"/></clipPath></defs><g transform="translate(200 200) rotate(-177.4)"><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="url(#gVenusl)"/><g clip-path="url(#gVenusc)"><ellipse cx="0" cy="0" rx="17.63" ry="67.61" fill="url(#gVenusf0)" opacity="0.11" transform="translate(142.08 -53.83) rotate(-20.75)"/><ellipse cx="0" cy="0" rx="40.17" ry="54.61" fill="url(#gVenusf0)" opacity="0.12" transform="translate(-56.73 -90.27) rotate(-122.15)"/><ellipse cx="0" cy="0" rx="50.3" ry="52.01" fill="url(#gVenusf1)" opacity="0.2" transform="translate(37.64 -13.72) rotate(-20.02)"/><ellipse cx="0" cy="0" rx="7.5" ry="44.21" fill="url(#gVenusf1)" opacity="0.06" transform="translate(-108.03 111.28) rotate(134.15)"/><ellipse cx="0" cy="0" rx="1.93" ry="13.42" fill="url(#gVenusf1)" opacity="0.02" transform="translate(121.96 -96.86) rotate(-38.46)"/><ellipse cx="0" cy="0" rx="3.43" ry="28.1" fill="url(#gVenusf1)" opacity="0.02" transform="translate(-37.3 -151.68) rotate(-103.81)"/><ellipse cx="0" cy="0" rx="2.77" ry="18.03" fill="url(#gVenusf1)" opacity="0.02" transform="translate(-6.06 -155.39) rotate(-92.23)"/><ellipse cx="0" cy="0" rx="11.17" ry="11.73" fill="url(#gVenusf1)" opacity="0.05" transform="translate(15.61 -45.29) rotate(-70.98)"/><ellipse cx="0" cy="0" rx="9.69" ry="12.94" fill="url(#gVenusf1)" opacity="0.05" transform="translate(-101.86 -22.79) rotate(-167.39)"/><ellipse cx="0" cy="0" rx="5.71" ry="11.93" fill="url(#gVenusf1)" opacity="0.05" transform="translate(-18.91 136.89) rotate(97.87)"/><ellipse cx="0" cy="0" rx="6.48" ry="19.85" fill="url(#gVenusf1)" opacity="0.04" transform="translate(42.88 142.45) rotate(73.25)"/><ellipse cx="0" cy="0" rx="3.6" ry="15.72" fill="url(#gVenusf1)" opacity="0.03" transform="translate(141.73 58.15) rotate(22.31)"/><ellipse cx="0" cy="0" rx="5.64" ry="11.88" fill="url(#gVenusf1)" opacity="0.05" transform="translate(-65.18 122.25) rotate(118.06)"/><ellipse cx="0" cy="0" rx="8.13" ry="21.09" fill="url(#gVenusf1)" opacity="0.05" transform="translate(67.87 -128.38) rotate(-62.14)"/><ellipse cx="0" cy="0" rx="8.91" ry="14.93" fill="url(#gVenusf1)" opacity="0.05" transform="translate(-121.38 34.94) rotate(163.94)"/><ellipse cx="0" cy="0" rx="2.72" ry="11.74" fill="url(#gVenusf1)" opacity="0.03" transform="translate(-34.73 149.12) rotate(103.11)"/><ellipse cx="0" cy="0" rx="8.52" ry="12.14" fill="url(#gVenusf1)" opacity="0.05" transform="translate(48.07 -101.36) rotate(-64.63)"/><ellipse cx="0" cy="0" rx="13.61" ry="23.94" fill="url(#gVenusf1)" opacity="0.05" transform="translate(45.95 121.07) rotate(69.22)"/><ellipse cx="0" cy="0" rx="3.89" ry="18.77" fill="url(#gVenusf1)" opacity="0.03" transform="translate(-30.28 150.96) rotate(101.34)"/><ellipse cx="0" cy="0" rx="2.41" ry="12.19" fill="url(#gVenusf1)" opacity="0.03" transform="translate(142.66 -58.69) rotate(-22.36)"/><ellipse cx="0" cy="0" rx="17.54" ry="24.68" fill="url(#gVenusf1)" opacity="0.05" transform="translate(110.16 -11.02) rotate(-5.71)"/><ellipse cx="0" cy="0" rx="7.25" ry="25.23" fill="url(#gVenusf1)" opacity="0.04" transform="translate(-149.85 -16.41) rotate(-173.75)"/><ellipse cx="0" cy="0" rx="7.6" ry="12.69" fill="url(#gVenusf1)" opacity="0.05" transform="translate(-23.69 -123.8) rotate(-100.83)"/><ellipse cx="0" cy="0" rx="10.19" ry="13.01" fill="url(#gVenusf1)" opacity="0.05" transform="translate(-83.82 -50.54) rotate(-148.91)"/><ellipse cx="0" cy="0" rx="0.98" ry="20.03" fill="url(#gVenusf1)" opacity="0.01" transform="translate(-11.47 -156.77) rotate(-94.18)"/><ellipse cx="0" cy="0" rx="2.54" ry="12.44" fill="url(#gVenusf1)" opacity="0.03" transform="translate(0.94 -154.06) rotate(-89.65)"/><ellipse cx="0" cy="0" rx="12.33" ry="14.61" fill="url(#gVenusf1)" opacity="0.05" transform="translate(74.93 -38.7) rotate(-27.32)"/><ellipse cx="0" cy="0" rx="10.04" ry="17.73" fill="url(#gVenusf1)" opacity="0.05" transform="translate(-16.67 128.61) rotate(97.38)"/><ellipse cx="0" cy="0" rx="12.52" ry="25.21" fill="url(#gVenusf1)" opacity="0.05" transform="translate(46.62 -128.4) rotate(-70.04)"/><ellipse cx="0" cy="0" rx="10.06" ry="12.55" fill="url(#gVenusf1)" opacity="0.05" transform="translate(-85.9 38.47) rotate(155.88)"/><ellipse cx="0" cy="0" rx="2.43" ry="22.19" fill="url(#gVenusf1)" opacity="0.01" transform="translate(-141.04 67.66) rotate(154.37)"/><ellipse cx="0" cy="0" rx="27.34" ry="29.23" fill="url(#gVenusf1)" opacity="0.05" transform="translate(-54.96 8.96) rotate(170.74)"/><ellipse cx="0" cy="0" rx="5.02" ry="14.66" fill="url(#gVenusf1)" opacity="0.04" transform="translate(-72.88 128.64) rotate(119.53)"/><ellipse cx="0" cy="0" rx="2.7" ry="22.4" fill="url(#gVenusf1)" opacity="0.02" transform="translate(91.53 -126.6) rotate(-54.13)"/><ellipse cx="0" cy="0" rx="8.07" ry="22.84" fill="url(#gVenusf1)" opacity="0.05" transform="translate(23.04 145.42) rotate(81)"/></g><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="url(#gVenuss)"/><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="url(#gVenusn)"/><g stroke="#e2e8f0" stroke-opacity=".33" stroke-dasharray="4 5"><line x1="0" y1="-188.85" x2="0" y2="188.85"/></g><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="none" stroke="#0a1020" stroke-opacity=".4"/></g></svg>
+        <svg viewBox="0 0 400 400" width="100%" aria-hidden="true"><rect width="400" height="400" rx="16" fill="#080d1a"/><defs><radialGradient id="gVenus200r157f0"><stop offset="0" stop-color="#d9c084" stop-opacity="1"/><stop offset=".55" stop-color="#d9c084" stop-opacity=".85"/><stop offset="1" stop-color="#d9c084" stop-opacity="0"/></radialGradient><radialGradient id="gVenus200r157f1"><stop offset="0" stop-color="#f4e6bd" stop-opacity="1"/><stop offset=".55" stop-color="#f4e6bd" stop-opacity=".85"/><stop offset="1" stop-color="#f4e6bd" stop-opacity="0"/></radialGradient><radialGradient id="gVenus200r157l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8d5a0"/><stop offset=".62" stop-color="#e8d5a0"/><stop offset=".88" stop-color="#c9ab68"/><stop offset="1" stop-color="#c9ab68"/></radialGradient><linearGradient id="gVenus200r157n" gradientUnits="objectBoundingBox" x1="0.19" y1="0.89" x2="0.81" y2="0.11"><stop offset=".3" stop-color="#000000" stop-opacity="0"/><stop offset=".72" stop-color="#04060e" stop-opacity=".2"/><stop offset="1" stop-color="#04060e" stop-opacity=".5"/></linearGradient><radialGradient id="gVenus200r157s" cx="0.34" cy="0.7" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity="0.3"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><clipPath id="gVenus200r157c"><ellipse cx="0" cy="0" rx="157.38" ry="157.38"/></clipPath></defs><g transform="translate(200 200) rotate(-177.4)"><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="url(#gVenus200r157l)"/><g clip-path="url(#gVenus200r157c)"><ellipse cx="0" cy="0" rx="17.51" ry="67.61" fill="url(#gVenus200r157f0)" opacity="0.11" transform="translate(142.16 -53.83) rotate(-20.74)"/><ellipse cx="0" cy="0" rx="40.21" ry="54.61" fill="url(#gVenus200r157f0)" opacity="0.12" transform="translate(-56.51 -90.27) rotate(-122.05)"/><ellipse cx="0" cy="0" rx="50.27" ry="52.01" fill="url(#gVenus200r157f1)" opacity="0.2" transform="translate(37.93 -13.72) rotate(-19.88)"/><ellipse cx="0" cy="0" rx="7.56" ry="44.21" fill="url(#gVenus200r157f1)" opacity="0.06" transform="translate(-107.98 111.28) rotate(134.14)"/><ellipse cx="0" cy="0" rx="1.91" ry="13.42" fill="url(#gVenus200r157f1)" opacity="0.02" transform="translate(122 -96.86) rotate(-38.45)"/><ellipse cx="0" cy="0" rx="3.44" ry="28.1" fill="url(#gVenus200r157f1)" opacity="0.02" transform="translate(-37.26 -151.68) rotate(-103.8)"/><ellipse cx="0" cy="0" rx="2.77" ry="18.03" fill="url(#gVenus200r157f1)" opacity="0.02" transform="translate(-6.01 -155.39) rotate(-92.22)"/><ellipse cx="0" cy="0" rx="11.17" ry="11.73" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(15.9 -45.29) rotate(-70.66)"/><ellipse cx="0" cy="0" rx="9.7" ry="12.94" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(-101.63 -22.79) rotate(-167.36)"/><ellipse cx="0" cy="0" rx="5.71" ry="11.93" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(-18.77 136.89) rotate(97.81)"/><ellipse cx="0" cy="0" rx="6.47" ry="19.85" fill="url(#gVenus200r157f1)" opacity="0.04" transform="translate(42.98 142.45) rotate(73.21)"/><ellipse cx="0" cy="0" rx="3.57" ry="15.72" fill="url(#gVenus200r157f1)" opacity="0.03" transform="translate(141.8 58.15) rotate(22.3)"/><ellipse cx="0" cy="0" rx="5.65" ry="11.88" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(-65.04 122.25) rotate(118.01)"/><ellipse cx="0" cy="0" rx="8.11" ry="21.09" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(67.98 -128.38) rotate(-62.1)"/><ellipse cx="0" cy="0" rx="8.93" ry="14.93" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(-121.2 34.94) rotate(163.92)"/><ellipse cx="0" cy="0" rx="2.72" ry="11.74" fill="url(#gVenus200r157f1)" opacity="0.03" transform="translate(-34.66 149.12) rotate(103.09)"/><ellipse cx="0" cy="0" rx="8.51" ry="12.14" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(48.28 -101.36) rotate(-64.53)"/><ellipse cx="0" cy="0" rx="13.59" ry="23.94" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(46.12 121.07) rotate(69.14)"/><ellipse cx="0" cy="0" rx="3.89" ry="18.77" fill="url(#gVenus200r157f1)" opacity="0.03" transform="translate(-30.22 150.96) rotate(101.32)"/><ellipse cx="0" cy="0" rx="2.39" ry="12.19" fill="url(#gVenus200r157f1)" opacity="0.03" transform="translate(142.72 -58.69) rotate(-22.35)"/><ellipse cx="0" cy="0" rx="17.5" ry="24.68" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(110.37 -11.02) rotate(-5.7)"/><ellipse cx="0" cy="0" rx="7.29" ry="25.23" fill="url(#gVenus200r157f1)" opacity="0.04" transform="translate(-149.77 -16.41) rotate(-173.75)"/><ellipse cx="0" cy="0" rx="7.6" ry="12.69" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(-23.51 -123.8) rotate(-100.75)"/><ellipse cx="0" cy="0" rx="10.2" ry="13.01" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(-83.58 -50.54) rotate(-148.84)"/><ellipse cx="0" cy="0" rx="0.98" ry="20.03" fill="url(#gVenus200r157f1)" opacity="0.01" transform="translate(-11.45 -156.77) rotate(-94.18)"/><ellipse cx="0" cy="0" rx="2.54" ry="12.44" fill="url(#gVenus200r157f1)" opacity="0.03" transform="translate(1 -154.06) rotate(-89.63)"/><ellipse cx="0" cy="0" rx="12.32" ry="14.61" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(75.19 -38.7) rotate(-27.24)"/><ellipse cx="0" cy="0" rx="10.05" ry="17.73" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(-16.5 128.61) rotate(97.31)"/><ellipse cx="0" cy="0" rx="12.5" ry="25.21" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(46.77 -128.4) rotate(-69.99)"/><ellipse cx="0" cy="0" rx="10.07" ry="12.55" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(-85.66 38.47) rotate(155.82)"/><ellipse cx="0" cy="0" rx="2.47" ry="22.19" fill="url(#gVenus200r157f1)" opacity="0.01" transform="translate(-141.01 67.66) rotate(154.37)"/><ellipse cx="0" cy="0" rx="27.36" ry="29.23" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(-54.68 8.96) rotate(170.69)"/><ellipse cx="0" cy="0" rx="5.04" ry="14.66" fill="url(#gVenus200r157f1)" opacity="0.04" transform="translate(-72.78 128.64) rotate(119.5)"/><ellipse cx="0" cy="0" rx="2.68" ry="22.4" fill="url(#gVenus200r157f1)" opacity="0.02" transform="translate(91.57 -126.6) rotate(-54.12)"/><ellipse cx="0" cy="0" rx="8.06" ry="22.84" fill="url(#gVenus200r157f1)" opacity="0.05" transform="translate(23.15 145.42) rotate(80.96)"/></g><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="url(#gVenus200r157s)"/><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="url(#gVenus200r157n)"/><g stroke="#e2e8f0" stroke-opacity=".33" stroke-dasharray="4 5"><line x1="0" y1="-188.85" x2="0" y2="188.85"/></g><ellipse cx="0" cy="0" rx="157.38" ry="157.38" fill="none" stroke="#0a1020" stroke-opacity=".4"/></g></svg>
       </div>
       <div class="sol-globefacts">
         <div class="sun-srow sun-main"><span>One turn takes</span><b>243.0 days · backwards</b></div>
@@ -1636,10 +1638,10 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
         <div class="sun-srow"><span>Turns per year</span><b>0.9</b></div>
       </div>
     </div>
-    <p class="hint">Turning here at one rotation every 12 seconds, which is 1,749,750 times real speed. What is not sped up: which way it turns — backwards, and that is real, how far the axis leans, and how its day compares with every other planet's. An unbroken cloud deck, which is what you would actually see: no telescope at any wavelength the eye uses has ever seen the ground through it. The famous dark Y is an ultraviolet feature and is deliberately not drawn here — this is the visible-light view, and in visible light Venus is very nearly blank.</p>
+    <p class="hint">The globe is sped up: it turns once every 12 seconds, 1,749,750 times faster than the real planet. The way it leans and the direction it turns are real, and yes, it really does turn backwards. Clouds cover the whole planet, so this plain view is what your eyes would really see.</p>
   </div>
   <div class="card sol-syslink">
-    <p>Venus has no moons, so there is no system of its own to watch here — the globe above is the planet itself, turning at its real rate. To see where it is in the solar system today, and how fast it goes round compared with everything else:</p>
+    <p>Venus has no moons. To see where it is today, and how fast it goes around the Sun compared with the other planets, open the simulator:</p>
     <p class="sim-jump sol-jump">
       <a class="chip chip-alt" href="/solar-system-simulator/">Venus in the solar system simulator &rarr;</a>
       <a class="chip" href="/planets/">All the planets</a>
@@ -1655,55 +1657,55 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       <div class="wc-frow"><span>Year</span><b>224.7 Earth days</b></div>
       <div class="wc-frow"><span>Distance from the sun</span><b>0.723 AU on average — 0.72 to 0.73 AU</b></div>
       <div class="wc-frow"><span>Sunlight takes</span><b>6.0 minutes</b></div>
-      <div class="wc-frow"><span>Axial tilt</span><b>177.4° — it is upside down</b></div>
-      <div class="wc-frow"><span>Temperature</span><b><span data-u="C" data-v="464" data-s="0">464 °C</span>, and almost the same everywhere, day and night, poles and equator</b></div>
+      <div class="wc-frow"><span>Axial tilt</span><b>177.4°, which means it is upside down</b></div>
+      <div class="wc-frow"><span>Temperature</span><b><span data-u="C" data-v="464" data-s="0">464 °C</span> almost everywhere, day and night</b></div>
       <div class="wc-frow"><span>Moons</span><b>None</b></div>
-      <div class="wc-frow"><span>Atmosphere</span><b>96.5% carbon dioxide at 92 times Earth's pressure, under permanent clouds of sulfuric acid</b></div>
+      <div class="wc-frow"><span>Atmosphere</span><b>96.5% carbon dioxide, pressing down 92 times harder than Earth’s air, under clouds of sulfuric acid</b></div>
     </div>
-    <p class="hint">The mass is worked out from Venus’s gravitational parameter and the gravity from that and its radius; the year comes from Kepler’s third law and the width is the same figure the simulator draws with. None of them is typed in beside the picture, so none of them can disagree with it.</p>
+    <p class="hint">New words: <strong>mass</strong> is how much stuff something is made of. <strong>Axial tilt</strong> is how far a planet leans. An <strong>AU</strong> is the distance from Earth to the Sun, about 150 million km.</p>
   </div>
   <div class="card">
     <h2>When Earth and Venus are next closest</h2>
-    <p>Both planets are moving, so the gap between them swings enormously — and the closest approaches are not all equal, because the orbits are ellipses rather than circles. These are the next four, solved from the orbits rather than looked up.</p>
+    <p>Earth and Venus are both moving, so the distance between them keeps changing. Their orbits are slightly oval, so some close passes are closer than others. Here are the next four.</p>
     <div class="wc-facts">
       <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2028-06-01" data-sol-date="2028-06-01">June 1, 2028</a></span><b>0.288 AU — light takes 2.4 minutes</b></div>
       <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2030-01-05" data-sol-date="2030-01-05">January 5, 2030</a></span><b>0.265 AU — light takes 2.2 minutes</b></div>
       <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2031-08-11" data-sol-date="2031-08-11">August 11, 2031</a></span><b>0.289 AU — light takes 2.4 minutes</b></div>
       <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2033-03-20" data-sol-date="2033-03-20">March 20, 2033</a></span><b>0.280 AU — light takes 2.3 minutes</b></div>
     </div>
-    <p class="hint">Click a date to take the simulator there. These are minimum-distance moments, which fall near — but not exactly on — opposition.</p>
+    <p class="hint">Choose a date to see it in the simulator. One AU is the distance from Earth to the Sun.</p>
   </div>
   <div class="card">
     <h2>Venus: things worth knowing</h2>
     <ul class="sol-facts">
-      <li>Venus turns backwards, and so slowly that its day is longer than its year: 243 Earth days to rotate once, 225 to go round the Sun.</li>
-      <li>The surface pressure is what you would feel 900 m underwater on Earth. The first landers survived between 23 minutes and about two hours before being crushed and cooked.</li>
-      <li>It is hotter than Mercury even though it is nearly twice as far from the Sun. That is the greenhouse effect, and Venus is the reason we know how far it can go.</li>
-      <li>The atmosphere super-rotates: the cloud tops circle the planet in about four days while the planet underneath takes 243. Nothing on Earth does anything like this.</li>
-      <li>Almost the whole surface is between 300 and 600 million years old, which for a planet is suspiciously uniform — it suggests the crust was resurfaced globally rather than gradually.</li>
+      <li>Venus spins backwards, and very slowly. One full turn takes 243 Earth days, which is longer than its 225-day year.</li>
+      <li>The air presses down as hard as water 900 m deep in Earth’s ocean. The first spacecraft to land lasted between 23 minutes and about two hours.</li>
+      <li>Venus is hotter than Mercury, even though it is almost twice as far from the Sun. Its thick carbon dioxide air traps heat. This is called the greenhouse effect.</li>
+      <li>The clouds race around the planet in about four days, while the ground below takes 243.</li>
+      <li>Nearly all of the surface is about the same age, 300 to 600 million years. Lava may have covered most of the planet at around the same time.</li>
     </ul>
   </div>
   <div class="card sol-open">
     <h2>What we still don’t know about Venus</h2>
-    <p class="sub">Every one of these is genuinely unsettled — not simplified for the page, not waiting on a textbook update.</p>
-    <h3>Why does it spin backwards, and so slowly?</h3>
-    <p>Either a giant impact flipped it, or the thick atmosphere did it: solar tides in an atmosphere that heavy, working against friction between core and mantle, can in principle turn a planet over and stall its spin without hitting it. The two histories are hard to tell apart from the outside, and the answer decides whether Venus was violently rearranged or just slowly wound down.</p>
+    <p class="sub">Scientists are still working on these. Maybe one day you will help answer one.</p>
+    <h3>Why does it spin backwards?</h3>
+    <p>A giant crash may have flipped it over. Or its heavy air may have slowed and turned it little by little, as the Sun’s gravity pulled on it. We cannot tell yet which one happened.</p>
     <h3>Did Venus ever have oceans?</h3>
-    <p>Its deuterium-to-hydrogen ratio is about 150 times Earth's, which is the signature of a planet that has lost an enormous amount of ordinary water to space. How much, and when the last of it went — early, or as recently as a billion years ago — is unresolved, and the answer changes whether Venus was ever habitable.</p>
+    <p>It may have. The air holds a clue that Venus lost a lot of water to space long ago. How much water there was, and when it disappeared, is still a mystery.</p>
     <h3>Is anything happening in the clouds?</h3>
-    <p>A 2020 claim of phosphine in the cloud deck, where the temperature is mild even though the surface is not, has been argued about ever since; later observations have both supported and failed to reproduce it, and there is no accepted abiotic or biological explanation. Treat it as an open measurement question, not as a discovery.</p>
+    <p>High in the clouds, the temperature is mild. In 2020 a team said they had found a gas there called phosphine, which on Earth is often made by living things. Other teams have looked and do not all agree. It is an open question, not a discovery of life.</p>
   </div>
   <div class="card">
-    <h2>Recently learned about Venus</h2>
+    <h2>What’s new about Venus</h2>
     <div class="wc-facts">
-      <div class="wc-frow"><span>2023</span><b>A reanalysis of Magellan radar images from 1990–92 found a volcanic vent that changed shape between two passes — the first direct evidence that Venus is volcanically active now, rather than in the past. Further flow features were identified in the same archive in 2024.</b></div>
-      <div class="wc-frow"><span>2020s</span><b>Three missions have been approved to go back — DAVINCI (an atmospheric probe), VERITAS (radar mapping) and ESA's EnVision — after more than thirty years in which no dedicated mission was sent. Their launch dates have slipped repeatedly with budget cycles.</b></div>
+      <div class="wc-frow"><span>2023</span><b>Scientists compared radar pictures from the early 1990s and saw a volcano’s opening change shape in between. It was strong evidence that Venus still has active volcanoes.</b></div>
+      <div class="wc-frow"><span>2020s</span><b>Three missions are planned: DAVINCI and VERITAS from NASA, and EnVision from Europe. All are aiming for the early 2030s, but dates like these often move.</b></div>
     </div>
-    <p class="hint">Findings reviewed August 2026. Space science moves; a date on a finding is part of the finding.</p>
+    <p class="hint">Last checked December 2026. New missions can change what we know.</p>
   </div>
   <div class="card">
     <h2>The rest of the system</h2>
-    <p>Inward: <a href="/mercury-simulator/">Mercury</a>. Outward: <a href="/earth-and-moon-simulator/">Earth</a>. Or step out: <a href="/planets/">all the planets</a>, a picture and a paragraph each, and the <a href="/solar-system-simulator/">solar system simulator</a>, where every orbit runs at once.</p>
+    <p>Next planet toward the Sun: <a href="/mercury-simulator/">Mercury</a>. Next one out: <a href="/earth-and-moon-simulator/">Earth</a>. You can also compare <a href="/planets/">all the planets</a> side by side.</p>
     <div class="chips">
       <a class="chip" href="/mercury-simulator/">Mercury</a>
       <a class="chip" href="/earth-and-moon-simulator/">Earth</a>
@@ -1718,42 +1720,56 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     </div>
   </div>
   <div class="card">
-    <h2>The other simulator</h2>
-    <p>This one is about the whole system. If the question is where the sun and the moon are <em>from where you are standing</em> — what time the sun comes up, why tonight's moon is the shape it is — that is the <a href="/sun-moon-earth-movement-simulator/">Sun, Earth &amp; Moon movement simulator</a>, which has a page for every city and a slider over a day, a week or a month. Between the two is <a href="/earth-sun-moon-orbit-simulator/">the three bodies moving together</a> — Earth going round the sun, the moon going round the Earth, on one screen and openly not to scale, keeping only the real ratio between the two periods.</p>
-    <p>And for <em>why</em> any of it stays up: the <a href="/orbital-velocity-simulator/">orbital velocity simulator</a> takes one planet and lets you set its distance and its sideways speed by hand, so you can watch the balance that holds every orbit here — and break it, into an ellipse, an escape, or a fall into the sun.</p>
+    <h2>Try another simulator</h2>
+    <p>Want to know where the Sun and Moon are in <em>your</em> sky? Try the <a href="/sun-moon-earth-movement-simulator/">Sun, Earth &amp; Moon movement simulator</a>. You can pick your own city. To see Earth circle the Sun while the Moon circles Earth, open <a href="/earth-sun-moon-orbit-simulator/">the three moving together</a>.</p>
+    <p>Why don’t planets fall into the Sun? In the <a href="/orbital-velocity-simulator/">orbital velocity simulator</a> you choose a planet’s speed and see whether it stays in orbit, flies away or falls in.</p>
     <p class="hint">Also: <a data-paused-href="/classroom/">the classroom guide</a> · <a href="/sun/">sunrise &amp; sunset by city</a> · <a href="/moon/">moon phase &amp; moonrise</a> · <a href="/moon/eclipses/">lunar eclipses</a> · <a href="/methodology/moon-phase/">how the positions are worked out</a></p>
   </div>
   <div class="card tool-about">
-    <h2>Venus: questions without settled answers</h2>
-    <p><strong>Why does it spin backwards, and so slowly?</strong> Either a giant impact flipped it, or the thick atmosphere did it: solar tides in an atmosphere that heavy, working against friction between core and mantle, can in principle turn a planet over and stall its spin without hitting it. The two histories are hard to tell apart from the outside, and the answer decides whether Venus was violently rearranged or just slowly wound down.</p>
-    <p><strong>Did Venus ever have oceans?</strong> Its deuterium-to-hydrogen ratio is about 150 times Earth&#39;s, which is the signature of a planet that has lost an enormous amount of ordinary water to space. How much, and when the last of it went — early, or as recently as a billion years ago — is unresolved, and the answer changes whether Venus was ever habitable.</p>
-    <p><strong>Is anything happening in the clouds?</strong> A 2020 claim of phosphine in the cloud deck, where the temperature is mild even though the surface is not, has been argued about ever since; later observations have both supported and failed to reproduce it, and there is no accepted abiotic or biological explanation. Treat it as an open measurement question, not as a discovery.</p>
+    <h2>Venus: what scientists still want to know</h2>
+    <p><strong>Why does it spin backwards?</strong> A giant crash may have flipped it over. Or its heavy air may have slowed and turned it little by little, as the Sun’s gravity pulled on it. We cannot tell yet which one happened.</p>
+    <p><strong>Did Venus ever have oceans?</strong> It may have. The air holds a clue that Venus lost a lot of water to space long ago. How much water there was, and when it disappeared, is still a mystery.</p>
+    <p><strong>Is anything happening in the clouds?</strong> High in the clouds, the temperature is mild. In 2020 a team said they had found a gas there called phosphine, which on Earth is often made by living things. Other teams have looked and do not all agree. It is an open question, not a discovery of life.</p>
   </div>
   <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
   <p class="footer copyright">© 2026 Time and Space Science. All rights reserved.</p>
   <p class="footer sitelinks">Gravity, motion, time and space — one set of rules, seen from different sides: <a href="/questions/">common questions</a> · <a href="/glossary/">the glossary</a> · <a href="/news/">science news</a> · <a href="/sun-moon-earth-movement-simulator/">the Sun, Earth &amp; Moon</a> · <a href="/day-night-map/">day &amp; night on Earth</a> · <a href="/solar-system-simulator/">the solar system</a> · <a href="/planets/">the planets</a> · <a href="/orbital-velocity-simulator/">gravity &amp; orbits</a> · <a href="/sun/">sunrise &amp; sunset</a> · <a href="/moon/">moon phases</a> · <a href="/world-clock/">time zones</a></p>
   <p class="footer sitelinks">Built to be taken apart in a classroom, and by anyone else who is curious. <a href="/about/">About this site</a>.</p>
 </div>
-<script defer src="/assets/js/sol-globe-only.c3ac5443f9.js"></script><script>(function(){
+<script defer src="/assets/js/sol-globe-only.26e4736859.js"></script><script>(function(){
   document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var d=document.querySelector('.lesson-model[open]');if(d){d.open=false;d.querySelector('summary').focus();}});
   document.addEventListener('click',function(e){document.querySelectorAll('.lesson-model[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});
 })();</script>
 <script defer src="/assets/js/visit.b8269d0c23.js"></script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
-  try{if(localStorage.getItem("ac_consent"))return;}catch(_){}
+  var saved="";try{saved=localStorage.getItem("ac_consent")||"";}catch(_){}
+  /* tells Zaraz, which delivers GA4, whether it may run. setAll, not set():
+     purpose ids are generated in the Cloudflare dashboard, and this file cannot
+     know them. Skipped when Zaraz already holds the same answer. */
+  function analytics(ok){
+    function tell(){try{
+      var c=window.zaraz.consent,now=c.getAll(),same=true;for(var k in now)if(now[k]!==ok)same=false;
+      if(same)return;c.setAll(ok);c.modal=false;if(ok)c.sendQueuedEvents();}catch(_){}}
+    if(window.zaraz&&zaraz.consent&&zaraz.consent.APIReady)tell();else document.addEventListener("zarazConsentAPIReady",tell);
+  }
+  if(navigator.globalPrivacyControl||saved==="denied"){analytics(false);return;}
+  if(saved==="granted"){analytics(true);return;}
   var GDPR=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
   /* "dismissed" stores the choice-not-to-choose: the strip stops nagging, no
    * consent is recorded (so under GDPR analytics consent stays not-granted). */
   function setConsent(v){
     try{localStorage.setItem("ac_consent",v);}catch(_){}
-    try{if(v!=="dismissed"&&window.zaraz&&zaraz.consent){zaraz.consent.set({analytics:v==="granted"});zaraz.consent.sendQueuedEvents&&zaraz.consent.sendQueuedEvents();}}catch(_){}
+    if(v!=="dismissed")analytics(v==="granted");
     var el=document.getElementById("ac-privacy");if(el)el.hidden=true;
   }
   function show(g){
     if(!g||!g.country)return;
     var isGdpr=GDPR.indexOf(g.country)>-1, isCcpa=g.country==="US"&&g.region==="CA";
-    if(!isGdpr&&!isCcpa)return;
+    /* Zaraz holds analytics back from everyone until told otherwise. Only where
+       the law asks first does it stay held; an unknown place stays held too. */
+    if(!isGdpr)analytics(true);
+    if((!isGdpr&&!isCcpa)||saved)return;
     var el=document.getElementById("ac-privacy"),txt=document.getElementById("ac-privacy-text"),act=document.getElementById("ac-privacy-actions");
     if(!el)return;
     if(isGdpr){

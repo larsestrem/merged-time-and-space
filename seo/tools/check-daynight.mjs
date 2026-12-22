@@ -61,7 +61,11 @@ for (let ms = Date.now(); ms < Date.now() + 400 * 86400000; ms += 86400000 * 3.1
   const ss = subsolar(ms);
   worst = Math.max(worst, Math.abs(90 - F.dnAlt(ss.dec, ss.lon, ss.dec, ss.lon)));
 }
-const ok2 = worst < 1e-6;
+/* asin() cannot resolve an angle this close to straight up any finer: one
+   rounding step in its input is already 0.85e-6 degrees, two are 1.2e-6. The
+   limit was 1e-6, so this check failed at random depending on the minute it ran.
+   1e-5 degrees is one metre on the ground. */
+const ok2 = worst < 1e-5;
 console.log(`CHECK 2 — the sun is 90 degrees up at the subsolar point`);
 console.log(`  worst miss over 400 days: ${worst.toExponential(1)} deg  -> ${ok2 ? "PASS" : "FAIL"}`);
 

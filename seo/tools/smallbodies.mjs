@@ -110,10 +110,10 @@ function smBeltEdges(){ return [smResonance(4,1),smResonance(2,1)]; }
    is not solved for here, and an invented dot would be the one untruth this
    page is built to avoid. */
 var SM_BIG=[
- ['Ceres',2.7658,939.4,'A dwarf planet, a quarter of all the mass in the belt, with water ice under its crust'],
- ['Vesta',2.3617,525.4,'The brightest asteroid, bright enough to see without a telescope, and a differentiated protoplanet'],
- ['Pallas',2.7709,511,'On a 35-degree tilt, so it crosses the belt rather than lying in it'],
- ['Hygiea',3.1415,433,'Round enough that it may count as a dwarf planet too']
+ ['Ceres',2.7658,939.4,'A dwarf planet with about a third of the belt\\u2019s mass, and ice under its surface'],
+ ['Vesta',2.3617,525.4,'The brightest asteroid. In a very dark sky you can sometimes see it with just your eyes'],
+ ['Pallas',2.7709,511,'Its orbit is tilted by 35 degrees, so it passes up and down through the belt'],
+ ['Hygiea',3.1415,433,'Nearly round, so it may be a dwarf planet too']
 ];
 
 /* ---- drawing ------------------------------------------------------------ */

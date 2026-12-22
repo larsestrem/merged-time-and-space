@@ -432,6 +432,7 @@ html.pj body{background-image:none;background-color:#000}
 .t-controls .btn.t-sound-btn{width:clamp(44px,11.5vw,58px);min-width:0;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .t-controls .btn.t-sound-btn svg{width:clamp(20px,5vw,26px);height:auto}
 .t-sound-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;min-width:158px;max-width:calc(100vw - 24px);background:#171a26;border:1px solid var(--border);border-radius:12px;padding:6px;box-shadow:0 12px 34px rgba(0,0,0,.55);text-align:left}
+@media (max-width:480px){.mt-sound .t-sound-menu{left:auto;right:0;transform:none}}
 .t-sound-menu-h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 6px}
 .t-sound-opt{display:block;width:100%;text-align:left;padding:8px 10px;border:0;background:none;border-radius:8px;color:var(--text);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .t-sound-opt:hover{background:rgba(255,255,255,.08)}
@@ -543,6 +544,7 @@ body.t-fs-open{overflow:hidden}
 .home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
 .sec-switch{margin:2px 0 14px}
 .sec-switch .chip.is-here{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:default}
+.chip-wrap{white-space:normal;max-width:100%}
 .mt-board{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 12px}
 @media(min-width:680px){.mt-board{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 .mt-timer{--link:#7ab8ff;--link-hi:#b6d8ff;
@@ -842,7 +844,7 @@ border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;color:v
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Multiple Stopwatches","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","url":"https://timeandspace.science/stopwatch/multiple/","description":"Run up to six independent stopwatches at once, each with its own name, colour and laps.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","isAccessibleForFree":true}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many stopwatches can I run at once?","acceptedAnswer":{"@type":"Answer","text":"6 on a computer and 3 on a phone. Each one keeps its own name, its own colour, its own elapsed time and its own laps, and they run completely independently — starting one does not touch the others. If you only need one, the single stopwatch has more per-session tools."}},{"@type":"Question","name":"Why only three on a phone?","acceptedAnswer":{"@type":"Answer","text":"Because a phone showing 6 cards shows 6 read-outs too small to glance at, and glancing is the whole job. If you want them anyway — a phone held sideways, or a tablet the page has guessed wrong about — the layout button switches between the wide and narrow views and stays where you put it. Switching to the narrow view never stops or deletes a watch; it tells you how many fit and leaves your clocks running."}},{"@type":"Question","name":"Do they all have to start together?","acceptedAnswer":{"@type":"Answer","text":"No, and that is the point — each card has its own Start. There is also a Start all button for a race where everyone goes on the same gun, and pressing it starts every stopped watch at the same instant rather than one after another."}},{"@type":"Question","name":"Can I name them?","acceptedAnswer":{"@type":"Answer","text":"Yes — open the palette button to the left of the name and type, or just tap the name itself. Lane 3, Kettle, Group B, whatever you are actually timing. The names are saved with the session and appear in the exported file."}},{"@type":"Question","name":"Can I give each stopwatch its own colour?","acceptedAnswer":{"@type":"Answer","text":"Yes. The palette button on each card sets its background colour: eight presets, or a custom picker for any colour at all, so a card can match a team kit, a lane rope or the paint on a wall. Colours are saved with the session, and there is a No colour option to put a card back to plain."}},{"@type":"Question","name":"Are my times saved if I close the tab?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every watch, its name, its colour and its laps are stored on your device. A watch that was running when you closed the tab is still running when you come back, and it will read the full wall-clock time since you pressed Start — the gap is counted, not skipped. Stop a watch before closing if you do not want that. Reset all clears the times; the names and colours stay."}},{"@type":"Question","name":"Can I export them all at once?","acceptedAnswer":{"@type":"Answer","text":"Yes — CSV writes one file with a row per stopwatch: its name, then a column for each lap, then its total time. Six watches are six rows you can read down, and if nobody took a lap the file is simply each name and its time. Share does the same thing as a picture — one column per watch, in that watch's colour."}},{"@type":"Question","name":"What are the exported files called?","acceptedAnswer":{"@type":"Answer","text":"The date and time you saved them, then the names of the cards you renamed: 2026-08-08-1615-lane-3-lane-4.csv. A board you did not rename falls back to stopwatch-times. That way a folder of exports sorts itself into the order you took them and no two ever overwrite each other."}},{"@type":"Question","name":"Is it accurate enough for a race?","acceptedAnswer":{"@type":"Answer","text":"For training, a classroom or a kitchen, comfortably. It is not calibrated timing equipment and is not suitable for official results — displayed precision varies by device, and a background tab updates less often. The measured behaviour is on the browser timing page."}}]}</script>
 
-<!-- build bc2c70be0579 · generated 2026-12-22T06:15:07.852Z -->
+<!-- build c96dcdacaa31 · generated 2026-12-22T08:01:14.408Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1463,19 +1465,33 @@ window.acSegDisplay=function(el){
 <script defer src="/assets/js/visit.b8269d0c23.js"></script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
-  try{if(localStorage.getItem("ac_consent"))return;}catch(_){}
+  var saved="";try{saved=localStorage.getItem("ac_consent")||"";}catch(_){}
+  /* tells Zaraz, which delivers GA4, whether it may run. setAll, not set():
+     purpose ids are generated in the Cloudflare dashboard, and this file cannot
+     know them. Skipped when Zaraz already holds the same answer. */
+  function analytics(ok){
+    function tell(){try{
+      var c=window.zaraz.consent,now=c.getAll(),same=true;for(var k in now)if(now[k]!==ok)same=false;
+      if(same)return;c.setAll(ok);c.modal=false;if(ok)c.sendQueuedEvents();}catch(_){}}
+    if(window.zaraz&&zaraz.consent&&zaraz.consent.APIReady)tell();else document.addEventListener("zarazConsentAPIReady",tell);
+  }
+  if(navigator.globalPrivacyControl||saved==="denied"){analytics(false);return;}
+  if(saved==="granted"){analytics(true);return;}
   var GDPR=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
   /* "dismissed" stores the choice-not-to-choose: the strip stops nagging, no
    * consent is recorded (so under GDPR analytics consent stays not-granted). */
   function setConsent(v){
     try{localStorage.setItem("ac_consent",v);}catch(_){}
-    try{if(v!=="dismissed"&&window.zaraz&&zaraz.consent){zaraz.consent.set({analytics:v==="granted"});zaraz.consent.sendQueuedEvents&&zaraz.consent.sendQueuedEvents();}}catch(_){}
+    if(v!=="dismissed")analytics(v==="granted");
     var el=document.getElementById("ac-privacy");if(el)el.hidden=true;
   }
   function show(g){
     if(!g||!g.country)return;
     var isGdpr=GDPR.indexOf(g.country)>-1, isCcpa=g.country==="US"&&g.region==="CA";
-    if(!isGdpr&&!isCcpa)return;
+    /* Zaraz holds analytics back from everyone until told otherwise. Only where
+       the law asks first does it stay held; an unknown place stays held too. */
+    if(!isGdpr)analytics(true);
+    if((!isGdpr&&!isCcpa)||saved)return;
     var el=document.getElementById("ac-privacy"),txt=document.getElementById("ac-privacy-text"),act=document.getElementById("ac-privacy-actions");
     if(!el)return;
     if(isGdpr){

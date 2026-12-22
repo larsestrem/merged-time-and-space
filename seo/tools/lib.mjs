@@ -17,6 +17,11 @@ export const esc = (s) => String(s)
  * literals, so there's no risk of eating a literal "/*" inside a string). */
 export const minifyJs = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map((l) => l.trim()).filter(Boolean).join("\n");
 
+/* A page title that fits in a search result. Google cuts titles at roughly 60
+ * characters, so the first ending that fits is used, and none if none does: a
+ * long place name keeps its whole name and loses the extra words. */
+export const fitTitle = (main, ...ends) => main + (ends.find((e) => (main + e).length <= 60) ?? "");
+
 export const GA = "G-Z6VS7WYEP7";
 
 /* Google Analytics now runs through Cloudflare Zaraz (loaded at the edge, not

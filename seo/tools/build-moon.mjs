@@ -26,7 +26,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { esc, GA_SNIPPET, brand, appLd, faqLd, breadcrumbLD } from "./lib.mjs";
+import { esc, fitTitle, GA_SNIPPET, brand, appLd, faqLd, breadcrumbLD } from "./lib.mjs";
 import { CITY_DB, citySlug } from "./cities.mjs";
 import {
   MOON_CORE, MOON_ASSET_JS, moonIllum, moonName, moonAge, moonSnap, nextPhase,
@@ -1337,7 +1337,7 @@ ${head({
     /* was "- Times, Direction and Phase": 559 titles ran past 65 characters,
        and full country names (place.mjs) make the labels longer still. Em
        dash to match sun, world clock and home. */
-    title: `Moonrise and Moonset in ${label} — Times & Phase`,
+    title: fitTitle(`Moonrise and Moonset in ${label}`, " — Times & Phase", " Today"),
     desc: `Tonight's moonrise (${today.rise ? riseTxt : "—"}) and moonset (${today.set ? setTxt : "—"}) in ${label}, with compass direction, the current phase, a 7-day table and the next full moon — in ${label} local time.`,
     path: `/moon/${c.slug}/`,
     faq,
@@ -1582,7 +1582,7 @@ function buildState(s) {
   }
   const counties = [...byCounty.keys()].sort((a, b) => a.localeCompare(b));
   const group = (name, list) => `      <div class="mn-county">
-        <h3 class="mn-county-h">${esc(name)}</h3>
+        <h2 class="mn-county-h">${esc(name)}</h2>
         <p class="timer-presets">
 ${list.map((ct) => `          <a class="chip" href="/moon/${ct.slug}/">${esc(ct.city)}</a>`).join("\n")}
         </p>

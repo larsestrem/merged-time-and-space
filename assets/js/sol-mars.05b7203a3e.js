@@ -237,15 +237,15 @@ var GL_PM={
    tells you they are not part of the planet. */
 var GL_RINGC='#efe9dc';
 var GL_SHEEN={Mercury:.05,Venus:.3,Earth:.18,Mars:.07,Jupiter:.14,Saturn:.16,Uranus:.22,Neptune:.2,Pluto:.1};
-var GL_CAP={Mercury:'Craters are placed by their real coordinates and sized in real kilometres \u2014 Caloris really is 1,550 km across and really is at 30 degrees north. What is invented is the small stuff between them. Mercury is the most heavily cratered of the four rocky planets, and the flattest in contrast: the whole disc varies by less than a factor of two.',
- Venus:'An unbroken cloud deck, which is what you would actually see: no telescope at any wavelength the eye uses has ever seen the ground through it. The famous dark Y is an ultraviolet feature and is deliberately not drawn here \u2014 this is the visible-light view, and in visible light Venus is very nearly blank.',
- Earth:'Coastlines from real coordinates, the deserts and the ice where they are, and cloud banded the way it is banded \u2014 wet at the equator, stormy near 55 degrees. It turns at the real sidereal rate from the real prime meridian, so a full turn takes 23h 56m and the continents come round in the right order; which face you would see from anywhere in particular is not solved for.',
- Mars:'Every dark patch is a named albedo feature at its real place and size: Syrtis Major the dark wedge, Acidalia in the north, Mare Cimmerium and Mare Sirenum along the south. Hellas is the bright circle \u2014 it is a 2,300 km basin full of dust, not a dark plain. Olympus Mons and the three Tharsis Montes are in their real diagonal line.',
- Jupiter:'The belts and zones are at their real latitudes and the Great Red Spot at 22 degrees south, one and a quarter Earths wide. The blue-grey plumes along the equator are festoons, hanging off the south edge of the North Equatorial Belt where they really hang. Where each sits in longitude is schematic, and the white ovals stand for a set that changes every few years.',
- Saturn:'The rings are the real ring system to scale: the faint C ring from 1.24 Saturn radii, the bright B ring, the Cassini Division as a genuine gap at 1.95, then the A ring with the Encke gap near its outer edge. How far OPEN they look is solved for this date rather than assumed — it is the angle Earth stands above the ring plane, which is zero at a crossing (the last was 23 March 2025) and reaches the full 26.7 degrees only at solstice, so the rings here widen and close over the years as they really do. The dark line across the planet is the rings’ own shadow, and how wide it runs is set by where the SUN stands above the plane rather than where you do. The banding is real and genuinely this faint.',
- Uranus:'Almost featureless in visible light, and drawn that way \u2014 adding detail here would be inventing it. The tilt is the point: at 97.8 degrees Uranus rolls along its orbit, so the face it turns to Earth swings from pole-on to edge-on and back over its 84-year year. This decade it is very nearly pole-on, which is why its thin rings are drawn here as circles around the disc rather than as a line across it, and why the axis marker is a stub: that pole is pointing very nearly at you.',
- Neptune:'The deepest blue of the eight, and that colour is methane absorbing red light. The dark spot is schematic in position: Neptune\u2019s come and go over a few years, and the one Voyager 2 photographed in 1989 had gone by 1994. The bright smudges are the methane clouds that trail them \u2014 the highest clouds on the planet.',
- Pluto:'The face New Horizons saw in 2015. Sputnik Planitia \u2014 the western lobe of the heart \u2014 is a 1,000 km sheet of nitrogen ice and the brightest thing on the planet; Cthulhu Macula is the dark band along the equator beside it, stained red-brown by tholins. The other hemisphere is far less well known, and is drawn with far less on it.'};
+var GL_CAP={Mercury:'The large craters are in their real places. The tiny ones between them are filled in by the artist.',
+ Venus:'Clouds cover the whole planet, so this plain view is what your eyes would really see.',
+ Earth:'The continents, deserts and ice are in their real places. The clouds are only an example.',
+ Mars:'Look for the dark wedge called Syrtis Major, the bright round basin called Hellas, and the giant volcano Olympus Mons. All are in their real places.',
+ Jupiter:'The stripes and the Great Red Spot are at their real distances from the equator. How far around the planet each one sits is only an example.',
+ Saturn:'The rings are drawn to scale and open by the real amount for today. They looked like a thin line in March 2025 and will slowly open wider. The dark line across the planet is the shadow of the rings.',
+ Uranus:'It really does look almost blank. One of its poles points nearly at us now, so its thin rings look like circles around it.',
+ Neptune:'The dark spot and bright clouds are examples. Real ones appear and fade over a few years. The blue is also stronger here than it would look to your eyes.',
+ Pluto:'This is the side New Horizons saw in 2015. Find the bright heart made of nitrogen ice, and the dark band beside it. The other side is much less well known.'};
 
 /* ---------------------------------------------------------------------------
  * HOW FAR OPEN A RING SYSTEM IS, SOLVED RATHER THAN ASSUMED.
@@ -416,7 +416,7 @@ function glSvg(name,ms,cx,cy,R,rotHours,sunAng){
   if(pm){ lon0=pm[0]+pm[1]*((ms-946728000000)/86400000); }
   else { lon0=(ms/3600000)/Math.abs(rotHours)*360; if(retro) lon0=-lon0; }
   lon0=((lon0%360)+360)%360;
-  var uid='g'+name, s='', defs='';
+  var uid='g'+name+Math.round(cx)+'r'+Math.round(R), s='', defs='';
   var lx=Math.cos(sunAng), ly=-Math.sin(sunAng);
 
   /* every distinct feature colour gets ONE soft-edged radial gradient, reused
@@ -776,127 +776,127 @@ function plPeriodDays(idx){ var a=PL_EL[idx][1]; return 365.256898*Math.pow(a,1.
    of the open questions the pages put to the reader.
 
    The moon lists are the ones big enough to be worth drawing, not the full
-   counts — Jupiter has 97 and Saturn 274, almost all of them a few km of
+   counts — Jupiter has 115 and Saturn 293, almost all of them a few km of
    captured rubble on distant, tilted, retrograde orbits. The full count is on
-   the page as a number; drawing 274 dots would say something false about what
+   the page as a number; drawing 293 dots would say something false about what
    a moon system looks like. */
 var SAT_SYS={
  0:{gm:22031.87,req:2439.7,rot:1407.6,frame:null,ring:null,moons:[]},
  1:{gm:324858.59,req:6051.8,rot:-5832.5,frame:null,ring:null,moons:[]},
  3:{gm:42828.37,req:3396,rot:24.6229,frame:'Deimos',ring:null,moons:[
-   ['Phobos',9376,0.318910,22.4,'Closer to its planet than any other moon in the solar system, and falling'],
-   ['Deimos',23463,1.262441,12.4,'So small and so far out that from Mars it is barely more than a bright star']]},
+   ['Phobos',9376,0.318910,22.4,'Closer to its planet than any other moon, and slowly falling in'],
+   ['Deimos',23463,1.262441,12.4,'So small and far out that from Mars it looks like a bright star']]},
  4:{gm:126686534,req:71492,rot:9.9250,frame:'Callisto',frames:{2:'Elara',3:'Sinope'},ring:[122000,129000],moons:[
-   ['Metis',127690,0.294780,43,'Inside the main ring, and feeding it'],
-   ['Adrastea',128690,0.298260,16.4,'The dust knocked off these two IS the main ring'],
-   ['Amalthea',181366,0.498179,167,'Red, potato-shaped, and radiating more heat than it receives'],
-   ['Thebe',221900,0.674500,98.6,'Its dust makes the outer gossamer ring'],
-   ['Io',421700,1.769138,3643.2,'The most volcanically active body known — squeezed by Jupiter and by Europa'],
-   ['Europa',671034,3.551181,3121.6,'A saltwater ocean under an ice shell, and more liquid water than Earth has'],
-   ['Ganymede',1070412,7.154553,5268.2,'The largest moon in the solar system — bigger than Mercury — and the only one with its own magnetic field'],
-   ['Callisto',1882709,16.689018,4820.6,'The most cratered surface known: nothing has resurfaced it in four billion years'],
-   ['Himalia',11451000,250.560000,139.6,'A captured asteroid, 27 times further out than Io'],
+   ['Metis',127690,0.294780,43,'Its dust helps make Jupiter\u2019s main ring'],
+   ['Adrastea',128690,0.298260,16.4,'Dust from this moon and Metis makes the main ring'],
+   ['Amalthea',181366,0.498179,167,'Red, and shaped like a potato'],
+   ['Thebe',221900,0.674500,98.6,'Its dust makes one of Jupiter\u2019s faint outer rings'],
+   ['Io',421700,1.769138,3643.2,'The most volcanoes of any world. Jupiter\u2019s gravity squeezes and heats it'],
+   ['Europa',671034,3.551181,3121.6,'A salty ocean under ice, with more water than Earth\u2019s oceans'],
+   ['Ganymede',1070412,7.154553,5268.2,'The largest moon of all, wider than Mercury, with its own magnetic field'],
+   ['Callisto',1882709,16.689018,4820.6,'Covered in craters. Its surface has hardly changed in four billion years'],
+   ['Himalia',11451000,250.560000,139.6,'Probably an asteroid that Jupiter captured'],
    /* LEVEL 2 - the prograde irregulars. Jupiter's regular moons are all at
       level 1 already, so its second population is this one: the Himalia group,
       four bodies on near-identical orbits that are almost certainly one
       captured asteroid that came apart. */
-   ['Themisto',7393216,129.870000,9,'Alone between the Galileans and the Himalia group - lost for 25 years after its discovery',2],
-   ['Leda',11187781,241.750000,21.5,'The smallest of the Himalia group',2],
-   ['Lysithea',11700800,259.200000,42,'Himalia group: same orbit, same colour, same parent body',2],
-   ['Elara',11712320,259.640000,79.9,'Second largest of the group - Lysithea and Elara sit barely 12,000 km apart in orbital radius',2],
+   ['Themisto',7393216,129.870000,9,'Travels alone between the big moons and the Himalia group. It was lost for 25 years',2],
+   ['Leda',11187781,241.750000,21.5,'A small member of the Himalia group',2],
+   ['Lysithea',11700800,259.200000,42,'In the Himalia group. They may all be pieces of one asteroid',2],
+   ['Elara',11712320,259.640000,79.9,'The second-largest in the Himalia group',2],
    /* LEVEL 3 - the retrograde captures. Twice as far out again and going the
       wrong way round, which is the giveaway: nothing that formed alongside
       Jupiter could be doing this. */
-   ['Ananke',21454952,-641.900000,29.1,'Leader of a retrograde group of about two dozen fragments',3],
-   ['Carme',23404000,-734.170000,46.7,'Another shattered capture - the Carme group are all the same dark red',3],
-   ['Pasiphae',23624000,-743.630000,57.8,'The largest retrograde moon Jupiter has',3],
-   ['Sinope',23939000,-758.900000,35,'Nearly 57 times further from Jupiter than Io, and running backwards',3]]},
+   ['Ananke',21454952,-641.900000,29.1,'The biggest of a group that orbits backwards',3],
+   ['Carme',23404000,-734.170000,46.7,'Part of another group, all the same dark red',3],
+   ['Pasiphae',23624000,-743.630000,57.8,'Jupiter\u2019s largest backwards moon',3],
+   ['Sinope',23939000,-758.900000,35,'Nearly 57 times as far out as Io, and orbiting backwards',3]]},
  5:{gm:37931207,req:60268,rot:10.5610,frame:'Hyperion',frames:{2:'Hyperion',3:'Ymir'},ring:[74500,140220],moons:[
-   ['Mimas',185539,0.942422,396.4,'One crater a third of its own width'],
-   ['Enceladus',237948,1.370218,504.2,'Venting ocean water into space through cracks at its south pole'],
-   ['Tethys',294619,1.887802,1062,'Almost pure water ice, and lighter than water'],
-   ['Dione',377396,2.736915,1122.8,'Wispy cliffs of fresh ice, hundreds of metres high'],
-   ['Rhea',527108,4.518212,1527.6,'Saturn\u2019s second largest, and still only two fifths the width of our moon'],
-   ['Titan',1221870,15.945000,5149.5,'Thick nitrogen air, rain, rivers and seas — of methane'],
-   ['Hyperion',1481009,21.276000,270,'Tumbles chaotically: it has no settled day length at all'],
-   ['Iapetus',3560820,79.330000,1468.6,'One hemisphere as dark as coal, the other as bright as snow'],
-   ['Phoebe',12947780,-550.310000,213,'Goes round backwards — captured, probably from the Kuiper belt'],
+   ['Mimas',185539,0.942422,396.4,'One crater is a third as wide as the whole moon'],
+   ['Enceladus',237948,1.370218,504.2,'Sprays ocean water into space from cracks near its south pole'],
+   ['Tethys',294619,1.887802,1062,'Almost all water ice, and lighter than water'],
+   ['Dione',377396,2.736915,1122.8,'Has bright cliffs of ice hundreds of meters high'],
+   ['Rhea',527108,4.518212,1527.6,'Saturn\u2019s second-largest moon, less than half as wide as ours'],
+   ['Titan',1221870,15.945000,5149.5,'Thick air, rain, rivers and seas, but of methane, not water'],
+   ['Hyperion',1481009,21.276000,270,'Tumbles, so its days are never the same length'],
+   ['Iapetus',3560820,79.330000,1468.6,'One side is as dark as coal and the other is as bright as snow'],
+   ['Phoebe',12947780,-550.310000,213,'Orbits backwards, so it was probably captured'],
    /* LEVEL 2 - the regular system, which at Saturn means the ring shepherds and
       the co-orbitals. This is the level that changes what the picture is ABOUT:
       the rings stop being scenery and become a structure with moons embedded in
       it, clearing the gaps and holding the edges. */
-   ['Pan',133584,0.575050,28.2,'Orbits inside the Encke gap, and is what keeps it open',2],
-   ['Daphnis',136505,0.594080,7.6,'Raises vertical waves in the edges of the Keeler gap',2],
-   ['Atlas',137670,0.601790,30.2,'Flying-saucer shaped, with a ridge of ring material round its equator',2],
-   ['Prometheus',139380,0.612986,86.2,'Steals material from the F ring every time it swings close',2],
-   ['Pandora',141720,0.628504,81.4,'Works the other side of the F ring from Prometheus',2],
-   ['Epimetheus',151410,0.694333,116.2,'Swaps orbits with Janus every four years - they never collide',2],
-   ['Janus',151460,0.694660,179,'Fifty km from Epimetheus, and the pair trade places rather than crash',2],
-   ['Aegaeon',167500,0.808100,0.66,'Two thirds of a kilometre across, inside its own faint ring arc',2],
-   ['Methone',194440,1.009570,2.9,'Egg-smooth: no crater has ever been seen on it',2],
-   ['Anthe',197700,1.036500,1.8,'Sits in a ring arc made of its own dust',2],
-   ['Pallene',212280,1.153750,4.4,'Another dust-arc moonlet, between Mimas and Enceladus',2],
-   ['Telesto',294619,1.887802,24.8,'Rides 60 degrees ahead of Tethys, at a Lagrange point',2],
-   ['Calypso',294619,1.887802,21.4,'Rides 60 degrees behind Tethys - same orbit, same period',2],
-   ['Helene',377396,2.736915,35.2,'Sits at the leading Lagrange point of Dione',2],
-   ['Polydeuces',377396,2.736915,2.6,'Trails Dione, wandering tens of degrees either side of the point',2],
+   ['Pan',133584,0.575050,28.2,'Orbits inside a gap in the rings and keeps it clear',2],
+   ['Daphnis',136505,0.594080,7.6,'Makes waves in the edge of the rings as it passes',2],
+   ['Atlas',137670,0.601790,30.2,'Shaped like a flying saucer',2],
+   ['Prometheus',139380,0.612986,86.2,'Pulls material out of the thin F ring',2],
+   ['Pandora',141720,0.628504,81.4,'Orbits on the other side of the F ring from Prometheus',2],
+   ['Epimetheus',151410,0.694333,116.2,'Swaps orbits with Janus every four years, and they never crash',2],
+   ['Janus',151460,0.694660,179,'Shares almost the same path as Epimetheus',2],
+   ['Aegaeon',167500,0.808100,0.66,'Less than one kilometer wide, inside a faint ring',2],
+   ['Methone',194440,1.009570,2.9,'As smooth as an egg, with no craters seen so far',2],
+   ['Anthe',197700,1.036500,1.8,'Travels in a faint ring of its own dust',2],
+   ['Pallene',212280,1.153750,4.4,'Another tiny moon with a dust ring, between Mimas and Enceladus',2],
+   ['Telesto',294619,1.887802,24.8,'Shares Tethys\u2019s orbit, staying ahead of it',2],
+   ['Calypso',294619,1.887802,21.4,'Shares Tethys\u2019s orbit, staying behind it',2],
+   ['Helene',377396,2.736915,35.2,'Shares Dione\u2019s orbit, staying ahead of it',2],
+   ['Polydeuces',377396,2.736915,2.6,'Shares Dione\u2019s orbit, staying behind it',2],
    /* LEVEL 3 - the Inuit, Gallic and Norse groups, out where Saturn barely
       holds on. Three separate captures, and they sort by colour. */
-   ['Kiviuq',11294800,448.160000,17,'Inuit group: prograde, steeply tilted, reddish',3],
-   ['Ijiraq',11355316,451.770000,13,'Almost the same orbit as Kiviuq - fragments of one body',3],
-   ['Paaliaq',15103400,692.980000,25,'Inuit group, found in the 2000 survey that tripled the count',3],
-   ['Siarnaq',17776600,884.880000,40,'The largest of the Inuit group',3],
-   ['Tarvos',18562800,944.230000,15,'Gallic group - a separate family again',3],
-   ['Ymir',23130680,-1315.140000,18,'Norse group: retrograde, and the furthest out drawn here',3]]},
+   ['Kiviuq',11294800,448.160000,17,'Reddish, on a steeply tilted orbit. Named from an Inuit story',3],
+   ['Ijiraq',11355316,451.770000,13,'On nearly the same orbit as Kiviuq. They may be pieces of one object',3],
+   ['Paaliaq',15103400,692.980000,25,'Found in 2000. Named from an Inuit story',3],
+   ['Siarnaq',17776600,884.880000,40,'The largest moon in its group',3],
+   ['Tarvos',18562800,944.230000,15,'Named after a bull in stories from ancient Gaul',3],
+   ['Ymir',23130680,-1315.140000,18,'Orbits backwards. The farthest one drawn here',3]]},
  6:{gm:5793939,req:25559,rot:-17.2478,frame:'Oberon',frames:{2:'Oberon',3:'Prospero'},ring:[41837,51149],moons:[
-   ['Puck',86004,0.761833,162,'Dark, and probably rubble from a shattered earlier moon'],
-   ['Miranda',129900,1.413479,471.6,'A cliff 20 km high — the tallest known anywhere'],
-   ['Ariel',191020,2.520379,1157.8,'The brightest and youngest-looking surface of the five'],
-   ['Umbriel',266000,4.144177,1169.4,'The darkest, with one unexplained bright ring near its equator'],
-   ['Titania',435910,8.705872,1576.8,'The largest, with canyons 1,600 km long'],
-   ['Oberon',583520,13.463239,1522.8,'Craters floored with something dark that nobody has identified'],
+   ['Puck',86004,0.761833,162,'Dark, and probably made of pieces of an older moon'],
+   ['Miranda',129900,1.413479,471.6,'Has a cliff that may be 20 km high'],
+   ['Ariel',191020,2.520379,1157.8,'The brightest of the five large moons'],
+   ['Umbriel',266000,4.144177,1169.4,'The darkest of the five, with one bright ring near its equator'],
+   ['Titania',435910,8.705872,1576.8,'The largest, with a canyon about 1,500 km long'],
+   ['Oberon',583520,13.463239,1522.8,'Some craters have dark floors, and nobody is sure why'],
    /* LEVEL 2 - the inner regulars, a crowd of small dark moons packed inside
       Miranda and tangled up with the rings. Thirteen bodies inside the orbit of
       the innermost moon anyone has heard of. */
-   ['Cordelia',49770,0.335034,40.2,'Inner shepherd of the Epsilon ring',2],
-   ['Ophelia',53790,0.376400,42.8,'Outer shepherd of the Epsilon ring - the pair hold its edges',2],
-   ['Bianca',59170,0.434579,51.4,'One of ten found by Voyager 2 in a single pass',2],
-   ['Cressida',61780,0.463570,79.6,'On a collision course with Desdemona within a few million years',2],
-   ['Desdemona',62680,0.473650,64,'Between Cressida and Juliet, and crowded by both',2],
-   ['Juliet',64350,0.493065,93.6,'Part of the most tightly packed set of moons known',2],
-   ['Portia',66090,0.513196,135.2,'The largest of the inner crowd',2],
-   ['Rosalind',69940,0.558460,72,'Dark as charcoal, like all of these',2],
-   ['Cupid',74800,0.618000,18,'Eighteen km across, and not found until 2003',2],
-   ['Belinda',75260,0.623527,90.4,'Elongated, and probably not round at all',2],
-   ['Perdita',76400,0.638000,30,'Photographed by Voyager in 1986, then lost, then found again in 1999',2],
-   ['Mab',97700,0.923000,25,'Feeds the outer Mu ring with dust knocked off its surface',2],
+   ['Cordelia',49770,0.335034,40.2,'Helps hold one of the rings in place from the inside',2],
+   ['Ophelia',53790,0.376400,42.8,'Helps hold the same ring in place from the outside',2],
+   ['Bianca',59170,0.434579,51.4,'One of ten moons found by Voyager 2',2],
+   ['Cressida',61780,0.463570,79.6,'May crash into Desdemona in a few million years',2],
+   ['Desdemona',62680,0.473650,64,'Squeezed between Cressida and Juliet',2],
+   ['Juliet',64350,0.493065,93.6,'Part of a very crowded group of moons',2],
+   ['Portia',66090,0.513196,135.2,'The largest of the crowded inner moons',2],
+   ['Rosalind',69940,0.558460,72,'As dark as charcoal',2],
+   ['Cupid',74800,0.618000,18,'Only 18 km wide. Not found until 2003',2],
+   ['Belinda',75260,0.623527,90.4,'Long rather than round',2],
+   ['Perdita',76400,0.638000,30,'In a 1986 Voyager picture, but nobody noticed it until 1999',2],
+   ['Mab',97700,0.923000,25,'Its dust makes one of the outer rings',2],
    /* LEVEL 3 - the captures, all retrograde, all a long way out */
-   ['Caliban',7169000,-579.730000,72,'Retrograde and 12 times further out than Oberon',3],
-   ['Stephano',7942000,-677.370000,32,'Same group as Caliban - a shared parent body',3],
-   ['Trinculo',8505200,-749.240000,18,'Eighteen km of captured rock',3],
-   ['Sycorax',12179400,-1288.300000,150,'The largest irregular Uranus has, and distinctly red',3],
-   ['Prospero',16276800,-1978.290000,50,'Takes five and a half years to go round once',3]]},
+   ['Caliban',7169000,-579.730000,72,'Orbits backwards, 12 times as far out as Oberon',3],
+   ['Stephano',7942000,-677.370000,32,'On an orbit a bit like Caliban\u2019s',3],
+   ['Trinculo',8505200,-749.240000,18,'A captured rock about 18 km wide',3],
+   ['Sycorax',12179400,-1288.300000,150,'Reddish, and the largest of the far-out moons',3],
+   ['Prospero',16276800,-1978.290000,50,'Takes over five years to go around once',3]]},
  7:{gm:6835100,req:24764,rot:16.1100,frame:'Triton',frames:{2:'Triton',3:'Laomedeia'},ring:[41900,62933],moons:[
-   ['Larissa',73548,0.554654,194,'Battered and irregular, inside the ring system'],
-   ['Proteus',117647,1.122315,420,'About as large as a body can get and stay this lumpy'],
-   ['Triton',354759,-5.876854,2706.8,'Orbits backwards, so it was captured — and is spiralling in'],
-   ['Nereid',5513818,360.130000,340,'The most eccentric orbit of any large moon: 1.4 to 9.6 million km'],
+   ['Larissa',73548,0.554654,194,'Lumpy and battered, close to the rings'],
+   ['Proteus',117647,1.122315,420,'About as big as a moon can be and still be lumpy'],
+   ['Triton',354759,-5.876854,2706.8,'Orbits backwards, so Neptune probably captured it'],
+   ['Nereid',5513818,360.130000,340,'Its distance from Neptune changes from 1.4 to 9.6 million km'],
    /* LEVEL 2 - the inner regulars. All of them orbit INSIDE Triton, and all of
       them are probably second-generation: rubble re-accreted after Triton's
       capture wrecked whatever system Neptune had before. */
-   ['Naiad',48227,0.294396,66,'Closest in, and tilted 5 degrees to the rest - still settling after Triton arrived',2],
-   ['Thalassa',50075,0.311485,82,'Dances an avoidance pattern with Naiad every time they pass',2],
-   ['Despina',52526,0.334655,150,'Shepherds the inner edge of the Le Verrier ring',2],
-   ['Galatea',61953,0.428745,176,'Holds the Adams ring arcs together - the ring is clumpy, and this is why',2],
-   ['Hippocamp',105283,0.950300,34.8,'Found in 2013 in old Hubble frames: chipped off Proteus by a comet strike',2],
+   ['Naiad',48227,0.294396,66,'The closest moon to Neptune, on a tilted orbit',2],
+   ['Thalassa',50075,0.311485,82,'Passes close to Naiad again and again, but they never crash',2],
+   ['Despina',52526,0.334655,150,'Orbits just inside one of Neptune\u2019s rings',2],
+   ['Galatea',61953,0.428745,176,'Its gravity helps keep a ring in clumps',2],
+   ['Hippocamp',105283,0.950300,34.8,'Found in 2013. Probably a chip knocked off Proteus',2],
    /* LEVEL 3 - the captures. Neptune has five; two are left out because no
       published semi-major axis and period could be found that agree well
       enough to draw (see the note at the top of this file). */
-   ['Halimede',16611000,-1879.710000,62,'Probably a chip off Nereid - same colour, crossing orbits',3],
-   ['Sao',22228000,2914.070000,44,'Prograde, unlike most captures, and takes eight years to go round',3],
-   ['Laomedeia',23567000,3167.850000,42,'Found in 2002, and named after a Nereid of Greek myth like the rest',3]]},
+   ['Halimede',16611000,-1879.710000,62,'Possibly a chip off Nereid',3],
+   ['Sao',22228000,2914.070000,44,'Takes eight years to go around once',3],
+   ['Laomedeia',23567000,3167.850000,42,'Found in 2002, and named after a sea nymph',3]]},
  2:{gm:398600.44,req:6378,rot:23.9345,frame:'Moon',ring:null,moons:[
-   ['Moon',384400,27.321661,3474.8,'A quarter of Earth\u2019s width, and drifting away 3.8 cm a year']]},
+   ['Moon',384400,27.321661,3474.8,'About a quarter as wide as Earth, moving away 3.8 cm a year']]},
  /* PLUTO. gm is PLUTO'S OWN, not the pair's — mass and surface gravity are
     derived from it and would both be 12% too big with the system value. Charon
     is a big enough fraction of Pluto that the two orbit a point in empty space
@@ -906,15 +906,15 @@ var SAT_SYS={
     ones that tumble rather than keeping a face to Pluto, because the gravity
     they sit in is not a point but a rotating pair. */
  8:{gm:869.6,req:1188.3,rot:-153.2928,frame:'Hydra',ring:null,moons:[
-   ['Charon',19591,6.387230,1212,'Half Pluto across and an eighth its mass — the two are locked face to face and orbit a point outside them both'],
-   ['Styx',42656,20.16155,16,'Tumbling, not locked: the gravity here is a moving pair, not a point'],
-   ['Nix',48694,24.85463,50,'Its spin is chaotic — its day length changes unpredictably'],
-   ['Kerberos',57783,32.16756,19,'Darker than the others, and found by Hubble in 2011'],
-   ['Hydra',64738,38.20177,65,'The outermost, and the far edge of this view']]}
+   ['Charon',19591,6.387230,1212,'Half as wide as Pluto. They always face each other'],
+   ['Styx',42656,20.16155,16,'Tumbles, because it circles two worlds at once'],
+   ['Nix',48694,24.85463,50,'Tumbles, so its days change length'],
+   ['Kerberos',57783,32.16756,19,'Found by the Hubble telescope in 2011'],
+   ['Hydra',64738,38.20177,65,'The outermost of Pluto\u2019s five moons']]}
 };
 /* the confirmed counts are a different number from the drawn ones, and they
-   move: these are IAU-confirmed totals, stated with their date on the page */
-var SAT_COUNT={0:0,1:0,2:1,3:2,4:97,5:274,6:28,7:16,8:5};
+   move: these are the totals NASA listed in August 2026 */
+var SAT_COUNT={0:0,1:0,2:1,3:2,4:115,5:293,6:29,7:16,8:5};
 
 function satSys(idx){ return SAT_SYS[idx]||null; }
 function satCount(idx){ return SAT_COUNT[idx]; }
@@ -931,7 +931,7 @@ function satMaxLevel(idx){
 }
 function satClampLevel(idx,l){ return Math.max(1,Math.min(satMaxLevel(idx),l||1)); }
 /* how many moons are actually drawn at a given level — the honest half of the
-   "274 confirmed" sentence on the page */
+   "293 confirmed" sentence on the page */
 function satDrawn(idx,l){
   var sys=SAT_SYS[idx]; if(!sys) return 0;
   l=satClampLevel(idx,l); var c=0;

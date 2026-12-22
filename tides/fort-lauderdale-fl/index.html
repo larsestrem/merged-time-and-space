@@ -541,6 +541,7 @@ color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.22)}
 .home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
 .sec-switch{margin:2px 0 14px}
 .sec-switch .chip.is-here{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:default}
+.chip-wrap{white-space:normal;max-width:100%}
 .ac-dialog{border:1px solid var(--border);border-radius:16px;background:var(--menu-bg,#15151b);color:var(--text);padding:0;max-width:380px;width:92%;max-height:92vh;max-height:92dvh;overflow-y:auto}
 .ac-dialog::backdrop{background:rgba(0,0,0,.55)}
 #mt-dlg{margin-top:14px;margin-bottom:auto}
@@ -862,7 +863,7 @@ color:var(--muted);padding:7px 2px;border-top:1px solid var(--border)}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do the Fort Lauderdale, FL tide times come from?","acceptedAnswer":{"@type":"Answer","text":"Fort Lauderdale has no NOAA station of its own, so these predictions come from the nearest one, Virginia Key (Miami), about 27 miles away. Tides shift only slightly along an open coast, so they're a close guide — confirm with NOAA for anything safety-critical."}},{"@type":"Question","name":"How many tides a day does Fort Lauderdale get?","acceptedAnswer":{"@type":"Answer","text":"Fort Lauderdale typically gets two high tides and two low tides each day — a semidiurnal pattern. Exact times for today are in the table above."}},{"@type":"Question","name":"Where does the tide data come from?","acceptedAnswer":{"@type":"Answer","text":"Straight from NOAA CO-OPS, the official U.S. source for tide predictions — for Fort Lauderdale, FL it uses the NOAA station listed above. Heights are in feet above MLLW (mean lower low water, the standard chart datum) and times are shown in the station's own local time."}},{"@type":"Question","name":"How far ahead can I see the tides?","acceptedAnswer":{"@type":"Answer","text":"Tide predictions are computed from astronomy (the positions of the moon and sun), so they're available about a year ahead. Use the date-range finder to list every high tide between any two dates — for general reference and low-risk scheduling only. Before any marine or shoreline activity, confirm conditions with official local forecasts, alerts, harbor guidance, and NOAA."}},{"@type":"Question","name":"What is a king tide?","acceptedAnswer":{"@type":"Answer","text":"An informal name for the highest tides of the year, which happen when a new or full moon lines up with the moon's closest approach to Earth. In the finder, the top 10% highest tides in your range are marked with a crown — periods with some of the highest predicted astronomical tides of the year."}},{"@type":"Question","name":"What actually makes the tide bigger or smaller?","acceptedAnswer":{"@type":"Answer","text":"The engine is gravity: the moon and sun pull the ocean into bulges. When they line up at a new or full moon you get the biggest swings (spring tides); at quarter moons their pulls partly cancel (neap tides), and the moon's closest approach (perigee) super-sizes things further — that's a king tide. River flow, the shape of the bay, and long-term sea-level cycles can also affect the actual water level, which is why real conditions can differ from the astronomical prediction shown here."}},{"@type":"Question","name":"What are the highest tides in the world — and in the U.S.?","acceptedAnswer":{"@type":"Answer","text":"The world's largest tides are in Canada's Bay of Fundy, where the range between low and high can top 50 feet (it's outside NOAA's network, so it isn't listed here). In the U.S., the giants are Alaska's Cook Inlet — Anchorage sees swings around 26–30 feet — along with Southeast Alaska ports like Skagway, and on the East Coast, Eastport, Maine at roughly 18 feet. All of those have dedicated pages here."}},{"@type":"Question","name":"Can I save my home beach and other spots I follow?","acceptedAnswer":{"@type":"Answer","text":"Yes — tap ＋ Add to Saved Stations next to any station's name (it turns into a green Saved note), or ＋ Add nearest inside the Saved Stations dropdown to add the station closest to you (allow location access). Your saved spots appear as one-tap cards on the tides home page, the Default column's radio button picks your primary station, and Edit removes stations. Everything is stored on your device; no account needed."}},{"@type":"Question","name":"Is this free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Completely free, no sign-up. It's built on public NOAA data and works on any device."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Tide Charts","item":"https://timeandspace.science/tides/"},{"@type":"ListItem","position":3,"name":"Florida","item":"https://timeandspace.science/tides/florida/"},{"@type":"ListItem","position":4,"name":"Fort Lauderdale, FL","item":"https://timeandspace.science/tides/fort-lauderdale-fl/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Fort Lauderdale (tides via NOAA 8723214)","geo":{"@type":"GeoCoordinates","latitude":26.12,"longitude":-80.1},"address":{"@type":"PostalAddress","addressLocality":"Fort Lauderdale","addressRegion":"FL","addressCountry":"US"}}</script>
-<!-- build bc2c70be0579 · generated 2026-12-22T06:15:07.852Z -->
+<!-- build c96dcdacaa31 · generated 2026-12-22T08:01:14.408Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1004,7 +1005,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   <h1>Fort Lauderdale, FL Tide Chart</h1>
   <p class="sub">See predicted high and low tides near Fort Lauderdale for the date shown below. Predictions use NOAA’s Virginia Key station, 27 miles away. Choose another date to compare.</p>
   <p class="sub td-answer">On Tuesday, December 22, Fort Lauderdale has high tides at <b>7:11 AM</b> (2.3 ft) and <b>7:14 PM</b> (2.2 ft), and low tides at <b>12:34 AM</b> (−0.3 ft) and <b>1:06 PM</b> (0.2 ft). These are estimated from the nearest NOAA station, Virginia Key (27 mi away), in local time.</p>
-  <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/new-york/"><b class="lt-now">1:14 AM</b> Eastern Standard Time</a> in Fort Lauderdale, FL.</p>
+  <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/new-york/"><b class="lt-now">3:00 AM</b> Eastern Standard Time</a> in Fort Lauderdale, FL.</p>
 <script>window.TIDE_BAKED={"id":"8723214","ev":[["2026-12-21 06:18",2.24,1],["2026-12-21 12:11",0.28,0],["2026-12-21 18:19",2.14,1],["2026-12-22 00:34",-0.27,0],["2026-12-22 07:11",2.34,1],["2026-12-22 13:06",0.19,0],["2026-12-22 19:14",2.23,1],["2026-12-23 01:30",-0.37,0],["2026-12-23 08:04",2.42,1],["2026-12-23 14:02",0.1,0],["2026-12-23 20:09",2.3,1],["2026-12-24 02:26",-0.43,0],["2026-12-24 08:56",2.46,1],["2026-12-24 14:57",0.02,0],["2026-12-24 21:04",2.35,1],["2026-12-25 03:20",-0.44,0],["2026-12-25 09:47",2.46,1],["2026-12-25 15:49",-0.04,0],["2026-12-25 21:58",2.35,1],["2026-12-26 04:13",-0.39,0],["2026-12-26 10:36",2.42,1],["2026-12-26 16:43",-0.08,0],["2026-12-26 22:53",2.31,1],["2026-12-27 05:08",-0.29,0],["2026-12-27 11:27",2.34,1],["2026-12-27 17:39",-0.09,0],["2026-12-27 23:49",2.24,1],["2026-12-28 06:05",-0.16,0],["2026-12-28 12:19",2.24,1],["2026-12-28 18:37",-0.1,0],["2026-12-29 00:47",2.15,1],["2026-12-29 07:02",-0.03,0],["2026-12-29 13:11",2.12,1],["2026-12-29 19:33",-0.09,0],["2026-12-30 01:45",2.05,1],["2026-12-30 07:58",0.1,0],["2026-12-30 14:02",2,1],["2026-12-30 20:28",-0.08,0],["2026-12-31 02:43",1.97,1],["2026-12-31 08:53",0.2,0],["2026-12-31 14:56",1.9,1],["2026-12-31 21:20",-0.08,0],["2027-01-01 03:40",1.92,1],["2027-01-01 09:45",0.27,0],["2027-01-01 15:50",1.83,1],["2027-01-01 22:16",-0.06,0],["2027-01-02 04:39",1.89,1],["2027-01-02 10:41",0.31,0],["2027-01-02 16:46",1.79,1],["2027-01-02 23:10",-0.06,0],["2027-01-03 05:33",1.89,1],["2027-01-03 11:33",0.31,0],["2027-01-03 17:38",1.78,1],["2027-01-04 00:00",-0.08,0],["2027-01-04 06:23",1.91,1],["2027-01-04 12:23",0.28,0],["2027-01-04 18:27",1.79,1],["2027-01-05 00:47",-0.1,0],["2027-01-05 07:09",1.94,1],["2027-01-05 13:10",0.24,0],["2027-01-05 19:13",1.81,1],["2027-01-06 01:33",-0.14,0],["2027-01-06 07:54",1.97,1],["2027-01-06 13:55",0.2,0],["2027-01-06 19:58",1.82,1]]};</script>
 <div class="td-hero">
 
@@ -1139,19 +1140,33 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 <script defer src="/assets/js/visit.b8269d0c23.js"></script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
-  try{if(localStorage.getItem("ac_consent"))return;}catch(_){}
+  var saved="";try{saved=localStorage.getItem("ac_consent")||"";}catch(_){}
+  /* tells Zaraz, which delivers GA4, whether it may run. setAll, not set():
+     purpose ids are generated in the Cloudflare dashboard, and this file cannot
+     know them. Skipped when Zaraz already holds the same answer. */
+  function analytics(ok){
+    function tell(){try{
+      var c=window.zaraz.consent,now=c.getAll(),same=true;for(var k in now)if(now[k]!==ok)same=false;
+      if(same)return;c.setAll(ok);c.modal=false;if(ok)c.sendQueuedEvents();}catch(_){}}
+    if(window.zaraz&&zaraz.consent&&zaraz.consent.APIReady)tell();else document.addEventListener("zarazConsentAPIReady",tell);
+  }
+  if(navigator.globalPrivacyControl||saved==="denied"){analytics(false);return;}
+  if(saved==="granted"){analytics(true);return;}
   var GDPR=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
   /* "dismissed" stores the choice-not-to-choose: the strip stops nagging, no
    * consent is recorded (so under GDPR analytics consent stays not-granted). */
   function setConsent(v){
     try{localStorage.setItem("ac_consent",v);}catch(_){}
-    try{if(v!=="dismissed"&&window.zaraz&&zaraz.consent){zaraz.consent.set({analytics:v==="granted"});zaraz.consent.sendQueuedEvents&&zaraz.consent.sendQueuedEvents();}}catch(_){}
+    if(v!=="dismissed")analytics(v==="granted");
     var el=document.getElementById("ac-privacy");if(el)el.hidden=true;
   }
   function show(g){
     if(!g||!g.country)return;
     var isGdpr=GDPR.indexOf(g.country)>-1, isCcpa=g.country==="US"&&g.region==="CA";
-    if(!isGdpr&&!isCcpa)return;
+    /* Zaraz holds analytics back from everyone until told otherwise. Only where
+       the law asks first does it stay held; an unknown place stays held too. */
+    if(!isGdpr)analytics(true);
+    if((!isGdpr&&!isCcpa)||saved)return;
     var el=document.getElementById("ac-privacy"),txt=document.getElementById("ac-privacy-text"),act=document.getElementById("ac-privacy-actions");
     if(!el)return;
     if(isGdpr){

@@ -216,7 +216,7 @@ function orbitDiagram() {
      left of an ellipse that went around empty space, so the picture taught
      the opposite of the sentence above it. Circle, two arrows, dashed miss. */
   const CX = 350, CY = 168, R = 118, px = CX + R, py = CY;
-  return `<svg class="dns-svg" viewBox="0 0 700 336" width="100%" role="img" aria-label="A planet on a circle around the Sun, with a sideways velocity arrow and a gravity arrow pointing at the Sun">
+  return `<svg class="dns-svg dns-fit" viewBox="200 30 460 280" width="100%" role="img" aria-label="A planet on a circle around the Sun, with a sideways velocity arrow and a gravity arrow pointing at the Sun">
     <defs>
       <marker id="ol-st-v" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#4ade80"/></marker>
       <marker id="ol-st-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#fbbf24"/></marker>
@@ -231,7 +231,8 @@ function orbitDiagram() {
     <text class="dns-lab" x="${CX}" y="${CY + 40}" text-anchor="middle">Sun</text>
     <text class="dns-lab" x="${px + 10}" y="${py - 62}" fill="#4ade80">velocity</text>
     <text class="dns-lab" x="${px - 58}" y="${py - 10}" text-anchor="end" fill="#fbbf24">gravity</text>
-    <text class="dns-lab" x="${px + 8}" y="${py - 100}">no gravity — a straight line</text>
+    <text class="dns-lab" x="${px + 10}" y="${py - 112}">without gravity:</text>
+    <text class="dns-lab" x="${px + 10}" y="${py - 91}">a straight line</text>
     <text class="dns-lab" x="${px + 12}" y="${py + 4}">planet</text>
   </svg>`;
 }
@@ -413,13 +414,18 @@ function orbitLessonHtml(c) {
 }
 
 function tidesDiagram() {
-  return `<svg class="dns-svg" viewBox="0 0 700 276" width="100%" role="img" aria-label="Earth with two opposite ocean bulges and the Moon to one side">
-    <circle cx="300" cy="138" r="78" fill="#2a3d63"/>
-    <ellipse cx="300" cy="138" rx="118" ry="70" fill="#3a6a8a" opacity=".85"/>
-    <circle cx="300" cy="138" r="70" fill="#2f74ad"/>
-    <circle class="dns-glow" cx="560" cy="138" r="28"/><circle cx="560" cy="138" r="18" fill="#e8e0c8"/>
-    <text class="dns-lab" x="270" y="36">two bulges</text>
-    <text class="dns-lab" x="540" y="100">Moon</text>
+  return `<svg class="dns-svg dns-fit" viewBox="120 0 480 276" width="100%" role="img" aria-label="Earth seen from above a pole, with the Moon to the right. The ocean is deeper on the side facing the Moon and on the opposite side, where it is high tide. In between it is low tide.">
+    <ellipse cx="300" cy="138" rx="104" ry="76" fill="#3a6a8a"/>
+    <circle cx="300" cy="138" r="70" fill="#3f8f5a"/>
+    <line x1="412" y1="138" x2="500" y2="138" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 5"/>
+    <circle class="dns-glow" cx="540" cy="138" r="28"/><circle cx="540" cy="138" r="18" fill="#e8e0c8"/>
+    <text class="dns-lab" x="300" y="143" text-anchor="middle">Earth</text>
+    <text class="dns-lab" x="158" y="132" text-anchor="middle">high</text><text class="dns-lab" x="158" y="152" text-anchor="middle">tide</text>
+    <text class="dns-lab" x="430" y="112" text-anchor="middle">high tide</text>
+    <text class="dns-lab" x="300" y="48" text-anchor="middle">low tide</text>
+    <text class="dns-lab" x="300" y="240" text-anchor="middle">low tide</text>
+    <text class="dns-lab" x="540" y="96" text-anchor="middle">Moon</text>
+    <text class="dns-lab" x="596" y="268" text-anchor="end">Not to scale</text>
   </svg>`;
 }
 

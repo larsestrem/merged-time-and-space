@@ -25,7 +25,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { esc, GA_SNIPPET, brand, appLd, faqLd, breadcrumbLD, SUN_JS, SUNPOS_JS, AC_JS, DIAL_JS, nSunCalc, nSunPos, sunDialSvg } from "./lib.mjs";
+import { esc, fitTitle, GA_SNIPPET, brand, appLd, faqLd, breadcrumbLD, SUN_JS, SUNPOS_JS, AC_JS, DIAL_JS, nSunCalc, nSunPos, sunDialSvg } from "./lib.mjs";
 import { ORRERY_JS, orreryFigure, orreryCaption } from "./orrery.mjs";
 import { astroStrip, tideNote, simLink } from "./crosslinks.mjs";
 import { placeFacts, placeLd, resolvePlace, nearestMajor, cityLabel, milesBetween } from "./place.mjs";
@@ -1307,7 +1307,7 @@ ${head({
   /* "Today & Tomorrow" is deliberate: "sunrise tomorrow <city>" is its own
    * query family and the page now answers it outright. The head term
    * ("<city> Sunrise & Sunset Times") is untouched and still leads. */
-  title: `${label} Sunrise & Sunset Times — Today & Tomorrow`,
+  title: fitTitle(`${label} Sunrise & Sunset Times`, " — Today & Tomorrow", " Today"),
   /* dynamic (roadmap #10): today's actual sunrise/sunset — day-stable, so baking
    * them is safe, and each hourly rebuild keeps the date current. The snippet
    * answers the search outright (both times AND how much daylight that adds up

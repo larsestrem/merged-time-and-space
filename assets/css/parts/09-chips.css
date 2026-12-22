@@ -13,3 +13,5 @@
 .home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
 .sec-switch{margin:2px 0 14px}
 .sec-switch .chip.is-here{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:default}
+/* a chip whose label is a whole question may take two lines on a phone */
+.chip-wrap{white-space:normal;max-width:100%}

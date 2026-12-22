@@ -408,6 +408,7 @@ html.pj body{background-image:none;background-color:#000}
 .home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
 .sec-switch{margin:2px 0 14px}
 .sec-switch .chip.is-here{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:default}
+.chip-wrap{white-space:normal;max-width:100%}
 .wc-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
 .wc-grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:560px){.wc-grid{grid-template-columns:1fr 1fr}}
@@ -1140,6 +1141,7 @@ background:rgba(252,211,77,.14)}
 .sol-planrow{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:26px}
 }
 .sol-planart{line-height:0;max-width:340px;width:100%;margin:0 auto}
+@media (max-width:600px){.sol-planart{max-width:190px}}
 .sol-planart a{display:block;border-radius:16px}
 .sol-planart svg{display:block;width:100%;height:auto;border-radius:16px}
 .sol-planbelt{display:block;line-height:0}
@@ -1407,7 +1409,7 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .lesson-model>summary::-webkit-details-marker{display:none}
 .lesson-model[open]>summary{border-color:var(--accent)}
 .lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
-.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body h2{font-size:18px;margin:0 0 8px}
 .lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
 .lesson-model-body li{margin:8px 0}
 .lesson-model-body ul{padding-left:20px}
@@ -1642,6 +1644,9 @@ font-weight: 700;
 .ol-status.is-warn { color: #fbbf24; }
 .ol-status.is-bad { color: #f87171; }
 .ol-note { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); min-height: 3.2em; font-variant-numeric: tabular-nums; }
+.graphic-block .dns-svg.dns-fit{min-width:0;max-width:620px;margin:0 auto}
+.dns-fit .dns-lab{font-size:15px}
+@media(max-width:620px){.dns-fit .dns-lab{font-size:18px}}
 .card:has(#td-results:not([hidden])),.card:has(#nm-results:not([hidden])),.card:has(#td-mypanel:not([hidden])){position:relative;z-index:40}
 .td-search{position:relative;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #td-mypanel{min-width:280px}
@@ -1788,7 +1793,7 @@ color:var(--muted);padding:7px 2px;border-top:1px solid var(--border)}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Sunrise & Sunset","item":"https://timeandspace.science/sun/"},{"@type":"ListItem","position":3,"name":"Union City, NJ","item":"https://timeandspace.science/sun/union-city-nj/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Union City","address":{"@type":"PostalAddress","addressLocality":"Union City","addressCountry":"US","addressRegion":"New Jersey"},"geo":{"@type":"GeoCoordinates","latitude":40.6976,"longitude":-74.2632},"containedInPlace":[{"@type":"AdministrativeArea","name":"New Jersey"},{"@type":"Country","name":"United States"}],"url":"https://timeandspace.science/sun/union-city-nj/"}</script>
 
-<!-- build bc2c70be0579 · generated 2026-12-22T06:15:07.852Z -->
+<!-- build c96dcdacaa31 · generated 2026-12-22T08:01:14.408Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1932,7 +1937,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 })();</script></div>
   <h1>Sunrise &amp; Sunset in Union City, NJ</h1>
   <p class="sub" id="sun-answer">In Union City on <span id="sun-a-date">December 22, 2026</span>, sunrise is <b id="sun-a-rise">7:19 AM</b> and sunset is <b id="sun-a-set">4:34 PM</b>, giving <b id="sun-a-len">9 hours 15 minutes</b> of daylight. Choose another date to compare.</p>
-    <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/new-york/"><b class="lt-now">1:14 AM</b> Eastern Standard Time</a> in Union City.</p>
+    <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/new-york/"><b class="lt-now">3:00 AM</b> Eastern Standard Time</a> in Union City.</p>
 <p class="hint sun-tzline">Eastern Standard Time · <span id="sun-today">Tuesday, December 22, 2026</span> · Calculated for central Union City — recomputed live in your browser for today's date.</p>
   <div class="card sun-arccard">
     <h2>Daylight in Union City <input type="date" class="sun-hdate" id="sun-date2" aria-label="Pick any date" value="2026-12-22"></h2>
@@ -1961,30 +1966,30 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <h2 id="sun-now-h2">Where the sun is right now</h2>
     <div class="sun-nowgrid">
         <figure class="orr" aria-describedby="orr-note">
-      <div class="orr-fig" id="orr-fig"><svg viewBox="0 0 480 270" width="480" height="270" aria-hidden="true"><defs><radialGradient id="orr-glow" gradientUnits="userSpaceOnUse" cx="32" cy="135" r="114"><stop offset="0.8" stop-color="#fcd34d" stop-opacity=".34"/><stop offset="1" stop-color="#fcd34d" stop-opacity="0"/></radialGradient><clipPath id="orr-clip"><rect width="480" height="270" rx="16"/></clipPath></defs><g clip-path="url(#orr-clip)"><rect width="480" height="270" rx="16" fill="#0a1020"/><circle cx="32" cy="135" r="114" fill="url(#orr-glow)"/><circle cx="32" cy="135" r="88" fill="#fcd34d"/><text x="32" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#4b3a05">Sun</text><circle cx="345" cy="135" r="107" fill="none" stroke="#a8b6c8" stroke-opacity=".34" stroke-width="1" stroke-dasharray="2 4"/><circle cx="345" cy="135" r="42" fill="#2f74ad"/><path d="M345 93A42 42 0 0 1 345 177Z" fill="#050a16" fill-opacity=".84"/><polyline points="355.9,166.8 358.8,166.7 361.6,166.2 364.4,165.5 367.1,164.4 369.7,163.1 372.2,161.4 374.5,159.6 376.6,157.5 378.5,155.2 380.2,152.7 381.7,150 382.9,147.1 383.9,144.2 384.6,141.2 385,138.1 385.1,135 385,131.8 384.5,128.7 383.8,125.7 382.9,122.8 381.6,119.9 380.2,117.3 378.5,114.8 376.5,112.4 374.4,110.4 372.1,108.5 369.6,106.9 367,105.6 364.3,104.5 361.6,103.8 358.7,103.3 355.9,103.1 353,103.3 350.2,103.8 347.4,104.5 344.7,105.6 342.1,106.9 339.6,108.5 337.3,110.4 335.2,112.5 333.3,114.8 331.6,117.3 330.1,120 328.9,122.8 327.9,125.8 327.2,128.8 326.8,131.9 326.7,135 326.8,138.1 327.2,141.2 327.9,144.3 328.9,147.2 330.1,150 331.6,152.7 333.3,155.2 335.3,157.5 337.4,159.6 339.7,161.5 342.2,163.1 344.7,164.4 347.4,165.5 350.2,166.2 353.1,166.7 355.9,166.8" fill="none" stroke="#e8eef7" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="3 3"/><circle cx="345" cy="135" r="42" fill="none" stroke="#9dc2e0" stroke-opacity=".45" stroke-width="1"/><path d="M345 135L361.7 135" stroke="#e8eef7" stroke-opacity=".33" stroke-width="1"/><circle cx="361.7" cy="135" r="1.8" fill="#e8eef7" fill-opacity=".65"/><text x="369.7" y="138.5" text-anchor="middle" font-size="10" fill="#e8eef7" fill-opacity=".6" paint-order="stroke" stroke="#0a1020" stroke-width="2.5">N</text><path class="orr-citytick" d="M383.4 124.2L394.1 121.2" stroke="#fcd34d" stroke-opacity=".75" stroke-width="1.2"/><circle cx="383.4" cy="124.2" r="3.4" fill="#fcd34d" stroke="#fcd34d" stroke-opacity=".9" stroke-width="1.2"/><text class="orr-cityname" x="398" y="124.2" text-anchor="start" font-size="12" font-weight="600" fill="#fde68a" paint-order="stroke" stroke="#0a1020" stroke-width="3">Union City</text><circle cx="441.9" cy="180.3" r="11.45" fill="#4b5563"/><path d="M441.9 168.9A11.45 11.45 0 0 0 441.9 191.8Z" fill="#e8eef7"/><circle cx="441.9" cy="180.3" r="11.45" fill="none" stroke="#cbd5e1" stroke-opacity=".55" stroke-width="1"/><text x="441.9" y="202.8" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Moon</text><g class="orr-phase" transform="translate(197.5 214)"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" class="mn-moon" overflow="visible"><circle cx="14" cy="14" r="14" fill="#efe3c2"/><path d="M14 0A14 14 0 0 0 14 28A12.64 14 0 0 1 14 0Z" fill="#0e0d08" fill-opacity="0.981"/><circle cx="14" cy="14" r="14" fill="none" stroke="#57503a" stroke-width="1"/></svg></g><text class="orr-phase-lab" x="211.5" y="254" text-anchor="middle" font-size="11" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Waxing gibbous</text></g></svg></div>
+      <div class="orr-fig" id="orr-fig"><svg viewBox="0 0 480 270" width="480" height="270" aria-hidden="true"><defs><radialGradient id="orr-glow" gradientUnits="userSpaceOnUse" cx="32" cy="135" r="114"><stop offset="0.8" stop-color="#fcd34d" stop-opacity=".34"/><stop offset="1" stop-color="#fcd34d" stop-opacity="0"/></radialGradient><clipPath id="orr-clip"><rect width="480" height="270" rx="16"/></clipPath></defs><g clip-path="url(#orr-clip)"><rect width="480" height="270" rx="16" fill="#0a1020"/><circle cx="32" cy="135" r="114" fill="url(#orr-glow)"/><circle cx="32" cy="135" r="88" fill="#fcd34d"/><text x="32" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#4b3a05">Sun</text><circle cx="345" cy="135" r="107" fill="none" stroke="#a8b6c8" stroke-opacity=".34" stroke-width="1" stroke-dasharray="2 4"/><circle cx="345" cy="135" r="42" fill="#2f74ad"/><path d="M345 93A42 42 0 0 1 345 177Z" fill="#050a16" fill-opacity=".84"/><polyline points="355.9,166.8 358.8,166.7 361.6,166.2 364.4,165.5 367.1,164.4 369.7,163.1 372.1,161.5 374.4,159.6 376.5,157.5 378.5,155.2 380.2,152.7 381.7,150 382.9,147.2 383.8,144.3 384.5,141.2 385,138.1 385.1,135 385,131.9 384.5,128.8 383.9,125.8 382.9,122.8 381.7,120 380.2,117.3 378.5,114.8 376.6,112.5 374.4,110.4 372.1,108.5 369.7,106.9 367.1,105.6 364.4,104.5 361.6,103.8 358.8,103.3 355.9,103.2 353,103.3 350.2,103.8 347.4,104.5 344.7,105.6 342.1,106.9 339.7,108.5 337.4,110.4 335.2,112.5 333.3,114.8 331.6,117.3 330.1,120 328.9,122.8 327.9,125.8 327.2,128.8 326.8,131.9 326.7,135 326.8,138.1 327.2,141.2 327.9,144.2 328.9,147.2 330.1,150 331.6,152.7 333.3,155.2 335.2,157.5 337.4,159.6 339.7,161.5 342.1,163.1 344.7,164.4 347.4,165.5 350.2,166.2 353,166.7 355.9,166.8" fill="none" stroke="#e8eef7" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="3 3"/><circle cx="345" cy="135" r="42" fill="none" stroke="#9dc2e0" stroke-opacity=".45" stroke-width="1"/><path d="M345 135L361.7 135" stroke="#e8eef7" stroke-opacity=".33" stroke-width="1"/><circle cx="361.7" cy="135" r="1.8" fill="#e8eef7" fill-opacity=".65"/><text x="369.7" y="138.5" text-anchor="middle" font-size="10" fill="#e8eef7" fill-opacity=".6" paint-order="stroke" stroke="#0a1020" stroke-width="2.5">N</text><path class="orr-citytick" d="M376.1 112L386 104.7" stroke="#fcd34d" stroke-opacity=".75" stroke-width="1.2"/><circle cx="376.1" cy="112" r="3.4" fill="#fcd34d" stroke="#fcd34d" stroke-opacity=".9" stroke-width="1.2"/><text class="orr-cityname" x="389.2" y="99.3" text-anchor="start" font-size="12" font-weight="600" fill="#fde68a" paint-order="stroke" stroke="#0a1020" stroke-width="3">Union City</text><circle cx="442.7" cy="178.6" r="11.45" fill="#4b5563"/><path d="M442.7 167.1A11.45 11.45 0 0 0 442.7 190Z" fill="#e8eef7"/><circle cx="442.7" cy="178.6" r="11.45" fill="none" stroke="#cbd5e1" stroke-opacity=".55" stroke-width="1"/><text x="442.7" y="201" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Moon</text><g class="orr-phase" transform="translate(197.5 214)"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" class="mn-moon" overflow="visible"><circle cx="14" cy="14" r="14" fill="#efe3c2"/><path d="M14 0A14 14 0 0 0 14 28A12.75 14 0 0 1 14 0Z" fill="#0e0d08" fill-opacity="0.982"/><circle cx="14" cy="14" r="14" fill="none" stroke="#57503a" stroke-width="1"/></svg></g><text class="orr-phase-lab" x="211.5" y="254" text-anchor="middle" font-size="11" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Waxing gibbous</text></g></svg></div>
       <p class="orr-stamp">
-        <input type="datetime-local" class="orr-at" id="orr-at" step="60" min="1900-01-01T00:00" max="2099-12-31T23:59" value="2026-12-22T01:14" disabled aria-label="Date and time to draw the sun and moon for">
+        <input type="datetime-local" class="orr-at" id="orr-at" step="60" min="1900-01-01T00:00" max="2099-12-31T23:59" value="2026-12-22T03:00" disabled aria-label="Date and time to draw the sun and moon for">
         <button type="button" class="chip orr-now orr-play" id="orr-play" hidden aria-pressed="false">Play</button>
         <button type="button" class="chip orr-now" id="orr-now" hidden>Now</button>
       </p>
       <p class="orr-scrub">
-        <input type="range" class="orr-slider" id="orr-slider" min="0" max="42524" step="5" value="74" disabled aria-label="Move through one full cycle of the moon">
+        <input type="range" class="orr-slider" id="orr-slider" min="0" max="42524" step="5" value="180" disabled aria-label="Move through one full cycle of the moon">
         <span class="orr-scrub-lab" id="orr-scrub-lab">Press Play, or drag: end to end is one full turn of the moon round the Earth — 29 days and 13 hours</span>
       </p>
     </figure>
     <div class="sun-nowstats">
-      <div class="sun-srow sun-main"><span>Altitude</span><b id="sun-now-alt">-66.1°</b></div>
-      <div class="sun-srow sun-main"><span>Direction</span><b id="sun-now-dir">northeast</b></div>
-      <div class="sun-srow"><span>Azimuth</span><b id="sun-now-az">49.8°</b></div>
+      <div class="sun-srow sun-main"><span>Altitude</span><b id="sun-now-alt">-47.8°</b></div>
+      <div class="sun-srow sun-main"><span>Direction</span><b id="sun-now-dir">east</b></div>
+      <div class="sun-srow"><span>Azimuth</span><b id="sun-now-az">80.4°</b></div>
       <div class="sun-srow"><span id="sun-now-rowlab">Right now</span><b id="sun-now-phase">Night</b></div>
     </div>
     </div>
-    <p class="hint orr-note" id="orr-note"><b>Union City</b> is the marker on the globe — on the night half right now, riding the dotted circle its spot traces as the Earth turns. The moon is <b>154°</b> from the sun in the sky now, and that angle is the phase: waxing gibbous. You are looking down on the Earth from far above its orbit, from the north — the side you are on — with sunlight arriving from the top left, so the half of the Earth facing that way is the half having its day. Sizes and distances are not to scale; the directions are.</p>
+    <p class="hint orr-note" id="orr-note"><b>Union City</b> is the marker on the globe — on the night half right now, riding the dotted circle its spot traces as the Earth turns. The moon is <b>156°</b> from the sun in the sky now, and that angle is the phase: waxing gibbous. You are looking down on the Earth from far above its orbit, from the north — the side you are on — with sunlight arriving from the top left, so the half of the Earth facing that way is the half having its day. Sizes and distances are not to scale; the directions are.</p>
 <p class="hint orr-tide">That angle sets the tides, too. The moon does most of the pulling and the sun about half as much, so when the two line up — new moon and full moon — their pulls add and the tide runs to its biggest (spring tides); when they sit square on at the quarters the pulls fight and it runs to its smallest (neaps). The coast follows a day or two behind, and the shape of the shore matters as much as the sky does. <a href="/tides/new-york-ny/">Predicted tide times for The Battery, New York Harbor, NY &rarr;</a></p>
     <p class="hint orr-sim">Also see the <a href="/sun-moon-earth-movement-simulator/union-city-nj/" data-xlink="sim">Sun, Earth &amp; Moon movement simulator for Union City</a>, to watch how the three move together over a day, a week or a month.</p>
 
-    <p class="sun-nowmoon" id="sun-nowmoon">The moon is up too — <b>48.1°</b> above the horizon in the <b>west</b>. <a href="/moon/union-city-nj/">Moonrise, moonset and tonight's phase &rarr;</a></p>
-    <p class="hint"><span id="sun-now-note">The sun is far below the horizon — full astronomical darkness.</span> Altitude is how far above the horizon the sun sits; azimuth is the compass bearing to look along, measured clockwise from north. <span id="sun-now-stamp">Shown for 1:14 AM; this updates to the live position when the page loads.</span></p>
+    <p class="sun-nowmoon" id="sun-nowmoon">The moon is up too — <b>29.0°</b> above the horizon in the <b>west</b>. <a href="/moon/union-city-nj/">Moonrise, moonset and tonight's phase &rarr;</a></p>
+    <p class="hint"><span id="sun-now-note">The sun is far below the horizon — full astronomical darkness.</span> Altitude is how far above the horizon the sun sits; azimuth is the compass bearing to look along, measured clockwise from north. <span id="sun-now-stamp">Shown for 3:00 AM; this updates to the live position when the page loads.</span></p>
   </div>
 <div class="duo">  <div class="card sun-tmwcard" id="sun-tomorrow">
     <h2>Sunrise &amp; sunset tomorrow in Union City</h2>
@@ -2015,8 +2020,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       </div>
     </div>
     <div class="sun-moon">
-      <span class="sun-moon-ico" id="sun-moon-ico" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" class="mn-moon"><circle cx="22" cy="22" r="22" fill="#efe3c2"/><image href="/assets/img/moon-face.a952fb5bbe.webp" x="0" y="0" width="44" height="44"/><path d="M22 0A22 22 0 0 0 22 44A19.87 22 0 0 1 22 0Z" fill="#0e0d08" fill-opacity="0.981"/><circle cx="22" cy="22" r="22" fill="none" stroke="#57503a" stroke-width="1"/></svg></span>
-      <span class="sun-moon-txt">Tonight's moon: <b id="sun-moon-name">Waxing gibbous</b>, <b id="sun-moon-pct">95%</b> lit — rises <b id="sun-moon-rise">2:55 PM</b>, sets <b id="sun-moon-set">5:56 AM</b>. <a href="/moon/union-city-nj/">Moonrise, moonset &amp; the phase calendar &rarr;</a></span>
+      <span class="sun-moon-ico" id="sun-moon-ico" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" class="mn-moon"><circle cx="22" cy="22" r="22" fill="#efe3c2"/><image href="/assets/img/moon-face.a952fb5bbe.webp" x="0" y="0" width="44" height="44"/><path d="M22 0A22 22 0 0 0 22 44A20.03 22 0 0 1 22 0Z" fill="#0e0d08" fill-opacity="0.982"/><circle cx="22" cy="22" r="22" fill="none" stroke="#57503a" stroke-width="1"/></svg></span>
+      <span class="sun-moon-txt">Tonight's moon: <b id="sun-moon-name">Waxing gibbous</b>, <b id="sun-moon-pct">96%</b> lit — rises <b id="sun-moon-rise">2:55 PM</b>, sets <b id="sun-moon-set">5:56 AM</b>. <a href="/moon/union-city-nj/">Moonrise, moonset &amp; the phase calendar &rarr;</a></span>
     </div>
     <p class="hint" id="sun-twi-note">The three twilights are just how far the sun is below the horizon: civil to −6° (bright enough to read outside), nautical to −12° (the horizon is still visible at sea), astronomical to −18° (true darkness for stargazing). Golden hour is the warm, low-angle light photographers love, when the sun sits between −4° and +6°; blue hour is the deep-blue band just beyond it, from −6° to −4°. A dash means the sun never gets that low here on this date.</p>
   </div>
@@ -2038,7 +2043,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   </div>
 <div class="duo">  <div class="card">
     <h2>Daylight &amp; seasons in Union City</h2>
-    <ul class="sun-facts"><li>The sun rises in the east-southeast and sets in the west-southwest today.</li><li>Union City gets about 5 hours 50 minutes more daylight on its longest day than its shortest.</li><li>The next spring equinox is 90 days away, on March 22.</li><li><span id="sun-rank">Today is one of 11 days this year with the same length of daylight, within a minute of each other.</span></li></ul>
+    <ul class="sun-facts"><li>The sun rises in the east-southeast and sets in the west-southwest today.</li><li>Union City gets about 5 hours 50 minutes more daylight on its longest day than its shortest.</li><li>The next spring equinox is 89 days away, on March 21.</li><li><span id="sun-rank">Today is one of 11 days this year with the same length of daylight, within a minute of each other.</span></li></ul>
   </div>
   <div class="card">
     <h2>What time is sunrise tomorrow in Union City, NJ?</h2><p>Tomorrow (Wednesday, December 23, 2026) the sun rises at 7:19 AM in Union City and sets at 4:34 PM, giving 9 hours 15 minutes of daylight. The card above recomputes this in your browser, so it is always the day after today wherever you are reading it.</p>
@@ -2066,7 +2071,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <div class="xl-strip">
       <a class="xl-tile" href="/moon/union-city-nj/" data-xlink="moon">
         <span class="xl-lab">Moon phase in Union City</span>
-        <b class="xl-val">Waxing gibbous · 95% lit</b>
+        <b class="xl-val">Waxing gibbous · 96% lit</b>
         <span class="xl-sub">rises 2:55 PM</span>
         <span class="xl-cta">Moonrise, moonset &amp; the phase calendar →</span>
       </a>
@@ -2095,19 +2100,33 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 <script defer src="/assets/js/visit.b8269d0c23.js"></script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
-  try{if(localStorage.getItem("ac_consent"))return;}catch(_){}
+  var saved="";try{saved=localStorage.getItem("ac_consent")||"";}catch(_){}
+  /* tells Zaraz, which delivers GA4, whether it may run. setAll, not set():
+     purpose ids are generated in the Cloudflare dashboard, and this file cannot
+     know them. Skipped when Zaraz already holds the same answer. */
+  function analytics(ok){
+    function tell(){try{
+      var c=window.zaraz.consent,now=c.getAll(),same=true;for(var k in now)if(now[k]!==ok)same=false;
+      if(same)return;c.setAll(ok);c.modal=false;if(ok)c.sendQueuedEvents();}catch(_){}}
+    if(window.zaraz&&zaraz.consent&&zaraz.consent.APIReady)tell();else document.addEventListener("zarazConsentAPIReady",tell);
+  }
+  if(navigator.globalPrivacyControl||saved==="denied"){analytics(false);return;}
+  if(saved==="granted"){analytics(true);return;}
   var GDPR=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
   /* "dismissed" stores the choice-not-to-choose: the strip stops nagging, no
    * consent is recorded (so under GDPR analytics consent stays not-granted). */
   function setConsent(v){
     try{localStorage.setItem("ac_consent",v);}catch(_){}
-    try{if(v!=="dismissed"&&window.zaraz&&zaraz.consent){zaraz.consent.set({analytics:v==="granted"});zaraz.consent.sendQueuedEvents&&zaraz.consent.sendQueuedEvents();}}catch(_){}
+    if(v!=="dismissed")analytics(v==="granted");
     var el=document.getElementById("ac-privacy");if(el)el.hidden=true;
   }
   function show(g){
     if(!g||!g.country)return;
     var isGdpr=GDPR.indexOf(g.country)>-1, isCcpa=g.country==="US"&&g.region==="CA";
-    if(!isGdpr&&!isCcpa)return;
+    /* Zaraz holds analytics back from everyone until told otherwise. Only where
+       the law asks first does it stay held; an unknown place stays held too. */
+    if(!isGdpr)analytics(true);
+    if((!isGdpr&&!isCcpa)||saved)return;
     var el=document.getElementById("ac-privacy"),txt=document.getElementById("ac-privacy-text"),act=document.getElementById("ac-privacy-actions");
     if(!el)return;
     if(isGdpr){

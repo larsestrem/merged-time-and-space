@@ -72,7 +72,7 @@ const ordinals = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"];
 const statRows = (idx) => {
   const s = bodyStats(idx, NOW), day = Math.abs(s.dayHours);
   return [
-    ["Distance from the sun", `${num(s.axisAU, 2)} AU — light takes ${lightTime(s.axisAU)}`],
+    ["Distance from the Sun", `${num(s.axisAU, 2)} AU. Light takes ${lightTime(s.axisAU)}`],
     ["Width", `${kmSig(s.dia)} — ${num(s.diaEarth, 2)}× Earth`],
     ["Its year", s.yearYears < 2 ? `${num(s.yearDays, 0)} Earth days` : `${num(s.yearYears, 1)} Earth years`],
     ["Its day (one full turn)", `${day > 48 ? `${num(day / 24, 1)} Earth days` : `${num(day, 1)} hours`}${s.retrogradeSpin ? " — backwards" : ""}`],
@@ -88,11 +88,11 @@ const statRows = (idx) => {
 const ringNote = (name, asp) => {
   const b = Math.abs(asp.B), side = asp.B < 0 ? "below" : "above";
   const what = b < 12
-    ? "so the rings here are close to edge-on — a narrow ellipse, not the wide oval diagrams always draw"
+    ? "so we see them almost edge-on, as a thin line"
     : b > 55
-      ? "so the rings here are drawn as near-circles round the disc: we are looking almost straight down on them"
-      : "so the rings here are part open, halfway between a line and a circle";
-  return `The rings are drawn as they stand today, not at a convenient angle: Earth is ${num(b, 1)}° ${side} ${esc(name)}’s ring plane, ${what}. It shifts as the planet goes round the sun, and the picture shifts with it.`;
+      ? "so we see them almost from straight above, as a circle"
+      : "so we see them partly open, as an oval";
+  return `The rings are drawn the way they look from Earth today. We are ${num(b, 1)}° ${side} them, ${what}. The view changes slowly from year to year.`;
 };
 
 const planetCard = (b, place) => {
@@ -108,7 +108,7 @@ const planetCard = (b, place) => {
              two-thirds noise for a keyboard or screen-reader user */}<svg viewBox="0 0 400 400" width="100%" role="img" aria-label="${esc(b.name)} as a globe, drawn from its real features"><title>${esc(b.name)}</title><rect width="400" height="400" rx="16" fill="#080d1a"/>${art}</svg>
       </div>
       <div class="sol-planbody">
-        <p class="sol-plankind">${dwarf ? "Dwarf planet" : "Planet"} · ${dwarf ? "beyond Neptune, in the Kuiper belt" : `${ordinals[place]} from the sun`}</p>
+        <p class="sol-plankind">${dwarf ? "Dwarf planet" : "Planet"} · ${dwarf ? "beyond Neptune" : `${ordinals[place]} from the Sun`}</p>
         <h2><a href="${url}">${esc(b.name)}</a></h2>
         <p class="sub">${esc(b.tagline)}</p>
 ${/* escaped first, THEN the temperature figures wrapped: the escape has to
@@ -168,10 +168,15 @@ ${/* escaped first, THEN the temperature figures wrapped: the escape has to
 /* THE SIMULATOR LINK RIDES AT THE TOP, above the cards. A reader who came for
    "what are the planets" is served by the cards; a reader who came to watch
    them move should not have to scroll past ten of them to find the tool. */
+/* the same order the cards are in */
+const JUMP = FACTS.bodies.flatMap((b) => b.slug === "mars" ? [b, { slug: "asteroid-belt" }] : [b]);
 const openCard = () => `  <div class="card sol-planlead">
-    <p>Below: every planet in orbital order, with the asteroid belt where it actually sits — between Mars and Jupiter — and Pluto at the end, labelled for what it is. Each one links to its own page, where that world is drawn turning on its axis with its moons going round it.</p>
+    <p>Start at the Sun and travel outward. The asteroid belt comes after Mars, and Pluto, a dwarf planet, comes last. Choose a world to jump to it.</p>
+    <nav class="sol-planjump" aria-label="Jump to a world">
+${JUMP.map((b) => `      <a class="chip" href="#${esc(b.slug)}">${b.slug === "asteroid-belt" ? "Asteroid belt" : esc(b.name)}</a>`).join("\n")}
+    </nav>
     <p class="sol-planjump">
-      <a class="chip chip-alt" href="${SOLAR_HUB}">Watch them all move — the solar system simulator →</a>
+      <a class="chip chip-alt" href="${SOLAR_HUB}">Open the solar system simulator →</a>
       <a class="chip" href="${SOLAR_HUB}inner-planets/">The inner planets</a>
       <a class="chip" href="${SOLAR_HUB}outer-planets/">The outer planets</a>
       <a class="chip" href="${LAUNCH_PATH}">Launch windows</a>
@@ -182,27 +187,28 @@ const openCard = () => `  <div class="card sol-planlead">
 const scaleCard = () => {
   const nep = bodyStats(7).axisAU, mer = bodyStats(0).axisAU;
   return `  <div class="card">
-    <h2>Why a list like this is misleading, and what to do about it</h2>
-    <p>Ten cards down a page put the planets a screen apart, evenly. They are not. Neptune is <strong>${num(nep / mer, 0)} times</strong> further from the sun than Mercury, and the four rocky planets together occupy the innermost tenth of the system — so any picture that shows all of them at once has either squashed the outside or lost the inside. The <a href="${SOLAR_HUB}">solar system simulator</a> deals with that by climbing a ladder of views instead of pretending one frame can hold it, and the shape you see at the top of that ladder is the real one.</p>
-    <p>The same goes for size. Jupiter is ${num(bodyStats(4).diaEarth, 1)} times Earth's width and Mercury ${num(bodyStats(0).diaEarth, 2)} of it; one AU — the Earth's own distance from the sun — is ${kmSig(PL_AU, 6)}, which is about ${num(PL_AU / 12742, 0)} Earths laid end to end. Every figure on this page comes from the same orbital elements and masses the simulator draws with, not from a table typed beside them.</p>
-    <p>“Its day (one full turn)” is a sidereal day: Earth 23.9 hours, Mars 24.6. Sunrise to sunrise is a few minutes longer — 24 hours on Earth, 24 hours 40 minutes on Mars. Mercury is the extreme: one spin is 59 Earth days, and sunrise to sunrise is 176.</p>
+    <h2>What this page can’t show you</h2>
+    <p><strong>Distance.</strong> On this page the planets look evenly spaced. In space they are not. Neptune is <strong>${num(nep / mer, 0)} times</strong> as far from the Sun as Mercury. The <a href="${SOLAR_HUB}">solar system simulator</a> shows the real spacing.</p>
+    <p><strong>Size.</strong> The pictures are all the same size, but the planets are not. Jupiter is ${num(bodyStats(4).diaEarth, 1)} times as wide as Earth. Mercury is only ${num(bodyStats(0).diaEarth, 2)} times as wide.</p>
+    <p><strong>AU</strong> means astronomical unit. It is the distance from Earth to the Sun, about ${kmSig(PL_AU, 3)}.</p>
+    <p><strong>Day.</strong> “One full turn” is how long a planet takes to spin once. The time from one sunrise to the next can be different, because the planet is also moving around the Sun. Mercury spins once in 59 Earth days, but sunrise to sunrise takes 176.</p>
   </div>
 `;
 };
 
 const elsewhereCard = () => `  <div class="card">
     <h2>Other things out there</h2>
-    <p>The belt is not the only thing between the planets. <a href="${SOLAR_HUB}comets/">Comets</a> come in on long ellipses from much further out, and <a href="${LAUNCH_PATH}">launch windows</a> are what it takes to actually reach any of these places — solved from the same orbits, not looked up.</p>
+    <p><a href="${SOLAR_HUB}comets/">Comets</a> visit from far beyond the planets and grow tails near the Sun. Want to go exploring yourself? <a href="${LAUNCH_PATH}">Launch a spacecraft</a> to Mars, Jupiter or Saturn.</p>
     <p class="hint">Closer to home: <a href="/sun-moon-earth-movement-simulator/">the sun and moon from your own town</a> · <a href="/earth-and-moon-simulator/">Earth and the Moon to scale</a> · <a href="/moon/">tonight's moon phase</a> · <a href="/sun/">sunrise and sunset by city</a> · <a href="/classroom/">the classroom guide</a></p>
   </div>
 `;
 
 const FAQ = [
-  ["How many planets are there?", "Eight. Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. Pluto was counted as a ninth from its discovery in 1930 until 2006, when the International Astronomical Union defined a planet as a body that orbits the sun, is round under its own gravity, and has cleared its orbital neighbourhood. Pluto meets the first two and not the third."],
-  ["Is Pluto a planet?", "It is a dwarf planet — that is a real category, not a demotion to nothing. It shares the Kuiper belt with a great many other bodies, one of which, Eris, turned out to be more massive than Pluto. That discovery in 2005 is what forced the definition."],
-  ["What is between Mars and Jupiter?", "The asteroid belt: rock and metal spread between roughly 2.1 and 3.3 AU that never formed into a planet, because Jupiter's gravity kept stirring it. All of it together comes to about 3% of the mass of the Moon."],
-  ["Which planet is closest to Earth?", "On average, Mercury. It is a counter-intuitive answer, and it is right: Venus comes closer than anything else at its nearest, but it also spends long stretches on the far side of the sun, while Mercury never gets far from it. Averaged over time, Mercury is the nearest planet to Earth — and to every other planet."],
-  ["Can I see them without a telescope?", "Five of them, yes — Mercury, Venus, Mars, Jupiter and Saturn are all naked-eye objects, and were known as planets thousands of years before telescopes existed. Uranus is borderline under a very dark sky; Neptune needs optics."],
+  ["How many planets are there?", "Eight: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune."],
+  ["Is Pluto a planet?", "Pluto is a dwarf planet. It was called the ninth planet until 2006, when astronomers agreed on a rule. A planet must orbit the Sun, be round, and have cleared other objects out of its path. Pluto shares its path with many other icy objects, so it does not pass the last test."],
+  ["What is between Mars and Jupiter?", "The asteroid belt, a wide ring of rock and metal. Jupiter's gravity kept stirring it, so it never joined up to make a planet. All of it together has only about 3% of the Moon's mass."],
+  ["Which planet is closest to Earth?", "Venus comes the closest. But Venus also spends a lot of time on the far side of the Sun. Mercury never goes far from the Sun, so if you average over many years, Mercury is the nearest."],
+  ["Can I see planets without a telescope?", "Yes. You can see Mercury, Venus, Mars, Jupiter and Saturn with just your eyes when they are in the night sky. Uranus is very hard to spot, and Neptune needs binoculars or a telescope. Never look for a planet close to the Sun."],
 ];
 
 function build() {
@@ -218,8 +224,8 @@ function build() {
     if (b.slug === "mars") cards += beltCard(belt);
   });
 
-  const title = "The Planets — Every Planet in Order, with Pictures and Facts";
-  const desc = "The eight planets in order from the sun, with the asteroid belt in its place between Mars and Jupiter and Pluto at the end as the dwarf planet it is. A picture and a couple of paragraphs each, and a page for every one.";
+  const title = "The Planets in Order — Pictures and Facts";
+  const desc = "Meet the eight planets in order from the Sun, plus the asteroid belt and Pluto. See a picture and simple facts for each one, then explore it up close.";
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>

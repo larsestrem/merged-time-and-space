@@ -12,7 +12,7 @@ const SITE = JSON.parse(readFileSync(join(root, "seo/_data/site.json"), "utf8"))
 const title = "Interactive Moon Simulator — Test Phases, Orbits and Eclipses";
 const desc = "Choose a Moon question, change one thing and watch the result: phases, tidal locking, libration, moonrise, eclipses, supermoons and blue moons.";
 const stateLinks = MOON_LAB_STATE_NAMES.map((state) =>
-  `<a class="chip" href="${MOON_LAB_PATH}?state=${state}">${esc(MOON_LAB_STATES[state].question)}</a>`).join("");
+  `<a class="chip chip-wrap" href="${MOON_LAB_PATH}?state=${state}">${esc(MOON_LAB_STATES[state].question)}</a>`).join("");
 
 const html = `<!DOCTYPE html>
 <html lang="en">

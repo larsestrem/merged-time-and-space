@@ -389,7 +389,7 @@ const simCard = `  <div class="card">
         <p class="ov-jump">Set it to a real planet: ${presetChips}</p>
       </div>
     </div>
-    <p class="hint">Each tap of a planet sets that planet's distance <em>and</em> the speed that distance actually requires — the two always move together, which is the whole point. The sun is drawn far larger than scale (at this size its true disc would be a fraction of a pixel, and you could not see whether an orbit hits it); the rings are one AU apart, and the arrows are indicative in length — the exact figures are the numbers beside them.</p>
+    <p class="hint">Choosing a planet sets its real distance and the speed it needs there. The Sun is drawn much too big, so you can see it. Each ring is one AU apart. (One AU is the distance from Earth to the Sun.)</p>
   </div>
 `;
 
@@ -405,8 +405,8 @@ const planetRows = PLANETS.map((p) => `        <tr${p.name === "Mercury" ? ' cla
         </tr>`).join("\n");
 
 const tableCard = `  <div class="card">
-    <h2>Every planet: the pull it feels, and the speed that answers it</h2>
-    <p>This is the comparison the whole page is about. The third column is <strong>the sun's pull on one kilogram</strong> at that planet's distance — the same kilogram, moved further out each row. It collapses as the square of the distance: Mercury's kilogram is pulled <strong>${times(MERCURY.gRel)}</strong> than Earth's and <strong>${times(MERCURY.g / JUPITER.g)}</strong> than Jupiter's. The speed columns are what each planet does about it.</p>
+    <h2>Closer planets are pulled harder and move faster</h2>
+    <p>The third column shows how hard the Sun pulls on one kilogram at each planet’s distance. At Mercury the pull is <strong>${times(MERCURY.gRel)}</strong> than at Earth. Now compare the speeds. What pattern do you see?</p>
     <div class="ov-tablewrap">
       <table class="ov-table">
         <thead><tr>
@@ -418,16 +418,16 @@ ${planetRows}
         </tbody>
       </table>
     </div>
-    <p class="hint">Every figure is computed from two things only: the sun's gravitational parameter and each planet's semi-major axis. Nothing here is typed in, so nothing can drift from the simulator above.</p>
-    <p class="hint"><strong>Why two speed columns.</strong> "Circular speed" is what a perfect circle at that distance needs — the number the simulator uses. "Mean actual speed" is the average around the real, slightly squashed orbit, and it is the figure reference books print. They agree for the near-circular orbits and part company for Mercury (${n1(MERCURY.vc)} against ${n1(MERCURY.vMean)}), whose orbit is the most eccentric of the eight: it actually runs <strong>${kmPerS(MERCURY.vPeri, 1)}</strong> at its closest and <strong>${kmPerS(MERCURY.vApo, 1)}</strong> at its furthest. That swing inside one orbit is the same law again — closer means faster.</p>
+    <p class="hint"><strong>N</strong> stands for newton, a unit for measuring a push or a pull. A small apple pulls down on your hand with about one newton.</p>
+    <p class="hint"><strong>Why two speeds?</strong> “Circular speed” is what a perfect circle would need. Real orbits are slightly oval, so a planet’s speed changes along the way. Mercury’s changes most: <strong>${kmPerS(MERCURY.vPeri, 1)}</strong> when it is closest to the Sun and <strong>${kmPerS(MERCURY.vApo, 1)}</strong> when it is farthest.</p>
   </div>
 `;
 
 const whyShort = `  <div class="card">
-    <h2>What this is, and how it works</h2>
-    <p>This is a working model of one planet around the Sun. The <strong class="ov-ink-v">green arrow</strong> is the way it is already moving. The <strong class="ov-ink-g">amber arrow</strong> is the Sun’s pull, always straight inward. Set the distance and the sideways speed, then watch: a circle, a long ellipse, an escape, or a fall into the Sun.</p>
-    <p><strong>Distance</strong> is how far out. <strong>Sideways speed</strong> is a percentage of the speed a circle at that distance needs. <strong>Make it circular</strong> sets the two together, which is the whole point. Planet chips set a real planet’s distance and the speed that distance actually requires.</p>
-    <p>A heavier planet is pulled harder, and is harder to turn, in exact proportion — so mass never appears on the sliders. The table below is the comparison the page exists for: the pull per kilogram at each planet, and the speed that answers it.</p>
+    <h2>How it works</h2>
+    <p>The <strong class="ov-ink-v">green arrow</strong> shows which way the planet is moving. The <strong class="ov-ink-g">amber arrow</strong> shows the Sun’s gravity pulling it inward. Together they decide what happens: a circle, a long oval, an escape, or a fall into the Sun.</p>
+    <p><strong>Sideways speed</strong> is shown as a percentage. At 100% the planet goes around in a circle. Lose your place? Press <strong>Make it circular</strong>.</p>
+    <p>There is no slider for the planet’s mass, because mass makes no difference. A heavy planet is pulled harder, but it is also harder to turn. The two cancel out.</p>
   </div>
 `;
 
@@ -438,22 +438,22 @@ const whyShort = `  <div class="card">
 const tryCard = `  <div class="card">
     <h2>Things to try</h2>
     <ul class="facts">
-      <li><strong>Break the circle, gently.</strong> Press <strong>Make it circular</strong>, then drag the speed down to about <strong>90%</strong>. The point where you slowed it stays put, and the far side of the orbit drops closer to the sun. Slowing down doesn't make a planet spiral in — it reshapes the loop.</li>
-      <li><strong>Raise an orbit by pushing forwards.</strong> Back to circular, then up to about <strong>110%</strong>. Now the far side lifts away. This is how real spacecraft climb: they don't point up, they speed up.</li>
-      <li><strong>Find escape.</strong> Keep adding speed and watch the ellipse stretch — somewhere around <strong>141%</strong> of circular it stops being a loop at all and the planet leaves. That number is no accident: escape speed is always the circular speed times the square root of two.</li>
-      <li><strong>Try to hit the sun.</strong> Drag the speed as low as it goes. Even at a crawl, the planet whips around the sun and comes back — to actually fall straight in you would have to shed nearly all of it. Falling into the sun is one of the hardest trips in the solar system.</li>
-      <li><strong>Move house.</strong> Use the presets to jump to Mercury's distance, then Neptune's, and watch two read-outs together: the sun's pull per kilogram, and the speed a circle needs. Closer means pulled harder means faster — the race the solar system simulator shows, explained by two numbers.</li>
+      <li><strong>Slow it down a little.</strong> Press <strong>Make it circular</strong>, then drag the speed to about <strong>90%</strong>. Does the planet fall in? Watch the far side of its path.</li>
+      <li><strong>Speed it up a little.</strong> Go back to a circle, then try <strong>110%</strong>. The far side of the path moves outward. Spacecraft climb to higher orbits this way.</li>
+      <li><strong>Escape!</strong> Keep adding speed. At about <strong>141%</strong>, the planet flies away and never comes back. This is called <strong>escape velocity</strong>.</li>
+      <li><strong>Try to hit the Sun.</strong> Drag the speed as low as it goes. It is harder than you might think, because even a slow planet can swing past and miss.</li>
+      <li><strong>Visit two planets.</strong> Choose Mercury, then Neptune. Which one feels a stronger pull? Which one has to go faster?</li>
     </ul>
 ${CLASSROOM_PAUSED ? "" : `    <p class="hint">Taught something good with this page? <a href="/classroom/">Help us turn it into a lesson plan</a> — built with you, published free, credited to you.</p>`}
   </div>
 `;
 
 const gravityCard = `  <div class="card">
-    <h2>What the two arrows are, and why they are different kinds of thing</h2>
-    <p>The <strong class="ov-ink-g">amber arrow</strong> is the sun's pull. It always points straight at the sun, and its strength is <strong>GM/r²</strong> — nothing else. Not the planet's mass, not its speed, not what it is made of. Move twice as far out and it drops to a quarter.</p>
-    <p>The <strong class="ov-ink-v">green arrow</strong> is where the planet is already going. Gravity never points along it; at a circular orbit the two are exactly at right angles, which is why the pull changes the planet's <em>direction</em> continuously and its <em>speed</em> not at all. Bend the path enough and it closes into a circle.</p>
-    <p><strong>The planet's own mass is absent from all of this</strong>, and that is not an approximation. A heavier planet is pulled harder — but it also takes proportionally more force to turn, and the two cancel exactly. A grain of dust at Mercury's distance orbits at Mercury's speed. This is the same fact as Galileo's two balls hitting the ground together, and it is why the simulator above never asks you for a mass: there is nowhere to put one.</p>
-    <p>Scale check on that pull: at Earth's distance the sun tugs each kilogram with about ${G_1AU.toFixed(4)} newtons — roughly <strong>1/${SUN_PULL_RATIO} of what the ground under your feet does right now</strong>. It is a weak pull that has simply been applied, without interruption, for four and a half billion years.</p>
+    <h2>What do the two arrows mean?</h2>
+    <p>The <strong class="ov-ink-g">amber arrow</strong> is gravity. It always points straight at the Sun. Move twice as far away and the pull drops to a quarter.</p>
+    <p>The <strong class="ov-ink-v">green arrow</strong> is the planet’s motion. In a circle, gravity pulls from the side. So it keeps turning the planet without speeding it up or slowing it down.</p>
+    <p><strong>A grain of dust and a giant planet would need the same speed</strong> at the same distance from the Sun. In the same way, a heavy ball and a light ball land together when you drop them, if air does not get in the way.</p>
+    <p>At Earth’s distance, the Sun’s pull is weak. It is only about <strong>1/${SUN_PULL_RATIO}</strong> as strong as Earth’s gravity where you are standing. But it never stops.</p>
   </div>
 `;
 
@@ -470,16 +470,16 @@ const gravityCard = `  <div class="card">
  * ------------------------------------------------------------------------- */
 const changeCard = `  <div class="card" id="slow-down">
     <h2>What could actually speed a planet up or slow it down?</h2>
-    <p>The slider above changes a planet's speed by hand, which nothing in space does. What space does instead is push very gently for a very long time, and every one of these pushes shows up the same way: <strong>not as a faster or slower planet, but as a different-shaped orbit.</strong> Add speed at one point and the far side of the orbit climbs away from the sun; take speed away and the far side drops toward it. The planet then arrives back where you changed it going exactly the speed it was before.</p>
+    <p>Nothing in space has a speed slider. But small pushes and pulls do change orbits, usually very slowly. A change in speed always changes the <strong>shape</strong> of the orbit.</p>
     <div class="wc-facts">
-      <div class="wc-frow"><span>Tides</span><b>The strongest one. Earth's tidal bulge is dragged ahead of the moon by Earth's own spin, and it tows the moon forward — adding energy, which lifts the moon about ${n1(3.8)} cm a year and slows Earth's day by about ${n1(1.8)} milliseconds a century. The moon is speeding up its orbit and getting SLOWER as a result, because a higher orbit is a slower one.</b></div>
-      <div class="wc-frow"><span>Drag</span><b>Real for anything low enough to touch an atmosphere — every satellite in low Earth orbit, and Phobos skimming Mars. Drag removes energy, the orbit shrinks, and the object speeds UP as it falls. There is no air between the planets, so this does nothing to them at all.</b></div>
-      <div class="wc-frow"><span>Another planet's pull</span><b>Every planet tugs every other one, forever. Mostly the tugs average out; when the periods are a simple ratio they do not, and the same nudge arrives at the same point over and over. That is what cleared the Kirkwood gaps in the asteroid belt and what locks Io, Europa and Ganymede together.</b></div>
-      <div class="wc-frow"><span>A close pass</span><b>Flying past a moving planet steals speed from it (or gives speed to it) — the gravity assist every outer-planet mission uses. The planet pays: Voyager 2 left Jupiter faster, and Jupiter's orbit shifted by a distance far too small to measure. It is exact bookkeeping, not a free lunch.</b></div>
-      <div class="wc-frow"><span>Losing mass</span><b>The sun turns about four million tonnes of itself into light every second, so its grip is very slowly loosening and every planet's orbit is very slowly widening. Earth's gains roughly a centimetre a year from it.</b></div>
-      <div class="wc-frow"><span>Sunlight</span><b>On a small body, absorbing sunlight on one side and radiating it from a warmer, later-in-the-day side is a real thrust — the Yarkovsky effect. It is how asteroids drift into the resonances that eventually throw them at us, and it is far too feeble to matter for a planet.</b></div>
+      <div class="wc-frow"><span>Tides</span><b>The Moon raises tides on Earth, and the tides pull back on the Moon. This moves the Moon about ${n1(3.8)} cm farther away each year. It also makes our days longer, by about ${n1(1.8)} thousandths of a second every 100 years.</b></div>
+      <div class="wc-frow"><span>Air</span><b>Satellites close to Earth brush against thin air and slowly drop lower. There is almost nothing between the planets, so they do not slow down this way.</b></div>
+      <div class="wc-frow"><span>Other planets</span><b>Planets tug on each other all the time. Most tugs even out. If they keep happening in the same place, they add up. Jupiter cleared gaps in the asteroid belt this way.</b></div>
+      <div class="wc-frow"><span>A close pass</span><b>A spacecraft can gain speed by swinging past a moving planet. The planet slows down too, but by far too little to measure.</b></div>
+      <div class="wc-frow"><span>A lighter Sun</span><b>The Sun turns about four million tonnes of itself into light every second. Its pull gets very slightly weaker, so Earth moves out by about a centimeter or two a year.</b></div>
+      <div class="wc-frow"><span>Sunlight</span><b>A small asteroid warms up in sunlight and then gives off heat, which pushes it very gently. Over millions of years, this can move its path. Planets are far too big to notice.</b></div>
     </div>
-    <p class="hint">Every entry here is a change in orbital ENERGY. That is why the answer to "what if it slowed down?" is never "it falls into the sun": it takes shedding almost all of a planet's speed to bring the near end of its new ellipse anywhere near the sun's surface, which the slider above will show you in one drag.</p>
+    <p class="hint">None of these can make a planet fall into the Sun. It would have to lose almost all of its speed. Try it with the slider above.</p>
   </div>
 `;
 
@@ -488,31 +488,31 @@ const changeCard = `  <div class="card" id="slow-down">
  * ------------------------------------------------------------------------- */
 const impactCard = `  <div class="card">
     <h2>What if something big hit it?</h2>
-    <p>An impact is the one thing that can change an orbit all at once, and it changes it by exactly as much momentum as it delivers — no more. That is the whole calculation, and it is why the numbers are so disappointing: an impactor a thousand times lighter than the planet, arriving at the planet's own orbital speed, can shift that speed by at most a thousandth of it.</p>
-    <p><strong>The direction of the hit is everything.</strong> A blow from behind adds speed and raises the far side of the orbit; a head-on blow takes speed away and drops the far side toward the sun; a hit from the side tilts the orbital plane instead, which is the most expensive kind of change there is and the reason nothing here has ever been knocked far out of the ecliptic. In every case the planet still passes through the point where it was hit — an orbit pivots about that point, and the rest of the ellipse swings.</p>
-    <p><strong>It is much better at changing SPIN than orbit.</strong> The impact that is thought to have tipped Uranus onto its side, and the one that made our moon, rearranged the rotation and the surroundings of their targets while leaving their orbits around the sun very close to what they had been. Mass for mass, a glancing blow torques a planet far more easily than it can move it.</p>
-    <p>Small bodies are the exception, because the ratio runs the other way: DART shifted Dimorphos's orbit around Didymos by ${n1(32)} minutes with a ${n1(570)} kg spacecraft in 2022, and that is the first time anyone has deliberately changed the orbit of anything. On the scale of a planet, the same physics buys nothing you could measure.</p>
-    <p class="hint">Try it on the simulator: drop the speed a few percent and watch what happens to the far side of the orbit rather than to the planet. That swing is what an impact buys, and it is why deflecting an asteroid is done years in advance — a tiny change to the shape of an orbit becomes a large change to WHERE something is, only after it has gone round.</p>
+    <p>A crash can change an orbit suddenly. But planets are so heavy that even a huge asteroid would hardly change their path. Think of a pea hitting a bowling ball.</p>
+    <p><strong>The direction matters.</strong> A hit from behind speeds a planet up, so the far side of its orbit moves outward. A hit from the front slows it down, so the far side moves inward.</p>
+    <p><strong>A crash can change how a planet spins.</strong> A giant one may have tipped Uranus onto its side. Another probably made our Moon.</p>
+    <p>Small objects are easier to move. In 2022, NASA crashed the DART spacecraft into Dimorphos, a small asteroid that circles a bigger one. Its trip around became about ${n1(32)} minutes shorter. It was the first time people had changed the path of an object in space on purpose.</p>
+    <p class="hint">Could we stop an asteroid from hitting Earth? A tiny push would be enough if we did it years ahead. Over many trips around the Sun, a small change becomes a big one.</p>
   </div>
 `;
 
 const FAQ = [
-  ["Why doesn't the sun's gravity pull the planets into it?",
-    `It does pull them — every planet is falling toward the sun at every moment. They miss because they are also moving sideways fast enough that the sun is no longer directly ahead by the time they have fallen. An orbit is a continuous fall that keeps missing, not a balance between gravity and some outward force.`],
+  ["Why doesn't the Sun's gravity pull the planets in?",
+    `It does pull them. Every planet is falling toward the Sun all the time. But each one is also moving sideways so fast that it keeps missing. That is what an orbit is.`],
   ["Does Mercury have to travel faster than the other planets?",
-    `Yes. The sun's pull on each kilogram at Mercury's distance is about ${n1(MERCURY.gRel)} times what it is at Earth and about ${Math.round(MERCURY.g / JUPITER.g)} times what it is at Jupiter, because gravity falls off as the square of distance. To keep missing a pull that strong, Mercury must move sideways at about ${n1(MERCURY.vc)} km/s, against Earth's ${n1(EARTH.vc)} and Jupiter's ${n1(JUPITER.vc)}. Closer in means pulled harder and moving faster — the speed goes as one over the square root of the distance.`],
+    `Yes. Mercury is the closest, so the Sun pulls on it hardest. To keep missing the Sun, it must move at about ${n1(MERCURY.vc)} km every second. Earth needs only ${n1(EARTH.vc)}, and Jupiter ${n1(JUPITER.vc)}.`],
   ["Does a heavier planet orbit differently from a lighter one?",
-    `No. The planet's mass cancels out completely: it is pulled harder in exact proportion to how much harder it is to turn. At a given distance every object needs the same orbital speed, whether it is Jupiter, a satellite or a speck of dust. That is why the simulator has no mass control.`],
-  ["What would actually happen if a planet slowed down?",
-    `It would not spiral in. It would drop onto a more elongated ellipse — swinging closer to the sun, speeding up as it fell, then climbing back out to where it started. To actually hit the sun from Earth's distance you would have to cut the speed from ${n1(EARTH.vc)} km/s to roughly ${n1(HIT_SUN_1AU)} km/s, because anything faster still has enough sideways motion to miss.`],
+    `No. A heavier planet is pulled harder, but it is also harder to turn, and the two cancel out. At the same distance, Jupiter, a satellite and a speck of dust would all need the same speed.`],
+  ["What would happen if a planet slowed down?",
+    `It would not spiral in. Its path would become an oval that swings closer to the Sun and then back out. To hit the Sun, Earth would have to slow from ${n1(EARTH.vc)} km/s to about ${n1(HIT_SUN_1AU)} km/s.`],
   ["What if a planet sped up instead?",
-    `It swings further out and slows down as it climbs, then falls back — a longer ellipse. Past ${n1(V_ESC_1AU)} km/s at Earth's distance (the circular speed times the square root of two) it never comes back at all: that is escape velocity, and the orbit stops being a closed loop.`],
-  ["Why don't the planets gradually slow down and fall in?",
-    `Because there is nothing to slow them. Space has no meaningful air resistance, and gravity — being always at right angles to the motion on a circular orbit — does no work on them. With no friction there is nothing to bleed away the sideways speed, so the fall keeps missing indefinitely.`],
-  ["Where did the sideways motion come from in the first place?",
-    `From the cloud of gas and dust the solar system condensed out of, which was already turning slightly. As it collapsed it spun faster, for the same reason a skater speeds up when they pull their arms in, and it flattened into a disc. The planets formed inside that already-orbiting disc, and inherited its motion.`],
+    `Its path would stretch farther out. If Earth went faster than about ${n1(V_ESC_1AU)} km/s, it would leave the Sun and never come back. That speed is called escape velocity.`],
+  ["Why don't the planets slow down over time?",
+    `On Earth, things slow down because they rub against air or the ground. Space is almost empty, so there is nothing for a planet to rub against.`],
+  ["Where did the sideways motion come from?",
+    `From the cloud of gas and dust that made the solar system. It was already turning slowly. As gravity pulled it together it spun faster, like a skater pulling in their arms. The planets formed in that spinning disc and have kept moving ever since.`],
   ["Is this simulator accurate?",
-    `The physics is exact for the case it models: one body orbiting a much heavier one, with the sun's real gravitational parameter and no other planets pulling. Closed orbits are solved rather than stepped, so they do not drift. What it does not include is the pull of the other planets on each other, or the tiny relativistic effect that shifts Mercury's orbit; the drawing's sun is also far larger than scale, which the caption states.`],
+    `Yes, for one planet going around the Sun. It leaves out the small tugs that planets give each other, and the Sun is drawn much bigger than it should be.`],
 ];
 
 const head = ({ title, desc, path, ld = "", faq = null }) => `<meta charset="UTF-8">
@@ -587,61 +587,67 @@ ${head({
   <p class="sub">Gravity pulls planets toward the Sun while their sideways motion keeps their paths curving around it. Compare the strength of gravity and orbital speed at different distances from the Sun.</p>
 
   <div class="card">
-    <h2>1 · The pull really is much stronger close in</h2>
-    <p>Start by taking the question seriously, because the premise is correct. Gravity from the sun weakens as the <strong>square</strong> of the distance, so the same kilogram is pulled very differently depending on where you hold it:</p>
+    <h2>1 · Is the Sun’s pull stronger up close?</h2>
+    <p>Yes. The closer you are to the Sun, the harder its gravity pulls. If you were twice as close, the pull would be four times as strong. Here is how hard the Sun pulls on one kilogram at four planets:</p>
     <div class="wc-facts">
 ${PLANETS.filter((p) => ["Mercury", "Earth", "Jupiter", "Neptune"].includes(p.name)).map((p) =>
-    `      <div class="wc-frow"><span>At ${esc(p.name)}'s distance (${n2(p.a)} AU)</span><b>${p.g.toFixed(p.g < 0.001 ? 5 : 4)} N per kg${p.name === "Earth" ? "" : ` — ${times(p.gRel)} than at Earth`}</b></div>`).join("\n")}
+    `      <div class="wc-frow"><span>At ${esc(p.name)}'s distance (${n2(p.a)} AU)</span><b>${p.g.toFixed(p.g < 0.001 ? 5 : 4)} N per kg${p.name === "Earth" ? "" : `, ${times(p.gRel)} than at Earth`}</b></div>`).join("\n")}
     </div>
-    <p>Mercury's kilogram is pulled ${times(MERCURY.gRel)} than Earth's, and ${times(MERCURY.g / NEPTUNE.g)} than Neptune's. So the instinct is sound: if anything is going to lose this argument with the sun, it ought to be Mercury.</p>
+    <p>So if any planet were going to fall into the Sun, you might expect it to be Mercury. Why doesn’t it?</p>
+    <p class="hint">An AU is the distance from Earth to the Sun. N stands for newton, a unit for measuring a push or a pull.</p>
   </div>
 
   <div class="card">
-    <h2>2 · And Mercury <em>is</em> losing it — continuously</h2>
-    <p>Here is the part that reframes everything. Mercury is not resisting that pull. It is not being held up by anything. It is in <strong>free fall</strong> — accelerating toward the sun at ${MERCURY.g.toFixed(4)} metres per second per second, right now, exactly as the pull demands. An astronaut standing on Mercury's orbit would feel no force at all, in the same way an astronaut on the space station feels weightless while very much inside Earth's gravity.</p>
-    <p>What keeps it from arriving is not a force. It is a <strong>direction</strong>. Mercury is also moving sideways, at about ${n1(MERCURY.vc)} kilometres every second. In the time it takes to fall a given distance toward the sun, it has moved so far along that the sun is no longer beneath it. It falls, and misses. Then it falls again, and misses again — and the shape traced out by falling and missing forever is a circle.</p>
-    <p class="ov-pull">An orbit is not a balance between gravity and something pushing out. There is nothing pushing out. An orbit is a fall that keeps missing the ground.</p>
+    <h2>2 · Mercury <em>is</em> falling. It keeps missing!</h2>
+    <p>Nothing holds Mercury up. It is falling toward the Sun right now. But it is also moving sideways, at about ${n1(MERCURY.vc)} kilometers every second.</p>
+    <p>By the time it has fallen a little, it has moved so far sideways that it misses the Sun. Then it falls and misses again, over and over. That makes a path around the Sun.</p>
+    <p class="ov-pull">An orbit is a fall that keeps missing.</p>
   </div>
 
   <div class="card">
-    <h2>3 · Newton's cannonball, which is still the best way to see it</h2>
-    <p>Newton put it as a thought experiment. Stand on an impossibly high mountain with a cannon pointing horizontally. Fire it gently and the ball arcs downward and lands a mile away. Fire it harder and it lands a hundred miles away — and notice that on that scale, the ground has begun to <em>curve away beneath it</em> as it falls.</p>
-    <p>Fire it hard enough and the curve of its fall exactly matches the curve of the planet. It is still falling, at every instant, as hard as it ever was. It simply never gets any closer, because the surface keeps dropping away underneath at precisely the rate it descends. That is orbit — and the only thing that changed between "lands in a field" and "orbits forever" was <strong>sideways speed</strong>.</p>
-    <p>Every satellite overhead is doing this. So is the moon. So is Mercury, with the sun in the role of the mountain.</p>
+    <h2>3 · Newton’s cannonball</h2>
+    <p>More than 300 years ago, Isaac Newton imagined a cannon on top of a very high mountain.</p>
+    <ol>
+      <li>Fire the ball gently. It curves down and lands nearby.</li>
+      <li>Fire it harder. It lands much farther away.</li>
+      <li>Fire it hard enough, and Earth’s round surface curves away as fast as the ball falls. It never lands. It is in orbit!</li>
+    </ol>
+    <p>The only thing that changed was the <strong>sideways speed</strong>. The Moon stays in orbit around Earth this way, and planets stay in orbit around the Sun. You can try it with the <a href="${OV_PATH}">orbital velocity simulator</a>.</p>
   </div>
 
   <div class="card">
-    <h2>4 · So the strong pull sets the speed, and Mercury has it</h2>
-    <p>Now the two halves meet. For the fall to keep exactly missing, the sideways speed has to match the strength of the pull. Written out, the circular orbit condition is that the acceleration needed to keep curving, <strong>v²/r</strong>, equals the acceleration gravity supplies, <strong>GM/r²</strong>. Everything cancels down to one line:</p>
-    <p class="ov-eq">v = √(GM / r)</p>
-    <p>Which says: <strong>the closer in you are, the faster you must move</strong> — as one over the square root of the distance. Not as a rule imposed from outside, but as the only speed at which falling and missing balance at that distance.</p>
+    <h2>4 · Closer planets must go faster</h2>
+    <p>A stronger pull bends a planet’s path more. So a planet that is close to the Sun needs more sideways speed to keep missing it.</p>
     <div class="wc-facts">
-      <div class="wc-frow"><span>Mercury, pulled ${n1(MERCURY.gRel)}× harder than Earth</span><b>must move ${n1(MERCURY.vc / EARTH.vc)}× faster — ${kmPerS(MERCURY.vc, 1)}</b></div>
+      <div class="wc-frow"><span>Mercury</span><b>${kmPerS(MERCURY.vc, 1)}</b></div>
       <div class="wc-frow"><span>Earth</span><b>${kmPerS(EARTH.vc, 1)}</b></div>
-      <div class="wc-frow"><span>Jupiter, pulled ${Math.round(1 / JUPITER.gRel)}× less</span><b>coasts at ${kmPerS(JUPITER.vc, 1)}</b></div>
-      <div class="wc-frow"><span>Neptune, pulled ${Math.round(1 / NEPTUNE.gRel)}× less</span><b>ambles at ${kmPerS(NEPTUNE.vc, 1)}</b></div>
+      <div class="wc-frow"><span>Jupiter</span><b>${kmPerS(JUPITER.vc, 1)}</b></div>
+      <div class="wc-frow"><span>Neptune</span><b>${kmPerS(NEPTUNE.vc, 1)}</b></div>
     </div>
-    <p>So the answer to "wouldn't Mercury get pulled in?" is: it would, if it were moving at Earth's speed. At ${kmPerS(EARTH.vc, 1)}, Mercury's distance would not hold it — it would fall onto a far more lopsided path. It survives precisely <em>because</em> it is fast, and it is fast because that is the only kind of orbit that lasts at that distance. Anything slower stopped being there a long time ago.</p>
+    <p>If Mercury slowed down to Earth’s speed, it could not keep its present path. It would drop into a long oval that passes much closer to the Sun.</p>
+    <p><strong>Want the math?</strong> The speed needed for a circle is:</p>
+    <p class="ov-eq">v = √(GM / r)</p>
+    <p>Here <em>v</em> is the speed, <em>M</em> is the Sun’s mass and <em>r</em> is the distance from the Sun. <em>G</em> is a number that tells us how strong gravity is. When <em>r</em> gets smaller, <em>v</em> gets bigger.</p>
   </div>
 
   <div class="card">
-    <h2>5 · The planet's own mass makes no difference whatsoever</h2>
-    <p>This is the step that feels wrong and is not. Nowhere in <strong>v = √(GM/r)</strong> does the orbiting object's mass appear. The M is the <em>sun's</em> mass. Jupiter is more than five thousand times the mass of Mercury, and if you moved Jupiter to Mercury's orbit it would need exactly ${kmPerS(MERCURY.vc, 1)} — the same as Mercury, the same as a satellite, the same as a grain of dust.</p>
-    <p>The reason is a cancellation. A heavier object is pulled harder, in exact proportion to its mass. But a heavier object is also harder to deflect, in exactly the same proportion. Double the mass and you double both the force and the resistance to that force; the acceleration is unchanged. It is the same fact as Galileo's heavy and light balls striking the ground together, and it is why the simulator has no mass slider — there would be nothing for it to change.</p>
+    <h2>5 · Does a planet’s mass matter?</h2>
+    <p>No, and this surprises most people. Jupiter has more than five thousand times as much mass as Mercury. If you moved Jupiter to Mercury’s orbit, it would need the same speed, ${kmPerS(MERCURY.vc, 1)}. So would a grain of dust.</p>
+    <p>A heavier planet is pulled harder. But it is also harder to turn. The two cancel out exactly.</p>
+    <p><strong>Try it:</strong> drop a heavy ball and a light ball of the same size from the same height. They land at almost the same moment, for the same reason.</p>
   </div>
 
   <div class="card">
-    <h2>6 · What would actually make a planet fall in</h2>
-    <p>Not a small slowdown. The instinct is that shaving off some speed starts a spiral inward, but that is not what the mathematics gives you. Slow a planet at ${n2(EARTH.a)} AU and it drops onto an <strong>ellipse</strong>: it swings inward, speeds up as it falls (converting height into speed, exactly like a dropped stone), whips around the near end, and climbs back out to precisely where it started, slowing as it goes. Then it does it again, forever.</p>
-    <p>To actually strike the sun the near end of that ellipse has to reach the sun's surface — and the sun, for all its size, is a very small target from ${n2(EARTH.a)} AU. You would have to cut Earth's ${kmPerS(EARTH.vc, 1)} all the way down to about <strong>${kmPerS(HIT_SUN_1AU, 1)}</strong>, shedding over ${Math.round((1 - HIT_SUN_1AU / EARTH.vc) * 100)}% of the speed, before the path intersected it. This is also why sending a spacecraft <em>to</em> the sun is one of the hardest trips in the solar system: you are not falling in, you are trying to cancel Earth's enormous sideways motion, which costs far more than escaping the solar system entirely.</p>
-    <p>Go the other way and past <strong>${kmPerS(V_ESC_1AU, 1)}</strong> at Earth's distance — the circular speed multiplied by the square root of two — the ellipse opens up and never closes. That is escape velocity. <a href="${OV_PATH}">Try both ends on the simulator</a>.</p>
+    <h2>6 · What would make a planet fall in?</h2>
+    <p>Slowing down a little would not be enough. The planet’s path would become an oval. It would swing closer to the Sun, speed up, and climb back out again.</p>
+    <p>To hit the Sun, Earth would have to slow from ${kmPerS(EARTH.vc, 1)} to about <strong>${kmPerS(HIT_SUN_1AU, 1)}</strong>. That means losing over ${Math.round((1 - HIT_SUN_1AU / EARTH.vc) * 100)}% of its speed. This is also why it is so hard to send a spacecraft to the Sun. It starts out with Earth’s speed and has to lose most of it.</p>
+    <p>What if Earth sped up? Faster than <strong>${kmPerS(V_ESC_1AU, 1)}</strong>, it would leave the Sun for good. That is called <strong>escape velocity</strong>. <a href="${OV_PATH}">Try both on the simulator</a>.</p>
   </div>
 
   <div class="card">
-    <h2>7 · And why nothing slows them down</h2>
-    <p>All of which leaves one loose end: if Mercury needs its speed, why does it not gradually lose it? On Earth everything that moves eventually stops, so a planet coasting for billions of years is the genuinely strange part.</p>
-    <p>Two reasons. First, <strong>space is empty enough that there is nothing to rub against</strong> — no air, no meaningful drag. Second, and less obvious: <strong>gravity itself does not slow the planet down</strong>. On a circular orbit the pull is always exactly at right angles to the motion, and a force at right angles changes direction without changing speed — it is the same reason swinging a weight on a string keeps it moving at a steady rate. There is simply no mechanism bleeding energy away, so the sideways motion that arrived with the planet's formation is still there, essentially undiminished.</p>
-    <p>Where it came from originally: the cloud of gas and dust that became the solar system was already turning, very slowly. Gravity pulled it inward, and as it shrank it spun faster — the skater pulling in their arms — flattening into a disc. Everything that formed in that disc was already going sideways at close to orbital speed. The planets did not have to acquire their motion. They inherited it, and nothing has taken it away since.</p>
+    <h2>7 · Why don’t the planets slow down?</h2>
+    <p>A rolling ball stops because it rubs against the ground and the air. Space is almost empty, so there is nothing for a planet to rub against. It just keeps going.</p>
+    <p>But what started them moving? The solar system began as a huge cloud of gas and dust that was slowly turning. Gravity pulled the cloud together, and it spun faster, like a skater pulling in their arms. The planets formed inside that spinning disc. They have been moving ever since.</p>
   </div>
 
   <div class="card tool-about">

@@ -54,6 +54,9 @@
 .t-controls .btn.t-sound-btn{width:clamp(44px,11.5vw,58px);min-width:0;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .t-controls .btn.t-sound-btn svg{width:clamp(20px,5vw,26px);height:auto}
 .t-sound-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;min-width:158px;max-width:calc(100vw - 24px);background:#171a26;border:1px solid var(--border);border-radius:12px;padding:6px;box-shadow:0 12px 34px rgba(0,0,0,.55);text-align:left}
+/* on a phone the /timer/ hub's button sits near the right edge, so a centred
+ * menu ran off the screen: line its right side up with the button instead */
+@media (max-width:480px){.mt-sound .t-sound-menu{left:auto;right:0;transform:none}}
 .t-sound-menu-h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px 6px}
 .t-sound-opt{display:block;width:100%;text-align:left;padding:8px 10px;border:0;background:none;border-radius:8px;color:var(--text);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .t-sound-opt:hover{background:rgba(255,255,255,.08)}

@@ -408,6 +408,7 @@ html.pj body{background-image:none;background-color:#000}
 .home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
 .sec-switch{margin:2px 0 14px}
 .sec-switch .chip.is-here{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:default}
+.chip-wrap{white-space:normal;max-width:100%}
 .wc-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
 .wc-grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:560px){.wc-grid{grid-template-columns:1fr 1fr}}
@@ -1140,6 +1141,7 @@ background:rgba(252,211,77,.14)}
 .sol-planrow{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:26px}
 }
 .sol-planart{line-height:0;max-width:340px;width:100%;margin:0 auto}
+@media (max-width:600px){.sol-planart{max-width:190px}}
 .sol-planart a{display:block;border-radius:16px}
 .sol-planart svg{display:block;width:100%;height:auto;border-radius:16px}
 .sol-planbelt{display:block;line-height:0}
@@ -1407,7 +1409,7 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .lesson-model>summary::-webkit-details-marker{display:none}
 .lesson-model[open]>summary{border-color:var(--accent)}
 .lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
-.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body h2{font-size:18px;margin:0 0 8px}
 .lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
 .lesson-model-body li{margin:8px 0}
 .lesson-model-body ul{padding-left:20px}
@@ -1642,6 +1644,9 @@ font-weight: 700;
 .ol-status.is-warn { color: #fbbf24; }
 .ol-status.is-bad { color: #f87171; }
 .ol-note { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); min-height: 3.2em; font-variant-numeric: tabular-nums; }
+.graphic-block .dns-svg.dns-fit{min-width:0;max-width:620px;margin:0 auto}
+.dns-fit .dns-lab{font-size:15px}
+@media(max-width:620px){.dns-fit .dns-lab{font-size:18px}}
 .card:has(#td-results:not([hidden])),.card:has(#nm-results:not([hidden])),.card:has(#td-mypanel:not([hidden])){position:relative;z-index:40}
 .td-search{position:relative;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #td-mypanel{min-width:280px}
@@ -1788,7 +1793,7 @@ color:var(--muted);padding:7px 2px;border-top:1px solid var(--border)}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Sunrise & Sunset","item":"https://timeandspace.science/sun/"},{"@type":"ListItem","position":3,"name":"Atlanta, GA","item":"https://timeandspace.science/sun/atlanta/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Atlanta","address":{"@type":"PostalAddress","addressLocality":"Atlanta","addressCountry":"US","addressRegion":"Georgia"},"geo":{"@type":"GeoCoordinates","latitude":33.75,"longitude":-84.39},"containedInPlace":[{"@type":"AdministrativeArea","name":"Georgia"},{"@type":"Country","name":"United States"}],"url":"https://timeandspace.science/sun/atlanta/"}</script>
 
-<!-- build bc2c70be0579 · generated 2026-12-22T06:15:07.852Z -->
+<!-- build c96dcdacaa31 · generated 2026-12-22T08:01:14.408Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1932,7 +1937,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 })();</script></div>
   <h1>Sunrise &amp; Sunset in Atlanta, GA</h1>
   <p class="sub" id="sun-answer">In Atlanta on <span id="sun-a-date">December 22, 2026</span>, sunrise is <b id="sun-a-rise">7:40 AM</b> and sunset is <b id="sun-a-set">5:34 PM</b>, giving <b id="sun-a-len">9 hours 54 minutes</b> of daylight. Choose another date to compare.</p>
-    <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/atlanta/"><b class="lt-now">1:14 AM</b> Eastern Standard Time</a> in Atlanta.</p>
+    <p class="lt-line" data-lt-tz="America/New_York">It's <a href="/world-clock/atlanta/"><b class="lt-now">3:00 AM</b> Eastern Standard Time</a> in Atlanta.</p>
 <p class="hint sun-tzline">Eastern Standard Time · <span id="sun-today">Tuesday, December 22, 2026</span> · Calculated for central Atlanta — recomputed live in your browser for today's date.</p>
   <div class="card sun-arccard">
     <h2>Daylight in Atlanta <input type="date" class="sun-hdate" id="sun-date2" aria-label="Pick any date" value="2026-12-22"></h2>
@@ -1961,30 +1966,30 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <h2 id="sun-now-h2">Where the sun is right now</h2>
     <div class="sun-nowgrid">
         <figure class="orr" aria-describedby="orr-note">
-      <div class="orr-fig" id="orr-fig"><svg viewBox="0 0 480 270" width="480" height="270" aria-hidden="true"><defs><radialGradient id="orr-glow" gradientUnits="userSpaceOnUse" cx="32" cy="135" r="114"><stop offset="0.8" stop-color="#fcd34d" stop-opacity=".34"/><stop offset="1" stop-color="#fcd34d" stop-opacity="0"/></radialGradient><clipPath id="orr-clip"><rect width="480" height="270" rx="16"/></clipPath></defs><g clip-path="url(#orr-clip)"><rect width="480" height="270" rx="16" fill="#0a1020"/><circle cx="32" cy="135" r="114" fill="url(#orr-glow)"/><circle cx="32" cy="135" r="88" fill="#fcd34d"/><text x="32" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#4b3a05">Sun</text><circle cx="345" cy="135" r="107" fill="none" stroke="#a8b6c8" stroke-opacity=".34" stroke-width="1" stroke-dasharray="2 4"/><circle cx="345" cy="135" r="42" fill="#2f74ad"/><path d="M345 93A42 42 0 0 1 345 177Z" fill="#050a16" fill-opacity=".84"/><polyline points="354.3,169.9 357.5,169.7 360.6,169.2 363.6,168.4 366.6,167.2 369.4,165.8 372.1,164 374.6,162 377,159.7 379.1,157.1 380.9,154.4 382.6,151.4 383.9,148.3 385,145.1 385.7,141.8 386.2,138.4 386.3,135 386.2,131.5 385.7,128.1 384.9,124.8 383.9,121.6 382.5,118.5 380.9,115.6 379,112.8 376.9,110.3 374.6,108 372.1,105.9 369.4,104.2 366.5,102.7 363.5,101.6 360.5,100.7 357.4,100.2 354.2,100.1 351.1,100.2 348,100.7 344.9,101.6 342,102.7 339.1,104.2 336.5,106 333.9,108 331.6,110.3 329.5,112.9 327.6,115.6 326,118.6 324.7,121.7 323.6,124.9 322.9,128.2 322.4,131.6 322.2,135 322.4,138.4 322.9,141.8 323.6,145.2 324.7,148.4 326,151.5 327.7,154.4 329.5,157.2 331.7,159.7 334,162 336.5,164 339.2,165.8 342.1,167.3 345,168.4 348.1,169.2 351.2,169.7 354.3,169.9" fill="none" stroke="#e8eef7" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="3 3"/><circle cx="345" cy="135" r="42" fill="none" stroke="#9dc2e0" stroke-opacity=".45" stroke-width="1"/><path d="M345 135L361.7 135" stroke="#e8eef7" stroke-opacity=".33" stroke-width="1"/><circle cx="361.7" cy="135" r="1.8" fill="#e8eef7" fill-opacity=".65"/><text x="369.7" y="138.5" text-anchor="middle" font-size="10" fill="#e8eef7" fill-opacity=".6" paint-order="stroke" stroke="#0a1020" stroke-width="2.5">N</text><path class="orr-citytick" d="M385.9 129.2L395.5 127.8" stroke="#fcd34d" stroke-opacity=".75" stroke-width="1.2"/><circle cx="385.9" cy="129.2" r="3.4" fill="#fcd34d" stroke="#fcd34d" stroke-opacity=".9" stroke-width="1.2"/><text class="orr-cityname" x="399.4" y="131.2" text-anchor="start" font-size="12" font-weight="600" fill="#fde68a" paint-order="stroke" stroke="#0a1020" stroke-width="3">Atlanta</text><circle cx="441.9" cy="180.3" r="11.45" fill="#4b5563"/><path d="M441.9 168.9A11.45 11.45 0 0 0 441.9 191.8Z" fill="#e8eef7"/><circle cx="441.9" cy="180.3" r="11.45" fill="none" stroke="#cbd5e1" stroke-opacity=".55" stroke-width="1"/><text x="441.9" y="202.8" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Moon</text><g class="orr-phase" transform="translate(197.5 214)"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" class="mn-moon" overflow="visible"><circle cx="14" cy="14" r="14" fill="#efe3c2"/><path d="M14 0A14 14 0 0 0 14 28A12.64 14 0 0 1 14 0Z" fill="#0e0d08" fill-opacity="0.981"/><circle cx="14" cy="14" r="14" fill="none" stroke="#57503a" stroke-width="1"/></svg></g><text class="orr-phase-lab" x="211.5" y="254" text-anchor="middle" font-size="11" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Waxing gibbous</text></g></svg></div>
+      <div class="orr-fig" id="orr-fig"><svg viewBox="0 0 480 270" width="480" height="270" aria-hidden="true"><defs><radialGradient id="orr-glow" gradientUnits="userSpaceOnUse" cx="32" cy="135" r="114"><stop offset="0.8" stop-color="#fcd34d" stop-opacity=".34"/><stop offset="1" stop-color="#fcd34d" stop-opacity="0"/></radialGradient><clipPath id="orr-clip"><rect width="480" height="270" rx="16"/></clipPath></defs><g clip-path="url(#orr-clip)"><rect width="480" height="270" rx="16" fill="#0a1020"/><circle cx="32" cy="135" r="114" fill="url(#orr-glow)"/><circle cx="32" cy="135" r="88" fill="#fcd34d"/><text x="32" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#4b3a05">Sun</text><circle cx="345" cy="135" r="107" fill="none" stroke="#a8b6c8" stroke-opacity=".34" stroke-width="1" stroke-dasharray="2 4"/><circle cx="345" cy="135" r="42" fill="#2f74ad"/><path d="M345 93A42 42 0 0 1 345 177Z" fill="#050a16" fill-opacity=".84"/><polyline points="354.3,169.9 357.4,169.8 360.5,169.3 363.6,168.4 366.5,167.3 369.4,165.8 372.1,164 374.6,162 376.9,159.7 379,157.2 380.9,154.4 382.5,151.5 383.9,148.4 384.9,145.1 385.7,141.8 386.2,138.4 386.3,135 386.2,131.6 385.7,128.2 384.9,124.9 383.9,121.6 382.5,118.5 380.9,115.6 379.1,112.9 376.9,110.3 374.6,108 372.1,106 369.4,104.2 366.6,102.7 363.6,101.6 360.5,100.8 357.4,100.2 354.3,100.1 351.1,100.2 348,100.7 345,101.6 342,102.7 339.2,104.2 336.5,106 334,108 331.6,110.3 329.5,112.8 327.6,115.6 326,118.5 324.7,121.6 323.6,124.9 322.9,128.2 322.4,131.6 322.2,135 322.4,138.4 322.9,141.8 323.6,145.1 324.7,148.4 326,151.5 327.6,154.4 329.5,157.2 331.6,159.7 333.9,162 336.5,164 339.2,165.8 342,167.3 345,168.4 348,169.3 351.1,169.8 354.3,169.9" fill="none" stroke="#e8eef7" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="3 3"/><circle cx="345" cy="135" r="42" fill="none" stroke="#9dc2e0" stroke-opacity=".45" stroke-width="1"/><path d="M345 135L361.7 135" stroke="#e8eef7" stroke-opacity=".33" stroke-width="1"/><circle cx="361.7" cy="135" r="1.8" fill="#e8eef7" fill-opacity=".65"/><text x="369.7" y="138.5" text-anchor="middle" font-size="10" fill="#e8eef7" fill-opacity=".6" paint-order="stroke" stroke="#0a1020" stroke-width="2.5">N</text><path class="orr-citytick" d="M380.2 114.4L389 109.2" stroke="#fcd34d" stroke-opacity=".75" stroke-width="1.2"/><circle cx="380.2" cy="114.4" r="3.4" fill="#fcd34d" stroke="#fcd34d" stroke-opacity=".9" stroke-width="1.2"/><text class="orr-cityname" x="392.5" y="104.2" text-anchor="start" font-size="12" font-weight="600" fill="#fde68a" paint-order="stroke" stroke="#0a1020" stroke-width="3">Atlanta</text><circle cx="442.7" cy="178.6" r="11.45" fill="#4b5563"/><path d="M442.7 167.1A11.45 11.45 0 0 0 442.7 190Z" fill="#e8eef7"/><circle cx="442.7" cy="178.6" r="11.45" fill="none" stroke="#cbd5e1" stroke-opacity=".55" stroke-width="1"/><text x="442.7" y="201" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Moon</text><g class="orr-phase" transform="translate(197.5 214)"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" class="mn-moon" overflow="visible"><circle cx="14" cy="14" r="14" fill="#efe3c2"/><path d="M14 0A14 14 0 0 0 14 28A12.75 14 0 0 1 14 0Z" fill="#0e0d08" fill-opacity="0.982"/><circle cx="14" cy="14" r="14" fill="none" stroke="#57503a" stroke-width="1"/></svg></g><text class="orr-phase-lab" x="211.5" y="254" text-anchor="middle" font-size="11" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Waxing gibbous</text></g></svg></div>
       <p class="orr-stamp">
-        <input type="datetime-local" class="orr-at" id="orr-at" step="60" min="1900-01-01T00:00" max="2099-12-31T23:59" value="2026-12-22T01:14" disabled aria-label="Date and time to draw the sun and moon for">
+        <input type="datetime-local" class="orr-at" id="orr-at" step="60" min="1900-01-01T00:00" max="2099-12-31T23:59" value="2026-12-22T03:00" disabled aria-label="Date and time to draw the sun and moon for">
         <button type="button" class="chip orr-now orr-play" id="orr-play" hidden aria-pressed="false">Play</button>
         <button type="button" class="chip orr-now" id="orr-now" hidden>Now</button>
       </p>
       <p class="orr-scrub">
-        <input type="range" class="orr-slider" id="orr-slider" min="0" max="42524" step="5" value="74" disabled aria-label="Move through one full cycle of the moon">
+        <input type="range" class="orr-slider" id="orr-slider" min="0" max="42524" step="5" value="180" disabled aria-label="Move through one full cycle of the moon">
         <span class="orr-scrub-lab" id="orr-scrub-lab">Press Play, or drag: end to end is one full turn of the moon round the Earth — 29 days and 13 hours</span>
       </p>
     </figure>
     <div class="sun-nowstats">
-      <div class="sun-srow sun-main"><span>Altitude</span><b id="sun-now-alt">-76.7°</b></div>
-      <div class="sun-srow sun-main"><span>Direction</span><b id="sun-now-dir">northeast</b></div>
-      <div class="sun-srow"><span>Azimuth</span><b id="sun-now-az">41.7°</b></div>
+      <div class="sun-srow sun-main"><span>Altitude</span><b id="sun-now-alt">-56.8°</b></div>
+      <div class="sun-srow sun-main"><span>Direction</span><b id="sun-now-dir">east</b></div>
+      <div class="sun-srow"><span>Azimuth</span><b id="sun-now-az">81.5°</b></div>
       <div class="sun-srow"><span id="sun-now-rowlab">Right now</span><b id="sun-now-phase">Night</b></div>
     </div>
     </div>
-    <p class="hint orr-note" id="orr-note"><b>Atlanta</b> is the marker on the globe — on the night half right now, riding the dotted circle its spot traces as the Earth turns. The moon is <b>154°</b> from the sun in the sky now, and that angle is the phase: waxing gibbous. You are looking down on the Earth from far above its orbit, from the north — the side you are on — with sunlight arriving from the top left, so the half of the Earth facing that way is the half having its day. Sizes and distances are not to scale; the directions are.</p>
+    <p class="hint orr-note" id="orr-note"><b>Atlanta</b> is the marker on the globe — on the night half right now, riding the dotted circle its spot traces as the Earth turns. The moon is <b>156°</b> from the sun in the sky now, and that angle is the phase: waxing gibbous. You are looking down on the Earth from far above its orbit, from the north — the side you are on — with sunlight arriving from the top left, so the half of the Earth facing that way is the half having its day. Sizes and distances are not to scale; the directions are.</p>
 <p class="hint orr-tide">That angle sets the tides, too. The moon does most of the pulling and the sun about half as much, so when the two line up — new moon and full moon — their pulls add and the tide runs to its biggest (spring tides); when they sit square on at the quarters the pulls fight and it runs to its smallest (neaps). The coast follows a day or two behind, and the shape of the shore matters as much as the sky does.</p>
     <p class="hint orr-sim">Also see the <a href="/sun-moon-earth-movement-simulator/atlanta/" data-xlink="sim">Sun, Earth &amp; Moon movement simulator for Atlanta</a>, to watch how the three move together over a day, a week or a month.</p>
 
-    <p class="sun-nowmoon" id="sun-nowmoon">The moon is up too — <b>56.7°</b> above the horizon in the <b>west</b>. <a href="/moon/atlanta/">Moonrise, moonset and tonight's phase &rarr;</a></p>
-    <p class="hint"><span id="sun-now-note">The sun is far below the horizon — full astronomical darkness.</span> Altitude is how far above the horizon the sun sits; azimuth is the compass bearing to look along, measured clockwise from north. <span id="sun-now-stamp">Shown for 1:14 AM; this updates to the live position when the page loads.</span></p>
+    <p class="sun-nowmoon" id="sun-nowmoon">The moon is up too — <b>35.7°</b> above the horizon in the <b>west</b>. <a href="/moon/atlanta/">Moonrise, moonset and tonight's phase &rarr;</a></p>
+    <p class="hint"><span id="sun-now-note">The sun is far below the horizon — full astronomical darkness.</span> Altitude is how far above the horizon the sun sits; azimuth is the compass bearing to look along, measured clockwise from north. <span id="sun-now-stamp">Shown for 3:00 AM; this updates to the live position when the page loads.</span></p>
   </div>
 <div class="duo">  <div class="card sun-tmwcard" id="sun-tomorrow">
     <h2>Sunrise &amp; sunset tomorrow in Atlanta</h2>
@@ -2015,8 +2020,8 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       </div>
     </div>
     <div class="sun-moon">
-      <span class="sun-moon-ico" id="sun-moon-ico" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" class="mn-moon"><circle cx="22" cy="22" r="22" fill="#efe3c2"/><image href="/assets/img/moon-face.a952fb5bbe.webp" x="0" y="0" width="44" height="44"/><path d="M22 0A22 22 0 0 0 22 44A19.87 22 0 0 1 22 0Z" fill="#0e0d08" fill-opacity="0.981"/><circle cx="22" cy="22" r="22" fill="none" stroke="#57503a" stroke-width="1"/></svg></span>
-      <span class="sun-moon-txt">Tonight's moon: <b id="sun-moon-name">Waxing gibbous</b>, <b id="sun-moon-pct">95%</b> lit — rises <b id="sun-moon-rise">4:03 PM</b>, sets <b id="sun-moon-set">6:13 AM</b>. <a href="/moon/atlanta/">Moonrise, moonset &amp; the phase calendar &rarr;</a></span>
+      <span class="sun-moon-ico" id="sun-moon-ico" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" class="mn-moon"><circle cx="22" cy="22" r="22" fill="#efe3c2"/><image href="/assets/img/moon-face.a952fb5bbe.webp" x="0" y="0" width="44" height="44"/><path d="M22 0A22 22 0 0 0 22 44A20.03 22 0 0 1 22 0Z" fill="#0e0d08" fill-opacity="0.982"/><circle cx="22" cy="22" r="22" fill="none" stroke="#57503a" stroke-width="1"/></svg></span>
+      <span class="sun-moon-txt">Tonight's moon: <b id="sun-moon-name">Waxing gibbous</b>, <b id="sun-moon-pct">96%</b> lit — rises <b id="sun-moon-rise">4:03 PM</b>, sets <b id="sun-moon-set">6:13 AM</b>. <a href="/moon/atlanta/">Moonrise, moonset &amp; the phase calendar &rarr;</a></span>
     </div>
     <p class="hint" id="sun-twi-note">The three twilights are just how far the sun is below the horizon: civil to −6° (bright enough to read outside), nautical to −12° (the horizon is still visible at sea), astronomical to −18° (true darkness for stargazing). Golden hour is the warm, low-angle light photographers love, when the sun sits between −4° and +6°; blue hour is the deep-blue band just beyond it, from −6° to −4°. A dash means the sun never gets that low here on this date.</p>
   </div>
@@ -2038,7 +2043,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   </div>
 <div class="duo">  <div class="card">
     <h2>Daylight &amp; seasons in Atlanta</h2>
-    <ul class="sun-facts"><li>The sun rises in the east-southeast and sets in the west-southwest today.</li><li>Atlanta gets about 4 hours 29 minutes more daylight on its longest day than its shortest.</li><li>The next spring equinox is 90 days away, on March 22.</li><li><span id="sun-rank">Today is one of 12 days this year with the same length of daylight, within a minute of each other.</span></li></ul>
+    <ul class="sun-facts"><li>The sun rises in the east-southeast and sets in the west-southwest today.</li><li>Atlanta gets about 4 hours 29 minutes more daylight on its longest day than its shortest.</li><li>The next spring equinox is 89 days away, on March 21.</li><li><span id="sun-rank">Today is one of 12 days this year with the same length of daylight, within a minute of each other.</span></li></ul>
   </div>
   <div class="card">
     <h2>What time is sunrise tomorrow in Atlanta, GA?</h2><p>Tomorrow (Wednesday, December 23, 2026) the sun rises at 7:40 AM in Atlanta and sets at 5:35 PM, giving 9 hours 54 minutes of daylight. The card above recomputes this in your browser, so it is always the day after today wherever you are reading it.</p>
@@ -2065,7 +2070,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <div class="xl-strip">
       <a class="xl-tile" href="/moon/atlanta/" data-xlink="moon">
         <span class="xl-lab">Moon phase in Atlanta</span>
-        <b class="xl-val">Waxing gibbous · 95% lit</b>
+        <b class="xl-val">Waxing gibbous · 96% lit</b>
         <span class="xl-sub">rises 4:03 PM</span>
         <span class="xl-cta">Moonrise, moonset &amp; the phase calendar →</span>
       </a>
@@ -2094,19 +2099,33 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 <script defer src="/assets/js/visit.b8269d0c23.js"></script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
-  try{if(localStorage.getItem("ac_consent"))return;}catch(_){}
+  var saved="";try{saved=localStorage.getItem("ac_consent")||"";}catch(_){}
+  /* tells Zaraz, which delivers GA4, whether it may run. setAll, not set():
+     purpose ids are generated in the Cloudflare dashboard, and this file cannot
+     know them. Skipped when Zaraz already holds the same answer. */
+  function analytics(ok){
+    function tell(){try{
+      var c=window.zaraz.consent,now=c.getAll(),same=true;for(var k in now)if(now[k]!==ok)same=false;
+      if(same)return;c.setAll(ok);c.modal=false;if(ok)c.sendQueuedEvents();}catch(_){}}
+    if(window.zaraz&&zaraz.consent&&zaraz.consent.APIReady)tell();else document.addEventListener("zarazConsentAPIReady",tell);
+  }
+  if(navigator.globalPrivacyControl||saved==="denied"){analytics(false);return;}
+  if(saved==="granted"){analytics(true);return;}
   var GDPR=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
   /* "dismissed" stores the choice-not-to-choose: the strip stops nagging, no
    * consent is recorded (so under GDPR analytics consent stays not-granted). */
   function setConsent(v){
     try{localStorage.setItem("ac_consent",v);}catch(_){}
-    try{if(v!=="dismissed"&&window.zaraz&&zaraz.consent){zaraz.consent.set({analytics:v==="granted"});zaraz.consent.sendQueuedEvents&&zaraz.consent.sendQueuedEvents();}}catch(_){}
+    if(v!=="dismissed")analytics(v==="granted");
     var el=document.getElementById("ac-privacy");if(el)el.hidden=true;
   }
   function show(g){
     if(!g||!g.country)return;
     var isGdpr=GDPR.indexOf(g.country)>-1, isCcpa=g.country==="US"&&g.region==="CA";
-    if(!isGdpr&&!isCcpa)return;
+    /* Zaraz holds analytics back from everyone until told otherwise. Only where
+       the law asks first does it stay held; an unknown place stays held too. */
+    if(!isGdpr)analytics(true);
+    if((!isGdpr&&!isCcpa)||saved)return;
     var el=document.getElementById("ac-privacy"),txt=document.getElementById("ac-privacy-text"),act=document.getElementById("ac-privacy-actions");
     if(!el)return;
     if(isGdpr){

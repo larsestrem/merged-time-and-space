@@ -237,15 +237,15 @@ var GL_PM={
    tells you they are not part of the planet. */
 var GL_RINGC='#efe9dc';
 var GL_SHEEN={Mercury:.05,Venus:.3,Earth:.18,Mars:.07,Jupiter:.14,Saturn:.16,Uranus:.22,Neptune:.2,Pluto:.1};
-var GL_CAP={Mercury:'Craters are placed by their real coordinates and sized in real kilometres \u2014 Caloris really is 1,550 km across and really is at 30 degrees north. What is invented is the small stuff between them. Mercury is the most heavily cratered of the four rocky planets, and the flattest in contrast: the whole disc varies by less than a factor of two.',
- Venus:'An unbroken cloud deck, which is what you would actually see: no telescope at any wavelength the eye uses has ever seen the ground through it. The famous dark Y is an ultraviolet feature and is deliberately not drawn here \u2014 this is the visible-light view, and in visible light Venus is very nearly blank.',
- Earth:'Coastlines from real coordinates, the deserts and the ice where they are, and cloud banded the way it is banded \u2014 wet at the equator, stormy near 55 degrees. It turns at the real sidereal rate from the real prime meridian, so a full turn takes 23h 56m and the continents come round in the right order; which face you would see from anywhere in particular is not solved for.',
- Mars:'Every dark patch is a named albedo feature at its real place and size: Syrtis Major the dark wedge, Acidalia in the north, Mare Cimmerium and Mare Sirenum along the south. Hellas is the bright circle \u2014 it is a 2,300 km basin full of dust, not a dark plain. Olympus Mons and the three Tharsis Montes are in their real diagonal line.',
- Jupiter:'The belts and zones are at their real latitudes and the Great Red Spot at 22 degrees south, one and a quarter Earths wide. The blue-grey plumes along the equator are festoons, hanging off the south edge of the North Equatorial Belt where they really hang. Where each sits in longitude is schematic, and the white ovals stand for a set that changes every few years.',
- Saturn:'The rings are the real ring system to scale: the faint C ring from 1.24 Saturn radii, the bright B ring, the Cassini Division as a genuine gap at 1.95, then the A ring with the Encke gap near its outer edge. How far OPEN they look is solved for this date rather than assumed — it is the angle Earth stands above the ring plane, which is zero at a crossing (the last was 23 March 2025) and reaches the full 26.7 degrees only at solstice, so the rings here widen and close over the years as they really do. The dark line across the planet is the rings’ own shadow, and how wide it runs is set by where the SUN stands above the plane rather than where you do. The banding is real and genuinely this faint.',
- Uranus:'Almost featureless in visible light, and drawn that way \u2014 adding detail here would be inventing it. The tilt is the point: at 97.8 degrees Uranus rolls along its orbit, so the face it turns to Earth swings from pole-on to edge-on and back over its 84-year year. This decade it is very nearly pole-on, which is why its thin rings are drawn here as circles around the disc rather than as a line across it, and why the axis marker is a stub: that pole is pointing very nearly at you.',
- Neptune:'The deepest blue of the eight, and that colour is methane absorbing red light. The dark spot is schematic in position: Neptune\u2019s come and go over a few years, and the one Voyager 2 photographed in 1989 had gone by 1994. The bright smudges are the methane clouds that trail them \u2014 the highest clouds on the planet.',
- Pluto:'The face New Horizons saw in 2015. Sputnik Planitia \u2014 the western lobe of the heart \u2014 is a 1,000 km sheet of nitrogen ice and the brightest thing on the planet; Cthulhu Macula is the dark band along the equator beside it, stained red-brown by tholins. The other hemisphere is far less well known, and is drawn with far less on it.'};
+var GL_CAP={Mercury:'The large craters are in their real places. The tiny ones between them are filled in by the artist.',
+ Venus:'Clouds cover the whole planet, so this plain view is what your eyes would really see.',
+ Earth:'The continents, deserts and ice are in their real places. The clouds are only an example.',
+ Mars:'Look for the dark wedge called Syrtis Major, the bright round basin called Hellas, and the giant volcano Olympus Mons. All are in their real places.',
+ Jupiter:'The stripes and the Great Red Spot are at their real distances from the equator. How far around the planet each one sits is only an example.',
+ Saturn:'The rings are drawn to scale and open by the real amount for today. They looked like a thin line in March 2025 and will slowly open wider. The dark line across the planet is the shadow of the rings.',
+ Uranus:'It really does look almost blank. One of its poles points nearly at us now, so its thin rings look like circles around it.',
+ Neptune:'The dark spot and bright clouds are examples. Real ones appear and fade over a few years. The blue is also stronger here than it would look to your eyes.',
+ Pluto:'This is the side New Horizons saw in 2015. Find the bright heart made of nitrogen ice, and the dark band beside it. The other side is much less well known.'};
 
 /* ---------------------------------------------------------------------------
  * HOW FAR OPEN A RING SYSTEM IS, SOLVED RATHER THAN ASSUMED.
@@ -416,7 +416,7 @@ function glSvg(name,ms,cx,cy,R,rotHours,sunAng){
   if(pm){ lon0=pm[0]+pm[1]*((ms-946728000000)/86400000); }
   else { lon0=(ms/3600000)/Math.abs(rotHours)*360; if(retro) lon0=-lon0; }
   lon0=((lon0%360)+360)%360;
-  var uid='g'+name, s='', defs='';
+  var uid='g'+name+Math.round(cx)+'r'+Math.round(R), s='', defs='';
   var lx=Math.cos(sunAng), ly=-Math.sin(sunAng);
 
   /* every distinct feature colour gets ONE soft-edged radial gradient, reused

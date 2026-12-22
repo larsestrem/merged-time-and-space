@@ -5,7 +5,7 @@ import { conceptsForHub, conceptLearningPath } from "./concepts.mjs";
 export const lessonNav = `<nav class="lesson-nav" aria-label="On this page"><a href="#learn">What to look for</a><a href="#questions">Questions answered</a><a href="#related-topics">Explore related topics</a></nav>`;
 
 export function modelNotes(content) {
-  return `<details class="lesson-model"><summary aria-label="About this model" title="About this model">?</summary><div class="lesson-model-body"><h3>About this model</h3>${content}</div></details>`;
+  return `<details class="lesson-model"><summary aria-label="About this model" title="About this model">?</summary><div class="lesson-model-body"><h2>About this model</h2>${content}</div></details>`;
 }
 
 export function activities(prefix, items) {

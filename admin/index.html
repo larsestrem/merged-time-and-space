@@ -16,8 +16,13 @@
   </header>
   <div class="card warn" id="problem" role="alert" hidden></div>
   <form class="card" id="keyform" hidden>
+    <p style="flex-basis:100%;margin:0">Enter your admin key to see who is visiting. This device remembers it, so you only do this once.</p>
     <label for="key">Admin key<input id="key" type="password" autocomplete="current-password"></label>
     <button class="go">Show the report</button>
+    <details style="flex-basis:100%"><summary>I don’t know my key, or it isn’t accepted</summary>
+      <p class="soft">The key is a password you saved in Cloudflare under the name <code>MOD_LOG_KEY</code>. Cloudflare never shows a saved secret again, so if it is lost, replace it:</p>
+      <ol class="soft"><li>In Cloudflare, open <b>Workers &amp; Pages</b>, then <b>merged-time-and-space</b>, then <b>Settings</b>, then <b>Variables and secrets</b>.</li><li>Edit <code>MOD_LOG_KEY</code>, type a new long password, and save. Keep a copy in your password manager.</li><li>Open <b>Deployments</b> and choose <b>Retry deployment</b> on the newest one, so the site picks up the new key.</li><li>When it finishes, enter the new key here.</li></ol>
+    </details>
   </form>
   <main id="body" hidden>
     <div class="ranges" role="group" aria-label="Time range">

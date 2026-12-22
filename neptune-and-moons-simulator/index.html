@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neptune &amp; Its Moons Simulator — Orbit, Facts &amp; What We Still Don’t Know</title>
-<meta name="description" content="Watch Neptune on its real orbit, zoom in on its 12 largest moons, and see its size, mass, day, year and temperature worked out rather than copied — plus the questions about Neptune that science has not answered.">
+<title>Neptune &amp; Its Moons Simulator — Orbit, Size &amp; Facts</title>
+<meta name="description" content="Watch Neptune and its 12 largest moons move. See its size, day, year and temperature, plus the questions scientists still can’t answer.">
 <link rel="canonical" href="https://timeandspace.science/neptune-and-moons-simulator/">
-<meta property="og:title" content="Neptune &amp; Its Moons Simulator — Orbit, Facts &amp; What We Still Don’t Know">
-<meta property="og:description" content="Watch Neptune on its real orbit, zoom in on its 12 largest moons, and see its size, mass, day, year and temperature worked out rather than copied — plus the questions about Neptune that science has not answered.">
+<meta property="og:title" content="Neptune &amp; Its Moons Simulator — Orbit, Size &amp; Facts">
+<meta property="og:description" content="Watch Neptune and its 12 largest moons move. See its size, day, year and temperature, plus the questions scientists still can’t answer.">
 <meta property="og:type" content="website">
 <style data-ac="css">:root{
 --bg:url("/assets/img/starfield.webp");
@@ -408,6 +408,7 @@ html.pj body{background-image:none;background-color:#000}
 .home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
 .sec-switch{margin:2px 0 14px}
 .sec-switch .chip.is-here{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:default}
+.chip-wrap{white-space:normal;max-width:100%}
 .wc-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
 .wc-grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:560px){.wc-grid{grid-template-columns:1fr 1fr}}
@@ -1140,6 +1141,7 @@ background:rgba(252,211,77,.14)}
 .sol-planrow{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:26px}
 }
 .sol-planart{line-height:0;max-width:340px;width:100%;margin:0 auto}
+@media (max-width:600px){.sol-planart{max-width:190px}}
 .sol-planart a{display:block;border-radius:16px}
 .sol-planart svg{display:block;width:100%;height:auto;border-radius:16px}
 .sol-planbelt{display:block;line-height:0}
@@ -1407,7 +1409,7 @@ fill:#e2e8f0;font-weight:700;paint-order:stroke;stroke:#0a1428;stroke-width:3.5}
 .lesson-model>summary::-webkit-details-marker{display:none}
 .lesson-model[open]>summary{border-color:var(--accent)}
 .lesson-model-body{position:absolute;right:0;top:50px;width:min(32rem,calc(100vw - 80px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--bg-solid,#151719);color:var(--text);border:1px solid var(--border,#555);border-radius:12px;box-shadow:0 8px 25px #0008;text-align:left}
-.lesson-model-body h3{font-size:18px;margin:0 0 8px}
+.lesson-model-body h2{font-size:18px;margin:0 0 8px}
 .lesson-model-body p{font-size:16px;line-height:1.5;margin:10px 0}
 .lesson-model-body li{margin:8px 0}
 .lesson-model-body ul{padding-left:20px}
@@ -1592,11 +1594,11 @@ font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .mn-jump .chip{margin:0}
 .mn-cities{justify-content:flex-start;margin-top:12px}
 .mn-cities+.mn-states{margin-top:16px;display:block}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Neptune & Its Moons Simulator — Orbit, Facts & What We Still Don’t Know","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","url":"https://timeandspace.science/neptune-and-moons-simulator/","description":"Watch Neptune on its real orbit, zoom in on its 12 largest moons, and see its size, mass, day, year and temperature worked out rather than copied — plus the questions about Neptune that science has not answered.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Neptune & Its Moons Simulator — Orbit, Size & Facts","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","url":"https://timeandspace.science/neptune-and-moons-simulator/","description":"Watch Neptune and its 12 largest moons move. See its size, day, year and temperature, plus the questions scientists still can’t answer.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","isAccessibleForFree":true}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Planets","item":"https://timeandspace.science/planets/"},{"@type":"ListItem","position":3,"name":"Neptune","item":"https://timeandspace.science/neptune-and-moons-simulator/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is Neptune so much warmer inside than Uranus?","acceptedAnswer":{"@type":"Answer","text":"Same size, same composition, same era — and one has an internal heat engine while the other does not. Every explanation offered (a different impact history, layered convection, helium raining out of the interior) is a hypothesis without a decisive measurement, and only a mission to one or both of them would change that."}},{"@type":"Question","name":"What powers those winds?","acceptedAnswer":{"@type":"Answer","text":"Neptune receives about 0.1% of the sunlight Earth does, and generates the strongest winds anywhere. Internal heat is the presumed engine, but the mechanism that turns it into 2,000 km/h zonal jets has not been demonstrated."}},{"@type":"Question","name":"How was Triton captured without wrecking the system?","acceptedAnswer":{"@type":"Answer","text":"Capturing a body that large normally requires shedding an enormous amount of energy. The favoured route is that Triton arrived as half of a binary and its partner was flung away, leaving Triton bound. Whatever happened, it would have destroyed Neptune's original moons — which is consistent with the odd, sparse system that is there now."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is it warmer inside than Uranus?","acceptedAnswer":{"@type":"Answer","text":"They are about the same size and made of the same things, but Neptune gives off much more heat. They may have had different crashes long ago, or be layered differently inside. A spacecraft would need to visit to find out."}},{"@type":"Question","name":"What drives the winds?","acceptedAnswer":{"@type":"Answer","text":"Neptune gets about a thousandth of the sunlight that Earth does, so the Sun cannot be doing all the work. Heat from inside the planet probably helps. How it makes winds that fast is not clear."}},{"@type":"Question","name":"How did Neptune catch Triton?","acceptedAnswer":{"@type":"Answer","text":"Triton may once have had a partner. As the pair passed Neptune, the partner was thrown away and Triton was left behind. That would have made a mess of any moons Neptune already had."}}]}</script>
 
-<!-- build bc2c70be0579 · generated 2026-12-22T06:15:07.852Z -->
+<!-- build c96dcdacaa31 · generated 2026-12-22T08:01:14.408Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1745,7 +1747,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <h2>Neptune on its axis</h2>
     <div class="sol-globewrap">
       <div class="sol-globe" id="pl-globe" data-hours="16.11" data-retro="0" data-name="Neptune" data-sec="12">
-        <svg viewBox="0 0 400 400" width="100%" aria-hidden="true"><rect width="400" height="400" rx="16" fill="#080d1a"/><defs><radialGradient id="gNeptunef0"><stop offset="0" stop-color="#1f3a78" stop-opacity="1"/><stop offset=".55" stop-color="#1f3a78" stop-opacity=".85"/><stop offset="1" stop-color="#1f3a78" stop-opacity="0"/></radialGradient><radialGradient id="gNeptunef1"><stop offset="0" stop-color="#e6eefc" stop-opacity="1"/><stop offset=".55" stop-color="#e6eefc" stop-opacity=".85"/><stop offset="1" stop-color="#e6eefc" stop-opacity="0"/></radialGradient><radialGradient id="gNeptunef2"><stop offset="0" stop-color="#5b83d4" stop-opacity="1"/><stop offset=".55" stop-color="#5b83d4" stop-opacity=".85"/><stop offset="1" stop-color="#5b83d4" stop-opacity="0"/></radialGradient><radialGradient id="gNeptunel" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3f6fc4"/><stop offset=".62" stop-color="#3f6fc4"/><stop offset=".88" stop-color="#254a8e"/><stop offset="1" stop-color="#254a8e"/></radialGradient><linearGradient id="gNeptunen" gradientUnits="objectBoundingBox" x1="0.19" y1="0.89" x2="0.81" y2="0.11"><stop offset=".3" stop-color="#000000" stop-opacity="0"/><stop offset=".72" stop-color="#04060e" stop-opacity=".2"/><stop offset="1" stop-color="#04060e" stop-opacity=".5"/></linearGradient><radialGradient id="gNeptunes" cx="0.34" cy="0.7" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><clipPath id="gNeptunec"><ellipse cx="0" cy="0" rx="157.38" ry="154.69"/></clipPath></defs><g transform="translate(200 200) rotate(-28.32)"><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="url(#gNeptunel)"/><g clip-path="url(#gNeptunec)"><path d="M-0.45 -154.69L-0.26 -154.69L-0.19 -154.69L-0.23 -154.69L-0.27 -154.69L-0.19 -154.69L0.04 -154.69L0.34 -154.69L0.56 -154.68L0.61 -154.68L0.49 -154.68L0.28 -154.69L0.1 -154.69L0.02 -154.69L0.02 -154.69L0.03 -154.69L0.01 -154.69L-0.04 -154.69L-0.08 -154.69L-0.06 -154.68L0 -154.68L0.05 -154.68L0.06 -154.69L0.01 -154.69L-0.04 -154.69L-0.06 -154.69L-0.05 -154.69L-0.06 -154.69L-0.16 -154.69L-0.34 -154.69L-0.52 -154.68L-0.59 -154.68L-0.48 -154.68L-0.21 -154.69L0.09 -154.69L0.29 -154.69L0.32 -154.69L0.26 -154.69L0.23 -154.69L0.32 -154.69L0.51 -154.69L10.98 -154.31L21.9 -153.18L32.72 -151.31L43.38 -148.69L53.83 -145.36L64.01 -141.31L73.88 -136.58L83.4 -131.18L92.5 -125.14L100.72 -118.86L100.68 -118.64L100.02 -118.41L98.65 -118.26L96.52 -118.23L93.71 -118.28L90.32 -118.32L86.46 -118.3L82.13 -118.2L77.28 -118.11L71.87 -118.1L65.92 -118.22L59.5 -118.45L52.74 -118.69L45.74 -118.84L38.54 -118.86L31.15 -118.79L23.56 -118.71L15.79 -118.68L7.91 -118.73L0 -118.8L-7.91 -118.8L-15.79 -118.67L-23.63 -118.45L-31.37 -118.21L-38.91 -118.07L-46.17 -118.05L-53.07 -118.16L-59.61 -118.28L-65.81 -118.35L-71.66 -118.34L-77.1 -118.3L-82.03 -118.31L-86.33 -118.42L-89.99 -118.63L-93.06 -118.85L-95.64 -118.98L-97.8 -118.97L-99.5 -118.85L-100.63 -118.68L-101.07 -118.57L-92.5 -125.14L-83.4 -131.18L-73.88 -136.58L-64.01 -141.31L-53.83 -145.36L-43.38 -148.69L-32.72 -151.31L-21.9 -153.18L-10.98 -154.31Z" fill="#4f74c2" fill-opacity="0.4"/><path d="M-101.48 -118.23L-101.07 -118.31L-99.74 -118.64L-97.71 -119.05L-95.33 -119.25L-92.75 -119.13L-89.79 -118.81L-86.17 -118.57L-81.8 -118.54L-76.84 -118.58L-71.54 -118.48L-65.96 -118.17L-59.94 -117.82L-53.34 -117.72L-46.22 -117.95L-38.79 -118.34L-31.22 -118.6L-23.58 -118.63L-15.81 -118.59L-7.92 -118.67L0 -118.95L7.87 -119.2L15.69 -119.19L23.51 -118.87L31.28 -118.45L38.85 -118.19L46.09 -118.19L53 -118.27L59.66 -118.22L66.09 -118L72.1 -117.83L77.43 -117.94L82 -118.33L85.97 -118.77L89.61 -118.98L92.97 -118.93L95.86 -118.8L98 -118.8L99.37 -118.95L100.19 -119.04L100.73 -118.85L107.33 -113.13L113.21 -107.45L118.77 -101.48L124.01 -95.23L128.92 -88.72L133.46 -81.97L137.65 -74.99L141.45 -67.81L144.87 -60.44L148.15 -52.18L147.83 -51.81L146.43 -51.88L143.99 -52.39L140.63 -52.96L136.52 -53.23L131.67 -53.2L126.02 -53.14L119.51 -53.33L112.22 -53.72L104.29 -53.95L95.85 -53.72L86.88 -53.13L77.34 -52.54L67.24 -52.31L56.66 -52.41L45.74 -52.53L34.57 -52.4L23.18 -52.11L11.63 -52.02L0 -52.37L-11.6 -53.03L-23.1 -53.58L-34.45 -53.72L-45.63 -53.52L-56.53 -53.32L-67.06 -53.37L-77.14 -53.56L-86.79 -53.54L-96 -53.11L-104.69 -52.45L-112.71 -51.98L-119.92 -51.96L-126.29 -52.28L-131.88 -52.56L-136.74 -52.58L-140.8 -52.47L-143.92 -52.56L-146.02 -53.03L-147.15 -53.65L-147.48 -54L-144.87 -60.44L-141.45 -67.81L-137.65 -74.99L-133.46 -81.97L-128.92 -88.72L-124.01 -95.23L-118.77 -101.48L-113.21 -107.45L-107.33 -113.13Z" fill="#33559f" fill-opacity="0.42"/><path d="M-148.09 -52.35L-147.55 -52.58L-146.15 -52.67L-143.91 -52.61L-140.77 -52.56L-136.72 -52.65L-131.75 -52.96L-125.94 -53.39L-119.38 -53.76L-112.17 -53.9L-104.35 -53.75L-95.92 -53.43L-86.88 -53.12L-77.26 -52.96L-67.13 -52.97L-56.58 -53.02L-45.69 -52.95L-34.54 -52.69L-23.17 -52.31L-11.63 -51.99L0 -51.9L11.63 -52.09L23.16 -52.47L34.53 -52.85L45.68 -53.06L56.57 -53.09L67.12 -53.03L77.24 -53.05L86.85 -53.24L95.89 -53.55L104.33 -53.81L112.18 -53.86L119.42 -53.63L126 -53.21L131.81 -52.78L136.76 -52.52L140.8 -52.49L143.92 -52.57L146.17 -52.62L147.57 -52.51L148.12 -52.28L151.28 -42.64L153.94 -32.16L155.85 -21.53L156.99 -10.79L157.38 0L156.99 10.79L155.85 21.53L153.94 32.16L151.28 42.64L148.14 52.2L147.53 52.63L146 53.08L143.63 53.37L140.46 53.43L136.48 53.34L131.65 53.25L125.97 53.29L119.47 53.47L112.24 53.66L104.37 53.68L95.91 53.45L86.9 53L77.34 52.54L67.25 52.23L56.69 52.19L45.77 52.33L34.56 52.49L23.16 52.54L11.62 52.44L0 52.31L-11.62 52.32L-23.15 52.56L-34.52 52.99L-45.64 53.45L-56.47 53.74L-66.99 53.76L-77.14 53.57L-86.83 53.32L-95.98 53.18L-104.49 53.2L-112.35 53.29L-119.53 53.27L-126.05 53.05L-131.85 52.65L-136.86 52.21L-140.98 51.95L-144.13 51.97L-146.31 52.22L-147.56 52.55L-147.94 52.77L-151.28 42.64L-153.94 32.16L-155.85 21.53L-156.99 10.79L-157.38 0L-156.99 -10.79L-155.85 -21.53L-153.94 -32.16L-151.28 -42.64Z" fill="#5a80cc" fill-opacity="0.35"/><path d="M-147.74 53.3L-147.33 53.17L-146.14 52.69L-144.09 52.09L-141.04 51.79L-136.94 51.98L-131.92 52.44L-126.13 52.79L-119.66 52.85L-112.49 52.78L-104.57 52.93L-95.93 53.39L-86.71 53.89L-77.05 54.03L-67 53.7L-56.56 53.14L-45.72 52.75L-34.54 52.7L-23.14 52.78L-11.61 52.64L0 52.25L11.63 51.87L23.19 51.88L34.57 52.35L45.69 52.98L56.53 53.35L67.06 53.35L77.21 53.24L86.84 53.32L95.87 53.63L104.32 53.87L112.22 53.71L119.57 53.14L126.22 52.51L132 52.19L136.84 52.27L140.8 52.47L143.96 52.46L146.31 52.24L147.72 52.11L148.08 52.39L144.87 60.44L141.45 67.81L137.65 74.99L133.46 81.97L128.92 88.72L124.01 95.23L118.77 101.48L113.21 107.45L107.33 113.13L100.56 118.99L99.94 119.24L99.08 119.19L97.95 118.85L96.25 118.46L93.71 118.27L90.35 118.3L86.42 118.34L82.13 118.2L77.44 117.94L72.14 117.78L66.14 117.93L59.57 118.35L52.7 118.75L45.7 118.9L38.55 118.83L31.16 118.76L23.52 118.84L15.72 119.04L7.88 119.1L0 118.86L-7.94 118.41L-15.91 118.03L-23.77 117.94L-31.42 118.07L-38.84 118.21L-46.1 118.17L-53.14 118.05L-59.77 118.06L-65.81 118.36L-71.26 118.81L-76.34 119.13L-81.21 119.14L-85.81 118.92L-89.88 118.73L-93.21 118.72L-95.86 118.8L-98.09 118.73L-100.02 118.41L-101.46 117.99L-102.06 117.75L-107.33 113.13L-113.21 107.45L-118.77 101.48L-124.01 95.23L-128.92 88.72L-133.46 81.97L-137.65 74.99L-141.45 67.81L-144.87 60.44Z" fill="#31549e" fill-opacity="0.45"/><path d="M-100.82 118.78L-100.65 118.66L-99.77 118.62L-98.19 118.65L-96 118.68L-93.31 118.63L-90.16 118.47L-86.51 118.25L-82.27 118.06L-77.39 117.99L-71.9 118.06L-65.91 118.23L-59.54 118.39L-52.87 118.47L-45.94 118.46L-38.74 118.44L-31.27 118.47L-23.58 118.61L-15.77 118.8L-7.89 118.96L0 119.01L7.9 118.91L15.78 118.72L23.61 118.53L31.29 118.42L38.76 118.4L45.96 118.43L52.9 118.42L59.58 118.33L65.96 118.17L71.93 118.03L77.37 118L82.2 118.12L86.41 118.34L90.06 118.56L93.24 118.69L95.96 118.71L98.16 118.67L99.74 118.64L100.6 118.7L100.77 118.81L92.5 125.14L83.4 131.18L73.88 136.58L64.01 141.31L53.83 145.36L43.38 148.69L32.72 151.31L21.9 153.18L10.98 154.31L0.57 154.68L0.22 154.69L-0.14 154.69L-0.37 154.69L-0.41 154.69L-0.32 154.69L-0.25 154.69L-0.27 154.69L-0.37 154.69L-0.47 154.68L-0.45 154.68L-0.28 154.69L-0.05 154.69L0.16 154.69L0.25 154.68L0.22 154.68L0.14 154.69L0.08 154.69L0.05 154.69L0.03 154.69L0 154.69L-0.04 154.69L-0.04 154.69L0.02 154.69L0.14 154.69L0.26 154.68L0.32 154.68L0.28 154.68L0.2 154.69L0.15 154.69L0.17 154.69L0.24 154.69L0.24 154.69L0.1 154.69L-0.19 154.69L-0.52 154.68L-0.74 154.68L-0.74 154.68L-0.55 154.68L-0.29 154.69L-0.11 154.69L-10.98 154.31L-21.9 153.18L-32.72 151.31L-43.38 148.69L-53.83 145.36L-64.01 141.31L-73.88 136.58L-83.4 131.18L-92.5 125.14Z" fill="#4f74c2" fill-opacity="0.4"/><ellipse cx="0" cy="0" rx="26.79" ry="38.13" fill="url(#gNeptunef0)" opacity="0.6" transform="translate(95.84 57.95) rotate(31.16)"/><ellipse cx="0" cy="0" rx="15.63" ry="22.24" fill="url(#gNeptunef0)" opacity="0.3" transform="translate(95.84 57.95) rotate(31.16)"/><ellipse cx="0" cy="0" rx="12.78" ry="15.89" fill="url(#gNeptunef1)" opacity="0.5" transform="translate(64.34 67.81) rotate(46.5)"/><ellipse cx="0" cy="0" rx="9.39" ry="15.89" fill="url(#gNeptunef1)" opacity="0.3" transform="translate(-73.51 -103.51) rotate(-125.38)"/></g><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="url(#gNeptunes)"/><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="url(#gNeptunen)"/><g stroke="#e2e8f0" stroke-opacity=".33" stroke-dasharray="4 5"><line x1="0" y1="-188.85" x2="0" y2="188.85"/></g><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="none" stroke="#0a1020" stroke-opacity=".4"/></g></svg>
+        <svg viewBox="0 0 400 400" width="100%" aria-hidden="true"><rect width="400" height="400" rx="16" fill="#080d1a"/><defs><radialGradient id="gNeptune200r157f0"><stop offset="0" stop-color="#1f3a78" stop-opacity="1"/><stop offset=".55" stop-color="#1f3a78" stop-opacity=".85"/><stop offset="1" stop-color="#1f3a78" stop-opacity="0"/></radialGradient><radialGradient id="gNeptune200r157f1"><stop offset="0" stop-color="#e6eefc" stop-opacity="1"/><stop offset=".55" stop-color="#e6eefc" stop-opacity=".85"/><stop offset="1" stop-color="#e6eefc" stop-opacity="0"/></radialGradient><radialGradient id="gNeptune200r157f2"><stop offset="0" stop-color="#5b83d4" stop-opacity="1"/><stop offset=".55" stop-color="#5b83d4" stop-opacity=".85"/><stop offset="1" stop-color="#5b83d4" stop-opacity="0"/></radialGradient><radialGradient id="gNeptune200r157l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3f6fc4"/><stop offset=".62" stop-color="#3f6fc4"/><stop offset=".88" stop-color="#254a8e"/><stop offset="1" stop-color="#254a8e"/></radialGradient><linearGradient id="gNeptune200r157n" gradientUnits="objectBoundingBox" x1="0.19" y1="0.89" x2="0.81" y2="0.11"><stop offset=".3" stop-color="#000000" stop-opacity="0"/><stop offset=".72" stop-color="#04060e" stop-opacity=".2"/><stop offset="1" stop-color="#04060e" stop-opacity=".5"/></linearGradient><radialGradient id="gNeptune200r157s" cx="0.34" cy="0.7" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><clipPath id="gNeptune200r157c"><ellipse cx="0" cy="0" rx="157.38" ry="154.69"/></clipPath></defs><g transform="translate(200 200) rotate(-28.32)"><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="url(#gNeptune200r157l)"/><g clip-path="url(#gNeptune200r157c)"><path d="M0.8 -154.68L0.73 -154.68L0.48 -154.69L0.21 -154.69L0.06 -154.69L0.04 -154.69L0.08 -154.69L0.05 -154.69L-0.09 -154.69L-0.31 -154.69L-0.49 -154.68L-0.53 -154.68L-0.42 -154.68L-0.22 -154.69L-0.05 -154.69L0.04 -154.69L0.05 -154.69L0.03 -154.69L0.02 -154.69L0.02 -154.69L0 -154.69L-0.05 -154.68L-0.12 -154.68L-0.15 -154.68L-0.1 -154.69L0.01 -154.69L0.13 -154.69L0.18 -154.69L0.17 -154.69L0.15 -154.69L0.2 -154.69L0.35 -154.69L0.52 -154.68L0.59 -154.68L0.48 -154.69L0.18 -154.69L-0.18 -154.69L-0.44 -154.69L-0.51 -154.69L-0.43 -154.69L-0.32 -154.69L10.98 -154.31L21.9 -153.18L32.72 -151.31L43.38 -148.69L53.83 -145.36L64.01 -141.31L73.88 -136.58L83.4 -131.18L92.5 -125.14L101.12 -118.53L100.68 -118.64L99.74 -118.64L98.23 -118.61L96.08 -118.61L93.23 -118.7L89.76 -118.84L85.78 -118.95L81.39 -118.95L76.63 -118.81L71.46 -118.58L65.8 -118.36L59.64 -118.24L53.02 -118.23L46.04 -118.29L38.79 -118.32L31.34 -118.28L23.7 -118.18L15.9 -118.1L7.97 -118.11L0 -118.26L-7.94 -118.5L-15.78 -118.73L-23.51 -118.86L-31.13 -118.85L-38.58 -118.77L-45.82 -118.69L-52.73 -118.69L-59.28 -118.75L-65.45 -118.81L-71.29 -118.78L-76.8 -118.63L-81.94 -118.4L-86.59 -118.17L-90.61 -118.05L-93.94 -118.07L-96.57 -118.18L-98.59 -118.3L-100.08 -118.36L-101.04 -118.33L-101.4 -118.29L-92.5 -125.14L-83.4 -131.18L-73.88 -136.58L-64.01 -141.31L-53.83 -145.36L-43.38 -148.69L-32.72 -151.31L-21.9 -153.18L-10.98 -154.31Z" fill="#4f74c2" fill-opacity="0.4"/><path d="M-101.06 -118.58L-100.82 -118.52L-100.21 -118.25L-99.08 -117.88L-97.11 -117.71L-94.15 -117.88L-90.39 -118.26L-86.18 -118.56L-81.7 -118.64L-76.84 -118.59L-71.41 -118.64L-65.4 -118.88L-58.98 -119.16L-52.39 -119.22L-45.67 -118.96L-38.69 -118.53L-31.36 -118.23L-23.71 -118.18L-15.87 -118.26L-7.96 -118.24L0 -118.05L8 -117.85L15.94 -117.89L23.69 -118.23L31.19 -118.69L38.5 -118.96L45.67 -118.96L52.65 -118.82L59.25 -118.79L65.37 -118.92L71.07 -119.04L76.53 -118.92L81.81 -118.53L86.68 -118.08L90.81 -117.87L94.06 -117.95L96.6 -118.16L98.66 -118.25L100.31 -118.17L101.31 -118.11L101.41 -118.29L107.33 -113.13L113.21 -107.45L118.77 -101.48L124.01 -95.23L128.92 -88.72L133.46 -81.97L137.65 -74.99L141.45 -67.81L144.87 -60.44L147.64 -53.55L147.03 -53.99L145.67 -53.96L143.57 -53.53L140.6 -53.05L136.65 -52.84L131.77 -52.88L126.1 -52.87L119.74 -52.57L112.69 -52.08L104.86 -51.78L96.27 -51.97L87.01 -52.52L77.24 -53.05L67.08 -53.25L56.56 -53.17L45.67 -53.16L34.48 -53.41L23.08 -53.8L11.57 -53.94L0 -53.62L-11.6 -52.98L-23.16 -52.45L-34.57 -52.31L-45.75 -52.45L-56.65 -52.52L-67.23 -52.34L-77.43 -52.06L-87.11 -52.06L-96.14 -52.5L-104.5 -53.17L-112.24 -53.65L-119.4 -53.69L-125.92 -53.46L-131.63 -53.31L-136.45 -53.41L-140.41 -53.59L-143.59 -53.48L-146.04 -52.97L-147.65 -52.32L-148.24 -51.93L-144.87 -60.44L-141.45 -67.81L-137.65 -74.99L-133.46 -81.97L-128.92 -88.72L-124.01 -95.23L-118.77 -101.48L-113.21 -107.45L-107.33 -113.13Z" fill="#33559f" fill-opacity="0.42"/><path d="M-147.52 -53.89L-147.1 -53.8L-145.84 -53.51L-143.7 -53.18L-140.62 -52.98L-136.61 -52.96L-131.73 -53.01L-126.07 -52.98L-119.69 -52.76L-112.6 -52.4L-104.79 -52.04L-96.29 -51.89L-87.12 -52.02L-77.37 -52.38L-67.16 -52.77L-56.58 -53.03L-45.68 -53.1L-34.51 -53.04L-23.13 -53.03L-11.59 -53.18L0 -53.48L11.58 -53.77L23.08 -53.87L34.45 -53.7L45.65 -53.31L56.6 -52.86L67.2 -52.56L77.35 -52.48L87 -52.55L96.11 -52.62L104.66 -52.55L112.61 -52.34L119.88 -52.11L126.36 -52.05L131.98 -52.25L136.71 -52.67L140.56 -53.14L143.6 -53.46L145.83 -53.55L147.23 -53.44L147.74 -53.3L151.28 -42.64L153.94 -32.16L155.85 -21.53L156.99 -10.79L157.38 0L156.99 10.79L155.85 21.53L153.94 32.16L151.28 42.64L147.91 52.85L147.53 52.63L146.17 52.62L143.88 52.69L140.73 52.68L136.76 52.51L131.99 52.23L126.37 52.01L119.91 52.01L112.63 52.28L104.62 52.73L95.98 53.16L86.82 53.41L77.17 53.42L67.07 53.31L56.55 53.24L45.65 53.32L34.47 53.52L23.09 53.68L11.58 53.65L0 53.36L-11.6 52.9L-23.16 52.45L-34.58 52.2L-45.78 52.21L-56.67 52.37L-67.2 52.52L-77.34 52.53L-87.03 52.41L-96.19 52.3L-104.72 52.35L-112.53 52.64L-119.58 53.1L-125.89 53.54L-131.48 53.77L-136.34 53.73L-140.43 53.51L-143.67 53.28L-145.97 53.18L-147.31 53.22L-147.74 53.3L-151.28 42.64L-153.94 32.16L-155.85 21.53L-156.99 10.79L-157.38 0L-156.99 -10.79L-155.85 -21.53L-153.94 -32.16L-151.28 -42.64Z" fill="#5a80cc" fill-opacity="0.35"/><path d="M-147.93 52.79L-147.44 52.87L-145.93 53.27L-143.48 53.8L-140.24 54.04L-136.32 53.8L-131.65 53.26L-126.12 52.81L-119.71 52.69L-112.49 52.77L-104.62 52.7L-96.18 52.35L-87.14 51.93L-77.48 51.84L-67.25 52.22L-56.6 52.85L-45.65 53.3L-34.48 53.37L-23.11 53.25L-11.59 53.27L0 53.55L11.58 53.84L23.08 53.79L34.49 53.29L45.73 52.63L56.69 52.22L67.25 52.23L77.36 52.43L87.02 52.48L96.19 52.29L104.78 52.11L112.63 52.29L119.66 52.86L125.9 53.51L131.46 53.82L136.36 53.69L140.47 53.4L143.67 53.27L145.89 53.39L147.22 53.47L147.77 53.21L144.87 60.44L141.45 67.81L137.65 74.99L133.46 81.97L128.92 88.72L124.01 95.23L118.77 101.48L113.21 107.45L107.33 113.13L101.7 118.05L101.74 117.75L100.78 117.77L98.87 118.07L96.32 118.4L93.41 118.54L90.12 118.51L86.23 118.52L81.61 118.73L76.4 119.06L70.87 119.26L65.19 119.14L59.27 118.76L52.92 118.4L46.05 118.26L38.8 118.31L31.32 118.32L23.71 118.15L15.94 117.88L8 117.78L0 118.01L-7.94 118.44L-15.77 118.8L-23.5 118.9L-31.14 118.81L-38.59 118.76L-45.71 118.88L-52.49 119.07L-59.05 119.07L-65.48 118.77L-71.69 118.31L-77.39 117.99L-82.37 117.95L-86.65 118.11L-90.43 118.22L-93.85 118.15L-96.75 118.03L-98.83 118.1L-99.97 118.45L-100.36 118.9L-100.35 119.16L-107.33 113.13L-113.21 107.45L-118.77 101.48L-124.01 95.23L-128.92 88.72L-133.46 81.97L-137.65 74.99L-141.45 67.81L-144.87 60.44Z" fill="#31549e" fill-opacity="0.45"/><path d="M-101.77 117.99L-101.4 118.03L-100.28 118.19L-98.53 118.36L-96.25 118.46L-93.49 118.47L-90.19 118.44L-86.29 118.46L-81.77 118.57L-76.68 118.76L-71.15 118.94L-65.29 119.01L-59.14 118.95L-52.68 118.77L-45.89 118.56L-38.74 118.43L-31.3 118.4L-23.64 118.43L-15.84 118.43L-7.95 118.35L0 118.2L7.98 118.05L15.92 118L23.73 118.09L31.34 118.29L38.7 118.52L45.83 118.67L52.72 118.72L59.33 118.68L65.58 118.64L71.37 118.68L76.65 118.79L81.44 118.9L85.8 118.94L89.77 118.83L93.32 118.62L96.35 118.38L98.7 118.21L100.31 118.17L101.18 118.22L101.41 118.29L92.5 125.14L83.4 131.18L73.88 136.58L64.01 141.31L53.83 145.36L43.38 148.69L32.72 151.31L21.9 153.18L10.98 154.31L0.05 154.69L0.22 154.69L0.23 154.69L0.17 154.69L0.17 154.69L0.3 154.69L0.49 154.68L0.62 154.68L0.59 154.68L0.38 154.69L0.1 154.69L-0.14 154.69L-0.24 154.69L-0.22 154.69L-0.15 154.69L-0.1 154.69L-0.1 154.69L-0.12 154.69L-0.1 154.68L-0.05 154.68L0 154.69L0 154.69L-0.06 154.69L-0.13 154.68L-0.18 154.68L-0.17 154.69L-0.14 154.69L-0.16 154.69L-0.23 154.69L-0.32 154.69L-0.32 154.69L-0.16 154.69L0.13 154.69L0.44 154.69L0.63 154.68L0.62 154.68L0.47 154.69L0.29 154.69L0.22 154.69L0.26 154.69L0.32 154.69L-10.98 154.31L-21.9 153.18L-32.72 151.31L-43.38 148.69L-53.83 145.36L-64.01 141.31L-73.88 136.58L-83.4 131.18L-92.5 125.14Z" fill="#4f74c2" fill-opacity="0.4"/><ellipse cx="0" cy="0" rx="35.44" ry="38.13" fill="url(#gNeptune200r157f0)" opacity="0.6" transform="translate(3.91 57.95) rotate(86.14)"/><ellipse cx="0" cy="0" rx="20.67" ry="22.24" fill="url(#gNeptune200r157f0)" opacity="0.3" transform="translate(3.91 57.95) rotate(86.14)"/><ellipse cx="0" cy="0" rx="14" ry="15.89" fill="url(#gNeptune200r157f1)" opacity="0.5" transform="translate(-30.53 67.81) rotate(114.24)"/><ellipse cx="0" cy="0" rx="3.07" ry="15.89" fill="url(#gNeptune200r157f1)" opacity="0.12" transform="translate(-114.59 -103.51) rotate(-137.91)"/></g><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="url(#gNeptune200r157s)"/><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="url(#gNeptune200r157n)"/><g stroke="#e2e8f0" stroke-opacity=".33" stroke-dasharray="4 5"><line x1="0" y1="-188.85" x2="0" y2="188.85"/></g><ellipse cx="0" cy="0" rx="157.38" ry="154.69" fill="none" stroke="#0a1020" stroke-opacity=".4"/></g></svg>
       </div>
       <div class="sol-globefacts">
         <div class="sun-srow sun-main"><span>One turn takes</span><b>16.1 hours</b></div>
@@ -1754,14 +1756,14 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
         <div class="sun-srow"><span>Turns per year</span><b>89724.8</b></div>
       </div>
     </div>
-    <p class="hint">Turning here at one rotation every 12 seconds, which is 4,833 times real speed. What is not sped up: which way it turns, how far the axis leans, and how its day compares with every other planet's. The deepest blue of the eight, and that colour is methane absorbing red light. The dark spot is schematic in position: Neptune’s come and go over a few years, and the one Voyager 2 photographed in 1989 had gone by 1994. The bright smudges are the methane clouds that trail them — the highest clouds on the planet.</p>
+    <p class="hint">The globe is sped up: it turns once every 12 seconds, 4,833 times faster than the real planet. The way it leans and the direction it turns are real. The dark spot and bright clouds are examples. Real ones appear and fade over a few years. The blue is also stronger here than it would look to your eyes.</p>
   </div>
   <div class="card sol-card lesson-focus" id="solar-model" tabindex="-1">
     <div class="sol-stage">
       <div class="sol-figwrap">
         <div class="sol-figbox">
-        <details class="lesson-model"><summary aria-label="About this model" title="About this model">?</summary><div class="lesson-model-body"><h3>About this model</h3><p id="sol-note">The picture is a model. Its scale and timing depend on the selected view.</p><p>Read the note above before comparing sizes, distances or positions. The model explains motion; it is not a spacecraft flight plan.</p></div></details>
-        <div class="sol-fig" id="sol-fig"><svg viewBox="0 0 900 900" width="100%" aria-hidden="true"><rect width="900" height="900" rx="16" fill="#080d1a"/><ellipse cx="450" cy="450" rx="55.5" ry="35.7" fill="none" stroke="#cbd5e1" stroke-opacity=".33" stroke-width="22.3"/><circle cx="450" cy="450" r="26.2" fill="#6b8fd8"/><text x="450" y="494.2" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Neptune</text><ellipse cx="450" cy="450" rx="77.8" ry="50" fill="none" stroke="#8fb3d9" stroke-opacity=".32" stroke-width="1"/><circle cx="376.3" cy="466.2" r="1.5" fill="#e8eef7"/><text x="376.3" y="457.7" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Larissa</text><ellipse cx="450" cy="450" rx="124.5" ry="80" fill="none" stroke="#8fb3d9" stroke-opacity=".32" stroke-width="1"/><circle cx="453.5" cy="530" r="1.5" fill="#e8eef7"/><text x="453.5" y="521.5" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Proteus</text><ellipse cx="450" cy="450" rx="375.5" ry="241.3" fill="none" stroke="#f0a5a5" stroke-opacity=".5" stroke-width="1" stroke-dasharray="4 4"/><circle cx="723" cy="615.7" r="8.6" fill="#e8b4b4"/><text x="723" y="600.1" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Triton</text><text x="26" y="42" font-size="12" fill="#94a3b8">Off frame: Nereid 16x further out</text><text x="26" y="60" font-size="12" fill="#94a3b8">Orbit sizes, orbit speeds and the planet’s own disc are to scale; the moons are drawn 6x oversize to be visible at all.</text><text x="26" y="76" font-size="12" fill="#94a3b8">Where each moon sits on its orbit is not solved for here — watch the motion, not the position.</text></svg></div>
+        <details class="lesson-model"><summary aria-label="About this model" title="About this model">?</summary><div class="lesson-model-body"><h2>About this model</h2><p id="sol-note">The picture is a model. Its scale and timing depend on the selected view.</p><p>Read the note above before comparing sizes, distances or positions. The model explains motion; it is not a spacecraft flight plan.</p></div></details>
+        <div class="sol-fig" id="sol-fig"><svg viewBox="0 0 900 900" width="100%" aria-hidden="true"><rect width="900" height="900" rx="16" fill="#080d1a"/><ellipse cx="450" cy="450" rx="55.5" ry="35.7" fill="none" stroke="#cbd5e1" stroke-opacity=".33" stroke-width="22.3"/><circle cx="450" cy="450" r="26.2" fill="#6b8fd8"/><text x="450" y="494.2" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Neptune</text><ellipse cx="450" cy="450" rx="77.8" ry="50" fill="none" stroke="#8fb3d9" stroke-opacity=".32" stroke-width="1"/><circle cx="419.2" cy="496" r="1.5" fill="#e8eef7"/><text x="419.2" y="487.5" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Larissa</text><ellipse cx="450" cy="450" rx="124.5" ry="80" fill="none" stroke="#8fb3d9" stroke-opacity=".32" stroke-width="1"/><circle cx="503.1" cy="522.4" r="1.5" fill="#e8eef7"/><text x="503.1" y="513.9" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Proteus</text><ellipse cx="450" cy="450" rx="375.5" ry="241.3" fill="none" stroke="#f0a5a5" stroke-opacity=".5" stroke-width="1" stroke-dasharray="4 4"/><circle cx="701.9" cy="629" r="8.6" fill="#e8b4b4"/><text x="701.9" y="613.4" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">Triton</text><text x="26" y="42" font-size="12" fill="#94a3b8">Off frame: Nereid 16x further out</text><text x="26" y="60" font-size="12" fill="#94a3b8">Orbit sizes, orbit speeds and the planet’s own disc are to scale; the moons are drawn 6x oversize to be visible at all.</text><text x="26" y="76" font-size="12" fill="#94a3b8">Where each moon sits on its orbit is not solved for here — watch the motion, not the position.</text></svg></div>
         <div class="sol-ptip" id="sol-ptip" role="status" hidden></div>
 
         <div class="sol-overlay">
@@ -1836,74 +1838,74 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       <div class="wc-frow"><span>Axial tilt</span><b>28.32°</b></div>
       <div class="wc-frow"><span>Temperature</span><b><span data-u="C" data-v="-200" data-s="0">−200 °C</span> at the cloud tops</b></div>
       <div class="wc-frow"><span>Moons</span><b>16</b></div>
-      <div class="wc-frow"><span>Atmosphere</span><b>Hydrogen, helium and methane — the same recipe as Uranus, and a deeper blue nobody has fully explained</b></div>
+      <div class="wc-frow"><span>Atmosphere</span><b>Hydrogen, helium and methane, much like Uranus. A thinner haze makes Neptune look slightly bluer</b></div>
     </div>
-    <p class="hint">The mass is worked out from Neptune’s gravitational parameter and the gravity from that and its radius; the year comes from Kepler’s third law and the width is the same figure the simulator draws with. None of them is typed in beside the picture, so none of them can disagree with it.</p>
+    <p class="hint">New words: <strong>mass</strong> is how much stuff something is made of. <strong>Axial tilt</strong> is how far a planet leans. An <strong>AU</strong> is the distance from Earth to the Sun, about 150 million km.</p>
   </div>
   <div class="card">
     <h2>The moons of Neptune</h2>
-    <p>Neptune has <strong>16 confirmed moons</strong>, of which the 12 below are large enough to be worth drawing. The rest are mostly a few kilometres of captured rubble on distant, tilted orbits. Every distance and period here is real, and they are not independent: each pair has to satisfy Kepler’s third law against Neptune’s mass, which is how this table is checked rather than trusted.</p>
+    <p>Neptune has <strong>16 known moons</strong>. The 12 below are the ones we draw. Most of the others are small, dark and far out. Look down the list: the farther out a moon is, the longer its trip takes.</p>
     <div class="mn-tablewrap">
       <table class="mn-table sol-table">
         <thead><tr><th>Moon</th><th>Distance</th><th>Orbit</th><th>Width</th><th></th></tr></thead>
         <tbody>
-        <tr><th>Larissa</th><td><span data-u="km" data-v="73548" data-s="5">73,548 km</span></td><td>13.3 h</td><td><span data-u="km" data-v="194" data-s="0">194 km</span></td><td>Battered and irregular, inside the ring system</td></tr>
-        <tr><th>Proteus</th><td><span data-u="km" data-v="117647" data-s="5">117,647 km</span></td><td>1.12 d</td><td><span data-u="km" data-v="420" data-s="0">420 km</span></td><td>About as large as a body can get and stay this lumpy</td></tr>
-        <tr><th>Triton</th><td><span data-u="km" data-v="354759" data-s="5">354,759 km</span></td><td>5.88 d ↺</td><td><span data-u="km" data-v="2706.8" data-s="0">2,707 km</span></td><td>Orbits backwards, so it was captured — and is spiralling in</td></tr>
-        <tr><th>Nereid</th><td><span data-u="km" data-v="5513818" data-s="5">5,513,818 km</span></td><td>360.1 d</td><td><span data-u="km" data-v="340" data-s="0">340 km</span></td><td>The most eccentric orbit of any large moon: 1.4 to 9.6 million km</td></tr>
-        <tr><th>Naiad</th><td><span data-u="km" data-v="48227" data-s="5">48,227 km</span></td><td>7.1 h</td><td><span data-u="km" data-v="66" data-s="-1">66.0 km</span></td><td>Closest in, and tilted 5 degrees to the rest - still settling after Triton arrived</td></tr>
-        <tr><th>Thalassa</th><td><span data-u="km" data-v="50075" data-s="5">50,075 km</span></td><td>7.5 h</td><td><span data-u="km" data-v="82" data-s="-1">82.0 km</span></td><td>Dances an avoidance pattern with Naiad every time they pass</td></tr>
-        <tr><th>Despina</th><td><span data-u="km" data-v="52526" data-s="5">52,526 km</span></td><td>8.0 h</td><td><span data-u="km" data-v="150" data-s="0">150 km</span></td><td>Shepherds the inner edge of the Le Verrier ring</td></tr>
-        <tr><th>Galatea</th><td><span data-u="km" data-v="61953" data-s="5">61,953 km</span></td><td>10.3 h</td><td><span data-u="km" data-v="176" data-s="0">176 km</span></td><td>Holds the Adams ring arcs together - the ring is clumpy, and this is why</td></tr>
-        <tr><th>Hippocamp</th><td><span data-u="km" data-v="105283" data-s="5">105,283 km</span></td><td>22.8 h</td><td><span data-u="km" data-v="34.8" data-s="-1">34.8 km</span></td><td>Found in 2013 in old Hubble frames: chipped off Proteus by a comet strike</td></tr>
-        <tr><th>Halimede</th><td><span data-u="km" data-v="16611000" data-s="5">16,611,000 km</span></td><td>1,879.7 d ↺</td><td><span data-u="km" data-v="62" data-s="-1">62.0 km</span></td><td>Probably a chip off Nereid - same colour, crossing orbits</td></tr>
-        <tr><th>Sao</th><td><span data-u="km" data-v="22228000" data-s="5">22,228,000 km</span></td><td>2,914.1 d</td><td><span data-u="km" data-v="44" data-s="-1">44.0 km</span></td><td>Prograde, unlike most captures, and takes eight years to go round</td></tr>
-        <tr><th>Laomedeia</th><td><span data-u="km" data-v="23567000" data-s="5">23,567,000 km</span></td><td>3,167.9 d</td><td><span data-u="km" data-v="42" data-s="-1">42.0 km</span></td><td>Found in 2002, and named after a Nereid of Greek myth like the rest</td></tr>
+        <tr><th>Larissa</th><td><span data-u="km" data-v="73548" data-s="5">73,548 km</span></td><td>13.3 h</td><td><span data-u="km" data-v="194" data-s="0">194 km</span></td><td>Lumpy and battered, close to the rings</td></tr>
+        <tr><th>Proteus</th><td><span data-u="km" data-v="117647" data-s="5">117,647 km</span></td><td>1.12 d</td><td><span data-u="km" data-v="420" data-s="0">420 km</span></td><td>About as big as a moon can be and still be lumpy</td></tr>
+        <tr><th>Triton</th><td><span data-u="km" data-v="354759" data-s="5">354,759 km</span></td><td>5.88 d ↺</td><td><span data-u="km" data-v="2706.8" data-s="0">2,707 km</span></td><td>Orbits backwards, so Neptune probably captured it</td></tr>
+        <tr><th>Nereid</th><td><span data-u="km" data-v="5513818" data-s="5">5,513,818 km</span></td><td>360.1 d</td><td><span data-u="km" data-v="340" data-s="0">340 km</span></td><td>Its distance from Neptune changes from 1.4 to 9.6 million km</td></tr>
+        <tr><th>Naiad</th><td><span data-u="km" data-v="48227" data-s="5">48,227 km</span></td><td>7.1 h</td><td><span data-u="km" data-v="66" data-s="-1">66.0 km</span></td><td>The closest moon to Neptune, on a tilted orbit</td></tr>
+        <tr><th>Thalassa</th><td><span data-u="km" data-v="50075" data-s="5">50,075 km</span></td><td>7.5 h</td><td><span data-u="km" data-v="82" data-s="-1">82.0 km</span></td><td>Passes close to Naiad again and again, but they never crash</td></tr>
+        <tr><th>Despina</th><td><span data-u="km" data-v="52526" data-s="5">52,526 km</span></td><td>8.0 h</td><td><span data-u="km" data-v="150" data-s="0">150 km</span></td><td>Orbits just inside one of Neptune’s rings</td></tr>
+        <tr><th>Galatea</th><td><span data-u="km" data-v="61953" data-s="5">61,953 km</span></td><td>10.3 h</td><td><span data-u="km" data-v="176" data-s="0">176 km</span></td><td>Its gravity helps keep a ring in clumps</td></tr>
+        <tr><th>Hippocamp</th><td><span data-u="km" data-v="105283" data-s="5">105,283 km</span></td><td>22.8 h</td><td><span data-u="km" data-v="34.8" data-s="-1">34.8 km</span></td><td>Found in 2013. Probably a chip knocked off Proteus</td></tr>
+        <tr><th>Halimede</th><td><span data-u="km" data-v="16611000" data-s="5">16,611,000 km</span></td><td>1,879.7 d ↺</td><td><span data-u="km" data-v="62" data-s="-1">62.0 km</span></td><td>Possibly a chip off Nereid</td></tr>
+        <tr><th>Sao</th><td><span data-u="km" data-v="22228000" data-s="5">22,228,000 km</span></td><td>2,914.1 d</td><td><span data-u="km" data-v="44" data-s="-1">44.0 km</span></td><td>Takes eight years to go around once</td></tr>
+        <tr><th>Laomedeia</th><td><span data-u="km" data-v="23567000" data-s="5">23,567,000 km</span></td><td>3,167.9 d</td><td><span data-u="km" data-v="42" data-s="-1">42.0 km</span></td><td>Found in 2002, and named after a sea nymph</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="hint">↺ marks a moon going round backwards. This system is the picture at the top of this page — press Play and watch these periods run.</p>
+    <p class="hint">↺ means the moon orbits backwards. d = Earth days, h = hours. Press Play on the picture at the top to watch them race.</p>
   </div>
   <div class="card sol-moonlead">
     <h2>The moons of Neptune, one at a time</h2>
-    <p>The table above has every figure — how far out, how long a lap takes, how wide. What follows is what those figures cannot tell you: what each one is actually like, who found it and when, and what is still argued about it.</p>
+    <p>What is each moon like, who found it, and what do scientists still want to know? Meet them one at a time.</p>
   </div>
   <div class="card sol-moon" id="moon-proteus">
     <h2>Proteus</h2>
-    <p class="sub">Just about the largest a body can be and still not be round.</p>
+    <p class="sub">A large, dark moon with a lumpy shape.</p>
     <div class="wc-facts sol-moonfacts">
       <div class="wc-frow"><span>Across</span><b><span data-u="km" data-v="420" data-s="0">420 km</span></b></div>
       <div class="wc-frow"><span>Distance from Neptune</span><b><span data-u="km" data-v="117647" data-s="5">117,647 km</span></b></div>
       <div class="wc-frow"><span>One orbit</span><b>1.12 days</b></div>
-      <div class="wc-frow"><span>Found</span><b>Voyager 2, 1989 — too dark and too close to Neptune to be seen from Earth</b></div>
+      <div class="wc-frow"><span>Found</span><b>Voyager 2, 1989</b></div>
     </div>
     <ul class="sol-facts">
-      <li>It sits right at the size where gravity starts winning against material strength, and it has not quite lost.</li>
+      <li>Larger worlds are pulled into balls by their own gravity. Proteus is just about as big as something can be without becoming round.</li>
     </ul>
 
   </div>
   <div class="card sol-moon" id="moon-triton">
     <h2>Triton</h2>
-    <p class="sub">It orbits backwards, which means Neptune did not make it — Neptune caught it.</p>
+    <p class="sub">A large moon that orbits backwards.</p>
     <div class="wc-facts sol-moonfacts">
       <div class="wc-frow"><span>Across</span><b><span data-u="km" data-v="2706.8" data-s="0">2,707 km</span></b></div>
       <div class="wc-frow"><span>Distance from Neptune</span><b><span data-u="km" data-v="354759" data-s="5">354,759 km</span></b></div>
       <div class="wc-frow"><span>One orbit</span><b>5.88 days — backwards</b></div>
-      <div class="wc-frow"><span>Found</span><b>William Lassell, 1846, seventeen days after Neptune itself was found</b></div>
+      <div class="wc-frow"><span>Found</span><b>William Lassell, 1846, just 17 days after Neptune was found</b></div>
     </div>
     <ul class="sol-facts">
-      <li>It is a captured Kuiper Belt object, and the only large moon in the solar system on a retrograde orbit.</li>
-      <li>Geysers of nitrogen erupt several kilometres up and are blown downwind into dark streaks. Voyager 2 caught them in 1989.</li>
-      <li>At 38 kelvin it is the coldest surface ever measured anywhere in the solar system.</li>
-      <li>Its "cantaloupe terrain" — dimpled, and almost uncratered — means the surface is being renewed.</li>
+      <li>It is the only large moon that goes around its planet the wrong way. Neptune probably captured it.</li>
+      <li>Dark plumes shoot up about 8 km from its icy ground. Voyager 2 saw them in 1989.</li>
+      <li>Its surface is about −235 °C, one of the coldest ever measured.</li>
+      <li>Part of the ground is bumpy like the skin of a cantaloupe. It has few craters, so it must be fairly young.</li>
     </ul>
-    <h3>Still unsettled</h3>
-    <p>What drives the geysers is still argued: a solid-state greenhouse warming nitrogen ice from below is the leading idea, and it has never been observed directly.</p>
-    <p>Because it orbits backwards, tides are dragging it in. In about three and a half billion years it will pass Neptune’s Roche limit and become a ring.</p>
+    <h3>What we don’t know yet</h3>
+    <p>What powers the plumes? Sunlight may be warming nitrogen under clear ice until it bursts out.</p>
+    <p>Triton is slowly moving closer to Neptune. In about three and a half billion years it may be torn apart into a ring.</p>
   </div>
   <div class="card sol-moon" id="moon-nereid">
     <h2>Nereid</h2>
-    <p class="sub">The most eccentric orbit of any moon in the solar system.</p>
+    <p class="sub">A moon with a very stretched orbit.</p>
     <div class="wc-facts sol-moonfacts">
       <div class="wc-frow"><span>Across</span><b><span data-u="km" data-v="340" data-s="0">340 km</span></b></div>
       <div class="wc-frow"><span>Distance from Neptune</span><b><span data-u="km" data-v="5513818" data-s="5">5,513,818 km</span></b></div>
@@ -1911,53 +1913,55 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
       <div class="wc-frow"><span>Found</span><b>Gerard Kuiper, 1949</b></div>
     </div>
     <ul class="sol-facts">
-      <li>Its distance from Neptune varies by a factor of seven over one orbit — it is almost certainly a survivor of whatever disruption Triton’s capture caused.</li>
+      <li>At its farthest, it is seven times as far from Neptune as at its closest. The arrival of Triton may have thrown it onto this path.</li>
     </ul>
 
   </div>
   <div class="card">
     <h2>When Earth and Neptune are next closest</h2>
-    <p>Both planets are moving, so the gap between them swings enormously — and the closest approaches are not all equal, because the orbits are ellipses rather than circles. These are the next four, solved from the orbits rather than looked up.</p>
+    <p>Earth and Neptune are both moving, so the distance between them keeps changing. Their orbits are slightly oval, so some close passes are closer than others. Here are the next four.</p>
     <div class="wc-facts">
       <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2027-09-27" data-sol-date="2027-09-27">September 27, 2027</a></span><b>28.869 AU — light takes 4.0 hours</b></div>
       <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2028-09-29" data-sol-date="2028-09-29">September 29, 2028</a></span><b>28.863 AU — light takes 4.0 hours</b></div>
       <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2029-10-01" data-sol-date="2029-10-01">October 1, 2029</a></span><b>28.858 AU — light takes 4.0 hours</b></div>
       <div class="wc-frow"><span><a href="/solar-system-simulator/?date=2030-10-04" data-sol-date="2030-10-04">October 4, 2030</a></span><b>28.853 AU — light takes 4.0 hours</b></div>
     </div>
-    <p class="hint">Click a date to take the simulator there. These are minimum-distance moments, which fall near — but not exactly on — opposition.</p>
+    <p class="hint">Choose a date to see it in the simulator. One AU is the distance from Earth to the Sun.</p>
   </div>
   <div class="card">
     <h2>Neptune: things worth knowing</h2>
     <ul class="sol-facts">
-      <li>It was predicted before it was seen. Irregularities in Uranus's orbit were used to calculate where an unseen planet had to be, and it was found in 1846 within a degree of the predicted spot.</li>
-      <li>The fastest winds in the solar system blow here — up to about 2,100 km/h — on the planet that receives the least sunlight of the eight.</li>
-      <li>Neptune radiates 2.6 times as much energy as it gets from the Sun. Where that heat comes from, on a planet the same size and age as Uranus, is unknown.</li>
-      <li>Triton orbits backwards, which means it did not form there: it was captured, almost certainly from the Kuiper belt. It is also geologically active, with nitrogen geysers, and it is spiralling inward.</li>
-      <li>One Neptune year is 164.8 Earth years. It completed its first full orbit since discovery in 2011.</li>
-      <li>The Great Dark Spot photographed by Voyager 2 in 1989 had vanished by the time Hubble looked in 1994. Others have appeared and gone since.</li>
+      <li>Neptune was found with math. Uranus was drifting off its expected path, so astronomers worked out where an unseen planet must be. In 1846 they looked, and there it was.</li>
+      <li>It has the fastest winds of any planet, up to about 2,000 km/h.</li>
+      <li>Neptune gives off about 2.6 times as much energy as it gets from the Sun.</li>
+      <li>Its big moon Triton orbits backwards. Triton probably began as a separate world that Neptune’s gravity captured.</li>
+      <li>One year on Neptune lasts 165 Earth years. In 2011 it finished its first full trip since it was discovered.</li>
+      <li>Voyager 2 saw a giant dark storm in 1989. When the Hubble telescope looked in 1994, it was gone. Others have come and gone since.</li>
+      <li>Neptune is not really deep blue. The famous Voyager 2 pictures had their color strengthened. A 2024 study showed that Neptune and Uranus are nearly the same pale blue-green.</li>
     </ul>
   </div>
   <div class="card sol-open">
     <h2>What we still don’t know about Neptune</h2>
-    <p class="sub">Every one of these is genuinely unsettled — not simplified for the page, not waiting on a textbook update.</p>
-    <h3>Why is Neptune so much warmer inside than Uranus?</h3>
-    <p>Same size, same composition, same era — and one has an internal heat engine while the other does not. Every explanation offered (a different impact history, layered convection, helium raining out of the interior) is a hypothesis without a decisive measurement, and only a mission to one or both of them would change that.</p>
-    <h3>What powers those winds?</h3>
-    <p>Neptune receives about 0.1% of the sunlight Earth does, and generates the strongest winds anywhere. Internal heat is the presumed engine, but the mechanism that turns it into 2,000 km/h zonal jets has not been demonstrated.</p>
-    <h3>How was Triton captured without wrecking the system?</h3>
-    <p>Capturing a body that large normally requires shedding an enormous amount of energy. The favoured route is that Triton arrived as half of a binary and its partner was flung away, leaving Triton bound. Whatever happened, it would have destroyed Neptune's original moons — which is consistent with the odd, sparse system that is there now.</p>
+    <p class="sub">Scientists are still working on these. Maybe one day you will help answer one.</p>
+    <h3>Why is it warmer inside than Uranus?</h3>
+    <p>They are about the same size and made of the same things, but Neptune gives off much more heat. They may have had different crashes long ago, or be layered differently inside. A spacecraft would need to visit to find out.</p>
+    <h3>What drives the winds?</h3>
+    <p>Neptune gets about a thousandth of the sunlight that Earth does, so the Sun cannot be doing all the work. Heat from inside the planet probably helps. How it makes winds that fast is not clear.</p>
+    <h3>How did Neptune catch Triton?</h3>
+    <p>Triton may once have had a partner. As the pair passed Neptune, the partner was thrown away and Triton was left behind. That would have made a mess of any moons Neptune already had.</p>
   </div>
   <div class="card">
-    <h2>Recently learned about Neptune</h2>
+    <h2>What’s new about Neptune</h2>
     <div class="wc-facts">
-      <div class="wc-frow"><span>March 2025</span><b>JWST made the first confirmed detection of aurorae on Neptune, in infrared — they had been looked for since Voyager 2 and never seen. The same data showed the upper atmosphere has cooled by several hundred degrees since 1989, which nobody predicted.</b></div>
-      <div class="wc-frow"><span>2023</span><b>JWST imaged Neptune's rings more clearly than anything since Voyager 2, including the faint dust bands, and picked out seven of its moons in a single exposure.</b></div>
+      <div class="wc-frow"><span>March 2025</span><b>The Webb telescope took the first clear pictures of Neptune’s auroras. It also found that the planet’s upper air has cooled a lot since 1989.</b></div>
+      <div class="wc-frow"><span>January 2024</span><b>Scientists corrected old pictures and showed that Neptune is a pale blue-green, very much like Uranus.</b></div>
+      <div class="wc-frow"><span>2023</span><b>Webb took the clearest picture of Neptune’s rings since Voyager 2 flew past in 1989.</b></div>
     </div>
-    <p class="hint">Findings reviewed August 2026. Space science moves; a date on a finding is part of the finding.</p>
+    <p class="hint">Last checked December 2026. New missions can change what we know.</p>
   </div>
   <div class="card">
     <h2>The rest of the system</h2>
-    <p>Inward: <a href="/uranus-and-moons-simulator/">Uranus</a>. Outward: <a href="/pluto-and-moons-simulator/">Pluto</a>. Or step out: <a href="/planets/">all the planets</a>, a picture and a paragraph each, and the <a href="/solar-system-simulator/">solar system simulator</a>, where every orbit runs at once.</p>
+    <p>Next planet toward the Sun: <a href="/uranus-and-moons-simulator/">Uranus</a>. Next one out: <a href="/pluto-and-moons-simulator/">Pluto</a>. You can also compare <a href="/planets/">all the planets</a> side by side.</p>
     <div class="chips">
       <a class="chip" href="/mercury-simulator/">Mercury</a>
       <a class="chip" href="/venus-simulator/">Venus</a>
@@ -1973,7 +1977,7 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   </div>
   <div class="card">
     <h2>Make a link to a particular view</h2>
-    <p>The date, the zoom, the span, the speed, the layers and any flight path are all in the address bar, so copying the URL shares exactly what is on screen. Set it up above, then take the link — it is the quickest way to hand a class one specific thing to look at.</p>
+    <p>The link below opens the simulator exactly as you have it now, with the same date and view. Set it up, then copy the link to share it with a friend or a class.</p>
     <p class="sim-urlrow">
       <input type="text" id="sol-url" class="sim-url" readonly aria-label="Link to this view" value="https://timeandspace.science/neptune-and-moons-simulator/">
       <button type="button" class="chip chip-alt" id="sol-copy" data-sol-inert disabled>Copy link</button>
@@ -1981,42 +1985,56 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <p class="sim-sum" id="sol-sum"></p>
   </div>
   <div class="card">
-    <h2>The other simulator</h2>
-    <p>This one is about the whole system. If the question is where the sun and the moon are <em>from where you are standing</em> — what time the sun comes up, why tonight's moon is the shape it is — that is the <a href="/sun-moon-earth-movement-simulator/">Sun, Earth &amp; Moon movement simulator</a>, which has a page for every city and a slider over a day, a week or a month. Between the two is <a href="/earth-sun-moon-orbit-simulator/">the three bodies moving together</a> — Earth going round the sun, the moon going round the Earth, on one screen and openly not to scale, keeping only the real ratio between the two periods.</p>
-    <p>And for <em>why</em> any of it stays up: the <a href="/orbital-velocity-simulator/">orbital velocity simulator</a> takes one planet and lets you set its distance and its sideways speed by hand, so you can watch the balance that holds every orbit here — and break it, into an ellipse, an escape, or a fall into the sun.</p>
+    <h2>Try another simulator</h2>
+    <p>Want to know where the Sun and Moon are in <em>your</em> sky? Try the <a href="/sun-moon-earth-movement-simulator/">Sun, Earth &amp; Moon movement simulator</a>. You can pick your own city. To see Earth circle the Sun while the Moon circles Earth, open <a href="/earth-sun-moon-orbit-simulator/">the three moving together</a>.</p>
+    <p>Why don’t planets fall into the Sun? In the <a href="/orbital-velocity-simulator/">orbital velocity simulator</a> you choose a planet’s speed and see whether it stays in orbit, flies away or falls in.</p>
     <p class="hint">Also: <a data-paused-href="/classroom/">the classroom guide</a> · <a href="/sun/">sunrise &amp; sunset by city</a> · <a href="/moon/">moon phase &amp; moonrise</a> · <a href="/moon/eclipses/">lunar eclipses</a> · <a href="/methodology/moon-phase/">how the positions are worked out</a></p>
   </div>
   <div class="card tool-about">
-    <h2>Neptune: questions without settled answers</h2>
-    <p><strong>Why is Neptune so much warmer inside than Uranus?</strong> Same size, same composition, same era — and one has an internal heat engine while the other does not. Every explanation offered (a different impact history, layered convection, helium raining out of the interior) is a hypothesis without a decisive measurement, and only a mission to one or both of them would change that.</p>
-    <p><strong>What powers those winds?</strong> Neptune receives about 0.1% of the sunlight Earth does, and generates the strongest winds anywhere. Internal heat is the presumed engine, but the mechanism that turns it into 2,000 km/h zonal jets has not been demonstrated.</p>
-    <p><strong>How was Triton captured without wrecking the system?</strong> Capturing a body that large normally requires shedding an enormous amount of energy. The favoured route is that Triton arrived as half of a binary and its partner was flung away, leaving Triton bound. Whatever happened, it would have destroyed Neptune&#39;s original moons — which is consistent with the odd, sparse system that is there now.</p>
+    <h2>Neptune: what scientists still want to know</h2>
+    <p><strong>Why is it warmer inside than Uranus?</strong> They are about the same size and made of the same things, but Neptune gives off much more heat. They may have had different crashes long ago, or be layered differently inside. A spacecraft would need to visit to find out.</p>
+    <p><strong>What drives the winds?</strong> Neptune gets about a thousandth of the sunlight that Earth does, so the Sun cannot be doing all the work. Heat from inside the planet probably helps. How it makes winds that fast is not clear.</p>
+    <p><strong>How did Neptune catch Triton?</strong> Triton may once have had a partner. As the pair passed Neptune, the partner was thrown away and Triton was left behind. That would have made a mess of any moons Neptune already had.</p>
   </div>
 <section class="card" id="triton-orbit"><h2>Why does Triton orbit backwards?</h2><p>Triton moves around Neptune in the opposite direction to Neptune’s spin. This is called a retrograde orbit. It is strong evidence that Triton formed elsewhere and was later captured, rather than forming from a disk around Neptune.</p><p>Scientists think Triton may have come from the Kuiper belt. Its capture is an explanation supported by its unusual orbit, not an event anyone observed. Compare Triton’s orbital direction with Neptune’s rotation in the model.</p><p class="hint">Source: <a href="https://science.nasa.gov/neptune/moons/triton/">NASA Science</a></p></section>  <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
   <p class="footer copyright">© 2026 Time and Space Science. All rights reserved.</p>
   <p class="footer sitelinks">Gravity, motion, time and space — one set of rules, seen from different sides: <a href="/questions/">common questions</a> · <a href="/glossary/">the glossary</a> · <a href="/news/">science news</a> · <a href="/sun-moon-earth-movement-simulator/">the Sun, Earth &amp; Moon</a> · <a href="/day-night-map/">day &amp; night on Earth</a> · <a href="/solar-system-simulator/">the solar system</a> · <a href="/planets/">the planets</a> · <a href="/orbital-velocity-simulator/">gravity &amp; orbits</a> · <a href="/sun/">sunrise &amp; sunset</a> · <a href="/moon/">moon phases</a> · <a href="/world-clock/">time zones</a></p>
   <p class="footer sitelinks">Built to be taken apart in a classroom, and by anyone else who is curious. <a href="/about/">About this site</a>.</p>
 </div>
-<script defer src="/assets/js/sol-neptune.e95566638a.js"></script><script>(function(){
+<script defer src="/assets/js/sol-neptune.5a9987ef21.js"></script><script>(function(){
   document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var d=document.querySelector('.lesson-model[open]');if(d){d.open=false;d.querySelector('summary').focus();}});
   document.addEventListener('click',function(e){document.querySelectorAll('.lesson-model[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});
 })();</script>
 <script defer src="/assets/js/visit.b8269d0c23.js"></script>
 <div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
 <script data-ac="privacy">(function(){
-  try{if(localStorage.getItem("ac_consent"))return;}catch(_){}
+  var saved="";try{saved=localStorage.getItem("ac_consent")||"";}catch(_){}
+  /* tells Zaraz, which delivers GA4, whether it may run. setAll, not set():
+     purpose ids are generated in the Cloudflare dashboard, and this file cannot
+     know them. Skipped when Zaraz already holds the same answer. */
+  function analytics(ok){
+    function tell(){try{
+      var c=window.zaraz.consent,now=c.getAll(),same=true;for(var k in now)if(now[k]!==ok)same=false;
+      if(same)return;c.setAll(ok);c.modal=false;if(ok)c.sendQueuedEvents();}catch(_){}}
+    if(window.zaraz&&zaraz.consent&&zaraz.consent.APIReady)tell();else document.addEventListener("zarazConsentAPIReady",tell);
+  }
+  if(navigator.globalPrivacyControl||saved==="denied"){analytics(false);return;}
+  if(saved==="granted"){analytics(true);return;}
   var GDPR=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
   /* "dismissed" stores the choice-not-to-choose: the strip stops nagging, no
    * consent is recorded (so under GDPR analytics consent stays not-granted). */
   function setConsent(v){
     try{localStorage.setItem("ac_consent",v);}catch(_){}
-    try{if(v!=="dismissed"&&window.zaraz&&zaraz.consent){zaraz.consent.set({analytics:v==="granted"});zaraz.consent.sendQueuedEvents&&zaraz.consent.sendQueuedEvents();}}catch(_){}
+    if(v!=="dismissed")analytics(v==="granted");
     var el=document.getElementById("ac-privacy");if(el)el.hidden=true;
   }
   function show(g){
     if(!g||!g.country)return;
     var isGdpr=GDPR.indexOf(g.country)>-1, isCcpa=g.country==="US"&&g.region==="CA";
-    if(!isGdpr&&!isCcpa)return;
+    /* Zaraz holds analytics back from everyone until told otherwise. Only where
+       the law asks first does it stay held; an unknown place stays held too. */
+    if(!isGdpr)analytics(true);
+    if((!isGdpr&&!isCcpa)||saved)return;
     var el=document.getElementById("ac-privacy"),txt=document.getElementById("ac-privacy-text"),act=document.getElementById("ac-privacy-actions");
     if(!el)return;
     if(isGdpr){
