@@ -4931,6 +4931,9 @@ on in Cloudflare Zaraz and assigned to Google Analytics.
 - The Pluto view now reaches 60 AU so the new world clears the buttons on phones.
 - The "On Tuesday, Boston has high tides at…" sentence rewrites itself at the
   station's midnight from the two weeks of tides in the page (`tdSay`, build-tides).
+- Do not push the work branch and `main` in one go: Cloudflare built the shared
+  commit as a branch PREVIEW only and the live site stayed old. Push `main` alone
+  when it should publish, or start `rebuild.yml` by hand.
 **Open:** Zaraz Consent Management still does not show as on at the live site.
 
 ## 2026-12-22: banner centred, morning publish to follow the news
