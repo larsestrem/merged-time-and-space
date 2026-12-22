@@ -2,7 +2,7 @@
 
 > Free, no-sign-up clock tools and astronomy simulators that run entirely in the browser.
 > Static pages on Cloudflare Pages; no accounts, no tracking beyond analytics,
-> nothing to install. 4027 pages in all.
+> nothing to install. 4028 pages in all.
 
 Everything below is a real, permanent URL. Figures on time-and-sky pages are
 computed, not scraped: the methodology pages state the method and its limits.
@@ -24,6 +24,7 @@ computed, not scraped: the methodology pages state the method and its limits.
 - [Rocket launch simulator](https://timeandspace.science/rocket-launch-simulator/) — 4 pages: When the next launch window to Mars, Jupiter and Saturn opens, what it costs, and how the real missions compare.
 - [Questions & concepts](https://timeandspace.science/concepts/) — 22 pages: One question per URL, answered in the first paragraph: why we have seasons, what causes tides, why the moon changes shape, what a time zone is — each with a computed drawing.
 - [Glossary](https://timeandspace.science/glossary/): Every term on the site, A to Z, each linking to the question page that explains it.
+- [Space and Earth science news](https://timeandspace.science/news/): New discoveries about planets, moons, stars, comets, tides and spaceflight, added daily with a summary and a link to each source, plus a list of coming sky events.
 - [Sky, season and clock-change countdowns](https://timeandspace.science/astronomy-countdowns/) — 10 pages: Solstices, equinoxes, eclipses, meteor showers and daylight saving changes.
 - [Methodology](https://timeandspace.science/methodology/) — 6 pages: How each figure on the site is worked out, and where it stops being reliable.
 - [Classroom](https://timeandspace.science/classroom/) — 4 pages: The invitation to teachers: bring a lesson you're proud of, we develop it together — on our tools or tools we build for it — and publish it free for every teacher.
