@@ -57,7 +57,7 @@ const num = (n, d = 0) => n.toLocaleString("en-US", { minimumFractionDigits: d, 
    Node reimplementation of it, so the card cannot draw a belt in a different
    place from the page it links to. Only the two modules that view needs are
    instantiated — there are no moons and no transfers in it. */
-const SSR = new Function(`${PLANETS_JS}\n${SMALL_JS}\n${SOLAR_JS}\nreturn { solSvg: solSvg };`)();
+const SSR = new Function(`${PLANETS_JS}\n${SMALL_JS}\n${SOLAR_JS}\nreturn { solSvg: solSvg, solFarPos: solFarPos, SOL_FAR: SOL_FAR };`)();
 const beltFigure = () => SSR.solSvg(+NOW, "belt", { tilt: 52, tiltExag: 7, belt: 1 });
 
 /* ---------------------------------------------------------------------------
@@ -163,6 +163,37 @@ ${/* escaped first, THEN the temperature figures wrapped: the escape has to
 `;
 };
 
+/* Last, after Pluto: a world nobody has measured yet. The kicker says candidate,
+   not dwarf planet, and the picture is its path in the simulator (solSvg again)
+   because no telescope has seen more than a dot. */
+const newWorldCard = () => {
+  const [t0, q, e] = NEW_WORLD.passes[0], t1 = NEW_WORLD.passes[1][0], years = (t1 - t0) / 31557600000;
+  const now = SSR.solFarPos(SSR.SOL_FAR[0], +NOW), url = NEW_WORLD.path;
+  return `  <div class="card sol-plan" id="${esc(NEW_WORLD.slug)}">
+    <div class="sol-planrow">
+      <div class="sol-planart">
+        <span class="sol-planbelt">${SSR.solSvg(+NOW, "pluto", { tilt: 52 }).replace(/<text[^>]*>[^<]*are all inside this ring<\/text>/, "").replace(/(id="|url\(#)([op]g\d)/g, "$1nw-$2")}</span>
+      </div>
+      <div class="sol-planbody">
+        <p class="sol-plankind">Dwarf planet candidate · beyond Neptune</p>
+        <h2><a href="${url}">${esc(NEW_WORLD.name)}</a></h2>
+        <p class="sub">A large, icy world announced in October 2026.</p>
+        <p>It may be a dwarf planet, like Pluto. Nobody has measured it well enough to be sure, so astronomers call it a <strong>candidate</strong>. It is smaller than our Moon, and it does not have a real name yet.</p>
+        <p>The dashed line in the picture is its path. Even the biggest telescopes see it only as a dot, so there is no picture of its surface.</p>
+        <div class="wc-facts sol-planfacts">
+          <div class="wc-frow"><span>Distance from the Sun now</span><b>${num(now.r, 1)} AU. Light takes ${lightTime(now.r)}</b></div>
+          <div class="wc-frow"><span>Closest and farthest</span><b>${num(q, 0)} AU and ${num(q * (1 + e) / (1 - e), 0)} AU</b></div>
+          <div class="wc-frow"><span>Its year</span><b>About ${num(years, 0)} Earth years</b></div>
+          <div class="wc-frow"><span>Width</span><b>Not measured yet</b></div>
+          <div class="wc-frow"><span>Moons</span><b>None found so far</b></div>
+        </div>
+        <p class="sol-planmore"><a class="chip chip-alt" href="${url}">More about ${esc(NEW_WORLD.name)} →</a></p>
+      </div>
+    </div>
+  </div>
+`;
+};
+
 /* ---------------------------------------------------------------------------
  * The page
  * ------------------------------------------------------------------------- */
@@ -172,9 +203,10 @@ ${/* escaped first, THEN the temperature figures wrapped: the escape has to
 /* the same order the cards are in */
 const JUMP = FACTS.bodies.flatMap((b) => b.slug === "mars" ? [b, { slug: "asteroid-belt" }] : [b]);
 const openCard = () => `  <div class="card sol-planlead">
-    <p>Start at the Sun and travel outward. The asteroid belt comes after Mars, and Pluto, a dwarf planet, comes last. Choose a world to jump to it.</p>
+    <p>Start at the Sun and travel outward. The asteroid belt comes after Mars, and Pluto, a dwarf planet, comes after Neptune. Last is a new world that may be a dwarf planet too. Choose a world to jump to it.</p>
     <nav class="sol-planjump" aria-label="Jump to a world">
 ${JUMP.map((b) => `      <a class="chip" href="#${esc(b.slug)}">${b.slug === "asteroid-belt" ? "Asteroid belt" : esc(b.name)}</a>`).join("\n")}
+      <a class="chip" href="#${esc(NEW_WORLD.slug)}">${esc(NEW_WORLD.name)}</a>
     </nav>
     <p class="sol-planjump">
       <a class="chip chip-alt" href="${SOLAR_HUB}">Open the solar system simulator →</a>
@@ -199,7 +231,6 @@ const scaleCard = () => {
 
 const elsewhereCard = () => `  <div class="card">
     <h2>Other things out there</h2>
-    <p><strong>A possible new dwarf planet.</strong> In 2026 astronomers found a large, icy world beyond Pluto. <a href="${NEW_WORLD.path}">Meet ${NEW_WORLD.name}</a> and follow its path.</p>
     <p><strong>Comets.</strong> <a href="${COMETS_PATH}">Comets</a> visit from far beyond the planets and grow tails near the Sun. Follow <a href="${COMETS_PATH}halley/">Halley’s Comet</a> and see how old you will be when it returns. Want to go exploring yourself? <a href="${LAUNCH_PATH}">Launch a spacecraft</a> to Mars, Jupiter or Saturn.</p>
     <p class="hint">Closer to home: <a href="/sun-moon-earth-movement-simulator/">the sun and moon from your own town</a> · <a href="/earth-and-moon-simulator/">Earth and the Moon to scale</a> · <a href="/moon/">tonight's moon phase</a> · <a href="/sun/">sunrise and sunset by city</a> · <a href="/classroom/">the classroom guide</a></p>
   </div>
@@ -225,6 +256,7 @@ function build() {
     cards += planetCard(b, i);
     if (b.slug === "mars") cards += beltCard(belt);
   });
+  cards += newWorldCard();
 
   const title = "The Planets in Order — Pictures and Facts";
   const desc = "Meet the eight planets in order from the Sun, plus the asteroid belt and Pluto. See a picture and simple facts for each one, then explore it up close.";

@@ -28,6 +28,7 @@ import { ico } from "./icons.mjs";
 import { SITE_FAVICON_SVG, FAVICON_HASH, FAVICON_SVG_HREF, FAVICON_PNG_HREF } from "./site-favicon.mjs";
 import { UNITS_JS, UNITS_MENU_ITEM } from "./units.mjs";
 import { LOCALTIME_JS } from "./localtime.mjs";
+import { NOW_JS } from "./now-line.mjs";
 import { POPOUT_JS, SUN_ICON_DEFS } from "./lib.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -591,6 +592,14 @@ function injectPopout(html) {
   html = html.replace(/<script data-pop="1">[\s\S]*?<\/script>\n?/, "");
   if (!html.includes("acPopOut(")) return html;
   return html.replace(/<\/head>/, `<script data-pop="1">${POPOUT_JS}</script>\n</head>`);
+}
+
+/* the "now" marker on baked charts (now-line.mjs): in the page itself, so it is
+ * drawn with the page and needs no second request */
+function injectNow(html) {
+  html = html.replace(/<script data-nl="1">[\s\S]*?<\/script>\n?/, "");
+  if (!/ data-nowt?="|id="td-chart"/.test(html)) return html;
+  return html.replace(/<\/body>/, `<script data-nl="1">${NOW_JS}</script>\n</body>`);
 }
 
 function injectLocalTime(html) {
@@ -1176,6 +1185,7 @@ for (const rel of HTML) {
   html = injectSunIcons(html);
   html = injectPopout(html);
   html = injectLocalTime(html);
+  html = injectNow(html);
   html = hoistShared(html);
 
   if (html !== before) { await writeFile(file, html); touched++; console.log(`inlined ${rel}`); }

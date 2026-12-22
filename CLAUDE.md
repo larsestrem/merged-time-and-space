@@ -286,6 +286,15 @@ ticker can't get separated. The city list itself lives in `wc-cities.mjs` (no
 side effects) precisely so three generators can import it without re-running the
 world-clock build.
 
+### `seo/tools/now-line.mjs`
+The "now" marker on charts drawn at build time: the yellow line on every tide
+chart (home, `/earth/`, station pages, any-station tool) and the hand on the sun
+clocks. `NOW_JS` is put INSIDE the page by `build-inline` (owner's request, not a
+separate file) wherever a page has `data-now` or `data-nowt`. It redraws every
+minute and when a tab comes back, and **the clock is the place's, never the
+reader's**. `tides.js` holds tide times as station wall time, so anything there
+that means "now" must be `stNow()`, not `new Date()`.
+
 ### `seo/tools/units.mjs`
 Metric or imperial, chosen once for the whole site. A figure is emitted ONCE, in
 metric, wrapped in a span that carries the raw value, its unit and the precision

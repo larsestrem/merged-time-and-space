@@ -364,6 +364,10 @@ ${SOLAR_JS}
         var p=plPos(i,t);
         out+=row(plName(i),p.r.toFixed(2)+' AU \\u00b7 '+Math.round(p.lon)+'\\u00b0',i===2);
       }
+      if(rung[2]>=SOL_FARMIN) for(i=0;i<SOL_FAR.length;i++){
+        var fw=solFarPos(SOL_FAR[i],t);
+        out+=row(SOL_FAR[i].nm+' (candidate)',fw.r.toFixed(2)+' AU \\u00b7 '+Math.round(fw.lon)+'\\u00b0');
+      }
       if(TARGET&&SOLN){
         var e=plPos(2,t), q=plPos(TARGET,t);
         var sep=Math.sqrt((e.x-q.x)*(e.x-q.x)+(e.y-q.y)*(e.y-q.y)+(e.z-q.z)*(e.z-q.z));
@@ -381,6 +385,7 @@ ${SOLAR_JS}
     if(rung[4]==='em') s='Earth and the Moon, to scale in size <b>and</b> distance \\u2014 the only view here that is both.';
     else if(rung[4]==='moons') s='The orbits and the planet\\u2019s disc are to scale against each other. Where each moon sits on its orbit is <b>not</b> solved for \\u2014 watch the motion, not the position.';
     else s='Orbits to scale; the planets themselves are drawn big enough to see. Positions are good to about ten arcminutes \\u2014 well under a pixel here.';
+    if(rung[4]==='sys'&&rung[2]>=SOL_FARMIN) s+=' The dashed path is <a href="'+SOL_FAR[0].url+'"><b>'+SOL_FAR[0].nm+'</b></a>, found in 2026. It may be a dwarf planet, but nobody has measured it well enough to be sure.';
     var t=when();
     if(t<VALID0||t>VALID1) s+=' <b>Beyond 1800\\u20132050</b> the orbital elements are being extrapolated, so this is the right shape of the system but no longer the right positions.';
     /* WHAT THE FLIGHT PATH IS, AND IS NOT. It is the minimum-energy transfer:
@@ -805,7 +810,8 @@ ${SOLAR_JS}
     solFig.addEventListener('click',function(e){
       var el=e.target.closest&&e.target.closest('[data-sol-planet]');
       if(!el) return;
-      var slug=el.getAttribute('data-sol-slug');
+      var slug=el.getAttribute('data-sol-slug'), url=el.getAttribute('data-sol-url');
+      if(url){ location.href=url; return; }
       if(slug) location.href='/solar-system-simulator/'+slug+'/';
     });
   }

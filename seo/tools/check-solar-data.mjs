@@ -36,9 +36,9 @@
  */
 import { SAT_SYS, SAT_COUNT, satRow, satGravity, satMass } from "./satellites.mjs";
 import { orbitPos } from "./orbit-lab.mjs";
-import { ORBIT_STORIES } from "./orbit-stories.mjs";
+import { ORBIT_STORIES, NEW_WORLD } from "./orbit-stories.mjs";
 import { SM_COMETS, cometRow, cometPos, nextPerihelion, resonanceAU, beltEdges, keplerSolve } from "./smallbodies.mjs";
-import { planetName, planetPeriodDays, planetPos, PL_DIA, PLANET } from "./planets.mjs";
+import { PLANETS_JS, SOLAR_JS, planetName, planetPeriodDays, planetPos, PL_DIA, PLANET } from "./planets.mjs";
 import { launchWindow, transferCost, closestApproaches } from "./transfer.mjs";
 
 let fails = 0;
@@ -176,6 +176,13 @@ console.log("CHECK 4c — the comet and 2026 ED138 pages against JPL Horizons po
 for (const o of ORBIT_STORIES) for (const [day, x, y, z] of o.refs) {
   const p = orbitPos(o, Date.parse(day)), off = Math.hypot(p[0] - x, p[1] - y, p[2] - z), r = Math.hypot(x, y, z);
   console.log(`  ${o.name.padEnd(28)} ${day}  off by ${off.toFixed(3)} AU of ${r.toFixed(1)}  -> ${mark(off < Math.max(0.02, r * 0.025))}`);
+}
+{ /* the solar system simulator draws 2026 ED138 with its own few lines (planets.mjs) */
+  const far = new Function(`${PLANETS_JS}\n${SOLAR_JS}\nreturn { solFarPos: solFarPos, SOL_FAR: SOL_FAR };`)();
+  for (const [day, x, y, z] of NEW_WORLD.refs) {
+    const p = far.solFarPos(far.SOL_FAR[0], Date.parse(day)), off = Math.hypot(p.x - x, p.y - y, p.z - z);
+    console.log(`  ${(NEW_WORLD.name + " (simulator)").padEnd(28)} ${day}  off by ${off.toFixed(3)} AU of ${p.r.toFixed(1)}  -> ${mark(off < p.r * 0.025)}`);
+  }
 }
 console.log();
 

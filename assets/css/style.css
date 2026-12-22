@@ -1624,6 +1624,7 @@ body.mt-fs-open{overflow:hidden}
 .home-tides-chart svg{width:100%;max-width:460px;height:auto;margin:8px auto 0}
 .home-tidesvg{border-radius:10px}
 .home-tides-city{font-weight:700;font-size:15px}
+.home-tides-now{font-size:13px;color:var(--text);min-height:1.5em;font-variant-numeric:tabular-nums}
 .home-tides-note{font-size:12px;color:var(--muted);margin-top:6px}
 .home-tides-foot,.home-sun-foot,.home-moon-foot{display:flex;gap:8px;margin-top:14px;flex-wrap:nowrap}
 /* trim the roomy 30px side padding so both buttons sit on one line on mobile */

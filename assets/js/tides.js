@@ -77,6 +77,21 @@
    * baked zone, so fall back to a nominal offset from longitude with a simple
    * US daylight-saving window — not exact, but every NOAA station is US
    * territory, so it's a reasonable approximation. ---- */
+  /* NOW, ON THE STATION'S CLOCK. Every tide time in this file is the station's
+     wall time held in an ordinary Date, so "now" has to be put in the same frame
+     before it is compared with one or drawn beside one. With the reader's own
+     clock, a New York chart opened in California had its line three hours early. */
+  function stNow(){
+    var d=new Date(), s=station||(window.TIDE_CFG&&window.TIDE_CFG.station), o={}, p, i;
+    if(s&&s.tz){ try{
+      p=new Intl.DateTimeFormat("en-GB",{timeZone:s.tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(d);
+      for(i=0;i<p.length;i++) o[p[i].type]=+p[i].value;
+      return new Date(o.year,o.month-1,o.day,o.hour,o.minute,o.second);
+    }catch(e){} }
+    if(!station||offSec===null) return d;
+    d=new Date(d.getTime()+offSec*1000);
+    return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes(),d.getUTCSeconds());
+  }
   function resolveOffSec(){
     if(station.tz){ try{
       var parts=new Intl.DateTimeFormat("en-US",{timeZone:station.tz,timeZoneName:"shortOffset"}).formatToParts(new Date());
@@ -469,7 +484,7 @@
    * they stay live no matter where the chart window is scrolled */
   function loadSummary(){
     status("#td-sum-note","Loading tides…");
-    var now=new Date(), g=stGen;
+    var now=stNow(), g=stGen;
     noaa("product=predictions&interval=hilo&station="+station.id+"&begin_date="+ymd(now)+"&end_date="+ymd(addDays(now,2))).then(function(d){
       if(!current(g)) return;
       sumHilo=(d.predictions||[]).map(function(p){return {d:parseT(p.t),v:+p.v,hi:p.type==="H"};});
@@ -497,7 +512,7 @@
   function loadChart(){
     status("#td-chart-note","Loading…");
     var g=stGen, cg=++chartGen;
-    var start=chartStart||new Date(), end=addDays(start,chartDays);
+    var start=chartStart||stNow(), end=addDays(start,chartDays);
     /* draw EXACTLY the chosen window (no context padding) so the chart is
      * zoomed all the way into the selected days. The fetch still rounds out to
      * whole days — NOAA's request granularity — then trims to [selA, selB]. */
@@ -521,7 +536,7 @@
   }
 
   function loadTable(){
-    var s=parseT($("#td-from").value+" 00:00")||new Date(), e=parseT($("#td-to").value+" 00:00")||addDays(new Date(),5);
+    var s=parseT($("#td-from").value+" 00:00")||stNow(), e=parseT($("#td-to").value+" 00:00")||addDays(stNow(),5);
     status("#td-tbl-note","Loading…");
     var g=stGen;
     noaa("product=predictions&interval=hilo&station="+station.id+"&begin_date="+ymd(s)+"&end_date="+ymd(e)).then(function(d){
@@ -542,7 +557,7 @@
   function htVal(ft){ return (window.acFtVal?window.acFtVal(ft):ft); }
 
   function renderSummary(){
-    var now=new Date(), nh=null,nl=null;
+    var now=stNow(), nh=null,nl=null;
     for(var i=0;i<sumHilo.length;i++){ var p=sumHilo[i]; if(p.d>now){ if(p.hi&&!nh) nh=p; if(!p.hi&&!nl) nl=p; if(nh&&nl) break; } }
     function cell(p,label){ if(!p) return "<div class='td-next'><span>"+label+"</span><b>—</b></div>";
       return "<div class='td-next'><span>"+label+"</span><b>"+ht(p.v)+"</b><em>"+fmtShort(p.d)+" · "+fmtTime(p.d)+"</em></div>"; }
@@ -552,14 +567,14 @@
 
   /* today's full tide list, as a row of chips under the next-tide tiles */
   function renderToday(){ var el=$("#td-today"); if(!el) return;
-    var now=new Date(), out="";
+    var now=stNow(), out="";
     sumHilo.forEach(function(p){ if(p.d.getDate()!==now.getDate()||p.d.getMonth()!==now.getMonth()) return;
       out+="<span class='chip td-tchip"+(p.d<now?" td-past":"")+"'>"+fmtTime(p.d)+" · "+(p.hi?"High":"Low")+" "+ht(p.v)+"</span>"; });
     el.innerHTML=out?("<span class='td-today-l'>Today:</span> "+out):""; }
 
   /* sunrise / sunset / moon phase for the station (see sunUT/moonPhase above) */
   function renderSun(){ var el=$("#td-sun"); if(!el) return;
-    var now=new Date(), r=sunWall(now,true), s=sunWall(now,false), m=moonPhase(now);
+    var now=stNow(), r=sunWall(now,true), s=sunWall(now,false), m=moonPhase(new Date());   /* the moon needs the real instant, not a wall clock */
     el.innerHTML=
       "<div class='td-next'><span>Sunrise</span><b>"+(r?fmtTime(r):"—")+"</b></div>"+
       "<div class='td-next'><span>Sunset</span><b>"+(s?fmtTime(s):"—")+"</b></div>"+
@@ -570,7 +585,7 @@
   /* next king tides: scan a full year of highs, take the top 10%, cluster runs
    * of nearby days, and show the next few windows with their peak height. */
   function loadKing(){ var card=$("#td-king-card"); if(!card) return;
-    var now=new Date(), end=addDays(now,364), g=stGen;
+    var now=stNow(), end=addDays(now,364), g=stGen;
     noaa("product=predictions&interval=hilo&station="+station.id+"&begin_date="+ymd(now)+"&end_date="+ymd(end)).then(function(d){
       if(!current(g)) return;   /* the slowest request on the page — most likely to outlive its station */
       var highs=(d.predictions||[]).filter(function(p){return p.type==="H";}).map(function(p){return {d:parseT(p.t),v:+p.v};});
@@ -663,14 +678,19 @@
     while(day.getTime()<t1){ if(day.getTime()>=t0)
         ticks.push([day.getTime(), (spanD<=14||day.getDay()===0)?(["Su","Mo","Tu","We","Th","Fr","Sa"][day.getDay()]+" "+(day.getMonth()+1)+"/"+day.getDate()):""]);
       day=addDays(day,1); }
-    var nd=new Date(), nowT=new Date(nd.getFullYear(),nd.getMonth(),nd.getDate(),nd.getHours(),nd.getMinutes()).getTime();
+    /* the "now" line is drawn, and moved every minute, by the script in the page
+       (now-line.mjs). It needs the window in the station's wall time held as UTC. */
+    var asUtc=function(t){ var d=new Date(t); return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes()); };
+    canvas.setAttribute("data-now","tide"); canvas.setAttribute("data-t0",asUtc(t0)); canvas.setAttribute("data-t1",asUtc(t1));
+    canvas.setAttribute("data-tz",station.tz||""); canvas.setAttribute("data-off",offSec===null?"":offSec);
     canvas.innerHTML=tideChartSvg({
       W:VBW, H:VBH, t0:t0, t1:t1, pts:pts,
       hilo:chartHilo.map(function(p){ var v=htVal(p.v).toFixed(1); if(v==="-0.0") v="0.0";
         return {t:p.d.getTime(), v:p.v, hi:p.hi, lbl:v+htUnit()}; }),
-      nights:nights, days:ticks, marks:spanD<=9, now:nowT,
+      nights:nights, days:ticks, marks:spanD<=9, now:null,
       selA:chartSelA, selB:chartSelB
     });
+    if(window.acNow) window.acNow();
     /* _map works in CSS pixels (the overlay buttons are positioned in px), so
        it scales the viewBox coordinates by however wide the SVG is drawn */
     var sc=(canvas.clientWidth||VBW)/VBW, iw=(VBW-PADL-PADR)*sc, padL=PADL*sc;
@@ -705,7 +725,7 @@
   var selALab=$("#td-selA"), selBLab=$("#td-selB"), chartNote="";
   var edgeA=$("#td-edgeA"), edgeB=$("#td-edgeB"), moveBtn=$("#td-move");
   var MINW=2, MAXW=7, DAY=86400e3;
-  function chartToday(){ var n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); }
+  function chartToday(){ var n=stNow(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); }
   /* Default window: 3 days everywhere. It used to be 2 on phones, but the chart
    * baked into the page can't know the viewport — a phone would have loaded a
    * 3-day chart and then redrawn it as 2, which is the swap this whole thing is
@@ -836,7 +856,7 @@
    * press as many times as you like (up to NOAA's ~1-year horizon) */
   var moreBtn=$("#td-more");
   if(moreBtn) moreBtn.addEventListener("click",function(){
-    var toEl=$("#td-to"), cur=parseT(toEl.value+" 00:00")||addDays(new Date(),5);
+    var toEl=$("#td-to"), cur=parseT(toEl.value+" 00:00")||addDays(stNow(),5);
     var e3=addDays(cur,5);
     toEl.value=e3.getFullYear()+"-"+pad(e3.getMonth()+1)+"-"+pad(e3.getDate());
     loadTable();
@@ -858,9 +878,11 @@
   function refreshLive(){
     if(!station) return;
     var last=sumHilo.length?sumHilo[sumHilo.length-1].d.getTime():0;
-    if(last<Date.now()+3600e3) loadSummary(); else { renderSummary(); if(chartHilo&&chartHilo.length) drawChart(); }
+    if(last<stNow().getTime()+3600e3) loadSummary(); else { renderSummary(); if(chartHilo&&chartHilo.length) drawChart(); }
   }
   function onReturn(){ refreshSaved(); refreshLive(); }
+  /* a page left open: "next high tide" moves on when that tide has been */
+  setInterval(function(){ if(!document.hidden&&station&&sumHilo.length) renderSummary(); },60000);
   /* The chart's "now" line is baked at draw time, and renderSummary() does not
      redraw the chart — so the tiles came back up to date on return while the
      line itself stayed wherever it was when the page loaded. A tab left open
@@ -909,7 +931,7 @@
 
   /* =============== boot =============== */
   var from=$("#td-from"),to=$("#td-to");
-  if(from&&to){ var n=new Date(); from.value=n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate());
+  if(from&&to){ var n=stNow(); from.value=n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate());
     var e2=addDays(n,5); to.value=e2.getFullYear()+"-"+pad(e2.getMonth()+1)+"-"+pad(e2.getDate()); }
   var init=null;
   if(window.TIDE_CFG&&window.TIDE_CFG.station) init=window.TIDE_CFG.station;

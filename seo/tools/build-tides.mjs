@@ -21,6 +21,7 @@ import { astroStripForStation, simLink } from "./crosslinks.mjs";
 import { hubQuestionsCard, placeQuestionsCard } from "./concepts.mjs";
 import { placeFacts, resolvePlace } from "./place.mjs";
 import { localTimeLine } from "./localtime.mjs";
+import { nowTide } from "./now-line.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
@@ -259,7 +260,7 @@ const ADMIN_CARD = (stateLink) => `  <div class="card td-card">
 const TOOL = (hideData, stateLink, ssrChart = "") => `
 ${ADMIN_CARD(stateLink)}
   <div id="td-tool"${hideData ? " hidden" : ""}>
-${TOOL_CARDS.replace("<!--TDSSR-->", ssrChart)}
+${withNow(TOOL_CARDS.replace("<!--TDSSR-->", ssrChart))}
   </div>`;
 
 /* STATION / DESTINATION layout: the chart leads the page, the safety warning
@@ -277,7 +278,7 @@ ${TOOL_CARDS.replace("<!--TDSSR-->", ssrChart)}
  * child of .wrap for the print rule. */
 const STATION_TOOL = ({ stateLink = "", ssrChart = "", note = "", bakedTable = "", sunCard = "" }) => `
 <div class="td-hero">
-${chartCardHtml(true).replace("<!--TDSSR-->", ssrChart)}
+${withNow(chartCardHtml(true).replace("<!--TDSSR-->", ssrChart))}
 ${note}
 ${SUMMARY_CARD}
 </div>
@@ -339,6 +340,9 @@ function nightBands(lat, lng, tz, t0, t1) {
   }
   return out;
 }
+function withNow(html) {
+  return html.replace(/(<svg id="td-chart"[^>]*)><!--NOW([^>]*)-->/, "$1$2>");
+}
 /* Everything a tide page needs to draw its chart without calling NOAA: the
  * baked window, the default view, and the SVG itself. Returns "" when the
  * station has no data yet (the live chart still fills in). */
@@ -353,7 +357,9 @@ function bakedChart(st, { days = CHART_DAYS, marks = true } = {}) {
     const dd = new Date(d);
     ticks.push([d, `${DOW[dd.getUTCDay()]} ${dd.getUTCMonth() + 1}/${dd.getUTCDate()}`]);
   }
-  return tideChartSvg({
+  /* the <svg> itself is in the shared card markup, so the window travels as a
+     mark in front of the drawing and withNow() moves it onto the tag */
+  return `<!--NOW${nowTide(t0, t1, st.tz)}-->` + tideChartSvg({
     W: TIDE_W, H: TIDE_H_PAGE, t0, t1,
     pts: tideSeries(ev, t0, t1, 900000),
     hilo: ev.map((e) => ({ t: e.t, v: e.v, hi: e.hi, lbl: `${e.v.toFixed(1) === "-0.0" ? "0.0" : e.v.toFixed(1)}ft` })),

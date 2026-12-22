@@ -645,7 +645,307 @@ function glSvg(name,ms,cx,cy,R,rotHours,sunAng){
 }
 
 (function(){
-/* moon: not drawn on this page */
+
+var MN_RAD=Math.PI/180, MN_DAY=86400000, MN_J1970=2440588, MN_J2000=2451545, MN_OBL=MN_RAD*23.4397;
+function mnDays(ms){ return ms/MN_DAY - 0.5 + MN_J1970 - MN_J2000; }
+function mnRa(l,b){ return Math.atan2(Math.sin(l)*Math.cos(MN_OBL)-Math.tan(b)*Math.sin(MN_OBL), Math.cos(l)); }
+function mnDec(l,b){ return Math.asin(Math.sin(b)*Math.cos(MN_OBL)+Math.cos(b)*Math.sin(MN_OBL)*Math.sin(l)); }
+function mnSidereal(d,lw){ return MN_RAD*(280.16+360.9856235*d)-lw; }
+function mnAlt(H,phi,dec){ return Math.asin(Math.sin(phi)*Math.sin(dec)+Math.cos(phi)*Math.cos(dec)*Math.cos(H)); }
+
+/* Sun's apparent equatorial position (same series SUN_JS uses). */
+function mnSunPos(d){
+  var M=MN_RAD*(357.5291+0.98560028*d);
+  var C=MN_RAD*(1.9148*Math.sin(M)+0.02*Math.sin(2*M)+0.0003*Math.sin(3*M));
+  var L=M+C+MN_RAD*102.9372+Math.PI;
+  return { ra:mnRa(L,0), dec:mnDec(L,0) };
+}
+
+/* Moon's geocentric position and distance — Meeus ch. 47, truncated to the
+ * leading terms. The distance series matters: the single-term version
+ * (385001 - 20905*cos M') is off by up to ~2,000 km, which is more than the
+ * margin the supermoon threshold is decided by. */
+function mnMoonPos(d){
+  var L=MN_RAD*(218.316+13.176396*d),   /* mean longitude   */
+      M=MN_RAD*(134.963+13.064993*d),   /* mean anomaly     */
+      F=MN_RAD*(93.272+13.229350*d),    /* argument of lat. */
+      D=MN_RAD*(297.850+12.190749*d),   /* mean elongation  */
+      Ms=MN_RAD*(357.529+0.98560028*d); /* sun mean anomaly */
+  var l=L+MN_RAD*(6.289*Math.sin(M)+1.274*Math.sin(2*D-M)+0.658*Math.sin(2*D)
+        +0.214*Math.sin(2*M)-0.186*Math.sin(Ms)-0.114*Math.sin(2*F));
+  var b=MN_RAD*(5.128*Math.sin(F)+0.281*Math.sin(M+F)-0.278*Math.sin(F-M)
+        -0.173*Math.sin(F-2*D));
+  var dt=385000.56+(-20905355*Math.cos(M)-3699111*Math.cos(2*D-M)-2955968*Math.cos(2*D)
+        -569925*Math.cos(2*M)+48888*Math.cos(Ms)-3149*Math.cos(2*F)
+        +246158*Math.cos(2*D-2*M)-152138*Math.cos(2*D-Ms-M)-170733*Math.cos(2*D+M)
+        -204586*Math.cos(2*D-Ms)-129620*Math.cos(Ms-M)+108743*Math.cos(D)
+        +104755*Math.cos(Ms+M)+10321*Math.cos(2*D-2*F)+79661*Math.cos(M-2*F))/1000;
+  return { ra:mnRa(l,b), dec:mnDec(l,b), dist:dt };
+}
+/* the one place the moon is straight overhead — same job as dnSub for the sun.
+   Latitude is the moon's declination; longitude is RA minus Greenwich sidereal
+   time, using THIS file's sidereal so a marker cannot disagree with mnPos. */
+function mnSub(ms){
+  var d=mnDays(ms), m=mnMoonPos(d);
+  var lo=m.ra/MN_RAD-(280.16+360.9856235*d);
+  lo=((lo%360)+540)%360-180;
+  return {dec:m.dec/MN_RAD, lon:lo};
+}
+
+/* Illuminated fraction, cycle position and limb angle.
+ *   fraction 0..1, phase 0=new .5=full (rises 0->1 across the cycle),
+ *   waxing   true while the lit side is growing. */
+function mnIllum(ms){
+  var d=mnDays(ms), s=mnSunPos(d), m=mnMoonPos(d), SD=149598000;
+  var phi=Math.acos(Math.sin(s.dec)*Math.sin(m.dec)+Math.cos(s.dec)*Math.cos(m.dec)*Math.cos(s.ra-m.ra));
+  var inc=Math.atan2(SD*Math.sin(phi), m.dist-SD*Math.cos(phi));
+  var ang=Math.atan2(Math.cos(s.dec)*Math.sin(s.ra-m.ra),
+        Math.sin(s.dec)*Math.cos(m.dec)-Math.cos(s.dec)*Math.sin(m.dec)*Math.cos(s.ra-m.ra));
+  var ph=0.5+0.5*inc*(ang<0?-1:1)/Math.PI;
+  return { fraction:(1+Math.cos(inc))/2, phase:ph, waxing:ph<0.5, dist:m.dist, angle:ang };
+}
+
+/* ---- Meeus ch. 49: the exact instant of a primary phase ------------------
+ * kind: 0 new, 1 first quarter, 2 full, 3 last quarter.
+ * k must be an integer + kind/4. Returns epoch ms (UTC). */
+function mnPhaseJde(k,kind){
+  var T=k/1236.85, T2=T*T, T3=T2*T, T4=T3*T, R=MN_RAD;
+  var jde=2451550.09766+29.530588861*k+0.00015437*T2-0.000000150*T3+0.00000000073*T4;
+  var E=1-0.002516*T-0.0000074*T2;
+  var M =R*(2.5534+29.10535670*k-0.0000014*T2-0.00000011*T3);
+  var Mp=R*(201.5643+385.81693528*k+0.0107582*T2+0.00001238*T3-0.000000058*T4);
+  var F =R*(160.7108+390.67050284*k-0.0016118*T2-0.00000227*T3+0.000000011*T4);
+  var O =R*(124.7746-1.56375588*k+0.0020672*T2+0.00000215*T3);
+  var s=Math.sin, c=Math.cos, corr=0;
+  if(kind===0){
+    corr=-0.40720*s(Mp)+0.17241*E*s(M)+0.01608*s(2*Mp)+0.01039*s(2*F)
+      +0.00739*E*s(Mp-M)-0.00514*E*s(Mp+M)+0.00208*E*E*s(2*M)
+      -0.00111*s(Mp-2*F)-0.00057*s(Mp+2*F)+0.00056*E*s(2*Mp+M)-0.00042*s(3*Mp)
+      +0.00042*E*s(M+2*F)+0.00038*E*s(M-2*F)-0.00024*E*s(2*Mp-M)-0.00017*s(O)
+      -0.00007*s(Mp+2*M)+0.00004*s(2*Mp-2*F)+0.00004*s(3*M)+0.00003*s(Mp+M-2*F)
+      +0.00003*s(2*Mp+2*F)-0.00003*s(Mp+M+2*F)+0.00003*s(Mp-M+2*F)
+      -0.00002*s(Mp-M-2*F)-0.00002*s(3*Mp+M)+0.00002*s(4*Mp);
+  } else if(kind===2){
+    corr=-0.40614*s(Mp)+0.17302*E*s(M)+0.01614*s(2*Mp)+0.01043*s(2*F)
+      +0.00734*E*s(Mp-M)-0.00515*E*s(Mp+M)+0.00209*E*E*s(2*M)
+      -0.00111*s(Mp-2*F)-0.00057*s(Mp+2*F)+0.00056*E*s(2*Mp+M)-0.00042*s(3*Mp)
+      +0.00042*E*s(M+2*F)+0.00038*E*s(M-2*F)-0.00024*E*s(2*Mp-M)-0.00017*s(O)
+      -0.00007*s(Mp+2*M)+0.00004*s(2*Mp-2*F)+0.00004*s(3*M)+0.00003*s(Mp+M-2*F)
+      +0.00003*s(2*Mp+2*F)-0.00003*s(Mp+M+2*F)+0.00003*s(Mp-M+2*F)
+      -0.00002*s(Mp-M-2*F)-0.00002*s(3*Mp+M)+0.00002*s(4*Mp);
+  } else {
+    corr=-0.62801*s(Mp)+0.17172*E*s(M)-0.01183*E*s(Mp+M)+0.00862*s(2*Mp)
+      +0.00804*s(2*F)+0.00454*E*s(Mp-M)+0.00204*E*E*s(2*M)-0.00180*s(Mp-2*F)
+      -0.00070*s(Mp+2*F)-0.00040*s(3*Mp)-0.00034*E*s(2*Mp-M)+0.00032*E*s(M+2*F)
+      +0.00032*E*s(M-2*F)-0.00028*E*E*s(Mp+2*M)+0.00027*E*s(2*Mp+M)-0.00017*s(O)
+      -0.00005*s(Mp-M-2*F)+0.00004*s(2*Mp+2*F)-0.00004*s(Mp+M+2*F)+0.00004*s(Mp-2*M)
+      +0.00003*s(Mp+M-2*F)+0.00003*s(3*M)+0.00002*s(2*Mp-2*F)+0.00002*s(Mp-M+2*F)
+      -0.00002*s(3*Mp+M);
+    var W=0.00306-0.00038*E*c(M)+0.00026*c(Mp)-0.00002*c(Mp-M)+0.00002*c(Mp+M)+0.00002*c(2*F);
+    corr+=(kind===1?W:-W);
+  }
+  /* the 14 planetary-argument corrections, identical for all four phases */
+  var A=[299.77+0.107408*k-0.009173*T2, 251.88+0.016321*k, 251.83+26.651886*k,
+    349.42+36.412478*k, 84.66+18.206239*k, 141.74+53.303771*k, 207.14+2.453732*k,
+    154.84+7.306860*k, 34.52+27.261239*k, 207.19+0.121824*k, 291.34+1.844379*k,
+    161.72+24.198154*k, 239.56+25.513099*k, 331.55+3.592518*k];
+  var W2=[0.000325,0.000165,0.000164,0.000126,0.000110,0.000062,0.000060,
+    0.000056,0.000047,0.000042,0.000040,0.000037,0.000035,0.000023];
+  for(var i=0;i<14;i++) corr+=W2[i]*s(R*A[i]);
+  jde+=corr;
+  /* JDE is Terrestrial Time; shift to UTC (Espenak-Meeus, 2005-2050) */
+  var yr=2000+(jde-2451545)/365.25, tt=yr-2000;
+  var dT=62.92+0.32217*tt+0.005589*tt*tt;
+  return (jde-2440587.5)*MN_DAY-dT*1000;
+}
+/* the lunation number bracketing an instant, so a search can start near it */
+function mnK(ms){ return (( ms/MN_DAY+2440587.5 )-2451550.09766)/29.530588861; }
+
+/* Next occurrence of phase "kind" at or after "ms". */
+function mnNextPhase(ms,kind){
+  var k=Math.floor(mnK(ms))-1+kind/4, t;
+  for(var i=0;i<4;i++){ t=mnPhaseJde(k,kind); if(t>ms) return t; k+=1; }
+  return t;
+}
+/* Most recent occurrence of phase "kind" at or before "ms". */
+function mnPrevPhase(ms,kind){
+  var k=Math.ceil(mnK(ms))+1+kind/4, t;
+  for(var i=0;i<4;i++){ t=mnPhaseJde(k,kind); if(t<=ms) return t; k-=1; }
+  return t;
+}
+/* Days since the last new moon — the real elapsed time, not a mean cycle. */
+function mnAge(ms){ return (ms-mnPrevPhase(ms,0))/MN_DAY; }
+
+/* ONE snapshot of the moon at an instant. Age, cycle position, waxing flag
+ * and the phase name all come from the Meeus primary-phase instants. The
+ * illuminated fraction still comes from the sun–moon elongation, because that
+ * is the geometry of the lit disc. Mixing the two sources was how a page
+ * could say "full, waxing, 15.1 days old, 49% through" at once. */
+function mnSnap(ms){
+  var lastNew=mnPrevPhase(ms,0), nextNew=mnNextPhase(ms,0);
+  var nextFull=mnNextPhase(ms,2);
+  var ill=mnIllum(ms);
+  var lun=nextNew-lastNew;
+  var age=(ms-lastNew)/MN_DAY;
+  var cycle=lun>0?(ms-lastNew)/lun:ill.phase;
+  var waxing=nextFull<nextNew;
+  var name=mnNameFromInstants(ms, cycle);
+  return { fraction:ill.fraction, phase:cycle, waxing:waxing, dist:ill.dist,
+           angle:ill.angle, age:age, name:name, primary:mnNearestPrimary(ms) };
+}
+/* Within 12 hours of a primary instant, use that name so "full moon" means
+ * the day of full moon. Otherwise name the cycle position. */
+function mnNearestPrimary(ms){
+  var best=null, bestAbs=12*3600000, i, prev, next, d;
+  for(i=0;i<4;i++){
+    prev=mnPrevPhase(ms,i); next=mnNextPhase(ms,i);
+    d=Math.min(ms-prev, next-ms);
+    if(d<bestAbs){ bestAbs=d; best=i; }
+  }
+  return best;
+}
+function mnNameFromInstants(ms, cycle){
+  var k=mnNearestPrimary(ms);
+  if(k!==null) return mnPrimaryName(k);
+  return mnName(cycle);
+}
+
+/* Every primary phase whose instant falls inside [from,to). */
+function mnPhasesBetween(from,to){
+  var out=[], k=Math.floor(mnK(from))-1;
+  while(k<mnK(to)+1){
+    for(var kind=0;kind<4;kind++){
+      var t=mnPhaseJde(k+kind/4,kind);
+      if(t>=from&&t<to) out.push({ kind:kind, t:t });
+    }
+    k+=1;
+  }
+  return out.sort(function(a,b){ return a.t-b.t; });
+}
+
+var MN_NAMES=['New moon','Waxing crescent','First quarter','Waxing gibbous',
+  'Full moon','Waning gibbous','Last quarter','Waning crescent'];
+/* Phase name from cycle position. The four primary names are reserved for a
+ * narrow window around the exact instant, so "first quarter" on the page means
+ * roughly the day of first quarter, not four days of it. */
+function mnName(p){
+  if(p<0.02||p>=0.98) return MN_NAMES[0];
+  if(p<0.23) return MN_NAMES[1];
+  if(p<0.27) return MN_NAMES[2];
+  if(p<0.48) return MN_NAMES[3];
+  if(p<0.52) return MN_NAMES[4];
+  if(p<0.73) return MN_NAMES[5];
+  if(p<0.77) return MN_NAMES[6];
+  return MN_NAMES[7];
+}
+function mnPrimaryName(kind){ return [MN_NAMES[0],MN_NAMES[2],MN_NAMES[4],MN_NAMES[6]][kind]; }
+
+/* ---- moonrise / moonset -------------------------------------------------
+ * start: epoch ms of the START of the local day being asked about (the caller
+ * owns the time zone, so a city page can ask in the city's own zone). Samples
+ * altitude hourly and interpolates the horizon crossings — the SunCalc method.
+ * hc = 0.133° allows for the moon's semidiameter plus refraction. */
+function mnTimes(start,lat,lon){
+  var hc=0.133*MN_RAD, lw=MN_RAD*-lon, phi=MN_RAD*lat;
+  function alt(hoursOn){
+    var t=start+hoursOn*3600000, d=mnDays(t), m=mnMoonPos(d);
+    return mnAlt(mnSidereal(d,lw)-m.ra, phi, m.dec)-hc;
+  }
+  var h0=alt(0), rise, set, ye=0;
+  for(var i=1;i<=24;i+=2){
+    var h1=alt(i), h2=alt(i+1);
+    var a=(h0+h2)/2-h1, b=(h2-h0)/2, xe=-b/(2*a); ye=(a*xe+b)*xe+h1;
+    var d0=b*b-4*a*h1, roots=0, x1=0, x2=0;
+    if(d0>=0){
+      var dx=Math.sqrt(d0)/(Math.abs(a)*2);
+      x1=xe-dx; x2=xe+dx;
+      if(Math.abs(x1)<=1) roots++;
+      if(Math.abs(x2)<=1) roots++;
+      if(x1<-1) x1=x2;
+    }
+    if(roots===1){ if(h0<0) rise=i+x1; else set=i+x1; }
+    else if(roots===2){ rise=i+(ye<0?x2:x1); set=i+(ye<0?x1:x2); }
+    if(rise!==undefined&&set!==undefined) break;
+    h0=h2;
+  }
+  var out={};
+  if(rise!==undefined) out.rise=start+rise*3600000;
+  if(set!==undefined) out.set=start+set*3600000;
+  if(rise===undefined&&set===undefined) out[ye>0?'alwaysUp':'alwaysDown']=true;
+  return out;
+}
+
+/* ---- where in the sky ---------------------------------------------------
+ * Altitude and compass bearing of the moon for an observer, epoch ms.
+ * Azimuth comes out of the standard formula measured from south (positive
+ * west); +180 converts it to a compass bearing (0 = N, 90 = E), which is the
+ * form a "rises in the ESE" sentence needs. */
+function mnPos(ms,lat,lon){
+  var d=mnDays(ms), m=mnMoonPos(d), lw=MN_RAD*-lon, phi=MN_RAD*lat;
+  var H=mnSidereal(d,lw)-m.ra;
+  var az=Math.atan2(Math.sin(H), Math.cos(H)*Math.sin(phi)-Math.tan(m.dec)*Math.cos(phi));
+  return { alt:mnAlt(H,phi,m.dec)/MN_RAD, az:((az/MN_RAD+180)%360+360)%360, dist:m.dist };
+}
+var MN_COMPASS=['north','NNE','NE','ENE','east','ESE','SE','SSE','south','SSW','SW','WSW','west','WNW','NW','NNW'];
+function mnCompass(bearing){ return MN_COMPASS[Math.round(((bearing%360)+360)%360/22.5)%16]; }
+
+/* ---- the moon glyph -----------------------------------------------------
+ * The real lunar near side (the sprite in moon-face.mjs, referenced once with
+ * <use>) with the UNLIT part covered by a shadow.
+ *
+ * The shadow is ONE path, not a mask or a clip: the unlit region is bounded by
+ * the dark limb on one side and the terminator on the other, so it is an arc
+ * out and an arc back. That matters — masks and clipPaths need a document-
+ * unique id, and these glyphs are generated at build time AND regenerated in
+ * the browser, on pages carrying thirty of them. No id, nothing to collide.
+ *
+ * Sweep flags do all the work:
+ *   dark limb   away from the lit side
+ *   terminator  bulges toward the LIT side when a crescent (shadow crosses the
+ *               middle) and toward the DARK side when gibbous.
+ * At f=0 the two arcs make the whole disc; at f=1 they cancel to nothing; at
+ * f=0.5 the terminator's rx is 0 and it degenerates to the straight centre
+ * line. So new, full and both quarters fall out of the same two arcs.
+ *
+ * `south` flips it: the phase is identical everywhere on Earth, but below the
+ * equator the lit limb — and the whole face with it — appears rotated 180°. */
+function mnGlyph(fraction,waxing,r,south,plain){
+  var f=fraction<0?0:(fraction>1?1:fraction), d=2*r, cx=r, cy=r;
+  var rx=(r*Math.abs(1-2*f)).toFixed(2), litRight=(waxing!==!!south);
+  var s1=litRight?0:1, s2=litRight?(f<0.5?0:1):(f<0.5?1:0);
+  var shadow='M'+cx+' '+(cy-r)+'A'+r+' '+r+' 0 0 '+s1+' '+cx+' '+(cy+r)
+    +'A'+rx+' '+r+' 0 0 '+s2+' '+cx+' '+(cy-r)+'Z';
+  return '<svg viewBox="0 0 '+d+' '+d+'" width="'+d+'" height="'+d+'" aria-hidden="true" class="mn-moon"'+(plain?' overflow="visible"':'')+'>'
+    /* plain disc underneath: if the sprite is ever missing the glyph still
+       reads as a moon in the right phase rather than vanishing */
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#efe3c2"/>'
+    /* The face is the same picture in every glyph — only the terminator and the
+       earthshine below change per day. At thumbnail size a <use> of the sprite
+       is a bad deal: it is 828 vector elements behind two blur filters, and
+       <use> rasterizes each reference independently, so a 31-day strip drew
+       ~25,700 shapes to fill thirty 30px circles (407ms of style+layout+paint
+       on the home page, vs ~60ms without it). Below 64px the glyph therefore
+       places a build-time raster of that same sprite instead — identical pixels,
+       one decode, shared by every thumbnail on the page. The big moon on a
+       /moon/ city page is a single instance and keeps the vector, which stays
+       crisp at any size. See make-moon-face-raster.mjs.
+       "/assets/img/moon-face.a952fb5bbe.webp" is rewritten to the hashed .webp by build-inline, the
+       same way "/assets/img/moon-face.b9e194850d.svg#ac-moon-face" is pointed at the hashed sprite.
+       `plain` skips the face: the day/night map marker is too small to read it,
+       and that page does not carry the sprite. */
+    +(plain?'':(r<=32
+      ? '<image href="/assets/img/moon-face.a952fb5bbe.webp" x="0" y="0" width="'+d+'" height="'+d+'"'+(south?' transform="rotate(180 '+cx+' '+cy+')"':'')+'/>'
+      : '<g transform="scale('+(r/100)+')'+(south?' rotate(180 100 100)':'')+'"><use href="/assets/img/moon-face.b9e194850d.svg#ac-moon-face"/></g>'))
+    /* Earthshine: the shadow is not equally opaque at every phase. Sunlight
+       bounced off the Earth genuinely lights the moon's dark side, and it is
+       most obvious on a thin crescent (a big, bright Earth in the moon's sky)
+       and invisible next to a gibbous moon's glare — so the shadow lightens
+       toward new and goes near-solid toward full. It also stops the sliver of
+       shadow on a gibbous moon from looking like a smudge. */
+    +(f>0.999?'':'<path d="'+shadow+'" fill="#0e0d08" fill-opacity="'+(0.91+0.075*f).toFixed(3)+'"/>')
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#57503a" stroke-width="1"/></svg>';
+}
+
 
 var PL_RAD=Math.PI/180, PL_DAY=86400000, PL_J2000=2451545, PL_J1970=2440588;
 /* [name, a, e, I, L, longPeri, longNode] at J2000, then the same six per
@@ -1066,7 +1366,7 @@ function satView(ms,idx,opt){
 /* small: not drawn on this page */
 /* transfer: not drawn on this page */
 
-var SOL_RUNGS=[["moon","Earth & the Moon",0,0,"em",2],["inner","The inner planets",1.62,4,"sys",-1],["mars","Out to Mars",1.72,4,"sys",-1],["belt","Out to the asteroid belt",3.75,4,"sys",-1],["jupiter","Out to Jupiter",5.75,5,"sys",-1],["saturn","Out to Saturn",10.3,6,"sys",-1],["neptune","Out to Neptune",31.5,8,"sys",-1],["pluto","Out to Pluto (a dwarf planet)",50,9,"sys",-1],["mars-moons","Mars: Phobos & Deimos",0,0,"moons",3],["jupiter-moons","Jupiter: the Galilean moons",0,0,"moons",4],["saturn-moons","Saturn: the rings & Titan",0,0,"moons",5],["uranus-moons","Uranus: Titania & Miranda",0,0,"moons",6],["neptune-moons","Neptune: Triton",0,0,"moons",7],["pluto-moons","Pluto: Charon & the small four",0,0,"moons",8]];
+var SOL_RUNGS=[["moon","Earth & the Moon",0,0,"em",2],["inner","The inner planets",1.62,4,"sys",-1],["mars","Out to Mars",1.72,4,"sys",-1],["belt","Out to the asteroid belt",3.75,4,"sys",-1],["jupiter","Out to Jupiter",5.75,5,"sys",-1],["saturn","Out to Saturn",10.3,6,"sys",-1],["neptune","Out to Neptune",31.5,8,"sys",-1],["pluto","Out to Pluto (a dwarf planet)",60,9,"sys",-1],["mars-moons","Mars: Phobos & Deimos",0,0,"moons",3],["jupiter-moons","Jupiter: the Galilean moons",0,0,"moons",4],["saturn-moons","Saturn: the rings & Titan",0,0,"moons",5],["uranus-moons","Uranus: Titania & Miranda",0,0,"moons",6],["neptune-moons","Neptune: Triton",0,0,"moons",7],["pluto-moons","Pluto: Charon & the small four",0,0,"moons",8]];
 var SOL_SPANS=[['month','Month',30],['year','Year',365.25],['decade','Decade',3652.5],['century','Century',36525]];
 /* drawn radius per body, in px. Nothing here is to scale with anything else on
    the planetary rungs — Jupiter is a fraction of a pixel across at Saturn's
@@ -1082,6 +1382,43 @@ var SOL_COL={Sun:'#fcd34d',Mercury:'#b8b3ab',Venus:'#e6c98a',Earth:'#4a90c8',Mar
 var SOL_SLUG={Mercury:'mercury',Venus:'venus',Earth:'earth',Mars:'mars',Jupiter:'jupiter',
               Saturn:'saturn',Uranus:'uranus',Neptune:'neptune',Pluto:'pluto'};
 var SOL_HASMOON={Mars:1,Jupiter:1,Saturn:1,Uranus:1,Neptune:1,Pluto:1};
+/* WORLDS PAST NEPTUNE WITH A PAGE HERE, drawn on the widest rung only. Same JPL
+   elements as that world's own page (orbit-stories.json): two real closest
+   approaches, each [ms, q, e, i, node, argument]. The clock runs from one to the
+   next and the shape is blended between them, as orbit-lab.mjs does, so the two
+   pages put it in the same place. check-solar-data tests it against JPL. */
+var SOL_FAR=[{"nm":"2026 ED138","url":"/2026-ed138-dwarf-planet/","p":[[-1382214379227,37.1108314,0.138384182,24.4405,322.61638,168.5879],[7539132487079,37.1110424,0.138847009,24.43419,322.59918,168.65842]]}];
+var SOL_FARMIN=40, SOL_FARCOL='#f0a58c';
+function solFarAt(b,ms){
+  var P=b.p[0],Q=b.p[1],f=Math.max(0,Math.min(1,(ms-P[0])/(Q[0]-P[0]))),o=[],j;
+  for(j=1;j<6;j++) o.push(P[j]+(Q[j]-P[j])*f);
+  return {a:o[0]/(1-o[1]),e:o[1],i:o[2]*PL_RAD,O:o[3]*PL_RAD,w:o[4]*PL_RAD,M:2*Math.PI*(ms-P[0])/(Q[0]-P[0])};
+}
+function solFarXYZ(o,E){
+  var x=o.a*(Math.cos(E)-o.e), y=o.a*Math.sqrt(1-o.e*o.e)*Math.sin(E);
+  var cw=Math.cos(o.w),sw=Math.sin(o.w),cO=Math.cos(o.O),sO=Math.sin(o.O),cI=Math.cos(o.i),sI=Math.sin(o.i);
+  return [(cw*cO-sw*sO*cI)*x+(-sw*cO-cw*sO*cI)*y,(cw*sO+sw*cO*cI)*x+(-sw*sO+cw*cO*cI)*y,sw*sI*x+cw*sI*y];
+}
+function solFarPos(b,ms){
+  var o=solFarAt(b,ms),E=o.M,i; for(i=0;i<12;i++) E-=(E-o.e*Math.sin(E)-o.M)/(1-o.e*Math.cos(E));
+  var q=solFarXYZ(o,E),l=Math.atan2(q[1],q[0])/PL_RAD;
+  return {x:q[0],y:q[1],z:q[2],r:Math.sqrt(q[0]*q[0]+q[1]*q[1]+q[2]*q[2]),lon:(l+360)%360};
+}
+/* its height is never exaggerated: at 24 degrees it is steeper than Pluto, which
+   is not exaggerated either (solZCap) */
+function solFarLayer(ms,k,ct,st){
+  var out='',b,o,i,j,pts,q,p,at;
+  for(j=0;j<SOL_FAR.length;j++){
+    b=SOL_FAR[j]; o=solFarAt(b,ms); pts=[];
+    for(i=0;i<=120;i++){ q=solFarXYZ(o,i/120*2*Math.PI); q=solPrj(q[0],q[1],q[2],k,ct,st); pts.push(solF(q[0])+','+solF(q[1])); }
+    q=solFarPos(b,ms); p=solPrj(q.x,q.y,q.z,k,ct,st);
+    at=' data-sol-planet="'+b.nm+'" data-sol-url="'+b.url+'" data-sol-moons="0"';
+    out+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+SOL_FARCOL+'" stroke-opacity=".45" stroke-width="1.1" stroke-dasharray="6 4" class="sol-oring"'+at+'/>'
+      +'<circle cx="'+solF(p[0])+'" cy="'+solF(p[1])+'" r="4" fill="'+SOL_FARCOL+'" class="sol-pdot"'+at+'/>'
+      +'<text x="'+solF(Math.max(100,Math.min(SOL_W-100,p[0])))+'" y="'+solF(p[1]-12)+'" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+b.nm+' (candidate)</text>';
+  }
+  return out;
+}
 var SOL_ZINC=12;      /* degrees: how tilted a small orbit is drawn once lifted */
 var SOL_W=900, SOL_H=900, SOL_CX=450, SOL_CY=450, SOL_PAD=26;
 /* THE CAPTIONS SIT AT THE TOP OF THESE TWO FRAMES, not the foot, because Now /
@@ -1291,6 +1628,7 @@ function solSystemView(ms,rung,opt){
     if(n<=5||m[4]>=4)
       out+='<text class="fp'+m[4]+'" x="'+solF(Math.max(58,Math.min(SOL_W-58,px)))+'" y="'+solF(py-SOL_R[nm2]-8)+'" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+nm2+'</text>';
   }
+  if(outer>=SOL_FARMIN) out+=solFarLayer(ms,k,ct,st);
   if(n>5){
     var inr=k*1.55;
     out+='<ellipse cx="'+SOL_CX+'" cy="'+SOL_CY+'" rx="'+solF(inr)+'" ry="'+solF(inr*ct)+'" fill="none" stroke="#e2e8f0" stroke-opacity=".25" stroke-dasharray="2 3"/>';
@@ -1316,11 +1654,11 @@ function solSvg(ms,rungId,opt){
   /* WHAT THIS PAGE CAN DRAW. Every optional module's entry points are behind
      one of these, so a URL parameter or a stray button cannot ask for a layer
      whose code was left out of this file. */
-  var SOL_HAS={"core":1,"globe":1,"moon":0,"sat":1,"small":0,"transfer":0};
+  var SOL_HAS={"core":1,"globe":1,"moon":1,"sat":1,"small":0,"transfer":0};
   /* The page's own configuration, baked in rather than read from a
      window.AC_SOL the surrounding page had to set: this file is unique to this
      page now, so its config belongs in it. */
-  var CFG={"rung":"neptune-moons","path":"/neptune-and-moons-simulator/","tilt":50};
+  var CFG={"rung":"moon","path":"/earth-and-moon-simulator/","tilt":80};
   var RUNG=CFG.rung||'inner', START=null, OFF=0, SPAN='year', PLAY=0, SPEED=15;
   /* THE VIEW OPENS TILTED. Straight down is the exact view and stays one drag
    away, but the page's job is to make people look, and a disc seen at an angle
@@ -1447,6 +1785,10 @@ function solSvg(ms,rungId,opt){
         var p=plPos(i,t);
         out+=row(plName(i),p.r.toFixed(2)+' AU \u00b7 '+Math.round(p.lon)+'\u00b0',i===2);
       }
+      if(rung[2]>=SOL_FARMIN) for(i=0;i<SOL_FAR.length;i++){
+        var fw=solFarPos(SOL_FAR[i],t);
+        out+=row(SOL_FAR[i].nm+' (candidate)',fw.r.toFixed(2)+' AU \u00b7 '+Math.round(fw.lon)+'\u00b0');
+      }
       if(TARGET&&SOLN){
         var e=plPos(2,t), q=plPos(TARGET,t);
         var sep=Math.sqrt((e.x-q.x)*(e.x-q.x)+(e.y-q.y)*(e.y-q.y)+(e.z-q.z)*(e.z-q.z));
@@ -1464,6 +1806,7 @@ function solSvg(ms,rungId,opt){
     if(rung[4]==='em') s='Earth and the Moon, to scale in size <b>and</b> distance \u2014 the only view here that is both.';
     else if(rung[4]==='moons') s='The orbits and the planet\u2019s disc are to scale against each other. Where each moon sits on its orbit is <b>not</b> solved for \u2014 watch the motion, not the position.';
     else s='Orbits to scale; the planets themselves are drawn big enough to see. Positions are good to about ten arcminutes \u2014 well under a pixel here.';
+    if(rung[4]==='sys'&&rung[2]>=SOL_FARMIN) s+=' The dashed path is <a href="'+SOL_FAR[0].url+'"><b>'+SOL_FAR[0].nm+'</b></a>, found in 2026. It may be a dwarf planet, but nobody has measured it well enough to be sure.';
     var t=when();
     if(t<VALID0||t>VALID1) s+=' <b>Beyond 1800\u20132050</b> the orbital elements are being extrapolated, so this is the right shape of the system but no longer the right positions.';
     /* WHAT THE FLIGHT PATH IS, AND IS NOT. It is the minimum-energy transfer:
@@ -1888,7 +2231,8 @@ function solSvg(ms,rungId,opt){
     solFig.addEventListener('click',function(e){
       var el=e.target.closest&&e.target.closest('[data-sol-planet]');
       if(!el) return;
-      var slug=el.getAttribute('data-sol-slug');
+      var slug=el.getAttribute('data-sol-slug'), url=el.getAttribute('data-sol-url');
+      if(url){ location.href=url; return; }
       if(slug) location.href='/solar-system-simulator/'+slug+'/';
     });
   }

@@ -25,6 +25,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { nowDial } from "./now-line.mjs";
 import { esc, fitTitle, GA_SNIPPET, brand, appLd, faqLd, breadcrumbLD, SUN_JS, SUNPOS_JS, AC_JS, DIAL_JS, nSunCalc, nSunPos, sunDialSvg } from "./lib.mjs";
 import { ORRERY_JS, orreryFigure, orreryCaption } from "./orrery.mjs";
 import { astroStrip, tideNote, simLink } from "./crosslinks.mjs";
@@ -1357,7 +1358,7 @@ ${head({
 ${sunArcCard(ssr, c.city, c.slug)}  <div class="card sun-dial-card">
     <h2>24-hour sun clock <input type="date" class="sun-hdate" id="sun-date" aria-label="Pick any date"${ssr.ymd ? ` value="${ssr.ymd}"` : ""}></h2>
     <div class="sun-dial-wrap">
-      <svg id="sun-dial" viewBox="0 0 292 292" role="img" aria-label="24-hour sun clock for ${esc(c.city)}">${ssr.dialSvg}</svg>
+      <svg id="sun-dial" viewBox="0 0 292 292" role="img" aria-label="24-hour sun clock for ${esc(c.city)}"${nowDial(c.tz)}>${ssr.dialSvg}</svg>
     </div>
     <div class="sun-side">
       <div class="sun-srow"><span>First light</span><b id="sun-dawn">${ssr.dawn}</b></div>

@@ -4919,6 +4919,18 @@ on in Cloudflare Zaraz and assigned to Google Analytics.
 
 
 
+## 2026-12-22: live "now" line, and 2026 ED138 in the simulator
+
+- New `now-line.mjs`: a script inside the page draws the current time on every
+  tide chart and sun clock and moves it each minute, on the place's own clock.
+  Home and Earth also carry tomorrow's small chart, so midnight does not lose it.
+- `tides.js` compared station times with the reader's clock, so the line, "next
+  high tide" and "today" were hours off for anyone in another zone. Now `stNow()`.
+- 2026 ED138 is drawn in the simulator's Pluto view as a "candidate" (tested
+  against JPL in `check:solar`) and has its own card on `/planets/`.
+- The Pluto view now reaches 60 AU so the new world clears the buttons on phones.
+**Open:** Zaraz Consent Management still does not show as on at the live site.
+
 ## 2026-12-22: banner centred, morning publish to follow the news
 
 - The owner wants the daily news job to start the morning publish. Step 13 of `daily-news.md` is ready, but the job's own instructions still forbid it and only the owner can change them. Until then the 09:10 UTC slot in `rebuild.yml` stays; remove it afterwards so the total is four a day.

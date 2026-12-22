@@ -13,6 +13,7 @@ import { PANEL_HTML, HOME_CLOCK_JS, HOME_COLOR_JS, FS_ICON } from "./alarm-widge
 import { ico } from "./icons.mjs";
 import { moonIllum, moonName, moonGlyph, moonSnap, nextPhase, remainLabel, MOON_CORE } from "./moon.mjs";
 import { tideCurve } from "./tide-curve.mjs";
+import { nowTide, nowDial, nowClock } from "./now-line.mjs";
 /* the flagship lesson per grade band — imported so the home card can never
    drift from what the lessons pages actually offer */
 import { tideChartSvg, tideSeries, TIDE_W, TIDE_H } from "./tide-chart.mjs";
@@ -212,9 +213,8 @@ const _hbNow = new Date();
  * for crawlers and the pre-JS paint; refreshed every rebuild. */
 const homeBuildNow = new Date();
 const homeSunTimes = (c) => { const s = nSunCalc(homeBuildNow, c.lat, c.lon, -0.833); return { rise: s.rise ? sunHm(s.rise, c.tz) : "—", set: s.set ? sunHm(s.set, c.tz) : "—" }; };
-/* static sun dial baked at build (no live "now" hand) so the home card needs
- * no JS for sun at all — the arcs/rise-set marks are accurate all day and
- * refresh on the hourly rebuild */
+/* static sun dial baked at build. The arcs and rise/set marks are accurate all
+ * day; now-line.mjs adds the hand at the city's own time in the browser. */
 const homeDial = (c) => sunDialSvg(nSunCalc(homeBuildNow, c.lat, c.lon, -0.833), nSunCalc(homeBuildNow, c.lat, c.lon, -6), c.tz);
 
 /* Sunrise & Sunset card: 6 mini sun-dials (city, state + today's rise/set),
@@ -227,10 +227,10 @@ const SUN_HOME_CARD = `  <div class="card" id="home-sun">
     <div class="tool-grid sun-home-grid" id="home-sun-grid">
 ${HOME_SUN_CITIES.map((c, i) => { const st = homeSunTimes(c); return `      <div class="sun-mini-card" data-sun-idx="${i}">
         <a class="sun-mini-link" href="/sun/${c.slug}/" aria-label="${esc(c.city)}, ${c.st} sunrise and sunset">
-          <svg viewBox="0 0 292 292" aria-hidden="true">${homeDial(c)}</svg>
+          <svg viewBox="0 0 292 292" aria-hidden="true"${nowDial(c.tz)}>${homeDial(c)}</svg>
           <span class="sun-mini-name">${esc(c.city)}, ${c.st}</span>
         </a>
-        <div class="sun-mini-times">↑ ${st.rise}&nbsp; &nbsp;↓ ${st.set}</div>
+        <div class="sun-mini-times">↑ ${st.rise}&nbsp; &nbsp;↓ ${st.set}<br>${nowClock(c.tz)}</div>
       </div>`; }).join("\n")}
     </div>
     ${/* "Sun times near me", not "See My Location": it matches how the thing is
@@ -265,11 +265,11 @@ try { _homeTideStore = JSON.parse(readFileSync(join(root, "seo/_data/tide-predic
  * day boundary and the labels, exactly as build-tides does it */
 const wallMs = (t) => { const m = /(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(t); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : null; };
 /* one day of the station's high/low extremes, in that frame */
-function todayHilo(id, tz) {
+function todayHilo(id, tz, later = 0) {
   const arr = _homeTideStore[id];
   if (!Array.isArray(arr)) return null;
   const ymd = ymdInTz(tz), ymdDash = `${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}`;
-  const day0 = Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8));
+  const day0 = Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8) + later);
   /* a day either side too, so the curve enters and leaves the frame properly
      instead of flat-lining at the edges */
   const ev = arr.map((e) => ({ t: wallMs(e.t), v: +e.v, hi: !!e.hi }))
@@ -280,10 +280,10 @@ function todayHilo(id, tz) {
 /* the day's chart, drawn by the shared renderer. Hour ticks rather than day
  * ticks (the whole picture is one day) and bigger labels, because the card
  * renders the 700-wide chart at about a third of that. */
-function homeTideChart({ ev, day0 }) {
+function homeTideChart({ ev, day0 }, tz, hide = false) {
   const t1 = day0 + 86400000;
   const hr = (h) => (h === 0 || h === 24 ? "12a" : h === 12 ? "12p" : h < 12 ? `${h}a` : `${h - 12}p`);
-  return `<svg class="td-chartsvg home-tidesvg" viewBox="0 0 ${TIDE_W} ${TIDE_H}" role="img" aria-label="Today's tide chart">${tideChartSvg({
+  return `<svg class="td-chartsvg home-tidesvg" viewBox="0 0 ${TIDE_W} ${TIDE_H}" role="img" aria-label="Today's tide chart"${hide ? ' style="display:none"' : ""}${nowTide(day0, t1, tz)}>${tideChartSvg({
     W: TIDE_W, H: TIDE_H, t0: day0, t1,
     pts: tideSeries(ev, day0, t1, 900000),
     hilo: ev.map((e) => ({ t: e.t, v: e.v, hi: e.hi, lbl: `${e.v.toFixed(1) === "-0.0" ? "0.0" : e.v.toFixed(1)}ft` })),
@@ -294,10 +294,13 @@ function homeTideChart({ ev, day0 }) {
 const _homeTideCharts = HOME_TIDE_STATIONS.map((s) => {
   const day = todayHilo(s.id, s.tz);
   const live = !!day;
-  const svg = live ? homeTideChart(day) : tideCurve(s.pattern, { width: 460, height: 150 });
+  /* tomorrow's chart rides along hidden; now-line.mjs swaps it in at the
+     station's midnight, so the line never runs off the end of the day */
+  const next = live && todayHilo(s.id, s.tz, 1);
+  const svg = live ? homeTideChart(day, s.tz) + (next ? homeTideChart(next, s.tz, true) : "") : tideCurve(s.pattern, { width: 460, height: 150 });
   const note = live ? "Today's high &amp; low tides — open the live chart →" : "Typical daily pattern — open today's live tide chart →";
   return `      <a class="home-tides-chart" href="/tides/${s.slug}/">
-        <div class="home-tides-city">${s.city}</div>
+        <div class="home-tides-city">${s.city}</div>${live ? `<div class="home-tides-now">${nowClock(s.tz)}</div>` : ""}
         ${svg}
         <div class="home-tides-note">${note}</div>
       </a>`;

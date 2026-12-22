@@ -424,7 +424,7 @@ function tiltJumps(TILT, capFn){
   setInterval(function(){ if(LIVE){ AT=Date.now(); show(); } },60000);
 }
 
-  tiltJumps(23.435387840513794, function(dec){ return (function allTiltCaption(dec) {
+  tiltJumps(23.435388040153892, function(dec){ return (function allTiltCaption(dec) {
   var head='The Sun is directly overhead at '+Math.abs(dec).toFixed(1)+'° '+(dec>=0?'north':'south')+'. ';
   return head+(Math.abs(dec)<0.6?'Day and night are approximately equal in length in most places.':'The '+(dec>=0?'Northern':'Southern')+' Hemisphere currently has longer days than nights.');
 })(dec); });
@@ -435,7 +435,7 @@ function tiltJumps(TILT, capFn){
   var cs=document.querySelectorAll('[data-wk-tz]');
   var sunline=document.getElementById('wk-sunline');
   var orbitNow=document.getElementById('wk-orbit-now');
-  var TILT=23.435387840513794;
+  var TILT=23.435388040153892;
   var seasonSun=function(dec,lon,laterDec){ return (function allSunCaption(dec, lon, laterDec, tilt) {
   var head='The Sun is directly overhead at <b>'+Math.abs(dec).toFixed(1)+'° '+(dec>=0?'N':'S')+', '+Math.abs(lon).toFixed(1)+'° '+(lon>=0?'E':'W')+'</b>. ';
   var state='Daylight is '+(laterDec>dec?'increasing':'decreasing')+' in the Northern Hemisphere as Earth moves around the Sun. ';
@@ -1472,7 +1472,7 @@ function plName(idx){ return PL_EL[idx][0]; }
 function plPeriodDays(idx){ var a=PL_EL[idx][1]; return 365.256898*Math.pow(a,1.5); }
 
 
-var SOL_RUNGS=[["moon","Earth & the Moon",0,0,"em",2],["inner","The inner planets",1.62,4,"sys",-1],["mars","Out to Mars",1.72,4,"sys",-1],["belt","Out to the asteroid belt",3.75,4,"sys",-1],["jupiter","Out to Jupiter",5.75,5,"sys",-1],["saturn","Out to Saturn",10.3,6,"sys",-1],["neptune","Out to Neptune",31.5,8,"sys",-1],["pluto","Out to Pluto (a dwarf planet)",50,9,"sys",-1],["mars-moons","Mars: Phobos & Deimos",0,0,"moons",3],["jupiter-moons","Jupiter: the Galilean moons",0,0,"moons",4],["saturn-moons","Saturn: the rings & Titan",0,0,"moons",5],["uranus-moons","Uranus: Titania & Miranda",0,0,"moons",6],["neptune-moons","Neptune: Triton",0,0,"moons",7],["pluto-moons","Pluto: Charon & the small four",0,0,"moons",8]];
+var SOL_RUNGS=[["moon","Earth & the Moon",0,0,"em",2],["inner","The inner planets",1.62,4,"sys",-1],["mars","Out to Mars",1.72,4,"sys",-1],["belt","Out to the asteroid belt",3.75,4,"sys",-1],["jupiter","Out to Jupiter",5.75,5,"sys",-1],["saturn","Out to Saturn",10.3,6,"sys",-1],["neptune","Out to Neptune",31.5,8,"sys",-1],["pluto","Out to Pluto (a dwarf planet)",60,9,"sys",-1],["mars-moons","Mars: Phobos & Deimos",0,0,"moons",3],["jupiter-moons","Jupiter: the Galilean moons",0,0,"moons",4],["saturn-moons","Saturn: the rings & Titan",0,0,"moons",5],["uranus-moons","Uranus: Titania & Miranda",0,0,"moons",6],["neptune-moons","Neptune: Triton",0,0,"moons",7],["pluto-moons","Pluto: Charon & the small four",0,0,"moons",8]];
 var SOL_SPANS=[['month','Month',30],['year','Year',365.25],['decade','Decade',3652.5],['century','Century',36525]];
 /* drawn radius per body, in px. Nothing here is to scale with anything else on
    the planetary rungs — Jupiter is a fraction of a pixel across at Saturn's
@@ -1488,6 +1488,43 @@ var SOL_COL={Sun:'#fcd34d',Mercury:'#b8b3ab',Venus:'#e6c98a',Earth:'#4a90c8',Mar
 var SOL_SLUG={Mercury:'mercury',Venus:'venus',Earth:'earth',Mars:'mars',Jupiter:'jupiter',
               Saturn:'saturn',Uranus:'uranus',Neptune:'neptune',Pluto:'pluto'};
 var SOL_HASMOON={Mars:1,Jupiter:1,Saturn:1,Uranus:1,Neptune:1,Pluto:1};
+/* WORLDS PAST NEPTUNE WITH A PAGE HERE, drawn on the widest rung only. Same JPL
+   elements as that world's own page (orbit-stories.json): two real closest
+   approaches, each [ms, q, e, i, node, argument]. The clock runs from one to the
+   next and the shape is blended between them, as orbit-lab.mjs does, so the two
+   pages put it in the same place. check-solar-data tests it against JPL. */
+var SOL_FAR=[{"nm":"2026 ED138","url":"/2026-ed138-dwarf-planet/","p":[[-1382214379227,37.1108314,0.138384182,24.4405,322.61638,168.5879],[7539132487079,37.1110424,0.138847009,24.43419,322.59918,168.65842]]}];
+var SOL_FARMIN=40, SOL_FARCOL='#f0a58c';
+function solFarAt(b,ms){
+  var P=b.p[0],Q=b.p[1],f=Math.max(0,Math.min(1,(ms-P[0])/(Q[0]-P[0]))),o=[],j;
+  for(j=1;j<6;j++) o.push(P[j]+(Q[j]-P[j])*f);
+  return {a:o[0]/(1-o[1]),e:o[1],i:o[2]*PL_RAD,O:o[3]*PL_RAD,w:o[4]*PL_RAD,M:2*Math.PI*(ms-P[0])/(Q[0]-P[0])};
+}
+function solFarXYZ(o,E){
+  var x=o.a*(Math.cos(E)-o.e), y=o.a*Math.sqrt(1-o.e*o.e)*Math.sin(E);
+  var cw=Math.cos(o.w),sw=Math.sin(o.w),cO=Math.cos(o.O),sO=Math.sin(o.O),cI=Math.cos(o.i),sI=Math.sin(o.i);
+  return [(cw*cO-sw*sO*cI)*x+(-sw*cO-cw*sO*cI)*y,(cw*sO+sw*cO*cI)*x+(-sw*sO+cw*cO*cI)*y,sw*sI*x+cw*sI*y];
+}
+function solFarPos(b,ms){
+  var o=solFarAt(b,ms),E=o.M,i; for(i=0;i<12;i++) E-=(E-o.e*Math.sin(E)-o.M)/(1-o.e*Math.cos(E));
+  var q=solFarXYZ(o,E),l=Math.atan2(q[1],q[0])/PL_RAD;
+  return {x:q[0],y:q[1],z:q[2],r:Math.sqrt(q[0]*q[0]+q[1]*q[1]+q[2]*q[2]),lon:(l+360)%360};
+}
+/* its height is never exaggerated: at 24 degrees it is steeper than Pluto, which
+   is not exaggerated either (solZCap) */
+function solFarLayer(ms,k,ct,st){
+  var out='',b,o,i,j,pts,q,p,at;
+  for(j=0;j<SOL_FAR.length;j++){
+    b=SOL_FAR[j]; o=solFarAt(b,ms); pts=[];
+    for(i=0;i<=120;i++){ q=solFarXYZ(o,i/120*2*Math.PI); q=solPrj(q[0],q[1],q[2],k,ct,st); pts.push(solF(q[0])+','+solF(q[1])); }
+    q=solFarPos(b,ms); p=solPrj(q.x,q.y,q.z,k,ct,st);
+    at=' data-sol-planet="'+b.nm+'" data-sol-url="'+b.url+'" data-sol-moons="0"';
+    out+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+SOL_FARCOL+'" stroke-opacity=".45" stroke-width="1.1" stroke-dasharray="6 4" class="sol-oring"'+at+'/>'
+      +'<circle cx="'+solF(p[0])+'" cy="'+solF(p[1])+'" r="4" fill="'+SOL_FARCOL+'" class="sol-pdot"'+at+'/>'
+      +'<text x="'+solF(Math.max(100,Math.min(SOL_W-100,p[0])))+'" y="'+solF(p[1]-12)+'" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+b.nm+' (candidate)</text>';
+  }
+  return out;
+}
 var SOL_ZINC=12;      /* degrees: how tilted a small orbit is drawn once lifted */
 var SOL_W=900, SOL_H=900, SOL_CX=450, SOL_CY=450, SOL_PAD=26;
 /* THE CAPTIONS SIT AT THE TOP OF THESE TWO FRAMES, not the foot, because Now /
@@ -1697,6 +1734,7 @@ function solSystemView(ms,rung,opt){
     if(n<=5||m[4]>=4)
       out+='<text class="fp'+m[4]+'" x="'+solF(Math.max(58,Math.min(SOL_W-58,px)))+'" y="'+solF(py-SOL_R[nm2]-8)+'" text-anchor="middle" font-size="12" fill="#e2e8f0" paint-order="stroke" stroke="#0a1020" stroke-width="3">'+nm2+'</text>';
   }
+  if(outer>=SOL_FARMIN) out+=solFarLayer(ms,k,ct,st);
   if(n>5){
     var inr=k*1.55;
     out+='<ellipse cx="'+SOL_CX+'" cy="'+SOL_CY+'" rx="'+solF(inr)+'" ry="'+solF(inr*ct)+'" fill="none" stroke="#e2e8f0" stroke-opacity=".25" stroke-dasharray="2 3"/>';
