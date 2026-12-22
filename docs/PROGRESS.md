@@ -4918,6 +4918,13 @@ fixed skipped heading levels, the clipped timer sound menu and a duplicate id.
 on in Cloudflare Zaraz and assigned to Google Analytics.
 
 
+
+## 2026-12-22: morning publish follows the news, banner centred
+
+- The daily news job starts the first publish of the day, at about 4 a.m. Eastern, once its stories are on `main`. The 09:10 UTC slot in `rebuild.yml` is gone, so the total is still four a day.
+- Why: GitHub runs scheduled jobs late. The 09:10 run on this day started at 11:29.
+- The sky banner above the logo is centred (`20a-skybar.css`).
+
 ## 2026-12-22: a page for each comet, and 2026 ED138
 
 - New: ten comet pages under `/solar-system-simulator/comets/`, and `/2026-ed138-dwarf-planet/`, each with an orbit tool (Play, slider, date, visits, side view, age at each return).

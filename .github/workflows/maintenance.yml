@@ -9,7 +9,7 @@
 # Run it by hand with "test_delivery" ticked to send one test message.
 #
 # It does NOT rebuild the site. It used to, as its last step, so a failed report
-# skipped the rebuild. rebuild.yml owns publishing, four times a day.
+# skipped the rebuild. rebuild.yml owns publishing.
 #
 # Repo secrets used (Settings -> Secrets and variables -> Actions):
 #   REPORT_WEBHOOK  — the Apps Script /exec URL (same value as in Cloudflare)

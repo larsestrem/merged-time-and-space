@@ -22,6 +22,9 @@ Add at least one new story a day to `/news/` on timeandspace.science, more on da
 8. Run `node seo/tools/check-links.mjs`. A dead link on a story: replace it only with the same article's new address on the source's own site. Report any other finding.
 9. Run `node seo/tools/build-news.mjs` and `node seo/tools/check-dates.mjs --gate`. Do not commit generated HTML, and do not change templates, styles, tests or gates.
 10. If you changed any data besides `news.json` and `sky-events.json`, commit the data first (step 11), then run `npm run build` and do not push unless it passes. Afterwards discard what the build wrote with `git checkout -- .`.
-11. Commit only `seo/_data/` and `assets/img/news/`. Start the commit message with `[skip ci]` so the push does not start its own Cloudflare build: the next scheduled rebuild publishes it.
+11. Commit only `seo/_data/` and `assets/img/news/`. Start the commit message with `[skip ci]` so the push does not start its own Cloudflare build: step 13 publishes it.
 12. Push to `main` only if the owner's scheduled task says so: `git push origin HEAD:main`. If it is rejected, fetch, rebase your one commit and try again. Never force-push `main`. Otherwise push the branch.
-13. Report briefly: stories added with links, then a table of anything uncertain (item | why not sure, in one sentence | what the source actually says).
+13. Publish, only if the owner's scheduled task says so. Do this once, last, even on a day with no new story, because this is the site's morning publish and it refreshes sun, moon and tide times:
+    `gh api -X POST repos/larsestrem/merged-time-and-space/actions/workflows/rebuild.yml/dispatches -f ref=main`
+    Wait a minute and check the run succeeded: `gh api "repos/larsestrem/merged-time-and-space/actions/workflows/rebuild.yml/runs?event=workflow_dispatch&per_page=1"`. That shows the build was requested. After about ten minutes, open `https://timeandspace.science/news/?x=<random number>` and check that the newest story is there. If it is not, report a FAILURE. Never start a second publish.
+14. Report briefly: stories added with links, then a table of anything uncertain (item | why not sure, in one sentence | what the source actually says).
