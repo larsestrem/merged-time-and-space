@@ -1,7 +1,8 @@
-# Cloudflare Pages scheduled rebuild — four times a day.
-# The daily news job is meant to start the morning one (.claude/commands/daily-news.md,
-# step 13). Remove the 9 below once its own instructions allow that, not before:
-# without either there is no morning publish, with both there are five a day.
+# Cloudflare Pages scheduled rebuild — three times a day, plus the morning one
+# that the daily news job starts itself, about 4 a.m. Eastern, once the news is
+# pushed (.claude/commands/daily-news.md, step 13). Four a day in total. If the
+# news job is ever stopped, put 9 back in the cron hours below, or there is no
+# morning publish.
 #
 # Pushes are NOT handled here: Cloudflare's own GitHub connection builds every
 # push to main. This workflow used to call the deploy hook on push as well, so
@@ -15,7 +16,7 @@
 # Settings -> Builds & deployments -> Deploy hooks). If the secret is missing
 # the run emits a warning instead of silently doing nothing.
 #
-# Build budget: 4 scheduled rebuilds/day ~= 120/month, plus one per push to
+# Build budget: 4 rebuilds/day ~= 120/month, plus one per push to
 # main. That fits Cloudflare Pages' free 500 builds/month. It was hourly until December 2026, which needed the paid
 # plan. NOTE: GitHub's scheduler can delay a run by hours or skip it under
 # load. A green run here only means the build was REQUESTED: a failure of the
@@ -25,15 +26,14 @@
 name: Deploy to Cloudflare Pages
 on:
   schedule:
-    # Four runs spread across the US day, 4 a.m. Eastern to 6 p.m. Hawaii.
+    # Three runs across the US day; the news job starts the 4 a.m. Eastern one.
     # GitHub cron is UTC. In winter (standard time) these are:
-    #   09:10 UTC =  4:10 a.m. Eastern
     #   15:10 UTC = 10:10 a.m. Eastern /  7:10 a.m. Pacific
     #   22:10 UTC =  5:10 p.m. Eastern /  2:10 p.m. Pacific
     #   04:10 UTC =  6:10 p.m. Hawaii  /  8:10 p.m. Pacific
     # Mainland times are one hour later on the clock during daylight saving.
     # Off-the-hour minute dodges GitHub's top-of-hour scheduling backlog.
-    - cron: "10 4,9,15,22 * * *"
+    - cron: "10 4,15,22 * * *"
   workflow_dispatch: {}
 
 concurrency:

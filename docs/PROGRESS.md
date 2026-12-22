@@ -4939,7 +4939,9 @@ on in Cloudflare Zaraz and assigned to Google Analytics.
   the first page of an allowed visit is counted (closing a missing modal threw).
 - "Google Analytics Audiences" is off in Zaraz (GA4 > gear Settings), so the
   DoubleClick and ga-audiences requests are gone. Leave it off.
-**Open:** nothing from this entry.
+- The daily news job's instructions now start the morning publish, so the 09:10
+  UTC slot is out of `rebuild.yml`: 04:10, 15:10, 22:10 plus the news job's own.
+**Open:** confirm the job's first self-started publish on 2026-12-23 (runs 08:21 UTC).
 
 ## 2026-12-22: banner centred, morning publish to follow the news
 
