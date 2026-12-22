@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comet Tempel-Tuttle: Source of the Leonid Meteors</title>
+<meta name="description" content="Follow Comet Tempel-Tuttle along its real path. Its dust makes the Leonid meteors, and it returns to the Sun in May 2031.">
+<link rel="canonical" href="https://timeandspace.science/solar-system-simulator/comets/tempel-tuttle/">
+<meta property="og:title" content="Comet Tempel-Tuttle: Source of the Leonid Meteors">
+<meta property="og:description" content="Follow Comet Tempel-Tuttle along its real path. Its dust makes the Leonid meteors, and it returns to the Sun in May 2031.">
+<meta property="og:type" content="website">
+<style data-ac="css">:root{
+--bg:url("/assets/img/starfield.webp");
+--bg-solid:#000;
+--accent:#fcd34d; --text:#f8fafc;
+--card: #141618; --border: rgba(255,255,255,.16);
+--muted: rgba(255,255,255,.65);
+--accent-text:#17150b;
+--menu-bg:#151719; --menu-text:#f8fafc;
+}
+html.pj{
+--bg:linear-gradient(#000,#000);
+--bg-solid:#000;
+--text:#ffffff;
+--muted:rgba(255,255,255,.92);
+--card:#000;
+--border:rgba(255,255,255,.55);
+--accent:#ffd83d;
+--menu-bg:#000;
+--menu-text:#ffffff;
+}
+html.pj .card,html.pj .tc,html.pj .hub-sim,html.pj .pc-card,html.pj .hub-teasers{
+background:#000;backdrop-filter:none
+}
+html.pj .card{border-width:1.5px}
+html.pj .hint,html.pj .sub{color:rgba(255,255,255,.88)}
+html.pj body{font-size:107%}
+html.pj a{text-decoration-thickness:2px}
+html.pj .sol-fig,
+html.pj .sol-figbox,
+html.pj .sim-fig,
+html.pj .ov-fig,
+html.pj .ol-fig,
+html.pj .orr-fig,
+html.pj .so-wrap,
+html.pj .sol-stage:fullscreen,
+html.pj .sim-stage:fullscreen{background:#000}
+html.pj .sol-fig svg>rect,
+html.pj .sim-fig svg>rect,
+html.pj svg.ov-fig>rect,
+html.pj .ol-fig svg>rect,
+html.pj .orr-fig svg>rect,
+html.pj .so-svg>rect,
+html.pj .graphic-block svg>rect[fill="#080d1a"],
+html.pj .graphic-block svg>rect[fill="#0a1020"],
+html.pj .graphic-block svg>rect[fill="#0a1428"]{fill:#000}
+html.pj .sol-fig svg [fill="none"][stroke],
+html.pj .sim-fig svg [fill="none"][stroke],
+html.pj svg.ov-fig [fill="none"][stroke],
+html.pj .ol-fig svg [fill="none"][stroke],
+html.pj .orr-fig svg [fill="none"][stroke],
+html.pj .so-svg [fill="none"][stroke]{stroke-opacity:.95}
+html.pj .sol-fig svg [fill="none"][stroke-width="1"],
+html.pj .sim-fig svg [fill="none"][stroke-width="1"],
+html.pj svg.ov-fig [fill="none"][stroke-width="1"],
+html.pj .ol-fig svg [fill="none"][stroke-width="1"],
+html.pj .orr-fig svg [fill="none"][stroke-width="1"],
+html.pj .so-svg [fill="none"][stroke-width="1"]{stroke-width:1.8}
+html.pj .sol-fig svg [stroke="#5b7ba8"],
+html.pj .sim-fig svg [stroke="#5b7ba8"],
+html.pj svg.ov-fig [stroke="#5b7ba8"],
+html.pj .ol-fig svg [stroke="#5b7ba8"],
+html.pj .sol-fig svg [stroke="#94a3b8"],
+html.pj .sim-fig svg [stroke="#94a3b8"],
+html.pj svg.ov-fig [stroke="#94a3b8"],
+html.pj .orr-fig svg [stroke="#94a3b8"],
+html.pj .sol-fig svg [stroke="#a8b6c8"],
+html.pj .sim-fig svg [stroke="#a8b6c8"],
+html.pj .orr-fig svg [stroke="#a8b6c8"]{stroke:#e8eef7}
+html.pj .sol-fig svg [stroke="#9dc2e0"],
+html.pj .sim-fig svg [stroke="#9dc2e0"],
+html.pj .orr-fig svg [stroke="#9dc2e0"],
+html.pj .so-svg [stroke="#9dc2e0"],
+html.pj .sol-fig svg [stroke="#cbd5e1"],
+html.pj .sim-fig svg [stroke="#cbd5e1"],
+html.pj .orr-fig svg [stroke="#cbd5e1"],
+html.pj .sol-fig svg [stroke="#e8eef7"],
+html.pj .sim-fig svg [stroke="#e8eef7"],
+html.pj .orr-fig svg [stroke="#e8eef7"],
+html.pj .sol-fig svg [stroke="#e2e8f0"],
+html.pj .sim-fig svg [stroke="#e2e8f0"],
+html.pj svg.ov-fig [stroke="#e2e8f0"]{stroke:#f8fafc}
+.skip-link{position:fixed;top:-48px;left:12px;z-index:200;padding:10px 16px;border-radius:0 0 10px 10px;
+background:var(--accent);color:var(--accent-text);font-weight:700;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:0;outline:2px solid var(--text);outline-offset:2px}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background-color:#000;
+background-image:var(--motif,none),var(--bg);
+background-size:var(--motif-size,200px),cover;
+background-repeat:repeat,no-repeat; background-attachment:fixed;
+background-position:center, right bottom;
+color:var(--text); min-height:100vh; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+.wrap{max-width:1400px;margin:0 auto;padding:12px 18px 64px}
+.wrap-wide{max-width:1400px}
+.site-notice{display:flex;align-items:center;gap:10px;
+padding:7px 0 8px;margin:0 0 4px;border-bottom:1px solid var(--border);
+font-size:13px;line-height:1.35;color:var(--muted)}
+.site-notice p{margin:0;flex:1;min-width:0}
+.site-notice b{color:var(--text);font-weight:600}
+.site-notice-x{flex:none;display:inline-flex;align-items:center;justify-content:center;
+width:26px;height:26px;padding:0;border:0;border-radius:6px;
+background:none;color:var(--muted);cursor:pointer}
+.site-notice-x:hover{background:rgba(255,255,255,.07);color:var(--text)}
+.site-notice-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html.nb-off .site-notice{display:none}
+@media (max-width:560px){.site-notice-sub{display:none}}
+.brand{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:2px 0 8px}
+.brand-titled{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;flex-wrap:nowrap}
+.brand-titled .crumbs{justify-self:start}
+.brand-titled .menu-dd{justify-self:end;margin-left:0}
+.brand-h1{justify-self:center;margin:0;text-align:center;line-height:1.1;
+font-size:clamp(19px,4.6vw,32px)}
+.brand-titled{min-height:45px}
+.brand-titled .crumbs,.brand-titled .brand-h1,.brand-titled .menu-dd{align-self:center}
+.brand-h1{min-width:0}
+@media (max-width:429px){
+.brand-h1{font-size:clamp(17px,5.1vw,22px)}
+.brand-titled{gap:4px}
+}
+.topnav{display:none}
+.menu-dd{margin-left:auto}
+.nav-dd{position:relative}
+.nav-dd summary{list-style:none;cursor:pointer;user-select:none;font-size:14px;font-weight:600;
+padding:8px 10px;border-radius:10px;color:var(--text);display:flex;align-items:center;gap:5px}
+.nav-dd summary::-webkit-details-marker{display:none}
+.nav-dd summary::after{content:"▾";font-size:11px;opacity:.7}
+.nav-dd summary:hover,.nav-dd[open] summary{background:var(--card)}
+.menu-dd summary{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;font-size:30px;line-height:1;border-radius:10px;gap:0}
+.menu-dd summary::after{content:none}
+.nav-dd .menu{position:absolute;right:0;top:calc(100% + 6px);min-width:215px;z-index:60;
+background:var(--menu-bg);border:1px solid var(--border);border-radius:14px;padding:6px;
+box-shadow:0 12px 32px rgba(0,0,0,.35);list-style:none;margin:0}
+.nav-dd .menu a{display:block;padding:7px 13px;border-radius:9px;font-size:15px;font-weight:600;
+color:var(--menu-text);text-decoration:none;white-space:nowrap}
+.nav-dd .menu a:hover{background:rgba(125,125,125,.16)}
+.nav-dd .menu .menu-under a{padding:4px 13px 7px 42px;font-size:14px;font-weight:500;color:var(--muted)}
+.nav-dd .menu .menu-lab{display:block;padding:8px 13px 2px;font-size:11.5px;font-weight:800;
+letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.nav-dd .menu .menu-lab:not(:first-child){margin-top:4px;padding-top:8px;border-top:1px solid var(--border)}
+.nav-dd .menu .sep{height:1px;background:var(--border);margin:5px 8px}
+.nav-dd .menu .nav-leaf{width:24px;height:24px;vertical-align:-7px;margin-right:-1px}
+.flag{display:inline-block;width:20px;height:14px;border-radius:2px;vertical-align:-2px;
+margin-right:6px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.h1-flag .flag{width:30px;height:20px;vertical-align:-3px;margin-right:4px}
+.crumbs{display:inline-flex;align-items:center;gap:1px;flex-wrap:wrap;min-width:0}
+.brand-name{font-weight:800;font-size:18px;color:var(--text);text-decoration:none;display:inline-flex;align-items:center}
+.brand-name .logo{display:block;height:45px;width:auto}
+.brand-name:hover{color:var(--accent)}
+a.brand-dd{display:inline-flex;align-items:center;gap:3px;padding:2px 4px;border-radius:9px}
+.brand-dd .logo{display:block;height:45px;width:auto}
+.brand{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.crumbs{display:contents}
+.brand-dd{grid-row:1;grid-column:1;justify-self:start}
+.brand-word{grid-row:1;grid-column:2;justify-self:center}
+.menu-dd{grid-row:1;grid-column:3;justify-self:end;margin-left:0}
+.brand-word{display:inline-flex;align-items:baseline;margin:0;text-decoration:none;
+font-weight:800;letter-spacing:-.005em;line-height:1.1;white-space:nowrap;
+font-size:clamp(19px,4.2vw,30px)}
+.brand-word>*+*{margin-left:.1em}
+.wm-w{color:var(--text)}
+.wm-j{color:var(--muted)}
+.wm-tld{margin-left:0}
+a.brand-word:hover .wm-w{color:var(--accent)}
+a.brand-word:hover .wm-j{color:var(--accent);opacity:.55}
+@media (max-width:380px){.brand-word{font-size:17px}}
+.brand-cat{font-weight:600;font-size:18px;color:var(--muted);text-decoration:none;word-break:break-all}
+.brand-cat:hover{color:var(--text)}
+.brand-crumbs{grid-row:2;grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:1px;
+min-width:0;padding:0 2px 2px}
+.brand-crumbs .brand-cat{font-size:14px}
+.copy-dd summary{padding:6px;color:var(--muted)}
+.copy-dd summary::after{content:none}
+.copy-dd summary svg{display:block}
+.copy-dd[open] summary,.copy-dd summary:hover{color:var(--text)}
+.copy-dd .menu{left:0;right:auto;min-width:200px}
+.copy-menu .menu-h{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+padding:4px 12px 6px;font-weight:700}
+.copy-item{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;
+padding:9px 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--menu-text);
+white-space:nowrap;font-family:inherit}
+.copy-item:hover{background:rgba(125,125,125,.16)}
+.copy-item.copied{color:var(--accent)}
+@media (max-width:600px){
+.brand{position:relative}
+.nav-dd{position:static}
+.nav-dd .menu,.copy-dd .menu{left:12px;right:12px;top:calc(100% + 4px);min-width:0;
+max-height:72vh;overflow-y:auto}
+.copy-item,.nav-dd .menu a{white-space:normal}
+}
+@media (min-width:680px){
+.menu-dd summary{width:38px;height:38px;font-size:27px}
+}
+h1{font-size:26px;line-height:1.2;margin:2px 0 4px}
+.sub{color:var(--muted);margin:0 0 22px}
+.home-tagline{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.home-tagline a{color:var(--accent);text-decoration:none;font-weight:600}
+.home-tagline a:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin:16px 0;backdrop-filter:blur(8px)}
+.duo{margin:16px 0;display:grid;grid-template-columns:1fr;gap:16px}
+.duo>.card{margin:0;min-width:0}
+@media (min-width:980px){
+.duo{grid-template-columns:1fr 1fr}
+.duo-23{grid-template-columns:2fr 1fr}
+}
+.duo-m{grid-template-columns:1fr 1fr}
+@media (max-width:560px){.duo-m{gap:10px}}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select,textarea{
+width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);
+background:rgba(0,0,0,.25);color:var(--text);font-size:16px;font-family:inherit
+}
+select option{background-color:#171327;color:#f8fafc}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.4)}
+textarea{resize:vertical;min-height:64px}
+.row{display:flex;gap:12px}
+.row>*{flex:1}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.tool-warn{text-align:center;margin:10px auto 0}
+.tool-warn a{color:var(--muted)}
+.duration-equivalent{margin:14px auto 0;width:max-content;max-width:100%;padding:7px 15px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.03);text-align:center;font-size:14px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.timer-illus{float:right;width:160px;height:160px;margin:0 0 10px 16px;border-radius:14px}
+@media (max-width:480px){.timer-illus{float:none;display:block;margin:0 auto 12px}}
+.clock-illus{float:right;width:150px;height:150px;margin:0 0 8px 16px}
+@media (max-width:480px){.clock-illus{float:none;display:block;margin:0 auto 10px}}
+.more-times{margin-top:12px}
+.more-times>summary{list-style:none;cursor:pointer;display:inline-block;font-size:13px;font-weight:700;color:var(--accent)}
+.more-times>summary::-webkit-details-marker{display:none}
+.more-times>summary::after{content:" ▾"}
+.more-times[open]>summary::after{content:" ▴"}
+.more-times>summary:hover{text-decoration:underline}
+.tide-figure{margin:12px 0 0;text-align:center}
+.tide-curve{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.tide-figure figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.td-nearme{border:1.5px solid var(--accent);box-shadow:0 0 0 4px rgba(125,211,252,.06)}
+.td-nearme .btn{margin-top:4px}
+.nm-status{margin:0 0 10px;color:var(--muted)}
+.nm-statusrow{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.nm-statusrow .nm-status{margin:0}
+.nm-spinner{flex:0 0 18px;width:18px;height:18px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--accent);animation:nm-spin .7s linear infinite}
+.nm-spinner[hidden]{display:none}
+@keyframes nm-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.nm-spinner{animation-duration:2.4s}}
+.nm-list:not(:empty){margin-bottom:12px}
+.nm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.nm-item{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card2,#171a26);text-decoration:none;color:inherit}
+.nm-item:hover{border-color:var(--accent);background:rgba(125,211,252,.08)}
+.nm-city{font-weight:600}
+.nm-mi{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.td-sunline{font-size:16px;margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.td-sunline b{color:var(--accent);font-weight:700}
+.tide-today{width:100%;border-collapse:collapse;margin-top:4px}
+.tide-today th,.tide-today td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
+.tide-today th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.tide-today td{font-variant-numeric:tabular-nums}
+.tide-today tr:last-child td{border-bottom:none}
+.theme-preview{margin:12px 0 4px;height:128px;border:1px solid var(--border);border-radius:14px;
+background-image:var(--motif,none),var(--bg);background-size:var(--motif-size,auto),cover;
+background-position:center;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.theme-preview svg{width:88px;height:88px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.art-row{align-items:stretch}
+.art-row .theme-preview{margin:14px 0 0;height:auto;min-height:74px}
+.art-row .theme-preview svg{width:60px;height:60px}
+.msg-suggest{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.msg-suggest button{cursor:pointer;border:1px solid var(--border);border-radius:999px;padding:5px 11px;
+font-size:12px;font-weight:600;color:var(--text);background:rgba(0,0,0,.18);font-family:inherit;width:auto}
+.msg-suggest button:hover{border-color:var(--accent)}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.preset{
+display:block;cursor:pointer;border:1px solid var(--border);border-radius:14px;padding:12px 6px;text-align:center;
+background:rgba(0,0,0,.18);transition:.15s;font-size:13px;color:var(--text);text-decoration:none
+}
+.preset:hover{transform:translateY(-2px)}
+.preset.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;background:rgba(56,189,248,.12)}
+.preset .em{font-size:26px;display:block;margin-bottom:4px}
+.more-cta{display:block;text-align:center;margin-top:12px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.more-cta:hover{text-decoration:underline}
+.card h2{font-size:17px;margin:0 0 10px}
+.cat-link{color:var(--text);text-decoration:none}
+.cat-link:hover{text-decoration:underline}
+.facts{margin:0;padding-left:20px}
+.facts li{margin:7px 0}
+.tl-list{display:flex;flex-direction:column;gap:2px}
+.tl-row{display:flex;gap:14px;padding:9px 2px;border-bottom:1px solid var(--border)}
+.tl-row:last-child{border-bottom:none}
+.tl-year{flex:0 0 auto;min-width:64px;max-width:42%;font-weight:800;color:var(--accent);overflow-wrap:break-word}
+.tl-text{flex:1;min-width:0;line-height:1.4}
+.champ-note{color:var(--muted);font-weight:400}
+.rec-list{display:flex;flex-direction:column;gap:2px}
+.rec-row{display:flex;gap:14px;padding:9px 2px;border-bottom:1px solid var(--border)}
+.rec-row:last-child{border-bottom:none}
+.rec-label{flex:0 0 auto;min-width:160px;max-width:42%;font-weight:700;color:var(--muted);overflow-wrap:break-word}
+.rec-value{flex:1;min-width:0;line-height:1.4;font-weight:600}
+@media (max-width:560px){
+.tl-row,.rec-row{flex-direction:column;gap:3px}
+.tl-year,.rec-label{max-width:100%}
+}
+.list-head{display:flex;justify-content:space-between;gap:10px;padding:0 0 8px;margin-bottom:4px;border-bottom:1px solid var(--border)}
+.sortbtn{background:none;border:0;cursor:pointer;font:inherit;font-size:12px;font-weight:700;
+text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:2px}
+.sortbtn:hover{color:var(--text)}
+.sortbtn[data-dir]{color:var(--accent)}
+.sortbtn[data-dir="asc"]::after{content:" ▲";font-size:10.5px}
+.sortbtn[data-dir="desc"]::after{content:" ▼";font-size:10.5px}
+.toplist{list-style:none;margin:0;padding:0}
+.toplist li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+padding:9px 2px;border-bottom:1px solid var(--border)}
+.toplist li:last-child{border-bottom:none}
+.toplist a{font-weight:600;text-decoration:none}
+.toplist a:hover{text-decoration:underline}
+.toplist .when{font-size:12px;color:var(--muted);white-space:nowrap}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+border:none;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;
+background:var(--accent);color:var(--accent-text);width:100%;font-family:inherit;text-decoration:none
+}
+.btn.secondary{background:rgba(255,255,255,.12);color:var(--text);border:1px solid var(--border)}
+.btn:active{transform:scale(.99)}
+.btn:disabled,.btn[disabled]{opacity:.45;cursor:default}
+.btn:disabled:active,.btn[disabled]:active{transform:none}
+.btn.small{padding:9px 12px;font-size:14px;width:auto}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.share .btn{flex:1;min-width:120px}
+.share-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cal-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
+.share-label{font-weight:700;font-size:14px;color:var(--text)}
+.share-row .share-label{flex-basis:100%;font-weight:800;margin-bottom:2px}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;
+border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;transition:.15s}
+.ico svg{width:20px;height:20px;fill:currentColor}
+.ico:hover{transform:translateY(-2px)}
+.ico.wa{background:#25d366;color:#fff;border-color:transparent}
+.ico.fb{background:#1877f2;color:#fff;border-color:transparent}
+.ico.x{background:#000;color:#fff;border-color:transparent}
+.ico.tg{background:#229ed9;color:#fff;border-color:transparent}
+.ico.sms{background:#34c759;color:#fff;border-color:transparent}
+.ico.em{background:#5b6472;color:#fff;border-color:transparent}
+.linkbox{display:flex;gap:8px;margin-top:8px}
+.linkbox input{font-size:13px}
+.notice{font-size:12px;color:var(--muted);border-left:3px solid var(--accent);padding:8px 12px;margin-top:14px;background:rgba(0,0,0,.18);border-radius:0 10px 10px 0}
+.notice-warn{margin-top:0;border-left-color:#f87171;background:rgba(248,113,113,.14);font-size:13px;color:var(--text)}
+.steps{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.steps strong{color:var(--text)}
+.menu-sep{border-top:1px solid var(--border);margin-top:6px;padding-top:6px}
+.menu-units{border-top:1px solid var(--border);margin-top:6px;padding:6px 10px 2px;
+display:flex;align-items:center;justify-content:space-between;gap:10px}
+.menu-ulab{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;white-space:nowrap}
+.menu-useg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.menu-ubtn{appearance:none;background:none;border:0;color:var(--muted);cursor:pointer;
+padding:4px 10px;font:inherit;font-size:12.5px;line-height:1.6}
+.menu-ubtn+.menu-ubtn{border-left:1px solid var(--border)}
+.menu-ubtn:hover{background:rgba(255,255,255,.08);color:var(--text)}
+.menu-ubtn[aria-pressed="true"]{background:rgba(252,211,77,.16);color:var(--accent)}
+.menu-pj{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;
+padding:9px 12px;font:inherit;font-size:14px;color:var(--menu-text);cursor:pointer;
+text-align:left;border-radius:8px}
+.menu-pj:hover{background:rgba(255,255,255,.1)}
+.menu-pj[aria-pressed="true"]{color:var(--accent)}
+.menu-pj[aria-pressed="true"] span::after{content:" · on";opacity:.8}
+@media print{
+:root{--bg:#fff;--bg-solid:#fff;--text:#111;--muted:#444;--card:#fff;--border:#bbb;--accent:#111;--accent-text:#fff}
+body{background:#fff;color:#111}
+.topnav,.brand-dd,.menu-dd,.skip-link,.site-notice,.suggest-box,.cr-ask,.lp-actions,
+.privacy-notice,.footer.sitelinks,.report-link,button{display:none !important}
+.card{border:1px solid #bbb;box-shadow:none;break-inside:avoid}
+a{color:#111;text-decoration:underline}
+.lp-blank,.lp-blank-wide{border-color:#111}
+.lp-blank-wide{background:repeating-linear-gradient(to bottom,transparent,transparent 1.5em,#777 1.55em)}
+}
+a.brand-dd .logo{width:48px;height:48px;border-radius:50%;object-fit:contain}
+a.brand-dd:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.pj body{background-image:none;background-color:#000}
+.celebrate-list li{margin:7px 0}
+.faq-card summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;position:relative;padding-right:26px}
+.faq-card summary::-webkit-details-marker{display:none}
+.faq-card summary::after{content:"+";position:absolute;right:4px;top:9px;font-size:22px;line-height:1;color:var(--muted)}
+.faq-card details[open] summary::after{content:"\2013"}
+.faq-card details{border-top:1px solid var(--border)}
+.faq-card details:first-of-type{border-top:0}
+.faq-card .faq-a{padding:0 0 12px;margin:0;color:var(--muted)}
+.tool-msg{color:var(--accent);font-weight:700;min-height:20px;margin:4px 0 0}
+.tool-msg-warn{color:#fca5a5;font-weight:600}
+.tool-msg-warn a,.set-err a{color:inherit;text-decoration:underline}
+.set-err{margin:12px 0 0;color:#fca5a5;font-size:14px;font-weight:600;line-height:1.5;text-align:center}
+.t-fs-note{position:fixed;left:0;right:0;bottom:0;z-index:2;margin:0;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(0,0,0,.55);color:#cbd5e1;font-size:13px;font-weight:500;line-height:1.45;text-align:center}
+.tool-uses{color:var(--muted);margin:-12px 0 22px}
+.tool-about{margin-top:10px}
+.timer-presets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0}
+.chip{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--text);text-decoration:none;background:rgba(0,0,0,.18);cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--accent)}
+.chip.chip-alt{border-color:var(--accent);color:var(--accent)}
+.chip.chip-alt:hover{background:var(--accent);color:#1a1a1a}
+.home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0}
+.sec-switch{margin:2px 0 14px}
+.sec-switch .chip.is-here{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:default}
+.chip-wrap{white-space:normal;max-width:100%}
+.ac-dialog{border:1px solid var(--border);border-radius:16px;background:var(--menu-bg,#15151b);color:var(--text);padding:0;max-width:380px;width:92%;max-height:92vh;max-height:92dvh;overflow-y:auto}
+.ac-dialog::backdrop{background:rgba(0,0,0,.55)}
+#mt-dlg{margin-top:14px;margin-bottom:auto}
+.ac-form{padding:18px}
+@media (max-height:560px){
+.ac-form{padding:12px 14px}
+.ac-form h2{margin:0 0 6px}
+.ac-form label{margin:8px 0 3px}
+.ac-form input,.ac-form select,.ac-form textarea{padding:7px 10px;font-size:15px}
+.ac-vol-hint{margin:8px 0 2px}
+.ac-form-btns{margin-top:8px}
+}
+.ac-form h2{margin:0 0 14px}
+.ac-form label{display:block;font-size:14px;font-weight:600;margin:0 0 12px}
+.ac-form input[type=time],.ac-form input[type=text],.ac-form input[type=number],.ac-form select{width:100%;margin-top:5px;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:15px}
+.ac-form input[readonly]{color:var(--muted);cursor:default}
+.ac-f-days{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.ac-f-days label{margin:0}
+.ac-f-days input{position:absolute;opacity:0;pointer-events:none}
+.ac-f-days span{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--border);border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.ac-f-days input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.ac-f-mw{display:flex;gap:8px}
+.ac-form-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.ac-btns-3 .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:11px 8px}
+.ac-vol-hint{font-size:12px;color:var(--muted);line-height:1.5;margin:14px 0 4px}
+.ac-label-hint{font-size:12px;color:var(--muted);line-height:1.5;margin:-8px 0 4px}
+.views{text-align:center;color:var(--muted);font-size:13px;margin:10px 0;min-height:19px}
+.cta{text-align:center;margin:26px 0 10px}
+.more{margin:18px auto 4px;max-width:520px;text-align:center}
+.more-label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.more-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.more-links a{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:7px 14px;
+font-size:13px;font-weight:600;color:var(--text);text-decoration:none;background:rgba(0,0,0,.18)}
+.card .works-links{justify-content:flex-start;margin-top:4px}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+.footer a{color:var(--muted)}
+.footer.copyright{margin-top:6px}
+.footer.sitelinks,.footer.trademark{margin-top:6px}
+.suggest-box{max-width:560px;margin:40px auto 0;border:1px solid var(--border);border-radius:16px;background:var(--card);overflow:hidden}
+.suggest-box>summary{list-style:none;cursor:pointer;padding:14px 18px;font-size:14px;font-weight:600;color:var(--text);text-align:center;line-height:1.5}
+.suggest-box>summary::-webkit-details-marker{display:none}
+.suggest-box>summary:hover{background:rgba(255,255,255,.05)}
+.suggest-box .arrow{color:var(--accent);white-space:nowrap}
+.suggest-form{padding:0 18px 18px;text-align:left}
+.suggest-form .btn{margin-top:16px}
+.suggest-form .hp{position:absolute!important;left:-9999px;width:1px;height:1px}
+.suggest-note{margin-top:10px;min-height:14px}
+.privacy-notice{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;flex-wrap:wrap;
+align-items:center;justify-content:center;gap:6px 12px;padding:8px 36px 8px 12px;
+background:#11141f;border-top:1px solid var(--border);font-size:12px}
+.privacy-notice[hidden]{display:none}
+.privacy-text{flex:0 1 auto;margin:0;line-height:1.4;color:var(--muted)}
+.privacy-actions{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.privacy-actions a{color:var(--accent);font-size:12px}
+.privacy-actions button{font:inherit;font-size:12px;font-weight:700;padding:4px 12px;border-radius:8px;
+border:1px solid var(--border);background:var(--accent);color:#111;cursor:pointer}
+.privacy-actions button.plain{background:transparent;color:var(--text)}
+.privacy-close{position:absolute;right:2px;top:50%;transform:translateY(-50%);background:none;border:0;
+color:var(--muted);font-size:17px;line-height:1;cursor:pointer;padding:8px 10px}
+.privacy-close:hover{color:var(--text)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card ul.bullets{margin:8px 0 0;padding:0 0 0 20px;list-style:disc}
+.card ul.bullets li{margin:0 0 7px;padding:0}
+.card ul.bullets li::marker{color:var(--muted)}
+.lt-line{font-size:14px;color:var(--muted);margin:6px 0 12px}
+.lt-line .lt-now{color:var(--text);font-variant-numeric:tabular-nums}
+.home-search{position:relative;max-width:640px;margin:6px 0 26px;padding:14px 16px 16px;background:var(--card);border:1.5px solid var(--accent);border-radius:14px;box-shadow:0 0 0 4px rgba(252,211,77,.08)}
+.hs-label{display:block;font-weight:800;font-size:15px;margin:0 0 9px}
+.hs-row{display:flex;gap:8px}
+.hs-row input{flex:1;min-width:0}
+.hs-btn{flex:0 0 auto;width:auto;font-weight:700}
+.pullquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--accent);
+background:rgba(252,211,77,.07);border-radius:0 12px 12px 0;font-size:15.5px;line-height:1.55;font-weight:600}
+.byline{margin:16px 0 0;font-size:15px;font-weight:700;color:var(--muted)}
+.home-suggest{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.home-suggest:last-child{margin-bottom:22px}
+.tc-ico{vertical-align:-4px}
+.nav-ico{vertical-align:-4px;margin-right:2px;color:var(--accent)}
+h1,h2,.tc-head,.hs-label{font-family:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{letter-spacing:-.015em}
+.tc{transition:border-color .15s ease,transform .15s ease}
+.tc[data-href]:hover,a.tc:hover{border-color:rgba(252,211,77,.45);transform:translateY(-1px)}
+.updated{font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0;font-style:italic}
+.nav-dd .menu .nav-ico{color:var(--accent)}
+.trend-sub{font-size:13px;color:var(--muted);margin:-4px 0 10px}
+.cr-door{transition:border-color .15s ease,transform .15s ease}
+.cr-door:hover{border-color:rgba(252,211,77,.45);transform:translateY(-1px)}
+.cr-door h2{margin-top:0}
+.cr-door h2 a{text-decoration:none}
+.cr-door h2 a:hover{text-decoration:underline}
+.cr-door-min{background:transparent}
+.cr-door-min h2{font-size:19px}
+.cr-more{font-weight:600;white-space:nowrap}
+.cr-cta{display:inline-block;width:auto;padding:11px 24px}
+.cr-ctarow{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
+.cr-plaque{margin:16px 0;padding:12px 14px;border-left:3px solid var(--accent);
+background:rgba(252,211,77,.07);border-radius:0 8px 8px 0;font-size:15px}
+.cr-lead{border-color:rgba(252,211,77,.4)}
+.cr-fs{margin:16px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:10px}
+.cr-fs legend{padding:0 6px;font-weight:600;font-size:14px}
+.cr-fs .cr-check{margin-top:6px}
+.cr-check span{font-weight:400}
+.cr-ok{color:#4ade80;font-weight:600}
+.cr-err{color:#fca5a5;font-weight:600}
+.cr-safety{margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+.lg-fgroups{display:flex;flex-direction:column;gap:10px}
+.lg-fgroup{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lg-flab{flex:0 0 52px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.lg-fgroup .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);
+box-shadow:0 0 0 1px var(--accent) inset}
+.lg-count{min-height:18px;margin:10px 0 0}
+.cr-ask h3{margin:20px 0 4px;font-size:16px}
+.cr-ask h3+p{margin-top:0}
+.cr-ask form{margin-top:18px}
+.cr-ask label{display:block;margin-top:14px;font-weight:600;font-size:14px}
+.cr-opt{font-weight:400;color:var(--muted)}
+.cr-check{display:flex;align-items:center;gap:8px;margin-top:16px;font-weight:400}
+.cr-check input{width:auto;flex:0 0 auto;margin:0;accent-color:var(--accent)}
+.cr-ask .btn{width:auto;padding:11px 24px}
+.suggest-link{margin:24px 0 8px;color:var(--muted)}
+.suggest-link a{font-weight:600}
+.xl-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:4px}
+.xl-tile{display:flex;flex-direction:column;gap:2px;padding:12px 13px;border:1px solid var(--border);
+border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;color:var(--text)}
+.xl-tile:hover{border-color:var(--accent)}
+.xl-lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.xl-val{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.xl-sub{font-size:13px;color:var(--muted)}
+.xl-cta{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--accent)}
+* contexts — same fix as the tides admin card) */
+.card:has(#sun-mypanel:not([hidden])),.card:has(#sun-results:not([hidden])){position:relative;z-index:40}
+.hs-results{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:30;background:var(--menu-bg);border:1px solid var(--border);border-radius:12px;max-height:340px;overflow:auto;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.hs-results li{margin:0}
+.hs-results a{display:block;padding:10px 12px;border-radius:8px;color:var(--menu-text);text-decoration:none;font-weight:600}
+.hs-results a:hover,.hs-results a.active{background:var(--card);color:var(--accent)}
+.hs-results li.is-sel>a{background:var(--card);color:var(--accent)}
+.hs-results a b{color:var(--accent);font-weight:800}
+.hs-results li.is-sel>a b,.hs-results a:hover b{color:inherit}
+.hs-empty{padding:10px 12px;color:var(--muted);font-size:13px}
+.rail-head{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:6px 0 10px}
+.soon-rail{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;margin:0 0 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.soon-card{flex:0 0 auto;width:150px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--card);text-decoration:none;color:var(--text)}
+.soon-card:hover{border-color:var(--accent)}
+.soon-days{font-size:12px;font-weight:700;color:var(--accent)}
+.soon-label{font-weight:600;line-height:1.25}
+.soon-date{font-size:12px;color:var(--muted)}
+.cal-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{cursor:pointer;font:inherit;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.chip.active{background:var(--accent);color:var(--accent-text);border-color:transparent}
+.cal-day{display:inline-block;min-width:1.6em;margin-right:8px;font-weight:700;color:var(--accent)}
+.cal-badge{text-transform:none}
+.cal-md{display:inline-block;min-width:3.6em;margin-right:10px;font-weight:700;color:var(--accent);white-space:nowrap}
+.rank-list li{gap:8px}
+.rank-list .rank{min-width:1.6em;font-weight:700;color:var(--accent);text-align:right}
+.rank-list .rank:empty{display:none}
+.rank-list .views{font-size:12px;color:var(--muted);white-space:nowrap}
+.ico.copy{cursor:pointer;font:inherit;background:rgba(255,255,255,.12);color:var(--text);border-color:var(--border)}
+.ico.copy.ok{background:var(--accent);color:var(--accent-text);border-color:transparent}
+.give-line{margin:6px 0 0;font-size:15px;line-height:1.5}
+.give-line a{font-weight:700}
+.tool-faq .faq-item{border-bottom:1px solid var(--border);padding:4px 0}
+.tool-faq .faq-item:last-child{border-bottom:none}
+.tool-faq summary{cursor:pointer;font-weight:700;padding:8px 2px;list-style:none}
+.tool-faq summary::-webkit-details-marker{display:none}
+.tool-faq summary::after{content:" +";color:var(--muted);float:right}
+.tool-faq .faq-item[open] summary::after{content:" –"}
+.tool-faq .faq-item p{margin:2px 2px 10px;color:var(--muted);line-height:1.5}
+@media (max-width:420px){
+.unit{min-width:62px;padding:12px 4px}
+.unit .num{font-size:32px}
+.presets{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:560px){ h1{font-size:32px} }
+.pl-facts .wc-frow>span{flex:0 0 42%}
+@media(max-width:520px){.pl-facts .wc-frow>span{flex:0 0 46%}}
+.ob-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:18px;align-items:start}
+.ob-svg{display:block;width:100%;height:auto;border-radius:14px;cursor:grab;touch-action:pan-y}
+.ob-svg:active{cursor:grabbing}
+.ob-svg text{font-size:17px;font-weight:600;paint-order:stroke;stroke:#080d1a;stroke-width:5px}
+.ob-svg .ob-me{font-size:19px;font-weight:800}
+.ob-time{display:flex;align-items:center;gap:10px;margin-top:12px}
+.ob-time input{flex:1;min-width:0;min-height:44px;accent-color:var(--accent)}
+.ob-play{min-width:86px;width:auto;margin:0}
+.ob-when{margin:0 0 6px;font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
+.ob-rows{margin:0}
+.ob-rows div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border)}
+.ob-rows dt{color:var(--muted);font-size:14px}
+.ob-rows dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.ob-rows small{display:block;font-weight:400;color:var(--muted)}
+.ob-where{margin:12px 0;line-height:1.5;min-height:4.5em}
+.ob-set{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px}
+.ob-set>span{flex:0 0 100%;color:var(--muted);font-size:13px}
+.ob-set .chip{width:auto;min-height:40px}
+.ob-set .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.ob-set input,.ob-age input{min-height:44px;border:1px solid var(--border);border-radius:9px;background:var(--bg-solid);color:var(--text);padding:0 10px;font:inherit;font-variant-numeric:tabular-nums}
+.ob-age input{width:7em}
+.ob-age ul{margin:10px 0 0}
+.ob-sizes{display:block;width:100%;max-width:760px;height:auto}
+.ob-sizes text{font-size:17px}
+@media (max-width:900px){.ob-grid{grid-template-columns:minmax(0,1fr)}.ob-where{min-height:0}}
+@media (max-width:620px){.ob-svg text{font-size:27px;stroke-width:7px}.ob-svg .ob-me{font-size:30px}.ob-sizes text{font-size:27px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Time and Space Science","item":"https://timeandspace.science/"},{"@type":"ListItem","position":2,"name":"Planets","item":"https://timeandspace.science/planets/"},{"@type":"ListItem","position":3,"name":"Comets","item":"https://timeandspace.science/solar-system-simulator/comets/"},{"@type":"ListItem","position":4,"name":"Comet Tempel-Tuttle","item":"https://timeandspace.science/solar-system-simulator/comets/tempel-tuttle/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Comet Tempel-Tuttle","url":"https://timeandspace.science/solar-system-simulator/comets/tempel-tuttle/","description":"Follow Comet Tempel-Tuttle along its real path. Its dust makes the Leonid meteors, and it returns to the Sun in May 2031.","learningResourceType":"simulation","educationalUse":["instruction","self-study"],"educationalLevel":"beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"isAccessibleForFree":true,"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When are the Leonids?","acceptedAnswer":{"@type":"Answer","text":"They peak around the middle of November each year. In most years you might see 10 to 15 an hour in a dark sky."}}]}</script>
+
+<!-- build 3c7926631ada · generated 2026-12-22T09:10:39.636Z -->
+<script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Time and Space Science">
+
+<meta property="og:image" content="https://timeandspace.science/api/og?name=Comet%20Tempel-Tuttle%3A%20Source%20of%20the%20Leonid%20Meteors&amp;theme=generic">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://timeandspace.science/api/og?name=Comet%20Tempel-Tuttle%3A%20Source%20of%20the%20Leonid%20Meteors&amp;theme=generic">
+<meta name="robots" content="max-image-preview:large">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="wrap wrap-wide" id="main" role="main">
+  <div class="brand"><span class="crumbs"><!--bd--><a class="brand-dd brand-home" href="/" aria-label="Time and Space Science home"><img class="logo" src="/assets/img/earth-home.webp" width="48" height="48" alt="" decoding="async"><span class="visually-hidden">Time and Space Science — home</span></a><a class="brand-word" href="/" aria-label="Time and Space Science home"><span class="wm-w">Time</span><span class="wm-j">And</span><span class="wm-w">Space</span><span class="wm-j wm-dot">.</span><span class="wm-w wm-tld">Science</span></a><!--/bd--></span><nav class="topnav"><script>document.addEventListener("click",function(e){document.querySelectorAll(".nav-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script></nav><details class="nav-dd menu-dd"><summary class="hamburger" aria-label="Menu">☰</summary><ul class="menu"><li><a href="/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3.4 11.2 12 3.6l8.6 7.6-1.2 1.4-1.4-1.2V20a1 1 0 0 1-1 1h-4v-5.4h-2V21H7a1 1 0 0 1-1-1v-8.6l-1.4 1.2z" fill="#fcd34d"/><path d="M6 11.4V20h4v-5.4h4V20h4v-8.6L12 6.2z" fill="#b45309"/><rect x="10" y="14.6" width="4" height="6.4" fill="#7c2d12"/><path d="M12 6.2l6 5.2V20h-2v-6.4h-8V20H6v-8.6z" fill="#f59e0b"/></g></svg> Home</a></li><li><a href="/earth/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#2563eb"/><path d="M10.2 4.4C12.4 3.2,15.6 3.4,17 5.4C17.9 6.8,16.6 8,17.2 9.6C17.7 11,15.8 11.6,14.8 12.8C16.4 13.4,17.8 14.6,18.4 16.8C18.8 18.6,17.4 20.2,15 19.6C13.6 19.2,13.4 18,12.4 16.6C11.6 19,10.4 20.4,9 19.4C7.8 18.4,8.4 15.8,9.6 14.4C8 13,7.2 11,7.6 8.8C8 6.8,8.8 5.2,10.2 4.4Z" fill="#34d399"/><ellipse cx="8.6" cy="7.4" rx="2.6" ry="1.5" fill="#ffffff" opacity=".3" transform="rotate(-28 8.6 7.4)"/></g></svg> Earth</a></li><li><a href="/space/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><g transform="rotate(-18 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".85"/><ellipse cx="12" cy="12" rx="5.8" ry="2.9" fill="none" stroke="#c4b5fd" stroke-width="1.1" opacity=".85"/><circle cx="18.9" cy="8.5" r="1.7" fill="#38bdf8"/><circle cx="6.6" cy="13" r="1.3" fill="#f97316"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24" opacity=".35"/><circle cx="12" cy="12" r="3.2" fill="#f59e0b"/><ellipse cx="10.8" cy="10.6" rx="1.3" ry=".8" fill="#fff7ed" opacity=".7" transform="rotate(-30 10.8 10.6)"/></g></svg> Space</a></li><li><a href="/time/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="6" y="2" width="12" height="2.4" rx="1.2" fill="#92400e"/><rect x="6" y="19.6" width="12" height="2.4" rx="1.2" fill="#92400e"/><path d="M7.4 4.4h9.2c0 3.2-2 4.6-3.4 5.8-.5.4-.5 1.2 0 1.6 1.4 1.2 3.4 2.6 3.4 5.8H7.4c0-3.2 2-4.6 3.4-5.8.5-.4.5-1.2 0-1.6C9.4 9 7.4 7.6 7.4 4.4z" fill="#bae6fd" opacity=".5"/><path d="M9.2 6h5.6c-.5 1.6-1.6 2.4-2.8 3.4C10.8 8.4 9.7 7.6 9.2 6z" fill="#f59e0b"/><path d="M12 13.4c1.6 1.2 3 2.2 3.4 4.2H8.6c.4-2 1.8-3 3.4-4.2z" fill="#f59e0b"/></g></svg> Time</a></li><li><a href="/news/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M18.4 8.2H21a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2h-2z" fill="#94a3b8"/><rect x="2.4" y="3.8" width="16.4" height="16.4" rx="1.8" fill="#f8fafc"/><rect x="4.8" y="6.2" width="11.6" height="2.4" rx=".6" fill="#2563eb"/><rect x="4.8" y="10.4" width="5" height="4.6" rx=".6" fill="#f59e0b"/><path d="M11.4 11.2h5M11.4 14.2h5M4.8 17.4h11.6" stroke="#64748b" stroke-width="1.3" stroke-linecap="round"/></g></svg> News</a></li><li class="menu-under"><a href="/news/#sky">Coming up in the sky</a></li><li><a href="/questions/"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><circle cx="12" cy="12" r="9.4" fill="#7c3aed"/><path d="M8.8 9.2c.2-1.9 1.6-3 3.3-3 1.8 0 3.2 1.2 3.2 2.9 0 1.3-.7 2-1.7 2.7-.9.6-1.4 1.1-1.4 2.2v.4" fill="none" stroke="#fdf4ff" stroke-width="1.9" stroke-linecap="round"/><circle cx="12.1" cy="17.6" r="1.25" fill="#fdf4ff"/><ellipse cx="8.9" cy="7.6" rx="2.4" ry="1.4" fill="#ffffff" opacity=".25" transform="rotate(-28 8.9 7.6)"/></g></svg> Questions</a></li><li class="sep" aria-hidden="true"></li><li class="menu-units"><span class="menu-ulab"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="1.6" y="13.4" width="13.6" height="5" rx="1.2" fill="#d4a373" transform="rotate(-14 8.4 15.9)"/><rect x="9.4" y="8.2" width="13.6" height="5" rx="1.2" fill="#e8c39e" transform="rotate(22 16.2 10.7)"/><g stroke="#8a5a33" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M4.2 14.6v1.8M6.9 13.9v2.6M9.6 13.2v1.8M12.3 12.6v2.6"/><path d="M12.6 10.9l.6 1.7M15.2 9.8l.9 2.4M17.8 8.7l.6 1.7M20.4 7.6l.9 2.4"/></g><circle cx="10.6" cy="12.6" r="1.15" fill="#8a5a33"/></g></svg> <span>Units</span></span><span class="menu-useg" role="group" aria-label="Measurement units"><button type="button" class="menu-ubtn" data-uset="metric" aria-pressed="false">Metric</button><button type="button" class="menu-ubtn" data-uset="imperial" aria-pressed="false">Imperial</button></span></li><li><button type="button" class="menu-pj" id="ac-pj" aria-pressed="false"><svg class="nav-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><rect x="2.4" y="7.6" width="15.4" height="10.2" rx="2" fill="#475569"/><rect x="2.4" y="7.6" width="15.4" height="3.4" rx="2" fill="#64748b"/><circle cx="7.4" cy="13.4" r="3.1" fill="#0f172a"/><circle cx="7.4" cy="13.4" r="1.7" fill="#93c5fd"/><circle cx="14.4" cy="10.4" r="1" fill="#fbbf24"/><path d="M17.8 10.4 22.6 6.6v12.4l-4.8-3.8z" fill="#fde68a" opacity=".75"/><path d="M4.6 17.8v2.2M15.4 17.8v2.2" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></g></svg> <span>Projector mode</span></button></li></ul></details><script>(function(){var b=document.getElementById("ac-pj");if(!b)return;
+function sync(){var on=document.documentElement.classList.contains("pj");b.setAttribute("aria-pressed",on?"true":"false");}
+sync();b.addEventListener("click",function(){var on=document.documentElement.classList.toggle("pj");
+try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(e){}sync();});})();</script><script>(function(){
+  var KEY='ac_units';
+  var IMP=["US","LR","MM"];
+  /* WHAT THE READER HAS CHOSEN, or what their locale implies. A stored value
+     always wins: it is an explicit answer to the question the guess is making. */
+  function guess(){
+    try{
+      var ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);
+      for(var i=0;i<ls.length;i++){
+        var m=/-([A-Za-z]{2})\b/.exec(ls[i]||'');
+        if(m){ var r=m[1].toUpperCase();
+          /* the first tag that names a country decides it — a reader with
+             en-US then en-GB is being told they are in the US */
+          for(var j=0;j<IMP.length;j++) if(IMP[j]===r) return 'imperial';
+          return 'metric';
+        }
+      }
+      /* no region anywhere in the list: fall back to the time zone, which is
+         the other thing every browser knows about where it is */
+      var tz=(Intl.DateTimeFormat().resolvedOptions()||{}).timeZone||'';
+      if(/^America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Indiana|Kentucky|Boise|Juneau|Nome|Adak|Menominee|North_Dakota|Sitka|Yakutat)/.test(tz)
+         || tz==='Pacific/Honolulu' || tz==='America/Monrovia' || tz==='Asia/Yangon') return 'imperial';
+    }catch(e){}
+    return 'metric';
+  }
+  function get(){
+    var v=null; try{ v=localStorage.getItem(KEY); }catch(e){}
+    return (v==='imperial'||v==='metric')?v:guess();
+  }
+  function set(v){
+    try{ localStorage.setItem(KEY,v); }catch(e){}
+    apply(v); mark(v);
+    /* pages that draw their own figures listen for this — the simulators, the
+       tide chart, the nearby-city dropdown. Fired AFTER the spans are done, so
+       a listener sees a consistent page. */
+    try{ document.dispatchEvent(new Event('ac:units')); }catch(e){}
+  }
+  window.acUnits=get;
+
+  /* ---- the conversions -------------------------------------------------
+     Each entry: the imperial unit's name, how many of it there are in one
+     metric unit, and how to write it. Nothing here is approximate — these are
+     the defining ratios, so a converted figure is exact before it is rounded. */
+  var C={
+    km:   { u:'miles', f:0.621371192237334, one:'mile' },
+    m:    { u:'ft',    f:3.280839895013123 },
+    cm:   { u:'in',    f:0.393700787401575 },
+    mm:   { u:'in',    f:0.0393700787401575 },
+    'km/h':{ u:'mph',  f:0.621371192237334 },
+    'km/s':{ u:'mi/s', f:0.621371192237334 },
+    kg:   { u:'lb',    f:2.204622621848776 },
+    C:    { u:'\u00b0F', f:1.8, off:32, pre:'' }
+  };
+  /* Round the converted value to the same PRECISION the source was written
+     with: sig is the number of significant figures the page chose, or a
+     negative number meaning "this many decimal places". */
+  function round(v,sig){
+    if(sig==null) return v;
+    if(sig<0){ var d=-sig; return +v.toFixed(d); }
+    if(v===0) return 0;
+    var mag=Math.floor(Math.log(Math.abs(v))/Math.LN10)+1;
+    var p=Math.max(0,sig-mag);
+    return +v.toFixed(p);
+  }
+  function fmt(v){
+    var d=0, a=Math.abs(v);
+    if(a<10) d=(a<1?3:2); else if(a<100) d=1;
+    var s=v.toFixed(d);
+    if(d) s=s.replace(/\.?0+$/,'');
+    return (+s).toLocaleString('en-US',{maximumFractionDigits:d});
+  }
+  function apply(sys){
+    var ns=document.querySelectorAll('[data-u]'), i;
+    for(i=0;i<ns.length;i++){
+      var el=ns[i], u=el.getAttribute('data-u'), c=C[u];
+      var raw=parseFloat(el.getAttribute('data-v'));
+      if(!c||isNaN(raw)) continue;
+      /* the metric text is what the page shipped with — kept verbatim, so
+         switching back is exact rather than re-formatted */
+      if(el.getAttribute('data-m')==null) el.setAttribute('data-m',el.textContent);
+      if(sys!=='imperial'){ el.textContent=el.getAttribute('data-m'); continue; }
+      var sig=el.getAttribute('data-s'); sig=(sig==null||sig==='')?null:+sig;
+      var v=round(raw*c.f+(c.off||0),sig);
+      var unit=(c.one&&Math.abs(v)===1)?c.one:c.u;
+      el.textContent=fmt(v)+(u==='C'?'':' ')+unit;
+    }
+  }
+  /* the control in the menu */
+  function mark(sys){
+    var bs=document.querySelectorAll('[data-uset]'), i;
+    for(i=0;i<bs.length;i++)
+      bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-uset')===sys?'true':'false');
+  }
+  var bs=document.querySelectorAll('[data-uset]');
+  for(var i=0;i<bs.length;i++) bs[i].addEventListener('click',function(){ set(this.getAttribute('data-uset')); });
+  /* ---- FOR FIGURES THE PAGE DRAWS ITSELF ---------------------------------
+     A span works for anything baked into the HTML. It cannot work for a number
+     a script writes every frame — the orbital simulator's speed read-out, a
+     tide height fetched from NOAA, an <option> in a dropdown (which can hold
+     no markup at all). Those call this instead: give it a metric value, its
+     unit and the precision, and it returns the string in the reader's system.
+     One conversion table, one rounding rule, both halves of the site. */
+  /* written to the SAME number of decimals the caller asked for, in either
+     system: a tide height is quoted to a tenth whether it is feet or metres,
+     and fmt()'s own rules would print 0.85 m against 2.8 ft. */
+  function fmtAs(v,sig){
+    if(sig!=null&&sig<0) return (+v).toLocaleString('en-US',{minimumFractionDigits:-sig,maximumFractionDigits:-sig});
+    return fmt(v);
+  }
+  window.acFmt=function(v,unit,sig){
+    var c=C[unit];
+    if(!c||v==null||isNaN(v)) return '';
+    if(get()!=='imperial') return fmtAs(round(v,sig),sig)+(unit==='C'?' °C':' '+unit);
+    var iv=round(v*c.f+(c.off||0),sig);
+    return fmtAs(iv,sig)+(unit==='C'?'':' ')+((c.one&&Math.abs(iv)===1)?c.one:c.u);
+  };
+  /* the inverse, for data that arrives IMPERIAL: NOAA publishes tide heights in
+     feet, so the page holds feet and asks for the reader's version of them. */
+  window.acFromFt=function(ft,sig){ return window.acFmt(ft/3.280839895013123,'m',sig==null?-1:sig); };
+  window.acUnitFt=function(){ return get()==='imperial'?'ft':'m'; };
+  window.acFtVal=function(ft){ return get()==='imperial'?ft:ft/3.280839895013123; };
+  var now=get(); mark(now); if(now==='imperial') apply(now);
+  /* this script runs in the menu, before the rest of the page exists, so go
+     over it once more when everything is there */
+  if(now==='imperial'&&document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ apply(get()); });
+  /* pages that draw figures after load (the sun and moon cards repaint every
+     minute, the simulators every frame) tell us to run again */
+  document.addEventListener('ac:units',function(){ apply(get()); });
+})();</script></div>
+  <h1>Comet Tempel-Tuttle</h1>
+  <p class="sub">You may never see this comet, but you can see pieces of it. Tempel-Tuttle leaves the dust that makes the Leonid meteor shower each November. It returns to the Sun every 33 years, next in May 2031.</p>
+  <div class="card ob-lab">
+    <script type="application/json" class="ob-data">{"short":"Tempel-Tuttle","passes":[[-147483860301,0.9816237,0.904434053,162.70628,235.11552,172.56612],[888632344548,0.9765853,0.905498082,162.48615,235.25863,172.49696],[1937086237786,0.9643708,0.907773881,162.575,235.61067,172.86745]],"last":1,"tail":1,"span":[-220924800000,2019600000000],"step":365.25,"dotText":"one year","near":2.6,"nearDays":230,"nearStep":10,"yaw":60,"tilt":58}</script>
+    <div class="ob-grid">
+      <div class="ob-stage">
+        <svg class="ob-svg" viewBox="0 0 720 560" role="img" aria-label="The path of Tempel-Tuttle around the Sun, with the planets&#39; orbits"><rect width="720" height="560" fill="#080d1a"/><polyline points="231.4,179.3 231.5,179.9 231.8,180.4 232.1,181 232.5,181.5 232.9,182 233.5,182.6 234.1,183.1 234.7,183.5 235.5,184 236.3,184.4 237.1,184.8 238,185.2 239,185.5 240,185.9 241,186.1 242.1,186.4 243.1,186.6 244.2,186.8 245.4,186.9 246.5,187 247.6,187 248.8,187.1 249.9,187 251,187 252.1,186.9 253.2,186.7 254.2,186.6 255.2,186.3 256.2,186.1 257.1,185.8 258,185.5 258.9,185.2 259.6,184.8 260.4,184.4 261,183.9 261.6,183.5 262.1,183 262.6,182.5 263,182 263.3,181.5 263.5,181 263.7,180.4 263.7,179.9 263.7,179.3 263.7,178.8 263.5,178.2 263.3,177.6 262.9,177.1 262.6,176.6 262.1,176 261.6,175.5 261,175 260.3,174.6 259.6,174.1 258.8,173.7 258,173.3 257.1,172.9 256.2,172.6 255.2,172.2 254.2,172 253.1,171.7 252.1,171.5 251,171.3 249.9,171.2 248.7,171.1 247.6,171 246.5,171 245.3,171 244.2,171.1 243.1,171.2 242,171.3 241,171.5 240,171.7 239,171.9 238,172.2 237.1,172.5 236.3,172.8 235.5,173.2 234.8,173.6 234.1,174 233.5,174.5 232.9,175 232.5,175.5 232.1,176 231.8,176.5 231.5,177.1 231.4,177.6 231.3,178.2 231.3,178.7 231.4,179.3" fill="none" stroke="#e6c88a" stroke-opacity=".45" stroke-width="1.3"/><circle cx="231.4" cy="179.3" r="4.5" fill="#e6c88a"/><polyline points="228.2,173.2 227.5,174 226.9,174.7 226.3,175.5 225.9,176.3 225.6,177.2 225.4,178 225.3,178.9 225.3,179.7 225.5,180.5 225.7,181.4 226.1,182.2 226.5,183 227.1,183.8 227.8,184.5 228.6,185.3 229.4,186 230.4,186.6 231.4,187.3 232.6,187.9 233.8,188.4 235,188.9 236.4,189.3 237.7,189.7 239.2,190.1 240.6,190.4 242.1,190.6 243.7,190.8 245.2,190.9 246.8,191 248.3,191 249.9,190.9 251.4,190.8 253,190.7 254.5,190.5 255.9,190.2 257.4,189.9 258.7,189.5 260.1,189.1 261.3,188.6 262.5,188.1 263.6,187.5 264.7,186.9 265.7,186.3 266.6,185.6 267.4,184.9 268.1,184.2 268.7,183.4 269.2,182.7 269.6,181.9 269.9,181.1 270.1,180.3 270.2,179.4 270.2,178.6 270.1,177.8 269.9,177 269.5,176.2 269.1,175.4 268.6,174.6 268,173.9 267.2,173.2 266.4,172.5 265.5,171.8 264.5,171.2 263.4,170.6 262.3,170 261.1,169.5 259.8,169 258.4,168.6 257,168.3 255.6,167.9 254.1,167.7 252.6,167.5 251,167.3 249.5,167.2 247.9,167.2 246.3,167.2 244.7,167.3 243.2,167.4 241.7,167.6 240.1,167.9 238.7,168.2 237.2,168.6 235.9,169 234.6,169.5 233.3,170 232.1,170.5 231,171.2 230,171.8 229.1,172.5 228.2,173.2" fill="none" stroke="#7cb8ff" stroke-opacity=".45" stroke-width="1.3"/><circle cx="228.2" cy="173.2" r="5.5" fill="#7cb8ff"/><polyline points="210.7,179.5 210.8,180.6 211,181.8 211.4,182.9 212,184 212.6,185.1 213.4,186.2 214.4,187.3 215.4,188.3 216.6,189.3 217.9,190.2 219.3,191.1 220.7,192 222.3,192.8 224,193.6 225.8,194.3 227.7,194.9 229.6,195.5 231.6,196 233.7,196.5 235.8,196.9 238,197.2 240.2,197.5 242.4,197.6 244.7,197.7 246.9,197.7 249.2,197.7 251.5,197.5 253.7,197.3 255.9,197 258.1,196.6 260.2,196.2 262.3,195.6 264.3,195 266.2,194.3 268,193.6 269.7,192.7 271.3,191.8 272.8,190.8 274.1,189.8 275.3,188.7 276.4,187.5 277.3,186.3 278,185.1 278.5,183.8 278.8,182.5 279,181.1 278.9,179.8 278.7,178.4 278.3,177.1 277.6,175.8 276.8,174.5 275.8,173.2 274.6,171.9 273.2,170.7 271.6,169.6 269.9,168.5 268.1,167.5 266.1,166.6 264,165.7 261.8,164.9 259.5,164.2 257.1,163.7 254.6,163.2 252.2,162.8 249.6,162.5 247.1,162.3 244.6,162.2 242.1,162.2 239.6,162.3 237.2,162.4 234.8,162.7 232.5,163.1 230.2,163.5 228.1,164.1 226,164.7 224.1,165.3 222.2,166.1 220.5,166.9 218.9,167.7 217.5,168.6 216.2,169.6 215,170.6 213.9,171.6 213,172.7 212.3,173.8 211.7,174.9 211.2,176 210.9,177.2 210.7,178.3 210.7,179.5" fill="none" stroke="#e2885f" stroke-opacity=".45" stroke-width="1.3"/><circle cx="210.7" cy="179.5" r="4.5" fill="#e2885f"/><polyline points="133.3,196.9 135.7,200.8 138.6,204.6 141.9,208.3 145.7,211.9 150,215.3 154.7,218.5 159.8,221.6 165.2,224.5 171.1,227.2 177.2,229.7 183.7,232 190.4,234.1 197.4,235.9 204.5,237.5 211.9,238.8 219.4,239.9 227,240.7 234.7,241.3 242.5,241.6 250.3,241.6 258.1,241.4 265.8,240.9 273.5,240.1 281,239.1 288.4,237.8 295.6,236.2 302.6,234.4 309.4,232.4 315.9,230.1 322.1,227.6 327.9,224.9 333.4,222 338.5,218.8 343.1,215.5 347.4,212 351.1,208.4 354.4,204.6 357.1,200.7 359.3,196.7 361,192.6 362.1,188.5 362.6,184.3 362.6,180.1 361.9,175.8 360.7,171.6 358.9,167.4 356.5,163.3 353.5,159.3 350,155.3 345.9,151.5 341.2,147.9 336.1,144.4 330.5,141.1 324.4,138 317.8,135.2 310.9,132.6 303.7,130.2 296.1,128.1 288.2,126.4 280.1,124.9 271.8,123.7 263.4,122.8 254.9,122.3 246.4,122 237.8,122.1 229.3,122.5 221,123.3 212.7,124.3 204.7,125.6 196.9,127.3 189.3,129.2 182.1,131.4 175.2,133.8 168.7,136.5 162.7,139.4 157,142.5 151.9,145.8 147.2,149.3 143,152.9 139.4,156.7 136.3,160.5 133.8,164.5 131.8,168.5 130.4,172.6 129.5,176.7 129.2,180.9 129.4,185 130.2,189.1 131.6,193.1 133.4,197.1" fill="none" stroke="#d9a878" stroke-opacity=".45" stroke-width="1.3"/><circle cx="133.3" cy="196.9" r="6" fill="#d9a878"/><polyline points="306.7,79.3 291.8,77.8 276.7,76.7 261.4,76.3 246.1,76.3 230.7,76.9 215.5,78.1 200.4,79.8 185.6,82 171.1,84.8 157.1,88.1 143.5,91.9 130.6,96.2 118.3,100.9 106.7,106.2 95.9,111.8 86,117.8 77,124.1 69,130.8 62.1,137.7 56.2,144.9 51.4,152.3 47.7,159.8 45.1,167.5 43.7,175.2 43.5,182.9 44.4,190.6 46.4,198.3 49.6,205.8 53.9,213.2 59.2,220.4 65.5,227.4 72.8,234.1 81,240.5 90.1,246.6 100.1,252.4 110.8,257.8 122.1,262.7 134.2,267.3 146.7,271.4 159.8,275.1 173.3,278.2 187.2,281 201.3,283.2 215.7,284.9 230.2,286.2 244.7,286.9 259.3,287.2 273.9,286.9 288.3,286.2 302.6,285 316.6,283.4 330.3,281.3 343.6,278.7 356.5,275.7 369,272.3 380.9,268.5 392.3,264.3 403.1,259.8 413.2,254.9 422.6,249.7 431.3,244.2 439.2,238.5 446.3,232.5 452.6,226.2 458,219.8 462.6,213.2 466.2,206.4 469,199.6 470.8,192.6 471.6,185.6 471.6,178.6 470.5,171.6 468.5,164.6 465.6,157.7 461.7,150.8 456.9,144.1 451.1,137.5 444.5,131.2 437,125 428.6,119.1 419.4,113.4 409.4,108.1 398.7,103.1 387.2,98.4 375.1,94.1 362.3,90.2 349.1,86.8 335.3,83.8 321,81.3 306.5,79.3" fill="none" stroke="#e3cd9a" stroke-opacity=".45" stroke-width="1.3"/><circle cx="306.7" cy="79.3" r="6" fill="#e3cd9a"/><polyline points="6,-12.6 -17.4,-3.2 -39.6,7.1 -60.3,18.2 -79.6,30.1 -97.3,42.7 -113.3,56 -127.5,69.9 -139.8,84.3 -150.1,99.3 -158.4,114.6 -164.6,130.3 -168.6,146.2 -170.4,162.3 -170,178.5 -167.4,194.7 -162.5,210.8 -155.4,226.8 -146.1,242.4 -134.6,257.8 -121,272.7 -105.4,287 -87.7,300.8 -68.2,313.9 -46.9,326.2 -24,337.7 0.5,348.3 26.3,357.9 53.4,366.6 81.6,374.2 110.8,380.6 140.7,386 171.2,390.2 202.1,393.2 233.2,395.1 264.5,395.8 295.6,395.3 326.5,393.6 357,390.7 386.8,386.8 416,381.7 444.2,375.6 471.5,368.4 497.6,360.3 522.4,351.3 545.8,341.4 567.7,330.6 588.1,319.2 606.8,307 623.7,294.2 638.8,280.9 652.1,267.1 663.5,252.9 672.9,238.3 680.4,223.4 685.8,208.4 689.3,193.2 690.8,177.9 690.3,162.7 687.8,147.5 683.4,132.5 677.1,117.6 668.9,103.1 658.8,88.8 647,75 633.5,61.6 618.3,48.7 601.5,36.4 583.3,24.6 563.5,13.6 542.5,3.2 520.2,-6.4 496.7,-15.2 472.2,-23.3 446.7,-30.4 420.4,-36.7 393.3,-42 365.6,-46.4 337.4,-49.8 308.8,-52.2 280,-53.6 251,-54.1 221.9,-53.4 193,-51.8 164.4,-49.1 136.1,-45.5 108.3,-40.8 81.2,-35.1 54.8,-28.4 29.3,-20.8 4.8,-12.2" fill="none" stroke="#8fd0da" stroke-opacity=".45" stroke-width="1.3"/><polyline points="235.6,168.5 236.8,168.5 238.1,168.5" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-opacity="0.95"/><polyline points="238.1,168.5 239.3,168.5 240.6,168.6 241.9,168.6 243.2,168.7 244.6,168.9 245.9,169 247.3,169.2 248.8,169.4 250.2,169.6 251.7,169.9 253.2,170.2 254.7,170.5 256.3,170.8 257.9,171.1 259.5,171.5 261.1,171.9 262.7,172.3 264.4,172.8 266.1,173.2 267.8,173.7 269.5,174.3 271.2,174.8 273,175.4 274.8,176 276.6,176.6 278.4,177.2 280.3,177.9 282.1,178.5 284,179.2 285.9,180 287.8,180.7 289.7,181.5 291.7,182.3 293.6,183.1 295.6,183.9 297.6,184.8 299.6,185.7 301.6,186.6 303.6,187.5 305.7,188.4 307.7,189.4 309.8,190.4 311.9,191.4 314,192.4 316.1,193.5 318.2,194.5 320.3,195.6 322.4,196.7 324.5,197.8 326.7,199 328.8,200.1 331,201.3 333.1,202.5 335.3,203.7 337.5,204.9 339.7,206.1 341.8,207.4 344,208.7 346.2,210 348.4,211.3 350.6,212.6 352.8,213.9 355,215.3 357.2,216.7 359.4,218 361.6,219.4 363.8,220.8 366,222.3 368.2,223.7 370.4,225.1 372.6,226.6 374.8,228.1 377,229.5 379.2,231 381.4,232.5 383.5,234.1 385.7,235.6 387.9,237.1 390,238.7 392.2,240.2 394.3,241.8 396.5,243.4 398.6,244.9 400.7,246.5 402.8,248.1 404.9,249.7 407,251.3 409.1,252.9 411.2,254.6 413.2,256.2 415.3,257.8 417.3,259.5 419.3,261.1 421.3,262.8 423.3,264.4 425.3,266.1 427.3,267.7 429.2,269.4 431.2,271 433.1,272.7 435,274.4 436.9,276 438.7,277.7 440.6,279.4 442.4,281 444.2,282.7 446,284.4 447.8,286 449.6,287.7 451.3,289.4 453,291 454.7,292.7 456.4,294.3 458.1,296 459.7,297.6 461.3,299.3 462.9,300.9 464.4,302.6 466,304.2 467.5,305.8 469,307.4 470.5,309.1 471.9,310.7 473.3,312.3 474.7,313.9 476.1,315.4 477.4,317 478.7,318.6 480,320.2 481.3,321.7 482.5,323.3 483.7,324.8 484.9,326.3 486.1,327.8 487.2,329.3 488.3,330.8 489.3,332.3 490.4,333.8 491.4,335.2 492.4,336.7 493.3,338.1 494.2,339.5 495.1,340.9 496,342.3 496.8,343.7 497.6,345 498.4,346.4 499.1,347.7 499.8,349 500.5,350.3 501.1,351.6 501.7,352.9 502.3,354.2 502.9,355.4 503.4,356.6 503.8,357.8 504.3,359 504.7,360.2 505.1,361.3 505.5,362.5 505.8,363.6 506.1,364.7 506.3,365.7 506.5,366.8 506.7,367.8 506.9,368.9 507,369.9 507.1,370.8 507.2,371.8 507.2,372.7 507.2,373.6 507.1,374.5 507.1,375.4 507,376.3 506.8,377.1 506.6,377.9 506.4,378.7 506.2,379.5 505.9,380.2 505.6,380.9 505.3,381.6 504.9,382.3 504.5,383 504.1,383.6 503.6,384.2 503.1,384.8 502.6,385.3 502,385.9 501.4,386.4 500.8,386.9 500.2,387.3 499.5,387.8 498.8,388.2 498,388.6 497.2,389 496.4,389.3 495.6,389.6 494.7,389.9 493.8,390.2 492.9,390.4 491.9,390.7 490.9,390.8 489.9,391 488.8,391.2 487.8,391.3 486.7,391.4 485.5,391.5 484.4,391.5 483.2,391.5 481.9,391.5 480.7,391.5 479.4,391.4 478.1,391.4 476.8,391.3 475.4,391.1 474.1,391 472.7,390.8 471.2,390.6 469.8,390.4 468.3,390.1 466.8,389.8 465.3,389.5 463.7,389.2 462.1,388.9 460.5,388.5 458.9,388.1 457.3,387.7 455.6,387.2 453.9,386.8 452.2,386.3 450.5,385.7 448.8,385.2 447,384.6 445.2,384 443.4,383.4 441.6,382.8 439.7,382.1 437.9,381.5 436,380.8 434.1,380 432.2,379.3 430.3,378.5 428.3,377.7 426.4,376.9 424.4,376.1 422.4,375.2 420.4,374.3" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-opacity="0.7" stroke-dasharray="7 6"/><polyline points="420.4,374.3 418.4,373.4 416.4,372.5 414.3,371.6 412.3,370.6 410.2,369.6 408.1,368.6 406,367.6 403.9,366.5 401.8,365.5 399.7,364.4 397.6,363.3 395.5,362.2 393.3,361 391.2,359.9 389,358.7 386.9,357.5 384.7,356.3 382.5,355.1 380.3,353.9 378.2,352.6 376,351.3 373.8,350 371.6,348.7 369.4,347.4 367.2,346.1 365,344.7 362.8,343.3 360.6,342 358.4,340.6 356.2,339.2 354,337.7 351.8,336.3 349.6,334.9 347.4,333.4 345.2,331.9 343,330.5 340.8,329 338.6,327.5 336.5,325.9 334.3,324.4 332.1,322.9 330,321.3 327.8,319.8 325.7,318.2 323.5,316.6 321.4,315.1 319.3,313.5 317.2,311.9 315.1,310.3 313,308.7 310.9,307.1 308.8,305.4 306.8,303.8 304.7,302.2 302.7,300.5 300.7,298.9 298.7,297.2 296.7,295.6 294.7,293.9 292.7,292.3 290.8,290.6 288.8,289 286.9,287.3 285,285.6 283.1,284 281.3,282.3 279.4,280.6 277.6,279 275.8,277.3 274,275.6 272.2,274 270.4,272.3 268.7,270.6 267,269 265.3,267.3 263.6,265.7 261.9,264 260.3,262.4 258.7,260.7 257.1,259.1 255.6,257.4 254,255.8 252.5,254.2 251,252.6 249.5,250.9 248.1,249.3 246.7,247.7 245.3,246.1 243.9,244.6 242.6,243 241.3,241.4 240,239.8 238.7,238.3 237.5,236.7 236.3,235.2 235.1,233.7 233.9,232.2 232.8,230.7 231.7,229.2 230.7,227.7 229.6,226.2 228.6,224.8 227.6,223.3 226.7,221.9 225.8,220.5 224.9,219.1 224,217.7 223.2,216.3 222.4,215 221.6,213.6 220.9,212.3 220.2,211 219.5,209.7 218.9,208.4 218.3,207.1 217.7,205.8 217.1,204.6 216.6,203.4 216.2,202.2 215.7,201 215.3,199.8 214.9,198.7 214.5,197.5 214.2,196.4 213.9,195.3 213.7,194.3 213.5,193.2 213.3,192.2 213.1,191.1 213,190.1 212.9,189.2 212.8,188.2 212.8,187.3 212.8,186.4 212.9,185.5 212.9,184.6 213,183.7 213.2,182.9 213.4,182.1 213.6,181.3 213.8,180.5 214.1,179.8 214.4,179.1 214.7,178.4 215.1,177.7 215.5,177 215.9,176.4 216.4,175.8 216.9,175.2 217.4,174.7 218,174.1 218.6,173.6 219.2,173.1 219.8,172.7 220.5,172.2 221.2,171.8 222,171.4 222.8,171 223.6,170.7 224.4,170.4 225.3,170.1 226.2,169.8 227.1,169.6 228.1,169.3 229.1,169.2 230.1,169 231.2,168.8 232.2,168.7 233.3,168.6 234.5,168.5 235.6,168.5" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-opacity="0.95"/><circle cx="333.2" cy="202.5" r="2.6" fill="#e0f2fe"/><circle cx="386.7" cy="236.3" r="2.6" fill="#e0f2fe"/><circle cx="421.3" cy="262.7" r="2.6" fill="#e0f2fe"/><circle cx="446.2" cy="284.5" r="2.6" fill="#e0f2fe"/><circle cx="465" cy="303.1" r="2.6" fill="#e0f2fe"/><circle cx="479.3" cy="319.1" r="2.6" fill="#e0f2fe"/><circle cx="490.1" cy="333" r="2.6" fill="#e0f2fe"/><circle cx="498" cy="345" r="2.6" fill="#e0f2fe"/><circle cx="503.4" cy="355.5" r="2.6" fill="#e0f2fe"/><circle cx="506.7" cy="364.4" r="2.6" fill="#e0f2fe"/><circle cx="508.1" cy="372" r="2.6" fill="#e0f2fe"/><circle cx="507.7" cy="378.4" r="2.6" fill="#e0f2fe"/><circle cx="505.8" cy="383.5" r="2.6" fill="#e0f2fe"/><circle cx="502.4" cy="387.4" r="2.6" fill="#e0f2fe"/><circle cx="497.6" cy="390.2" r="2.6" fill="#e0f2fe"/><circle cx="491.5" cy="391.9" r="2.6" fill="#e0f2fe"/><circle cx="484.1" cy="392.5" r="2.6" fill="#e0f2fe"/><circle cx="475.5" cy="392" r="2.6" fill="#e0f2fe"/><circle cx="465.7" cy="390.4" r="2.6" fill="#e0f2fe"/><circle cx="454.7" cy="387.6" r="2.6" fill="#e0f2fe"/><circle cx="442.6" cy="383.7" r="2.6" fill="#e0f2fe"/><circle cx="429.3" cy="378.6" r="2.6" fill="#e0f2fe"/><circle cx="414.9" cy="372.2" r="2.6" fill="#e0f2fe"/><circle cx="399.3" cy="364.5" r="2.6" fill="#e0f2fe"/><circle cx="382.5" cy="355.3" r="2.6" fill="#e0f2fe"/><circle cx="364.5" cy="344.6" r="2.6" fill="#e0f2fe"/><circle cx="345.3" cy="332" r="2.6" fill="#e0f2fe"/><circle cx="324.8" cy="317.5" r="2.6" fill="#e0f2fe"/><circle cx="302.9" cy="300.6" r="2.6" fill="#e0f2fe"/><circle cx="279.7" cy="280.7" r="2.6" fill="#e0f2fe"/><circle cx="255.3" cy="256.8" r="2.6" fill="#e0f2fe"/><circle cx="230.5" cy="227" r="2.6" fill="#e0f2fe"/><circle cx="213.2" cy="185.6" r="2.6" fill="#e0f2fe"/><circle cx="247.4" cy="179" r="17" fill="#ffd54a" fill-opacity=".2"/><circle cx="247.4" cy="179" r="9" fill="#ffd54a"/><line x1="303.5" y1="301.1" x2="303.5" y2="317.7" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="2 5"/><circle cx="303.5" cy="317.7" r="2.5" fill="#94a3b8"/><circle cx="303.5" cy="301.1" r="8" fill="#fff" stroke="#0a1020" stroke-width="2"/><text x="247.4" y="209" text-anchor="middle" fill="#ffd54a">Sun</text><text x="133.3" y="185.9" text-anchor="middle" fill="#d9a878">Jupiter</text><text x="306.7" y="68.3" text-anchor="middle" fill="#e3cd9a">Saturn</text><text class="ob-me" x="303.5" y="331.1" text-anchor="middle" fill="#fff">Tempel-Tuttle</text></svg>
+        <div class="ob-time">
+          <button type="button" class="btn ob-play" data-ob="play" disabled>Play</button>
+          <input type="range" min="0" max="2000" value="1802" data-ob="slide" aria-label="Move through time" disabled>
+          <button type="button" class="chip" data-ob="now" disabled>Now</button>
+        </div>
+      </div>
+      <div class="ob-side">
+        <p class="ob-when" data-ob="when">December 22, 2026</p>
+        <dl class="ob-rows">
+          <div><dt>From the Sun</dt><dd data-ob="sun">11.9 AU <small>(1.79 billion km)</small></dd></div>
+          <div><dt>From Earth</dt><dd data-ob="earth">12.6 AU <small>(1.89 billion km)</small></dd></div>
+          <div><dt>Speed</dt><dd data-ob="speed"><span data-u="km/s" data-v="7.9754031324629775" data-s="-1">8.0 km/s</span></dd></div>
+          <div><dt>Its light reaches us in</dt><dd data-ob="light">1.7 hours</dd></div>
+        </dl>
+        <p class="ob-where" data-ob="where">Tempel-Tuttle is about as far from the Sun as the space between Saturn and Uranus, and it is falling in toward the Sun, speeding up.</p>
+        <div class="ob-set" role="group" aria-label="Jump to a moment"><span>Jump to</span><button type="button" class="chip" data-pass="1" disabled>1998 visit</button><button type="button" class="chip" data-pass="2" disabled>2031 visit</button></div>
+        <div class="ob-set" role="group" aria-label="Zoom"><span>Zoom</span><button type="button" class="chip" data-view="whole" aria-pressed="true" disabled>Whole path</button><button type="button" class="chip" data-view="near" aria-pressed="false" disabled>Near the Sun</button></div>
+        <div class="ob-set" role="group" aria-label="Look from"><span>Look from</span><button type="button" class="chip" data-tilt="0" disabled>Above</button><button type="button" class="chip" data-tilt="60" disabled>An angle</button><button type="button" class="chip" data-tilt="90" disabled>The side</button><button type="button" class="chip" data-turn="30" disabled>Turn</button></div>
+        <label class="ob-set"><span>Pick a date</span><input type="date" data-ob="date" value="2026-12-22" disabled></label>
+      </div>
+    </div>
+    <p class="hint">Drag the picture to look at it from another side. The path is dashed where it dips below the level of Earth’s orbit. The dots on it are one year apart. Sizes are not to scale. One AU is the distance from Earth to the Sun.</p>
+  </div>
+  <div class="card">
+    <h2>Try it</h2>
+    <ol>
+      <li>Press “1998 visit” and look at how close the comet’s path comes to Earth’s.</li>
+      <li>Press “The side”. Where does the comet’s path cross the level of Earth’s orbit?</li>
+      <li>Press “Whole path”, then Play. See how far out it goes: about as far as Uranus.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>When the sky seemed to rain</h2>
+    <p>In most years the Leonids are a quiet shower. But every 33 years or so, near the comet’s return, Earth can hit a thick band of fresh dust.</p>
+    <p>In November 1966, people in parts of North America saw thousands of meteors a minute for about 15 minutes. That is called a meteor storm.</p>
+  </div>
+  <div class="card">
+    <h2>Will there be a storm after 2031?</h2>
+    <p>Nobody can promise one. It depends on whether Earth runs into a thick band of dust or passes between them. Astronomers work it out by following the dust left on each earlier visit.</p>
+  </div>
+  <div class="card ob-age">
+    <h2>How old will you be when it comes back?</h2>
+    <p>It is next closest to the Sun on <strong>May 20, 2031</strong>. Type the year you were born. It stays on your screen and is not saved or sent.</p>
+    <label>Year you were born <input type="number" id="ob-born" inputmode="numeric" min="1900" max="2026" data-passes='[[1965],[1998],[2031]]' disabled></label>
+    <ul id="ob-ages" aria-live="polite"></ul>
+  </div>
+  <div class="card">
+    <h2>Quick facts</h2>
+    <ul>
+      <li>The solid part is about 3.6 km (2 miles) wide</li>
+      <li>Ernst Tempel found it in 1865, and Horace Tuttle found it by himself in 1866</li>
+      <li>It goes around the Sun backwards, so its dust hits our air head-on and very fast</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Why does the tail point away from the Sun?</h2>
+    <p>A comet is a ball of ice and dust. Near the Sun it warms up, and gas and dust stream off. Sunlight and the solar wind, a flow of tiny particles from the Sun, push them away. So on the way back out, a comet travels tail first.</p>
+    <p>In the picture, the blue line is the gas tail and the pale one is the dust tail. The real tails grow and fade. Far from the Sun, there is no tail at all.</p>
+  </div>
+  <div class="card">
+    <h2>Questions people ask</h2>
+    <p><strong>When are the Leonids?</strong> They peak around the middle of November each year. In most years you might see 10 to 15 an hour in a dark sky.</p>
+  </div>
+  <div class="card">
+    <h2>Follow another comet</h2>
+    <div class="chips"><a class="chip chip-wrap" href="/solar-system-simulator/comets/halley/">Halley’s Comet</a><a class="chip chip-wrap" href="/solar-system-simulator/comets/encke/">Comet Encke</a><a class="chip chip-wrap" href="/solar-system-simulator/comets/swift-tuttle/">Comet Swift-Tuttle</a><a class="chip chip-wrap" href="/solar-system-simulator/comets/pons-brooks/">Comet Pons-Brooks</a><a class="chip chip-wrap" href="/solar-system-simulator/comets/churyumov-gerasimenko/">Comet 67P</a><a class="chip chip-wrap" href="/solar-system-simulator/comets/hale-bopp/">Comet Hale-Bopp</a><a class="chip chip-wrap" href="/solar-system-simulator/comets/neowise/">Comet NEOWISE</a><a class="chip chip-wrap" href="/solar-system-simulator/comets/tsuchinshan-atlas/">Comet Tsuchinshan-ATLAS</a><a class="chip chip-wrap" href="/solar-system-simulator/comets/3i-atlas/">Comet 3I/ATLAS</a><a class="chip chip-wrap" href="/solar-system-simulator/comets/">All the comets together</a><a class="chip chip-wrap" href="/concepts/how-does-an-orbit-work/">How does an orbit work?</a></div>
+  </div>
+  <div class="card">
+    <h2>Where this comes from</h2>
+    <ul>
+      <li><a href="https://science.nasa.gov/solar-system/comets/55p-tempel-tuttle/" target="_blank" rel="noopener">NASA: 55P/Tempel-Tuttle</a></li>
+      <li><a href="https://science.nasa.gov/solar-system/meteors-meteorites/leonids/" target="_blank" rel="noopener">NASA: Leonids</a></li>
+      <li><a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=55P" target="_blank" rel="noopener">JPL: orbit data for Tempel-Tuttle</a></li>
+    </ul>
+    <p class="hint">The path and dates use orbits from NASA’s Jet Propulsion Laboratory, checked in December 2026. Dates far ahead can shift a little as new measurements come in.</p>
+  </div>
+  <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+  <p class="footer copyright">© 2026 Time and Space Science. All rights reserved.</p>
+  <p class="footer sitelinks">Gravity, motion, time and space — one set of rules, seen from different sides: <a href="/questions/">common questions</a> · <a href="/glossary/">the glossary</a> · <a href="/news/">science news</a> · <a href="/sun-moon-earth-movement-simulator/">the Sun, Earth &amp; Moon</a> · <a href="/day-night-map/">day &amp; night on Earth</a> · <a href="/solar-system-simulator/">the solar system</a> · <a href="/planets/">the planets</a> · <a href="/orbital-velocity-simulator/">gravity &amp; orbits</a> · <a href="/sun/">sunrise &amp; sunset</a> · <a href="/moon/">moon phases</a> · <a href="/world-clock/">time zones</a></p>
+  <p class="footer sitelinks">Built to be taken apart in a classroom, and by anyone else who is curious. <a href="/about/">About this site</a>.</p>
+</div>
+<script defer src="/assets/js/orbit-lab.6a34bb89c5.js"></script>
+<script defer src="/assets/js/visit.b8269d0c23.js"></script>
+<div class="privacy-notice" id="ac-privacy" hidden role="region" aria-label="Privacy notice"><p class="privacy-text" id="ac-privacy-text"></p><span class="privacy-actions" id="ac-privacy-actions"></span><button type="button" class="privacy-close" id="ac-privacy-x" aria-label="Dismiss">×</button></div>
+<script data-ac="privacy">(function(){
+  var saved="";try{saved=localStorage.getItem("ac_consent")||"";}catch(_){}
+  /* tells Zaraz, which delivers GA4, whether it may run. setAll, not set():
+     purpose ids are generated in the Cloudflare dashboard, and this file cannot
+     know them. Skipped when Zaraz already holds the same answer. */
+  function analytics(ok){
+    function tell(){try{
+      var c=window.zaraz.consent,now=c.getAll(),same=true;for(var k in now)if(now[k]!==ok)same=false;
+      if(same)return;c.setAll(ok);c.modal=false;if(ok)c.sendQueuedEvents();}catch(_){}}
+    if(window.zaraz&&zaraz.consent&&zaraz.consent.APIReady)tell();else document.addEventListener("zarazConsentAPIReady",tell);
+  }
+  if(navigator.globalPrivacyControl||saved==="denied"){analytics(false);return;}
+  if(saved==="granted"){analytics(true);return;}
+  var GDPR=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
+  /* "dismissed" stores the choice-not-to-choose: the strip stops nagging, no
+   * consent is recorded (so under GDPR analytics consent stays not-granted). */
+  function setConsent(v){
+    try{localStorage.setItem("ac_consent",v);}catch(_){}
+    if(v!=="dismissed")analytics(v==="granted");
+    var el=document.getElementById("ac-privacy");if(el)el.hidden=true;
+  }
+  function show(g){
+    if(!g||!g.country)return;
+    var isGdpr=GDPR.indexOf(g.country)>-1, isCcpa=g.country==="US"&&g.region==="CA";
+    /* Zaraz holds analytics back from everyone until told otherwise. Only where
+       the law asks first does it stay held; an unknown place stays held too. */
+    if(!isGdpr)analytics(true);
+    if((!isGdpr&&!isCcpa)||saved)return;
+    var el=document.getElementById("ac-privacy"),txt=document.getElementById("ac-privacy-text"),act=document.getElementById("ac-privacy-actions");
+    if(!el)return;
+    if(isGdpr){
+      txt.textContent="Allow Google Analytics? EU/UK law requires consent for analytics.";
+      act.innerHTML='<button type="button" id="ac-priv-a">Accept</button><button type="button" class="plain" id="ac-priv-r">Reject</button><a href="/privacy">Privacy</a>';
+      document.getElementById("ac-priv-a").onclick=function(){setConsent("granted");};
+      document.getElementById("ac-priv-r").onclick=function(){setConsent("denied");};
+    }else{
+      txt.textContent="This site uses Google Analytics.";
+      act.innerHTML='<a href="#" id="ac-priv-o">Do Not Sell or Share My Personal Information</a><a href="/privacy">Privacy</a>';
+      document.getElementById("ac-priv-o").onclick=function(ev){ev.preventDefault();setConsent("denied");};
+    }
+    document.getElementById("ac-privacy-x").onclick=function(){setConsent("dismissed");};
+    el.hidden=false;
+  }
+  /* ONE lookup per visitor, not one per page view. This notice is site-wide, so
+     the fetch was firing on every page — including /timer/ and /stopwatch/,
+     which have nothing regional about them. The visitor's country does not
+     change between two page views, so it is cached and reused; only a visitor
+     who has neither answered the notice nor been looked up yet costs a request.
+     Deferred to idle as well, so even that one never sits in the load timeline
+     (it decides whether to show a banner, nothing above the fold waits on it).
+     The cache carries a 7-day expiry rather than living forever: this signal
+     decides whether a consent gate is legally required, and someone who first
+     visited from outside the EEA and has since travelled into it must not be
+     held to a stale answer. Seven days keeps it one request per visitor per
+     week, which is already ~zero. */
+  var cached=null;
+  try{
+    var raw=JSON.parse(localStorage.getItem("ac_geo")||"null");
+    if(raw&&raw.t&&(Date.now()-raw.t)<6048e5) cached=raw;
+  }catch(_){}
+  function go(){
+    if(cached&&cached.country){show(cached);return;}
+    fetch("/api/geo").then(function(r){return r.ok?r.json():null;}).then(function(g){
+      if(!g||!g.country)return;
+      try{localStorage.setItem("ac_geo",JSON.stringify({country:g.country,region:g.region,t:Date.now()}));}catch(_){}
+      show(g);
+    })["catch"](function(){});
+  }
+  if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,700);
+})();</script>
+</body>
+</html>

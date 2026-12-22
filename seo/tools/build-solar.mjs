@@ -47,7 +47,8 @@ import { GLOBE_JS, globeSvg, globeRadius, globeCaption, PL_OBL } from "./globe.m
 import { MOON_CORE } from "./moon.mjs";
 import { PLANETS_JS, SOLAR_JS, RUNGS, SOL_FRAME, FRAME_R, planetName, planetPeriodDays, planetPos, PL_DIA, PL_AU, PL_EL, PLANET } from "./planets.mjs";
 import { SAT_JS, SAT_SYS, satRow, satCount, satGravity, satMass, satRotation } from "./satellites.mjs";
-import { SMALL_JS, SM_COMETS, SM_BIG, cometRow, nextPerihelion, resonanceAU, beltEdges } from "./smallbodies.mjs";
+import { SMALL_JS, SM_BIG, resonanceAU, beltEdges } from "./smallbodies.mjs";
+import { COMET_STORIES, nextPass } from "./orbit-stories.mjs";
 import { TRANSFER_JS, TR_TARGETS, TR_GM_SUN, launchWindow, transferCost, closestApproaches } from "./transfer.mjs";
 import { SIM_PATH, SYS_PATH } from "./build-simulator.mjs";
 import { hubQuestionsCard } from "./concepts.mjs";
@@ -1633,26 +1634,26 @@ ${bigRows}
 
 function buildComets(b) {
   const path = `${SOLAR_PATH}${b.slug}/`;
-  const rows = SM_COMETS.map((row, i) => {
-    const c = cometRow(row);
-    const next = nextPerihelion(i, +NOW);
-    return `        <tr><th>${esc(c.desig)} ${esc(c.name)}</th><td>${c.periodYears >= 1000 ? `${num(c.periodYears)} y` : `${num(c.periodYears, 2)} y`}</td><td>${c.q.toFixed(3)} AU</td><td>${(c.a * (1 + c.e)).toFixed(1)} AU</td><td>${esc(dateShort(next))}</td><td>${c.retrograde ? "backwards" : "forwards"}</td></tr>`;
+  /* the same list, dates and links as the comets' own pages */
+  const rows = COMET_STORIES.map((c) => {
+    const p = c.passes[c.last], next = nextPass(c, NOW), out = p[2] < 1 ? p[1] / (1 - p[2]) : 0;
+    const orbit = c.passes.length > 1 ? `${num((c.passes[c.last + 1][0] - p[0]) / 31557600000, 1)} years` : out && out < 1000 ? "Thousands of years" : "Does not loop back";
+    return `        <tr><th><a href="${c.path}">${esc(c.name)}</a></th><td>${orbit}</td><td>${p[1].toFixed(2)} AU</td><td>${esc(dateShort(new Date(p[0])))}</td><td>${next ? esc(dateShort(new Date(next))) : "Not in our lifetimes"}</td></tr>`;
   }).join("\n");
   const faq = b.questions.map((q) => [q.q, q.a.replace(/<[^>]+>/g, "")]);
-  const halley = SM_COMETS.findIndex((c) => c[0] === "1P");
   const cards = simCard("saturn", 0, path, 0, TILT_DEF, 1)
     + `  <div class="card">
-    <h2>The comets drawn here, and when they come back</h2>
-    <p>The picture above shows each of these comets on its own path. Each tail points away from the Sun, as real tails do.</p>
+    <h2>Meet each comet</h2>
+    <p>Choose a comet to follow its real path, jump to its past and future visits, and read its story.</p>
     <div class="mn-tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see more">
       <table class="mn-table sol-table">
-        <thead><tr><th>Comet</th><th>Orbit</th><th>Closest to the sun</th><th>Furthest</th><th>Next perihelion</th><th>Direction</th></tr></thead>
+        <thead><tr><th>Comet</th><th>Once around</th><th>Closest to the Sun</th><th>Last visit</th><th>Next visit</th></tr></thead>
         <tbody>
 ${rows}
         </tbody>
       </table>
     </div>
-    <p class="hint"><strong>Perihelion</strong> is the point where a comet is closest to the Sun. These dates are estimates, because the planets tug on comets and this model leaves that out. For Halley’s comet it gives ${esc(dateShort(nextPerihelion(halley, +NOW)))}. Astronomers who include the planets say 28 July 2061.</p>
+    <p class="hint">A visit is the day a comet is closest to the Sun, called <strong>perihelion</strong>. The dates come from NASA’s Jet Propulsion Laboratory and include the tugs of the planets. The picture at the top is a simpler model, so it can be a few weeks out.</p>
   </div>
 `
     + `  <div class="card">

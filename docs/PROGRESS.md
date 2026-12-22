@@ -4917,6 +4917,17 @@ fixed skipped heading levels, the clipped timer sound menu and a duplicate id.
 **Open:** the analytics notice does nothing until Consent Management is switched
 on in Cloudflare Zaraz and assigned to Google Analytics.
 
+
+## 2026-12-22: a page for each comet, and 2026 ED138
+
+- New: ten comet pages under `/solar-system-simulator/comets/`, and `/2026-ed138-dwarf-planet/`, each with an orbit tool (Play, slider, date, visits, side view, age at each return).
+- Files: `orbit-lab.mjs`, `orbit-stories.mjs`, `build-orbits.mjs`, `orbit-stories.json`, `23d-orbit-lab.css`. Linked from the comets page, `/planets/` and two news stories.
+- Positions checked against JPL Horizons (`npm run check:solar`, CHECK 4c).
+- Decision: 2026 ED138 is shown at 47 AU, from JPL; news stories say 46. Size is a range because nobody has measured it. Say "candidate" until the IAU decides.
+- Fixed: US readers saw kilometres in page text until they pressed the units button. `units.mjs` ran before the page had loaded.
+- Fixed: the link gate counted the sky banner, so a tide event would have stopped a publish.
+- Open: watch for a measured size, a spin and a name for 2026 ED138.
+
 ## 2026-07-09 — Tide chart card totally reimagined: the chart IS the control
 The dual slider + From/To date pickers are gone. The bright 3–7-day selection
 now lives ON the chart: drag the dashed gold edges to resize (day-snapped,

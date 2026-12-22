@@ -35,6 +35,8 @@
  *   node seo/tools/check-solar-data.mjs
  */
 import { SAT_SYS, SAT_COUNT, satRow, satGravity, satMass } from "./satellites.mjs";
+import { orbitPos } from "./orbit-lab.mjs";
+import { ORBIT_STORIES } from "./orbit-stories.mjs";
 import { SM_COMETS, cometRow, cometPos, nextPerihelion, resonanceAU, beltEdges, keplerSolve } from "./smallbodies.mjs";
 import { planetName, planetPeriodDays, planetPos, PL_DIA, PLANET } from "./planets.mjs";
 import { launchWindow, transferCost, closestApproaches } from "./transfer.mjs";
@@ -166,6 +168,14 @@ for (const [desig, year] of [["1P", 2061], ["2P", 2027], ["55P", 2031], ["109P",
   const next = nextPerihelion(i, Date.parse("2026-08-01T00:00:00Z"));
   const got = next.getUTCFullYear();
   console.log(`  ${(desig + " " + SM_COMETS[i][1]).padEnd(28)} next perihelion ${next.toISOString().slice(0, 10)} vs expected ${year}  -> ${mark(Math.abs(got - year) <= 1)}`);
+}
+console.log();
+
+/* ---- 4c. the comet pages: our position against JPL Horizons' --------------- */
+console.log("CHECK 4c — the comet and 2026 ED138 pages against JPL Horizons positions");
+for (const o of ORBIT_STORIES) for (const [day, x, y, z] of o.refs) {
+  const p = orbitPos(o, Date.parse(day)), off = Math.hypot(p[0] - x, p[1] - y, p[2] - z), r = Math.hypot(x, y, z);
+  console.log(`  ${o.name.padEnd(28)} ${day}  off by ${off.toFixed(3)} AU of ${r.toFixed(1)}  -> ${mark(off < Math.max(0.02, r * 0.025))}`);
 }
 console.log();
 

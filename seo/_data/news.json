@@ -430,8 +430,8 @@
         "means": "a round world that orbits the Sun but shares its path with other objects"
       },
       "learn": {
-        "href": "/pluto-and-moons-simulator/",
-        "label": "Explore Pluto and its moons"
+        "href": "/2026-ed138-dwarf-planet/",
+        "label": "See where it is and follow its path"
       },
       "url": "https://noirlab.edu/public/news/noirlab2626/",
       "source": "NOIRLab",
@@ -562,8 +562,8 @@
         "means": "a ball of ice, dust and rock that can grow a tail near the Sun"
       },
       "learn": {
-        "href": "/solar-system-simulator/comets/",
-        "label": "Follow a comet around the Sun"
+        "href": "/solar-system-simulator/comets/3i-atlas/",
+        "label": "Follow its path past our Sun"
       },
       "url": "https://www.eso.org/public/news/eso2608/",
       "source": "ESO",

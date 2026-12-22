@@ -72,6 +72,7 @@ const HTML = [
      them — the planet pages are flat URLs now, so no pattern here could be
      right for long */
   ...(await import("./build-solar.mjs")).SOLAR_URLS.map((u) => `${u.slice(1)}index.html`),
+  ...(await import("./orbit-stories.mjs")).ORBIT_STORIES.map((o) => `${o.path.slice(1)}index.html`),
   /* page one and every older page, from the list itself */
   ...newsUrls().map((u) => `${u.slice(1)}index.html`),
   "planets/index.html", "day-night-map/index.html", "earth-tilt-sun-seasons/index.html", "glossary/index.html", "questions/index.html",
@@ -227,6 +228,7 @@ const SECTION_PROBES = {
   moonlab: /class="[^"]*\bmoon-lab\b/,
   /* diagram labels, scaled up on phones */
   figtext: /class="[^"]*\b(sol-fig|sol-planbelt|orr-fig|sys-figwrap|dn-svg|wk-map|ov-fig|ol-fig|ml-svg)\b|id="(home-orr|home-sol|sun-year|sun-dial)"/,
+  orbitlab: /class="[^"]*\bob-/,
   skybar: /class="[^"]*\bskybar\b/,
   news: /class="[^"]*\b(news-|sky-list)/,
 };

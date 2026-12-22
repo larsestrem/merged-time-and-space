@@ -1,0 +1,1256 @@
+{
+ "comment": "The comet pages and the 2026 ED138 page. passes = [perihelion ms, q AU, e, i, node, argument of perihelion], and refs = [date, x, y, z in AU], both from JPL Horizons (December 2026). Dates between passes are blended in orbit-lab.mjs; check:solar compares them with refs. Facts come from the pages listed in sources.",
+ "checked": "2026-12-22",
+ "objects": [
+  {
+   "slug": "halley",
+   "name": "Halley’s Comet",
+   "short": "Halley",
+   "passes": [
+    [
+     -1884022984762,
+     0.58721,
+     0.96729605,
+     162.2188,
+     58.56208,
+     111.73669
+    ],
+    [
+     508330854232,
+     0.5871034,
+     0.967279227,
+     162.24222,
+     58.85994,
+     111.86555
+    ],
+    [
+     2889796618834,
+     0.5927819,
+     0.966576767,
+     161.96512,
+     59.39232,
+     112.0521
+    ]
+   ],
+   "refs": [
+    [
+     "1986-02-09",
+     0.3423,
+     -0.4466,
+     0.1678
+    ],
+    [
+     "2000-01-01",
+     -17.3854,
+     16.9781,
+     -7.5776
+    ],
+    [
+     "2026-12-22",
+     -19.3104,
+     27.4775,
+     -9.843
+    ],
+    [
+     "2061-07-28",
+     0.3538,
+     -0.4435,
+     0.1727
+    ]
+   ],
+   "last": 1,
+   "span": [
+    "1909-01-01",
+    "2063-01-01"
+   ],
+   "step": 1096,
+   "dot": "three years",
+   "near": 2.6,
+   "nearDays": 260,
+   "yaw": 205,
+   "tilt": 62,
+   "jumps": [
+    [
+     "1910 visit",
+     0
+    ],
+    [
+     "1986 visit",
+     1
+    ],
+    [
+     "Farthest out, 2023",
+     "2023-12-09"
+    ],
+    [
+     "2061 visit",
+     2
+    ]
+   ],
+   "title": "Halley’s Comet: Where It Is Now and When It Returns",
+   "desc": "Follow Halley’s Comet along its real path. See where it is today, watch its 1986 visit, and find out how old you will be when it returns in 2061.",
+   "intro": "Halley is the most famous comet of all. It comes back about every 76 years, so many people get just one chance to see it. It was last here in 1986. In December 2023 it reached its farthest point, turned around and began the long trip back.",
+   "tryit": [
+    "Press “1986 visit”. Look at which way the tail points as Halley goes around the Sun.",
+    "Press “Whole path”, then Play. The dots are three years apart. Where are they bunched up? That is where Halley is slowest.",
+    "Press “The side”. Halley’s path is tilted, so it dives through the level of the planets."
+   ],
+   "sections": [
+    [
+     "Seeing it in 1986",
+     "Halley came closest to the Sun on February 9, 1986. If you remember it as a faint smudge, you remember it right. Earth was on the far side of the Sun when the comet was at its brightest, so it was a poor view for most people.\n\nSpacecraft had a much better one. The European craft Giotto flew within 596 km (370 miles) of it in March 1986. It took the first close pictures of the solid center of a comet, shaped like a potato and as dark as coal."
+    ],
+    [
+     "Will 2061 be better?",
+     "Yes. Halley will be closest to the Sun on July 28, 2061. This time Earth will be on the same side of the Sun, so the comet should look much brighter. The best evenings and mornings will depend on where you live."
+    ],
+    [
+     "Why is it called Halley?",
+     "Edmond Halley did not discover it. People had seen it for more than 2,000 years. But he noticed that the comets of 1531, 1607 and 1682 followed the same path. He said they were one comet, and that it would be back in 1758.\n\nHe was right, but he died before he could see it. It was the first time anyone had predicted a comet’s return."
+    ],
+    [
+     "The comet that scared people",
+     "In 1910 Earth passed close to Halley, and perhaps through its tail. Some newspapers said gas in the tail could poison everyone. People bought gas masks and even “comet pills”. Nothing happened. A comet’s tail is far thinner than the air we breathe."
+    ]
+   ],
+   "facts": [
+    "The solid part is about 15 km (9 miles) long",
+    "It goes around the Sun backwards, the opposite way to the planets",
+    "The Bayeux Tapestry, made in the 1070s, shows people pointing at it",
+    "Dust from Halley makes two meteor showers: the Eta Aquariids in May and the Orionids in October"
+   ],
+   "qa": [
+    [
+     "Where is Halley’s Comet now?",
+     "It is beyond the orbit of Neptune, on its way back toward the Sun. The simulator above shows its place today."
+    ],
+    [
+     "Can I see it with a telescope?",
+     "No. It is too far away and too faint for a home telescope. You can see bits of it, though. The Orionid meteors in October are dust that came off Halley."
+    ]
+   ],
+   "sources": [
+    {
+     "label": "NASA: 1P/Halley",
+     "url": "https://science.nasa.gov/solar-system/comets/1p-halley/"
+    },
+    {
+     "label": "ESA: Giotto and Halley",
+     "url": "https://www.esa.int/spaceinimages/Images/2016/03/Giotto_approaching_Comet_Halley"
+    },
+    {
+     "label": "Science History Institute: the 1910 panic",
+     "url": "https://www.sciencehistory.org/stories/magazine/the-comet-panic-of-1910-revisited/"
+    },
+    {
+     "label": "JPL: orbit data for Halley",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1P"
+    }
+   ]
+  },
+  {
+   "slug": "encke",
+   "name": "Comet Encke",
+   "short": "Encke",
+   "passes": [
+    [
+     1593116281967,
+     0.3367217,
+     0.847998117,
+     11.76442,
+     334.55118,
+     186.56295
+    ],
+    [
+     1697978455787,
+     0.3395981,
+     0.84693333,
+     11.33645,
+     334.01872,
+     187.28834
+    ],
+    [
+     1802237205563,
+     0.3385807,
+     0.847336377,
+     11.34782,
+     334.01939,
+     187.28891
+    ]
+   ],
+   "refs": [
+    [
+     "2026-12-22",
+     0.8595,
+     0.7008,
+     0.202
+    ]
+   ],
+   "last": 1,
+   "span": [
+    "2020-01-01",
+    "2030-12-31"
+   ],
+   "step": 61,
+   "dot": "two months",
+   "near": 1.9,
+   "nearDays": 110,
+   "yaw": 20,
+   "tilt": 50,
+   "jumps": [
+    [
+     "2023 visit",
+     1
+    ],
+    [
+     "2027 visit",
+     2
+    ]
+   ],
+   "title": "Comet Encke: The Comet That Comes Back Every 3 Years",
+   "desc": "Follow Comet Encke along its real path. It has one of the shortest trips of any comet, just 3.3 years. See where it is now and when it returns.",
+   "intro": "Encke never goes very far away. It circles the Sun every 3.3 years, one of the shortest trips of any comet. It next comes closest to the Sun on February 10, 2027.",
+   "tryit": [
+    "Press Play and count how many times Encke goes around in eleven years.",
+    "Look at the farthest point. Does Encke ever get as far out as Jupiter?",
+    "Press “2027 visit” and see how close Encke comes to Mercury’s path."
+   ],
+   "sections": [
+    [
+     "Who was Encke?",
+     "Pierre Méchain first saw this comet in 1786. Others saw it later and thought each one was new. Johann Encke worked out that they were all the same comet and predicted when it would return. That is why it has his name."
+    ],
+    [
+     "The Halloween fireballs",
+     "Encke has left a wide trail of dust. Earth passes through it every October and November, and we see the Taurid meteor shower. It has only a few meteors, but some are fireballs brighter than Venus."
+    ],
+    [
+     "Why isn’t it bright?",
+     "A comet loses ice and dust each time it passes the Sun. Encke has made the trip many, many times, so it has less left to give off. You usually need binoculars or a telescope."
+    ]
+   ],
+   "facts": [
+    "The solid part is about 4.8 km (3 miles) wide",
+    "It has been seen on more visits than any other comet",
+    "The MESSENGER spacecraft photographed it from Mercury in 2013"
+   ],
+   "qa": [
+    [
+     "When can I see Comet Encke?",
+     "It is brightest around the time it passes the Sun, next in February 2027. You will probably need binoculars or a telescope and a dark sky. Never point them near the Sun."
+    ]
+   ],
+   "sources": [
+    {
+     "label": "NASA: 2P/Encke",
+     "url": "https://science.nasa.gov/solar-system/comets/2p-encke/"
+    },
+    {
+     "label": "JPL: orbit data for Encke",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2P"
+    }
+   ]
+  },
+  {
+   "slug": "tempel-tuttle",
+   "name": "Comet Tempel-Tuttle",
+   "short": "Tempel-Tuttle",
+   "passes": [
+    [
+     -147483860301,
+     0.9816237,
+     0.904434053,
+     162.70628,
+     235.11552,
+     172.56612
+    ],
+    [
+     888632344548,
+     0.9765853,
+     0.905498082,
+     162.48615,
+     235.25863,
+     172.49696
+    ],
+    [
+     1937086237786,
+     0.9643708,
+     0.907773881,
+     162.575,
+     235.61067,
+     172.86745
+    ]
+   ],
+   "refs": [
+    [
+     "1986-02-09",
+     -10.2057,
+     -15.5974,
+     -0.1569
+    ],
+    [
+     "2000-01-01",
+     0.9207,
+     -6.6221,
+     -1.4292
+    ],
+    [
+     "2026-12-22",
+     -8.7591,
+     -7.8843,
+     0.8628
+    ],
+    [
+     "2061-07-28",
+     -8.1579,
+     -6.621,
+     0.9926
+    ]
+   ],
+   "last": 1,
+   "span": [
+    "1963-01-01",
+    "2033-12-31"
+   ],
+   "step": 365.25,
+   "dot": "one year",
+   "near": 2.6,
+   "nearDays": 230,
+   "yaw": 60,
+   "tilt": 58,
+   "jumps": [
+    [
+     "1998 visit",
+     1
+    ],
+    [
+     "2031 visit",
+     2
+    ]
+   ],
+   "title": "Comet Tempel-Tuttle: Source of the Leonid Meteors",
+   "desc": "Follow Comet Tempel-Tuttle along its real path. Its dust makes the Leonid meteors, and it returns to the Sun in May 2031.",
+   "intro": "You may never see this comet, but you can see pieces of it. Tempel-Tuttle leaves the dust that makes the Leonid meteor shower each November. It returns to the Sun every 33 years, next in May 2031.",
+   "tryit": [
+    "Press “1998 visit” and look at how close the comet’s path comes to Earth’s.",
+    "Press “The side”. Where does the comet’s path cross the level of Earth’s orbit?",
+    "Press “Whole path”, then Play. See how far out it goes: about as far as Uranus."
+   ],
+   "sections": [
+    [
+     "When the sky seemed to rain",
+     "In most years the Leonids are a quiet shower. But every 33 years or so, near the comet’s return, Earth can hit a thick band of fresh dust.\n\nIn November 1966, people in parts of North America saw thousands of meteors a minute for about 15 minutes. That is called a meteor storm."
+    ],
+    [
+     "Will there be a storm after 2031?",
+     "Nobody can promise one. It depends on whether Earth runs into a thick band of dust or passes between them. Astronomers work it out by following the dust left on each earlier visit."
+    ]
+   ],
+   "facts": [
+    "The solid part is about 3.6 km (2 miles) wide",
+    "Ernst Tempel found it in 1865, and Horace Tuttle found it by himself in 1866",
+    "It goes around the Sun backwards, so its dust hits our air head-on and very fast"
+   ],
+   "qa": [
+    [
+     "When are the Leonids?",
+     "They peak around the middle of November each year. In most years you might see 10 to 15 an hour in a dark sky."
+    ]
+   ],
+   "sources": [
+    {
+     "label": "NASA: 55P/Tempel-Tuttle",
+     "url": "https://science.nasa.gov/solar-system/comets/55p-tempel-tuttle/"
+    },
+    {
+     "label": "NASA: Leonids",
+     "url": "https://science.nasa.gov/solar-system/meteors-meteorites/leonids/"
+    },
+    {
+     "label": "JPL: orbit data for Tempel-Tuttle",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=55P"
+    }
+   ]
+  },
+  {
+   "slug": "swift-tuttle",
+   "name": "Comet Swift-Tuttle",
+   "short": "Swift-Tuttle",
+   "passes": [
+    [
+     -3387880281947,
+     0.9626528,
+     0.962806368,
+     113.56646,
+     139.37145,
+     152.77374
+    ],
+    [
+     724146396555,
+     0.9582168,
+     0.963591065,
+     113.42663,
+     139.44434,
+     153.00147
+    ],
+    [
+     4939523011318,
+     0.95627,
+     0.96387472,
+     113.40882,
+     139.60898,
+     153.11855
+    ]
+   ],
+   "refs": [
+    [
+     "1986-02-09",
+     -13.7947,
+     10.9541,
+     -1.4688
+    ],
+    [
+     "2000-01-01",
+     -12.5733,
+     3.6863,
+     -12.4212
+    ],
+    [
+     "2026-12-22",
+     -33.439,
+     16.018,
+     -22.045
+    ],
+    [
+     "2061-07-28",
+     -40.8126,
+     22.8544,
+     -21.0785
+    ]
+   ],
+   "last": 1,
+   "span": [
+    "1862-01-01",
+    "2128-01-01"
+   ],
+   "step": 1826,
+   "dot": "five years",
+   "near": 2.6,
+   "nearDays": 230,
+   "yaw": 40,
+   "tilt": 70,
+   "jumps": [
+    [
+     "1992 visit",
+     1
+    ],
+    [
+     "2126 visit",
+     2
+    ]
+   ],
+   "title": "Comet Swift-Tuttle: Source of the Perseid Meteors",
+   "desc": "Follow Comet Swift-Tuttle along its real path. Its dust makes the Perseid meteors every August, and it comes back in July 2126.",
+   "intro": "Every August, bits of this comet light up our sky as the Perseid meteors. Swift-Tuttle itself comes back about every 133 years. It was here in 1992 and will return in July 2126.",
+   "tryit": [
+    "Press “The side”. The comet comes at the planets from above and below, not along with them.",
+    "Press “2126 visit” and watch how near Earth it passes.",
+    "Press “Whole path” and look for the farthest point. It is much farther out than Neptune."
+   ],
+   "sections": [
+    [
+     "The comet and the Perseids",
+     "Each time Swift-Tuttle passes the Sun, it leaves dust along its path. Earth crosses that path every August. The dust hits our air at about 59 km (37 miles) a second and glows.\n\nIn the 1860s Giovanni Schiaparelli showed that the meteors and the comet share a path. It was the first time anyone had matched a meteor shower with a comet."
+    ],
+    [
+     "Could it hit Earth?",
+     "Not on its next visit. In August 2126 it should pass about 23 million km (14 million miles) away. That is about 60 times as far as the Moon. It will probably be bright enough to see with just your eyes.\n\nWhen it came back in 1992, it was about ten years later than many people expected. New measurements let astronomers work out its path much better."
+    ]
+   ],
+   "facts": [
+    "The solid part is about 26 km (16 miles) wide, bigger than Halley’s",
+    "Lewis Swift and Horace Tuttle each discovered it in July 1862",
+    "The path is so steep that it is almost at a right angle to ours"
+   ],
+   "qa": [
+    [
+     "Why does the simulator say 2126 when some pages say 2125 or 2127?",
+     "Small tugs from the planets change the date. We use the path worked out by NASA’s Jet Propulsion Laboratory, which gives July 12, 2126."
+    ]
+   ],
+   "link": [
+    "/astronomy-countdowns/perseids/",
+    "Count down to the next Perseids"
+   ],
+   "sources": [
+    {
+     "label": "NASA: 109P/Swift-Tuttle",
+     "url": "https://science.nasa.gov/solar-system/comets/109p-swift-tuttle/"
+    },
+    {
+     "label": "NASA: Perseids",
+     "url": "https://science.nasa.gov/solar-system/meteors-meteorites/perseids/"
+    },
+    {
+     "label": "JPL: orbit data for Swift-Tuttle",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=109P"
+    }
+   ]
+  },
+  {
+   "slug": "pons-brooks",
+   "name": "Comet Pons-Brooks",
+   "short": "Pons-Brooks",
+   "passes": [
+    [
+     -492663252746,
+     0.7736617,
+     0.95483965,
+     74.17704,
+     255.89082,
+     199.02705
+    ],
+    [
+     1713668346918,
+     0.7807881,
+     0.954611335,
+     74.19156,
+     255.85582,
+     198.98874
+    ],
+    [
+     3964235816116,
+     0.7836293,
+     0.954915197,
+     74.04449,
+     255.92918,
+     198.89272
+    ]
+   ],
+   "refs": [
+    [
+     "1986-02-09",
+     -5.0066,
+     -31.146,
+     9.7075
+    ],
+    [
+     "2000-01-01",
+     -3.6854,
+     -28.5489,
+     12.0138
+    ],
+    [
+     "2026-12-22",
+     -2.6778,
+     -8.865,
+     -1.5222
+    ],
+    [
+     "2061-07-28",
+     -4.7078,
+     -31.4282,
+     10.8464
+    ]
+   ],
+   "last": 1,
+   "span": [
+    "1953-01-01",
+    "2097-01-01"
+   ],
+   "step": 1096,
+   "dot": "three years",
+   "near": 2.6,
+   "nearDays": 230,
+   "yaw": 100,
+   "tilt": 68,
+   "jumps": [
+    [
+     "1954 visit",
+     0
+    ],
+    [
+     "2024 visit",
+     1
+    ],
+    [
+     "2095 visit",
+     2
+    ]
+   ],
+   "title": "Comet Pons-Brooks: The Devil Comet’s Path and Return",
+   "desc": "Follow Comet Pons-Brooks, the “devil comet” of 2024, along its real path. Find out why it grew horns and when it comes back.",
+   "intro": "In 2023 this comet suddenly flared up and seemed to grow two horns, so people called it the devil comet. It passed the Sun in April 2024 and will not be back until August 2095.",
+   "tryit": [
+    "Press “2024 visit”. Look at where Earth was, on the other side of the Sun.",
+    "Press “The side” to see how steeply the path is tilted.",
+    "Press “Whole path”, then Play. How long does the comet spend out beyond Uranus?"
+   ],
+   "sections": [
+    [
+     "Why did it grow horns?",
+     "Pons-Brooks sometimes has outbursts. Gas builds up, then breaks out and throws off a cloud of ice and dust. In October 2023, one outburst made the comet about 40 times brighter.\n\nThe cloud had a dark gap in it, so in pictures it looked like a pair of horns."
+    ],
+    [
+     "Two discoverers, 71 years apart",
+     "Jean-Louis Pons found the comet in France in 1812. William Brooks found it again by accident in 1883, on its next visit. Chinese records from 1385 may describe it too."
+    ],
+    [
+     "Could you see it in 2024?",
+     "Yes, just about. At its best you could see it without binoculars in a dark sky. It passed the Sun less than two weeks after the total solar eclipse of April 8, 2024."
+    ]
+   ],
+   "facts": [
+    "It comes back about every 71 years",
+    "It never came closer to Earth in 2024 than 1.5 times the distance to the Sun",
+    "It leaves a little dust that makes a very weak meteor shower in December"
+   ],
+   "qa": [
+    [
+     "How big is it?",
+     "We are not sure. Early estimates said about 34 km wide. A study in 2025 made it closer to 11 km. The cloud around the comet makes the solid part hard to measure."
+    ]
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: 12P/Pons-Brooks",
+     "url": "https://en.wikipedia.org/wiki/12P/Pons%E2%80%93Brooks"
+    },
+    {
+     "label": "JPL: orbit data for Pons-Brooks",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=12P"
+    }
+   ]
+  },
+  {
+   "slug": "churyumov-gerasimenko",
+   "name": "Comet 67P",
+   "short": "67P",
+   "passes": [
+    [
+     1439431448135,
+     1.2432588,
+     0.640874791,
+     7.04032,
+     50.13583,
+     12.79601
+    ],
+    [
+     1635816600479,
+     1.2106125,
+     0.649705099,
+     3.87168,
+     36.33533,
+     22.13154
+    ],
+    [
+     1838905634209,
+     1.2131941,
+     0.64923597,
+     3.86572,
+     36.27101,
+     22.23625
+    ]
+   ],
+   "refs": [
+    [
+     "2026-12-22",
+     0.3942,
+     -4.1305,
+     -0.2408
+    ]
+   ],
+   "last": 1,
+   "span": [
+    "2014-01-01",
+    "2030-06-30"
+   ],
+   "step": 122,
+   "dot": "four months",
+   "near": 2.6,
+   "nearDays": 260,
+   "yaw": 330,
+   "tilt": 50,
+   "jumps": [
+    [
+     "Philae lands, 2014",
+     "2014-11-12"
+    ],
+    [
+     "2021 visit",
+     1
+    ],
+    [
+     "2028 visit",
+     2
+    ]
+   ],
+   "title": "Comet 67P: The Comet We Landed On",
+   "desc": "Follow Comet 67P/Churyumov-Gerasimenko along its real path. See where it was when Rosetta’s lander touched down and what we learned there.",
+   "intro": "In 2014 a robot landed on this comet. It was the first landing on any comet. 67P is shaped a bit like a rubber duck and circles the Sun about every six and a half years. Its full name is 67P/Churyumov-Gerasimenko.",
+   "tryit": [
+    "Press “Philae lands, 2014”. How far from the Sun was the comet that day?",
+    "Press “The side”. This path is nearly level with the planets’, unlike Halley’s.",
+    "Press Play and see how close the comet’s far point is to Jupiter’s path."
+   ],
+   "sections": [
+    [
+     "Rosetta and Philae",
+     "The European spacecraft Rosetta chased the comet for ten years and reached it in August 2014. It then went around the Sun with the comet and watched it wake up.\n\nOn November 12, 2014, its small lander, Philae, touched down. The comet’s gravity is so weak that Philae bounced twice and ended up in the shadow of a cliff. It still sent back results before its battery ran down."
+    ],
+    [
+     "What did we find there?",
+     "The comet’s water is not quite like the water in our oceans, so comets like this one probably did not fill them. Rosetta also found glycine, one of the small building blocks that living things use. That does not mean there is life there."
+    ],
+    [
+     "Jupiter changed its path",
+     "Before 1840 this comet stayed so far away that nobody could see it. Then Jupiter’s gravity pulled it into a path nearer the Sun. Another pass by Jupiter in 1959 brought it in closer still. That is why we could visit."
+    ]
+   ],
+   "facts": [
+    "It is about 4 km (2.5 miles) long",
+    "Klim Churyumov found it in 1969 on a photo taken by Svetlana Gerasimenko",
+    "Rosetta ended its mission by landing gently on the comet in September 2016"
+   ],
+   "qa": [
+    [
+     "Is Philae still there?",
+     "Yes. Philae and Rosetta are both still on the comet, going around the Sun with it."
+    ]
+   ],
+   "sources": [
+    {
+     "label": "NASA: 67P/Churyumov-Gerasimenko",
+     "url": "https://science.nasa.gov/solar-system/comets/67p-churyumov-gerasimenko/"
+    },
+    {
+     "label": "ESA: Philae’s landing",
+     "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Philae_s_extraordinary_comet_landing_relived"
+    },
+    {
+     "label": "JPL: orbit data for 67P",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=67P"
+    }
+   ]
+  },
+  {
+   "slug": "hale-bopp",
+   "name": "Comet Hale-Bopp",
+   "short": "Hale-Bopp",
+   "passes": [
+    [
+     859864299785,
+     0.9141695,
+     0.995131475,
+     89.43017,
+     282.4706,
+     130.58725
+    ]
+   ],
+   "refs": [
+    [
+     "2026-12-22",
+     4.4745,
+     -22.4457,
+     -46.0377
+    ]
+   ],
+   "last": 0,
+   "open": 1,
+   "span": [
+    "1993-01-01",
+    "2045-01-01"
+   ],
+   "step": 365.25,
+   "dot": "one year",
+   "near": 2.8,
+   "nearDays": 230,
+   "yaw": 60,
+   "tilt": 75,
+   "jumps": [
+    [
+     "1997 visit",
+     0
+    ]
+   ],
+   "title": "Comet Hale-Bopp: The Great Comet of 1997",
+   "desc": "Follow Comet Hale-Bopp along its real path. People could see it without a telescope for 18 months. Find out where it is now.",
+   "intro": "Hale-Bopp was one of the most-watched comets ever. In 1996 and 1997 people could see it with just their eyes for 18 months, even from many cities. It is now far beyond Neptune and still going.",
+   "tryit": [
+    "Press “1997 visit”, then “The side”. The comet goes almost straight up and down past the planets.",
+    "Press “Whole path”, then Play. The dots are one year apart. Why do they get closer together?",
+    "Set the date to your birthday. How far away was Hale-Bopp?"
+   ],
+   "sections": [
+    [
+     "Why was it so bright?",
+     "Hale-Bopp is huge. The solid part is about 60 km (37 miles) wide, several times wider than Halley’s. It gave off so much gas and dust that it was bright even though it never came near Earth."
+    ],
+    [
+     "Two people, one night",
+     "On July 23, 1995, Alan Hale and Thomas Bopp were both looking at a star cluster from different places in the southwestern United States. Each saw a fuzzy spot that should not have been there. The comet was still farther away than Jupiter."
+    ],
+    [
+     "When will it come back?",
+     "Not for more than 2,000 years. It takes about 2,500 years to go around once. The simulator follows only the part of the path near the planets, because the whole path is far too big to show."
+    ]
+   ],
+   "facts": [
+    "It came closest to the Sun on April 1, 1997",
+    "The closest it came to Earth was farther away than the Sun is",
+    "It had a blue gas tail and a white dust tail that you could see without a telescope"
+   ],
+   "qa": [
+    [
+     "Can I still see Hale-Bopp?",
+     "No. It is far too faint now for home telescopes."
+    ]
+   ],
+   "sources": [
+    {
+     "label": "NASA: Hale-Bopp",
+     "url": "https://science.nasa.gov/solar-system/comets/c-1995-o1-hale-bopp/"
+    },
+    {
+     "label": "JPL: orbit data for Hale-Bopp",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C/1995 O1"
+    }
+   ]
+  },
+  {
+   "slug": "neowise",
+   "name": "Comet NEOWISE",
+   "short": "NEOWISE",
+   "passes": [
+    [
+     1593793056725,
+     0.2946512,
+     0.999178208,
+     128.9375,
+     61.01043,
+     37.27865
+    ]
+   ],
+   "refs": [
+    [
+     "2026-12-22",
+     -12.6669,
+     -13.0743,
+     -5.8578
+    ]
+   ],
+   "last": 0,
+   "open": 1,
+   "span": [
+    "2018-01-01",
+    "2035-01-01"
+   ],
+   "step": 182.6,
+   "dot": "six months",
+   "near": 1.8,
+   "nearDays": 110,
+   "yaw": 200,
+   "tilt": 60,
+   "jumps": [
+    [
+     "July 2020 visit",
+     0
+    ]
+   ],
+   "title": "Comet NEOWISE: Where the 2020 Comet Is Now",
+   "desc": "Follow Comet NEOWISE, the bright comet of summer 2020, along its real path. See how close it came to the Sun and where it is now.",
+   "intro": "In July 2020 this comet lit up the evening sky, with a long tail that people could see without a telescope. It is on its way out now and will not be back for about 6,800 years.",
+   "tryit": [
+    "Press “July 2020 visit”. The comet passed closer to the Sun than Mercury does.",
+    "Watch the speed while you move the slider. When is it fastest?",
+    "Press “Whole path” and Play to see it leave."
+   ],
+   "sections": [
+    [
+     "Named after a space telescope",
+     "NEOWISE was a space telescope that looked for asteroids and comets by the heat they give off. It spotted this one in March 2020. A comet is usually named after whoever finds it, so this one has a telescope’s name."
+    ],
+    [
+     "Two tails at once",
+     "Photos showed a wide golden tail of dust and a thin blue tail of gas. The gas tail points straight away from the Sun. The dust tail curves, because dust lags behind."
+    ],
+    [
+     "Why won’t it be back for so long?",
+     "Its path is a very long, thin loop that reaches far past the planets. The farther out a comet is, the slower it goes. It spends almost all its time in the cold and dark."
+    ]
+   ],
+   "facts": [
+    "The solid part is about 5 km (3 miles) wide",
+    "It came closest to the Sun on July 3, 2020",
+    "It came closest to Earth on July 23, 2020, about 103 million km (64 million miles) away"
+   ],
+   "qa": [
+    [
+     "Why don’t bright comets come every year?",
+     "Most comets are too small or too far away to see easily. Bright ones often come from very far out, and nobody knows they exist until they are nearly here."
+    ]
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: Comet NEOWISE",
+     "url": "https://en.wikipedia.org/wiki/Comet_NEOWISE"
+    },
+    {
+     "label": "JPL: orbit data for NEOWISE",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C/2020 F3"
+    }
+   ]
+  },
+  {
+   "slug": "tsuchinshan-atlas",
+   "name": "Comet Tsuchinshan-ATLAS",
+   "short": "Tsuchinshan-ATLAS",
+   "passes": [
+    [
+     1727459316326,
+     0.3914229,
+     1.000020193,
+     139.11055,
+     21.55946,
+     308.49131
+    ]
+   ],
+   "refs": [
+    [
+     "2026-12-22",
+     0.3012,
+     -7.1386,
+     5.843
+    ]
+   ],
+   "last": 0,
+   "open": 1,
+   "span": [
+    "2022-01-01",
+    "2035-01-01"
+   ],
+   "step": 182.6,
+   "dot": "six months",
+   "near": 1.8,
+   "nearDays": 110,
+   "yaw": 150,
+   "tilt": 60,
+   "jumps": [
+    [
+     "2024 visit",
+     0
+    ],
+    [
+     "Closest to Earth, 2024",
+     "2024-10-12"
+    ]
+   ],
+   "title": "Comet Tsuchinshan-ATLAS: The Bright Comet of 2024",
+   "desc": "Follow Comet Tsuchinshan-ATLAS, the bright comet of October 2024, along its real path, and find out why it may never come back.",
+   "intro": "In October 2024 this comet hung in the evening sky with a tail stretching up from the sunset. It had fallen in from the far edge of the solar system, and it may never come back.",
+   "tryit": [
+    "Press “Closest to Earth, 2024”. Find Earth, the comet and the Sun. They are nearly in a line.",
+    "Turn the picture until you can see the tail sweep past Earth’s orbit.",
+    "Press “Whole path” and Play. The path does not close into a loop."
+   ],
+   "sections": [
+    [
+     "A name from two places",
+     "Astronomers at Purple Mountain Observatory in China found it in January 2023. Tsuchinshan means Purple Mountain. A telescope in South Africa that belongs to the ATLAS project found it too, so the comet has both names."
+    ],
+    [
+     "Why did it get so bright?",
+     "When the comet passed between Earth and the Sun, sunlight came through its dust toward us. Dust glows most when it is lit from behind, like dust in a sunbeam or fog in front of car lights."
+    ],
+    [
+     "Did it have a tail on the wrong side?",
+     "For a few days it seemed to have a second tail pointing at the Sun. It was a trick of the view. Earth was level with the comet’s path, so we were looking edge-on at a sheet of dust left behind."
+    ]
+   ],
+   "facts": [
+    "It came closest to the Sun on September 27, 2024",
+    "It came closest to Earth on October 12, 2024, about 71 million km (44 million miles) away",
+    "It came from the Oort cloud, a huge shell of icy objects far past the planets"
+   ],
+   "qa": [
+    [
+     "Will it ever come back?",
+     "We are not sure. Its path is so close to being open that a small push decides it. It may leave the solar system for good, or return after a very, very long time."
+    ]
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: Comet Tsuchinshan-ATLAS",
+     "url": "https://en.wikipedia.org/wiki/C/2023_A3_(Tsuchinshan%E2%80%93ATLAS)"
+    },
+    {
+     "label": "JPL: orbit data for Tsuchinshan-ATLAS",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C/2023 A3"
+    }
+   ]
+  },
+  {
+   "slug": "3i-atlas",
+   "name": "Comet 3I/ATLAS",
+   "short": "3I/ATLAS",
+   "passes": [
+    [
+     1761737675041,
+     1.3564493,
+     6.13934201,
+     175.11303,
+     322.15564,
+     128.00754
+    ]
+   ],
+   "refs": [
+    [
+     "2026-12-22",
+     -2.8173,
+     14.311,
+     -0.8109
+    ]
+   ],
+   "last": 0,
+   "open": 1,
+   "span": [
+    "2023-01-01",
+    "2029-01-01"
+   ],
+   "step": 61,
+   "dot": "two months",
+   "near": 3,
+   "nearDays": 130,
+   "yaw": 20,
+   "tilt": 40,
+   "jumps": [
+    [
+     "Closest to the Sun, 2025",
+     0
+    ],
+    [
+     "Closest to Earth, 2025",
+     "2025-12-19"
+    ]
+   ],
+   "title": "Comet 3I/ATLAS: The Visitor From Another Star",
+   "desc": "Follow 3I/ATLAS, a comet from outside our solar system, along its real path. Find out how we know it came from another star and where it is now.",
+   "intro": "This comet did not come from our solar system. It formed around another star and has been traveling through space for billions of years. In 2025 it passed our Sun once. It is now leaving, and it will never return.",
+   "tryit": [
+    "Press Play and watch the shape of the path. It bends a little but never loops around.",
+    "Press “Near the Sun” and look at the speed. Then compare it with Halley’s speed on its page.",
+    "Press “The side”. The comet slid through almost level with the planets."
+   ],
+   "sections": [
+    [
+     "How do we know it came from outside?",
+     "It is moving too fast. The Sun’s gravity can hold only things that go slower than a certain speed, and 3I/ATLAS was always well above it. When astronomers ran its path backward, it led out of the solar system."
+    ],
+    [
+     "What does 3I mean?",
+     "It means the third interstellar object. Interstellar means between the stars. The first was ʻOumuamua in 2017, and the second was comet Borisov in 2019. ATLAS is the name of the telescope project that spotted this one in July 2025."
+    ],
+    [
+     "Is it an alien spaceship?",
+     "No. It has ice that turns to gas, a glowing cloud and a tail, just as a comet should. Hubble, Webb and spacecraft at Mars all looked at it. It is exciting for another reason: it is a real piece of another star’s family that we could study."
+    ]
+   ],
+   "facts": [
+    "It came closest to the Sun on October 29, 2025, a bit closer than Mars",
+    "It passed the Sun at about 68 km (42 miles) every second",
+    "It never came closer to Earth than about 1.8 times the distance to the Sun",
+    "You could not see it without a telescope"
+   ],
+   "qa": [
+    [
+     "How old is it?",
+     "We don’t know exactly. Estimates run from about 3 billion to 14 billion years. It may well be older than our Sun, which is 4.6 billion years old."
+    ],
+    [
+     "How big is it?",
+     "The solid part is hidden in a glowing cloud. Hubble showed that it is no more than about 5.6 km (3.5 miles) wide, and it may be less than 1 km."
+    ]
+   ],
+   "sources": [
+    {
+     "label": "NASA: Comet 3I/ATLAS",
+     "url": "https://science.nasa.gov/solar-system/comets/3i-atlas/"
+    },
+    {
+     "label": "JPL: orbit data for 3I/ATLAS",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C/2025 N1"
+    }
+   ]
+  },
+  {
+   "slug": "2026-ed138",
+   "name": "2026 ED138",
+   "short": "2026 ED138",
+   "passes": [
+    [
+     -1382214379227,
+     37.1108314,
+     0.138384182,
+     24.4405,
+     322.61638,
+     168.5879
+    ],
+    [
+     7539132487079,
+     37.1110424,
+     0.138847009,
+     24.43419,
+     322.59918,
+     168.65842
+    ]
+   ],
+   "refs": [
+    [
+     "1986-02-09",
+     -28.5728,
+     -26.2182,
+     -17.345
+    ],
+    [
+     "2000-01-01",
+     -19.291,
+     -35.5088,
+     -18.1429
+    ],
+    [
+     "2026-12-22",
+     2.648,
+     -44.5895,
+     -15.3664
+    ],
+    [
+     "2061-07-28",
+     29.2108,
+     -38.9088,
+     -5.9872
+    ]
+   ],
+   "path": "/2026-ed138-dwarf-planet/",
+   "last": 1,
+   "round": 54,
+   "pluto": 1,
+   "notail": 1,
+   "span": [
+    "1926-04-18",
+    "2209-04-13"
+   ],
+   "step": 3652.5,
+   "dot": "ten years",
+   "yaw": 250,
+   "tilt": 62,
+   "jumps": [
+    [
+     "Closest to the Sun, 1926",
+     "1926-04-19"
+    ],
+    [
+     "Farthest, 2067",
+     "2067-10-15"
+    ],
+    [
+     "Closest again, 2209",
+     "2209-04-12"
+    ]
+   ],
+   "title": "2026 ED138: The Possible New Dwarf Planet Beyond Pluto",
+   "desc": "Meet 2026 ED138, a possible new dwarf planet found beyond Pluto in 2026. See where it is, how big it may be, and what we still don’t know.",
+   "intro": "In October 2026 astronomers announced a large, icy world out beyond Pluto. For now it is called 2026 ED138. It may be a dwarf planet, like Pluto, but nobody has measured it well enough to be sure.",
+   "tryit": [
+    "Find Pluto and 2026 ED138. Which one is farther from the Sun today?",
+    "Press “The side”. The planets are almost level, but this path is tilted by 24 degrees.",
+    "Pick the date you were born, then press Now. That is how far it has moved in your whole life."
+   ],
+   "sections": [
+    [
+     "How was it found?",
+     "The Vera C. Rubin Observatory in Chile takes picture after picture of the same sky. Stars stay put. Something in our solar system moves a little from night to night.\n\nOn October 13, 2026, astronomer Matthew Holman ran a computer search through billions of dots, looking for ones that moved together. One was far away and surprisingly bright. That meant it had to be big. The team announced it on October 27."
+    ],
+    [
+     "How did we miss something so big?",
+     "It was hiding in a crowd. For years it was in front of the Milky Way, where stars are packed close together. It is also far to the south, where fewer telescopes have searched.\n\nOnce astronomers knew where to look, they found it in old pictures too. One faint spot may show it on a photograph from 1937."
+    ],
+    [
+     "Is it a planet?",
+     "No. A planet has to clear other objects out of its path, and this world shares its part of space with many others. It could be a dwarf planet if it is big enough for its own gravity to pull it into a round shape. Scientists think it probably is, but they need to measure it."
+    ],
+    [
+     "What would it be like there?",
+     "Very cold and dim. The Sun would look like a very bright star. The surface is probably about −230 °C. Its color is a little red, which can happen when sunlight changes the chemicals in ice over billions of years.\n\nOne year there lasts about 283 of our years. The last time it was at this point in its path, George Washington was a boy."
+    ]
+   ],
+   "facts": [
+    "It is about 47 times as far from the Sun as Earth is",
+    "It takes about 283 years to go around the Sun once",
+    "It was closest to the Sun in 1926 and will be farthest in 2067",
+    "It is one of the ten brightest objects known beyond Neptune, if you could line them all up at the same distance"
+   ],
+   "unknown": [
+    [
+     "How big is it?",
+     "We know how much sunlight it reflects, but not how shiny it is. A small, shiny world and a big, dark one can look the same from here."
+    ],
+    [
+     "Is it round?",
+     "Nobody has seen its shape. It is only a dot, even in the biggest telescopes."
+    ],
+    [
+     "How long is its day?",
+     "One team found hints of a spin of about 10 hours. Another found hints of about 28 hours. Neither is sure."
+    ],
+    [
+     "Does it have a moon?",
+     "None has been reported. Finding one would let scientists work out how heavy it is."
+    ],
+    [
+     "What will it be called?",
+     "It has no real name yet. Once its path is certain, the people who found it can suggest one. Worlds like this are often named after creation stories."
+    ]
+   ],
+   "qa": [
+    [
+     "Can I see 2026 ED138 with a telescope?",
+     "Not with a home telescope. It is hundreds of thousands of times too faint to see with just your eyes. Observatories with large cameras can photograph it as a dot."
+    ],
+    [
+     "Is this Planet Nine?",
+     "No. Planet Nine is an idea about a much bigger planet that might be hiding far beyond Neptune. Nobody has found it. This world is smaller than our Moon."
+    ],
+    [
+     "Are there more worlds like it?",
+     "Probably. The team thinks about three more this bright are still hiding, and perhaps many more, and Rubin will keep looking for ten years."
+    ],
+    [
+     "What does the name mean?",
+     "It is a code. 2026 is the year. E means the first half of March, when the first Rubin pictures of it were taken. D138 counts how many objects were logged from those two weeks."
+    ]
+   ],
+   "sources": [
+    {
+     "label": "Rubin Observatory: the announcement",
+     "url": "https://rubinobservatory.org/news/rubin-first-dwarf-planet-candidate"
+    },
+    {
+     "label": "NSF: new dwarf planet candidate",
+     "url": "https://www.nsf.gov/news/new-dwarf-planet-candidate-discovered-nsf-doe-rubin"
+    },
+    {
+     "label": "The discovery paper (advanced)",
+     "url": "https://arxiv.org/abs/2610.38693"
+    },
+    {
+     "label": "Search of old photographs (advanced)",
+     "url": "https://arxiv.org/abs/2611.02371"
+    },
+    {
+     "label": "JPL: orbit data for 2026 ED138",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2026 ED138"
+    }
+   ]
+  }
+ ]
+}

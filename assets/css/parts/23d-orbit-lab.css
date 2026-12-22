@@ -1,0 +1,27 @@
+/* one comet's or small world's path: the picture, its clock and its controls */
+.ob-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:18px;align-items:start}
+.ob-svg{display:block;width:100%;height:auto;border-radius:14px;cursor:grab;touch-action:pan-y}
+.ob-svg:active{cursor:grabbing}
+.ob-svg text{font-size:17px;font-weight:600;paint-order:stroke;stroke:#080d1a;stroke-width:5px}
+.ob-svg .ob-me{font-size:19px;font-weight:800}
+.ob-time{display:flex;align-items:center;gap:10px;margin-top:12px}
+.ob-time input{flex:1;min-width:0;min-height:44px;accent-color:var(--accent)}
+.ob-play{min-width:86px;width:auto;margin:0}
+.ob-when{margin:0 0 6px;font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
+.ob-rows{margin:0}
+.ob-rows div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border)}
+.ob-rows dt{color:var(--muted);font-size:14px}
+.ob-rows dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.ob-rows small{display:block;font-weight:400;color:var(--muted)}
+.ob-where{margin:12px 0;line-height:1.5;min-height:4.5em}
+.ob-set{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px}
+.ob-set>span{flex:0 0 100%;color:var(--muted);font-size:13px}
+.ob-set .chip{width:auto;min-height:40px}
+.ob-set .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.ob-set input,.ob-age input{min-height:44px;border:1px solid var(--border);border-radius:9px;background:var(--bg-solid);color:var(--text);padding:0 10px;font:inherit;font-variant-numeric:tabular-nums}
+.ob-age input{width:7em}
+.ob-age ul{margin:10px 0 0}
+.ob-sizes{display:block;width:100%;max-width:760px;height:auto}
+.ob-sizes text{font-size:17px}
+@media (max-width:900px){.ob-grid{grid-template-columns:minmax(0,1fr)}.ob-where{min-height:0}}
+@media (max-width:620px){.ob-svg text{font-size:27px;stroke-width:7px}.ob-svg .ob-me{font-size:30px}.ob-sizes text{font-size:27px}}

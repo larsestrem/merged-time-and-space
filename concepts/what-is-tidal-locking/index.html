@@ -877,7 +877,7 @@ font-weight: 750;
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is tidal locking?","acceptedAnswer":{"@type":"Answer","text":"The Moon spins once each time it travels around Earth. These two motions take the same amount of time, so the same side keeps facing us. This match is called tidal locking."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Tidal locking","description":"The Moon spins once each time it travels around Earth. These two motions take the same amount of time, so the same side keeps facing us. This match is called tidal locking.","url":"https://timeandspace.science/concepts/what-is-tidal-locking/","inDefinedTermSet":"https://timeandspace.science/glossary/"}</script>
 
-<!-- build 5f4f2749a38b · generated 2026-12-22T08:45:34.134Z -->
+<!-- build 3c7926631ada · generated 2026-12-22T09:10:39.636Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1015,6 +1015,9 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
   window.acUnitFt=function(){ return get()==='imperial'?'ft':'m'; };
   window.acFtVal=function(ft){ return get()==='imperial'?ft:ft/3.280839895013123; };
   var now=get(); mark(now); if(now==='imperial') apply(now);
+  /* this script runs in the menu, before the rest of the page exists, so go
+     over it once more when everything is there */
+  if(now==='imperial'&&document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ apply(get()); });
   /* pages that draw figures after load (the sun and moon cards repaint every
      minute, the simulators every frame) tell us to run again */
   document.addEventListener('ac:units',function(){ apply(get()); });

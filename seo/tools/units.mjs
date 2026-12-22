@@ -165,6 +165,9 @@ export const UNITS_JS = `(function(){
   window.acUnitFt=function(){ return get()==='imperial'?'ft':'m'; };
   window.acFtVal=function(ft){ return get()==='imperial'?ft:ft/3.280839895013123; };
   var now=get(); mark(now); if(now==='imperial') apply(now);
+  /* this script runs in the menu, before the rest of the page exists, so go
+     over it once more when everything is there */
+  if(now==='imperial'&&document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ apply(get()); });
   /* pages that draw figures after load (the sun and moon cards repaint every
      minute, the simulators every frame) tell us to run again */
   document.addEventListener('ac:units',function(){ apply(get()); });

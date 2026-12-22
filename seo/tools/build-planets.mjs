@@ -38,6 +38,7 @@ import { PLANETS_JS, SOLAR_JS, planetName, planetPeriodDays, PL_AU } from "./pla
 import { SMALL_JS, beltEdges } from "./smallbodies.mjs";
 import { GLOBE_JS, globeSvg, globeRadius, ringAspect } from "./globe.mjs";
 import { PLANETS_PATH, SOLAR_HUB, LAUNCH_PATH, planetPath, solarCrumbs, CRUMB_ROOT, bodyStats, lightTime } from "./solar-pages.mjs";
+import { NEW_WORLD, COMETS_PATH } from "./orbit-stories.mjs";
 import { hubQuestionsCard } from "./concepts.mjs";
 /* every distance here is emitted metric and converted in the browser for a
    reader whose units are imperial — see units.mjs */
@@ -198,7 +199,8 @@ const scaleCard = () => {
 
 const elsewhereCard = () => `  <div class="card">
     <h2>Other things out there</h2>
-    <p><a href="${SOLAR_HUB}comets/">Comets</a> visit from far beyond the planets and grow tails near the Sun. Want to go exploring yourself? <a href="${LAUNCH_PATH}">Launch a spacecraft</a> to Mars, Jupiter or Saturn.</p>
+    <p><strong>A possible new dwarf planet.</strong> In 2026 astronomers found a large, icy world beyond Pluto. <a href="${NEW_WORLD.path}">Meet ${NEW_WORLD.name}</a> and follow its path.</p>
+    <p><strong>Comets.</strong> <a href="${COMETS_PATH}">Comets</a> visit from far beyond the planets and grow tails near the Sun. Follow <a href="${COMETS_PATH}halley/">Halley’s Comet</a> and see how old you will be when it returns. Want to go exploring yourself? <a href="${LAUNCH_PATH}">Launch a spacecraft</a> to Mars, Jupiter or Saturn.</p>
     <p class="hint">Closer to home: <a href="/sun-moon-earth-movement-simulator/">the sun and moon from your own town</a> · <a href="/earth-and-moon-simulator/">Earth and the Moon to scale</a> · <a href="/moon/">tonight's moon phase</a> · <a href="/sun/">sunrise and sunset by city</a> · <a href="/classroom/">the classroom guide</a></p>
   </div>
 `;
