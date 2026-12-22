@@ -52,10 +52,9 @@ const setHtmlOrigin = (html) => html
 
 /* Every HTML file gets the stylesheet inlined. */
 const HTML = [
-  "index.html", "c.html", "terms.html", "privacy.html", "404.html", "not-found.html",
+  "index.html", "terms.html", "privacy.html", "404.html", "not-found.html",
   "time/index.html", "earth/index.html", "space/index.html",
-  "how-it-works/index.html", "about/index.html", "about/work-with-us/index.html", "sponsors/index.html", "browser-limitations/index.html", "report/index.html", "wrong-date/index.html",
-  "widget/index.html",
+  "how-it-works/index.html", "about/index.html", "about/work-with-us/index.html", "sponsors/index.html", "browser-limitations/index.html", "report/index.html",
   "classroom/index.html", "classroom/submit-a-lesson/index.html",
   /* the two worked-example lessons kept when the catalog retired — static,
      hand-frozen pages now (their generator is archived), labelled on-page as
@@ -65,22 +64,6 @@ const HTML = [
   "classroom/lessons/solar-system-grades-3-4/index.html",
   /* the sixteen retired drafts, archived at stable URLs (noindex) so saved
      links still land on the content they named — see _redirects */
-  "classroom/archive/solar-system-grades-k-2/index.html",
-  "classroom/archive/solar-system-grades-5-6/index.html",
-  "classroom/archive/solar-system-grades-7-8/index.html",
-  "classroom/archive/solar-system-high-school/index.html",
-  "classroom/archive/moon-phases-grades-k-2/index.html",
-  "classroom/archive/moon-phases-grades-3-4/index.html",
-  "classroom/archive/moon-phases-grades-5-6/index.html",
-  "classroom/archive/moon-phases-grades-7-8/index.html",
-  "classroom/archive/moon-phases-high-school/index.html",
-  "classroom/archive/seasons-grades-k-2/index.html",
-  "classroom/archive/seasons-grades-3-4/index.html",
-  "classroom/archive/seasons-grades-5-6/index.html",
-  "classroom/archive/seasons-high-school/index.html",
-  "classroom/archive/earth-moon-sun-grades-5-6/index.html",
-  "classroom/archive/light-speed-grades-7-8/index.html",
-  "classroom/archive/leap-year-grades-5-6/index.html",
   "sun-moon-earth-movement-simulator/index.html", "earth-sun-moon-orbit-simulator/index.html", "moon-simulator/index.html",
   "orbital-velocity-simulator/index.html", "orbital-velocity-simulator/why-planets-dont-fall-into-the-sun/index.html",
   ...(await import("./build-simulator.mjs")).SIM_SLUGS.map((s) => `sun-moon-earth-movement-simulator/${s}/index.html`),
@@ -807,7 +790,7 @@ function injectSuggestBox(html, rel) {
  *   - the notes carry data-ac markers and are stripped before re-insertion.
  * Generated pages get the same treatment and are simply regenerated. */
 const CLASSROOM_LINK = `/classroom/(?:#[^"]*|submit-a-lesson/[^"]*)?`;
-const MESSAGE_LINK = `/(?:report|suggest-event|wrong-date)/[^"]*`;
+const MESSAGE_LINK = `/(?:report|suggest-event)/[^"]*`;
 function pauseLinks(html, on, pathRe) {
   return on
     ? html.replace(new RegExp(`(<a\\b[^>]*\\s)href="(${pathRe})"`, "g"), '$1data-paused-href="$2"')
@@ -817,11 +800,11 @@ function pauseBlocks(html, on, flag, blockRe) {
   html = html.replace(new RegExp(`<template data-ac="paused-form" data-flag="${flag}">([\\s\\S]*?)</template>`, "g"), "$1");
   return on ? html.replace(blockRe, (m) => `<template data-ac="paused-form" data-flag="${flag}">${m}</template>`) : html;
 }
-/* the "Teachers: make this lesson better" card + its script on every static lesson and archive page */
+/* the "Teachers: make this lesson better" card + its script on every static lesson page */
 const FEEDBACK_FORM_RE = /<div class="card cr-ask" id="feedback">[\s\S]*?<\/form>\s*<\/div>\s*<script>\s*\(function\(\)\{\s*var f=document\.getElementById\("lf-form"\)[\s\S]*?<\/script>/;
-/* the form and the posting script on /report/, /suggest-event/ and /wrong-date/ */
-const MSG_FORM_RE = /<form id="(?:report|se|wd)-form"[\s\S]*?<\/form>/;
-const MSG_FORM_JS_RE = /<script>\s*\(function\(\)\{\s*var f=document\.getElementById\("(?:report|se|wd)-form"\)[\s\S]*?<\/script>/;
+/* the form and the posting script on /report/ and /suggest-event/ */
+const MSG_FORM_RE = /<form id="(?:report|se)-form"[\s\S]*?<\/form>/;
+const MSG_FORM_JS_RE = /<script>\s*\(function\(\)\{\s*var f=document\.getElementById\("(?:report|se)-form"\)[\s\S]*?<\/script>/;
 function injectPauses(html, rel) {
   html = html
     .replace(/\s*<p class="tool-msg tool-msg-warn cr-pause" data-ac="cr-pause"[\s\S]*?<\/p>/, "")
@@ -837,11 +820,8 @@ function injectPauses(html, rel) {
     html = html.replace(anchor, `$1\n  ${classroomPauseNote(rel)}`);
   }
   /* the message forms */
-  if (MESSAGE_FORMS_PAUSED) html = html
-    .replace(/ · <a href="\/wrong-date\/[^"]*">Wrong date\?<\/a>/g, "")
-    .replace(/<a href="\/wrong-date\/[^"]*">Wrong date\?<\/a> · /g, "");
   html = pauseLinks(html, MESSAGE_FORMS_PAUSED, MESSAGE_LINK);
-  const formPage = /^(?:report|suggest-event|wrong-date)\//.test(rel);
+  const formPage = /^(?:report|suggest-event)\//.test(rel);
   html = pauseBlocks(html, MESSAGE_FORMS_PAUSED && formPage, "messages", MSG_FORM_RE);
   html = pauseBlocks(html, MESSAGE_FORMS_PAUSED && formPage, "messages-js", MSG_FORM_JS_RE);
   if (MESSAGE_FORMS_PAUSED && formPage) html = html.replace(/(<\/h1>)/, `$1\n  ${messageFormsNote()}`);

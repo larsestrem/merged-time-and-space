@@ -10,6 +10,17 @@ output. See `CLAUDE.md` for the architecture and working rules. Deploy = push to
 `main` (Cloudflare auto-publishes).
 
 ---
+### 2026-12-22 (later): last leftovers removed, redirects to categories
+
+- Removed at the owner's request: 16 `/classroom/archive/*` drafts, the `/widget/`
+  and `/c.html` notices, `/wrong-date/` and its links, and the countdown tab of
+  `/how-it-works/`. `/sponsors/` stays by the owner's choice.
+- Redirect rule from the owner: to the page's category if it still exists, else
+  `/`. So drafts and retired lessons go to `/classroom/` in one hop, the old
+  rocket countdowns to `/rocket-launch-simulator/`, `/astronomy-countdowns/popular/*`
+  to its hub, and holidays, celebrities, sports and the rest stay on `/`.
+- The drafts survive in git history and `docs/archive/`.
+
 ### 2026-12-22: news page, sky banner, redirects repaired
 
 - NEW `/news/` (15 a page, newest first; `news.json`, `news.mjs`, `build-news.mjs`,

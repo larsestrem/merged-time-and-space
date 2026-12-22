@@ -34,7 +34,7 @@ Tick items as verified. (State as of 2026-08-09; ✅ = proven in session,
 - ⬜ **/report/** — submit a real test report → row lands in the Google Sheet
   AND the 🚩 email arrives. This is the live path (the earlier health check
   proved the Apps Script; this proves Cloudflare → Apps Script).
-- ⬜ **/wrong-date/ and /suggest-event/** — same pipeline, one submission each.
+- ⬜ **/suggest-event/** — same pipeline, one submission.
 - ⬜ **/admin/reports** — enter MOD_LOG_KEY when prompted → the test report
   from above is listed.
 - ⬜ **/admin/stats** — loads with the key; per-page beacons start populating

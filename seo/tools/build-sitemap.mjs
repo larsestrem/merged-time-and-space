@@ -141,7 +141,7 @@ const { SIM_SLUGS } = await import("./build-simulator.mjs");
 
 /* Indexable pages only. The groups below are page families (they used to be
  * separate child sitemaps) and are concatenated into one urlset. The /report/
- * and /wrong-date/ utility forms are noindex, so they're intentionally omitted
+ * utility form is noindex, so it is intentionally omitted
  * (listing a noindex page in the sitemap sends a contradictory signal). */
 const families = {
   core: [

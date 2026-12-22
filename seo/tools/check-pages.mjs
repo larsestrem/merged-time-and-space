@@ -20,7 +20,7 @@
  *   - no double-escaped entity ("&amp;amp;") in the title, description, og:*
  *     tags or any JSON-LD string value
  *
- * Minimal/utility pages (404, the retired /c.html & /widget/ notices, etc.)
+ * Minimal/utility pages (404 etc.)
  * carry no canonical, so they're held only to the not-empty/not-truncated bar.
  *   node seo/tools/check-pages.mjs
  */

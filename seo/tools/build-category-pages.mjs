@@ -83,7 +83,7 @@ ${items}
     </div>
   </div>
 
-  <p class="footer"><a href="/wrong-date/?url=${encodeURIComponent(`${SITE}/${cat.hub}/`)}">Wrong date?</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+  <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
 </div>
 </body>
 </html>

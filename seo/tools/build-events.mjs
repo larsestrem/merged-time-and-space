@@ -651,7 +651,7 @@ ${howToWatch}
 ${works}${links}
 ${faqSection}
   <p class="updated">${e.verified ? `Fact-checked ${new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(e.verified + "T00:00:00Z"))} · ` : ""}Updated ${new Date().toLocaleDateString("en-US",{month:"long",year:"numeric"})} · Time and Space Science</p>
-  <p class="footer"><a href="/wrong-date/?url=${canonical}">Wrong date?</a> · <a href="/browser-limitations/">Browser limitations</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+  <p class="footer"><a href="/browser-limitations/">Browser limitations</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
 </div>
 <script src="/assets/js/effects.js"></script>
 <script>

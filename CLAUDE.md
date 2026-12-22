@@ -15,7 +15,7 @@ assets/css/parts/*.css the stylesheet, one file per section (see css-parts.mjs);
 assets/js/*.js       tool controllers (small/page-only code may be inlined;
                     repeated controllers become hashed deferred assets)
 functions/           Cloudflare Pages Functions (serverless)
-*.html (root)        index.html, c.html, 404.html, terms/privacy/not-found
+*.html (root)        index.html, 404.html, terms/privacy/not-found
 _redirects, _headers, wrangler.toml, package.json
 ```
 
@@ -84,8 +84,10 @@ offering browser-based clock tools and shareable countdowns:
   popularity rankings were removed in December 2026 at the owner's request**;
   their URLs 301 to `/`. Do not add them back. Custom,
   user-created countdown links (the old `/c.html?...` share-link product and
-  the `/widget/` embed builder) were retired; both URLs now serve a static
-  "no longer available" notice instead of rendering anything dynamic.
+  the `/widget/` embed builder) were retired, and their notice pages
+  and `/wrong-date/` were removed in December 2026 (all three 301 to `/`).
+  **Where a removed page redirects:** to the category it was in if that category
+  still exists, otherwise to `/`.
 
 The growth loop is sharing a curated countdown link and being useful in a
 classroom. Nothing on the site is monetised today — no ads, no affiliate links,
@@ -623,8 +625,7 @@ every 15s to 2 min, every 30s to 10 min, every minute to 30 min, every 5 min to
   `cloudflare/blocklist.txt` (steps in `cloudflare/waf-rule.md`); banned
   content is blocked before any page or preview renders.
 - **Custom, user-created countdowns were retired** (too much risk of impersonation/
-  abuse from unmoderated public share links). `/c.html` and `/widget/` are now static
-  "no longer available" notice pages; there is no dynamic countdown rendering, no
+  abuse from unmoderated public share links). `/c.html` and `/widget/` now 301 to `/`; there is no dynamic countdown rendering, no
   countdown-creation data collection, and no related abuse-notification pipeline.
 
 ---
