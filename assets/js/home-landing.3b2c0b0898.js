@@ -424,7 +424,7 @@ function tiltJumps(TILT, capFn){
   setInterval(function(){ if(LIVE){ AT=Date.now(); show(); } },60000);
 }
 
-  tiltJumps(23.435388067246304, function(dec){ return (function allTiltCaption(dec) {
+  tiltJumps(23.435387721479962, function(dec){ return (function allTiltCaption(dec) {
   var head='The Sun is directly overhead at '+Math.abs(dec).toFixed(1)+'° '+(dec>=0?'north':'south')+'. ';
   return head+(Math.abs(dec)<0.6?'Day and night are approximately equal in length in most places.':'The '+(dec>=0?'Northern':'Southern')+' Hemisphere currently has longer days than nights.');
 })(dec); });
@@ -435,7 +435,7 @@ function tiltJumps(TILT, capFn){
   var cs=document.querySelectorAll('[data-wk-tz]');
   var sunline=document.getElementById('wk-sunline');
   var orbitNow=document.getElementById('wk-orbit-now');
-  var TILT=23.435388067246304;
+  var TILT=23.435387721479962;
   var seasonSun=function(dec,lon,laterDec){ return (function allSunCaption(dec, lon, laterDec, tilt) {
   var head='The Sun is directly overhead at <b>'+Math.abs(dec).toFixed(1)+'° '+(dec>=0?'N':'S')+', '+Math.abs(lon).toFixed(1)+'° '+(lon>=0?'E':'W')+'</b>. ';
   var state='Daylight is '+(laterDec>dec?'increasing':'decreasing')+' in the Northern Hemisphere as Earth moves around the Sun. ';
