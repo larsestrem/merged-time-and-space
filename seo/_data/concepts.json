@@ -157,7 +157,8 @@
         "band": "deeper",
         "body": [
           "The pale marker on the <a href=\"/day-night-map/#daytime-moon\">day/night map</a> is the sublunar point: the one place the moon stands straight overhead at the instant on the slider. It is the same idea as the yellow subsolar point, solved from the moon’s position rather than the sun’s.",
-          "Near new moon the two markers sit close together, both in the lit half — that is a daytime moon. Near full moon they sit on opposite sides of the world, so the moon is overhead at night. Press Play and watch the pale marker sweep; it will cross into daylight and back out again."
+          "Near new moon, the two markers sit close together in the lit half. That is a daytime moon. Near full moon, they are on opposite sides of the world, so the Moon is up at night.",
+          "Press Play and watch the pale marker move into daylight and back out again."
         ]
       }
     ],
@@ -287,7 +288,8 @@
         "heading": "Why not exactly 24 hours",
         "band": "deeper",
         "body": [
-          "The Moon has moved on while Earth turned, so the bulge returns in about 24 hours 50 minutes. Two high tides in that span is the common pattern. Coasts, bays and the shape of the basin then scramble the simple picture, which is why a real tide chart is a prediction, not this diagram."
+          "Earth turns once in 24 hours, but the Moon moves along its path in that time. So the same bulge comes back after about 24 hours 50 minutes. Most coasts get two high tides in that time.",
+          "Real coasts are more complicated. The shape of the shore and the sea floor changes how high the water gets and when. That is why you need a tide chart made for your own beach."
         ]
       }
     ],
@@ -447,7 +449,7 @@
     ],
     "graphicId": "moon-lab",
     "simulatorState": "libration",
-    "graphicCaption": "A locked Moon on an ellipse seems to nod: the spin is steady, the orbital speed is not, so we look slightly around the east or west limb.",
+    "graphicCaption": "The Moon seems to nod as it goes around us. It spins at a steady rate, but it speeds up and slows down along its oval path. So we can see a little way around each edge.",
     "graphicAlt": "Moon disc with a slight rotation showing a sliver of the far-side limb.",
     "sections": [
       {
@@ -504,21 +506,22 @@
         "band": "5-12",
         "body": [
           "A synodic month is about 29.5 days. Spread that extra lap around the sky over 24 hours and you get roughly 50 minutes. The delay is not a separate mystery. It is the month, counted per night.",
-          "You can measure it yourself with nothing but <a href=\"/moon/near-me/\">your town’s moonrise table</a>: read off a week of moonrise times and take the differences. The gap is not constant — some nights it is 20 minutes, some nights 70 — and that spread is real, not an error in the table."
+          "You can check this yourself. Look at a week of times on <a href=\"/moon/near-me/\">your town’s moonrise table</a> and find the difference between each day and the next. Some days it is only 20 minutes. Other days it is 70. That is real, not a mistake."
         ]
       },
       {
         "heading": "Why the delay is not always 50 minutes",
         "band": "5-12",
         "body": [
-          "Fifty minutes is the average. The Moon’s path is tilted against your horizon by an angle that changes through the month and the year, and when the path meets the horizon at a shallow angle, the Moon’s nightly step eastward barely delays its rising. Around the September full moon at mid-northern latitudes the delay shrinks to its smallest — several evenings in a row of bright moonrise near sunset. Farmers noticed that long before anyone explained it: it is the harvest moon."
+          "Fifty minutes is the average. The Moon’s path meets your horizon at an angle that changes through the year. When that angle is small, the Moon rises only a little later each night.",
+          "North of the tropics, this happens around the September full moon. For several evenings in a row, a bright Moon rises near sunset. Farmers used the extra light to bring in their crops, so it is called the Harvest Moon."
         ]
       },
       {
         "heading": "The Sun does it too, invisibly",
         "band": "deeper",
         "body": [
-          "Sunrise also slips against the stars — the Sun drifts about one degree east per day, which is why the stars rise four minutes earlier each night. The Moon’s slip is just thirteen times bigger and easier to notice, because the Moon moves thirteen times faster around the sky. The two slips are the same phenomenon: rise times follow whatever the body does against the turning sky."
+          "The Sun does something similar. It drifts slowly past the stars, by about one degree a day. That is why each star rises about four minutes earlier every night. The Moon moves about thirteen times faster than the Sun does, so its change is much easier to notice."
         ]
       }
     ],
@@ -624,18 +627,21 @@
     "graphicAlt": "Jupiter as a globe with nested inner moon orbits.",
     "sections": [
       {
-        "heading": "Disc, smash, or grab",
+        "heading": "Three ways to get a moon",
         "band": "5-12",
         "body": [
-          "A disc moon sits on a tidy, forward, nearly circular orbit near the equator — Io, Europa, Titan. An impact moon can be huge compared with its planet: our Moon is a quarter of Earth’s width; Charon is half of Pluto’s. A captured moon often comes in on a tilted or backward path, like Triton.",
+          "Some moons formed from a disc of material around their planet. They usually have round, level paths, like Io, Europa and Titan.",
+          "Some moons formed after a crash. They can be large compared with their planet. Our Moon is a quarter as wide as Earth, and Charon is half as wide as Pluto.",
+          "Some moons were captured as they passed by. They often have tilted or backward paths, like Neptune’s moon Triton.",
           "The same falling-and-missing that keeps a planet beside the Sun keeps a moon beside a planet. More mass, a larger volume of space where “beside the planet” wins."
         ]
       },
       {
-        "heading": "Earth’s Moon is the odd one in the inner system",
+        "heading": "How did our Moon form?",
         "band": "deeper",
         "body": [
-          "A Mars-sized body hit the young Earth. Debris went into orbit and became the Moon. That much is broadly agreed. The puzzle is that the Moon’s rocks look almost identical to Earth’s, while most impact models make a moon out of the impactor. Getting a Moon that looks like Earth’s mantle out of a collision with something else is still an unsolved modelling problem."
+          "Most scientists think an object about the size of Mars hit the young Earth. The pieces that flew into space came together and made the Moon.",
+          "There is still a puzzle. Moon rocks are almost the same as Earth rocks. But in many computer models, most of the Moon comes from the object that hit us. Scientists are still working out why the two match so well."
         ]
       }
     ],
@@ -688,7 +694,8 @@
         "heading": "They did not finish where they sit",
         "band": "deeper",
         "body": [
-          "Models in which the giant planets drifted inward and back out — dragging small bodies, emptying part of the asteroid belt, scattering the Kuiper belt — reproduce a great deal of what we see. Which version happened, and when, is not agreed. The <a href=\"/solar-system-simulator/\">zoom ladder</a> shows where they are now, not the road they took."
+          "The giant planets may have moved after they formed. Computer models show that this could have emptied part of the asteroid belt and scattered icy objects far beyond Neptune. Scientists don’t agree yet on exactly what happened, or when.",
+          "The <a href=\"/solar-system-simulator/\">solar system simulator</a> shows where the planets are now, not how they got there."
         ]
       }
     ],
@@ -734,10 +741,11 @@
         ]
       },
       {
-        "heading": "Why the clock, not the Sun",
+        "heading": "Why do people do it?",
         "band": "deeper",
         "body": [
-          "The original pitch was to move an hour of daylight from the morning, when fewer people are out, to the evening. Whether it saves energy is argued. What it definitely does is change every offset from UTC for a few months, which is why a sunrise table that ignored DST would be an hour wrong all summer."
+          "The idea was to move an hour of daylight from the early morning, when many people are asleep, to the evening. People still argue about whether it saves energy.",
+          "It does not make the day any longer. It only changes what the clock says. The Sun rises and sets just as it would have, but every clock time is an hour later."
         ]
       }
     ],
@@ -774,7 +782,7 @@
         "heading": "The leftover quarter-day",
         "band": "5-12",
         "body": [
-          "If every year were 365 days, the calendar would lose about a quarter-day a year — a day every four years, a month every 120, a season every 700. Spring would slide into December.",
+          "If every year had 365 days, the calendar would fall behind by about a quarter of a day each year. That is a day every four years and about a month every 120 years. After about 700 years, July would be in the middle of winter in the north.",
           "Most years that divide by 4 get 29 February. 1900 did not. 2000 did. That is the century rule, and it is why the calendar still matches the seasons."
         ]
       },
@@ -799,7 +807,7 @@
     "term": "International Date Line",
     "shortAnswer": "The International Date Line is an imaginary boundary, mostly through the Pacific Ocean, where the calendar date changes. Crossing westward usually moves you to the next date; crossing eastward moves you to the previous one.",
     "title": "What Is the International Date Line?",
-    "description": "The International Date Line is the seam where the calendar jumps a day, cut through the Pacific so noon can travel west around a round Earth forever.",
+    "description": "The International Date Line runs through the Pacific Ocean. Cross it and the date changes by one day. Find out why the world needs a line like this.",
     "cluster": "time",
     "hubUrls": [
       {
@@ -867,28 +875,31 @@
         "heading": "Longest day, not earliest sunrise",
         "band": "5-12",
         "body": [
-          "The June solstice has the most daylight in the north, but the earliest sunrise lands about a week before it and the latest sunset about a week after. The two ends of the day do not move in step, because clock noon and Sun noon drift apart through the year — the equation of time. The whole pattern is sitting in the 7-day table on <a href=\"/sun/near-me/\">your own town’s sun page</a> if you look at the week around the solstice."
+          "The June solstice has the most daylight in the north. But the earliest sunrise comes about a week <em>before</em> it, and the latest sunset about a week <em>after</em>.",
+          "Why? Our clocks tick steadily, but the time between one solar noon and the next changes a little through the year. You can see it in the 7-day table on <a href=\"/sun/near-me/\">your own town’s sun page</a> near the solstice."
         ]
       },
       {
-        "heading": "What actually stands still",
+        "heading": "What stands still?",
         "band": "5-12",
         "body": [
-          "Watch where the Sun rises for a few weeks and it slides along the horizon, a little further north each morning through northern spring. At the solstice the slide stops, holds for a few days, and heads back the other way. That is the standing-still the name records — not the Sun pausing in the sky, but the turning point of its year."
+          "Watch where the Sun rises for a few weeks. In spring in the north, it moves a little farther north along the horizon each morning. At the solstice it seems to stop for a few days. Then it heads back the other way. The word <em>solstice</em> comes from Latin words meaning “Sun” and “stand still”."
         ]
       },
       {
         "heading": "At the polar circles it is all or nothing",
         "band": "5-12",
         "body": [
-          "On the June solstice the Sun does not set anywhere inside the Arctic Circle, and does not rise anywhere inside the Antarctic Circle. The polar circles sit at 90° minus {tilt} — the tilt’s other signature. Jump to a solstice on <a href=\"/day-night-map/\">the day/night map</a> and you can see it: the top of the map entirely lit, or entirely dark."
+          "On the June solstice, the Sun does not set inside the Arctic Circle, and it does not rise inside the Antarctic Circle. Those circles are where they are because Earth tilts by {tilt}.",
+          "Jump to a solstice on <a href=\"/day-night-map/\">the day/night map</a>. The top of the map is either all lit or all dark."
         ]
       },
       {
         "heading": "Why the hottest weeks come later",
         "band": "deeper",
         "body": [
-          "The most sunlight is not the most heat. Land and ocean keep warming for as long as each day still delivers more energy than its night sheds, so the temperature peak lags the light peak by several weeks — July and August in the north, January and February in the south. The sea lags hardest of all, which is why beach water is warmest long after the longest day has gone."
+          "The longest day is usually not the hottest. Land and sea keep warming up for weeks, as long as they gain more heat by day than they lose at night. So the hottest weather often comes in July and August in the north, and in January and February in the south.",
+          "The sea warms most slowly of all. That is why beach water is often warmest in late summer."
         ]
       }
     ],
@@ -903,7 +914,7 @@
       }
     ],
     "teasers": {
-      "/earth-tilt-sun-seasons/": "Press June solstice and read all three views at once: the overhead Sun at its northern limit, the north pole in daylight all the way round, and Earth at the June end of its orbit."
+      "/earth-tilt-sun-seasons/": "Press June solstice and look at all three views. Where is the Sun overhead? Is the North Pole in light or darkness?"
     }
   },
   {
@@ -912,7 +923,7 @@
     "term": "Equinox",
     "shortAnswer": "An equinox is the moment the Sun crosses Earth’s equator, around March and September. Day and night are then close to equal in length across much of the world.",
     "title": "What Is an Equinox?",
-    "description": "An equinox is a day the Sun stands over the equator — around {marEquinox} and {sepEquinox} — and day and night run close to twelve hours each, everywhere on Earth.",
+    "description": "An equinox is when the Sun is overhead at the equator, around {marEquinox} and {sepEquinox}. Day and night are both close to twelve hours long everywhere.",
     "cluster": "day-night",
     "hubUrls": [
       {
@@ -933,24 +944,27 @@
     "graphicAlt": "Side view of Earth at an equinox, with sunlight arriving directly over the equator and the terminator passing through both poles.",
     "sections": [
       {
-        "heading": "The one day the map is symmetric",
+        "heading": "Half light, half dark",
         "band": "5-12",
         "body": [
-          "Jump to an equinox on <a href=\"/day-night-map/\">the day/night map</a> and the shadow’s edge stands nearly vertical — every latitude cut in half. It is the only date that is true. The poles split the difference most strangely of all: there the Sun rolls along the horizon, taking days to fully rise or fully set. An equinox at the pole is not a day — it is the hinge between a six-month day and a six-month night."
+          "Jump to an equinox on <a href=\"/day-night-map/\">the day/night map</a>. The edge of the shadow runs almost straight up and down, so nearly every place gets half a day of light and half a day of dark.",
+          "The poles are different. There, the Sun rolls slowly around the horizon for days. At the pole, an equinox is the change between about six months of daylight and six months of night."
         ]
       },
       {
         "heading": "“Equal” is approximate",
         "band": "5-12",
         "body": [
-          "Check <a href=\"/sun/near-me/\">your own sunrise table</a> on the equinox and you will find slightly more than twelve hours of daylight. Two honest reasons: sunrise and sunset are counted from the Sun’s top edge rather than its centre, and the air bends the low Sun upward into view, stretching both ends of the day by a few minutes. The date when day and night truly measure equal — the equilux — falls a few days toward the winter side."
+          "Check <a href=\"/sun/near-me/\">your own sunrise table</a> on the equinox. You will find slightly more than twelve hours of daylight. There are two reasons.",
+          "First, sunrise is when the <em>top</em> edge of the Sun appears, not its middle. Second, air bends sunlight, so we can see the Sun when it is really just below the horizon. The day when light and dark are truly equal is a few days closer to winter."
         ]
       },
       {
-        "heading": "Why the date wobbles between the 19th and the 21st",
+        "heading": "Why the date changes",
         "band": "deeper",
         "body": [
-          "The equinox is an instant, not a date — the moment the overhead Sun crosses the equator. A real year of seasons is about a quarter of a day longer than 365 days, so that instant lands about six hours later each calendar year, then jumps back a day when the leap day is inserted. That is the same stray quarter-day <a href=\"/concepts/what-is-a-leap-year/\">the leap year exists to absorb</a>, showing up as a wobbling date."
+          "An equinox is one moment, not a whole day. It is when the overhead Sun crosses the equator.",
+          "A year is about a quarter of a day longer than 365 days. So the equinox comes about six hours later each year, then jumps back when we add a leap day. <a href=\"/concepts/what-is-a-leap-year/\">See why we need leap years</a>."
         ]
       }
     ],
@@ -997,21 +1011,24 @@
         "heading": "What you would actually notice",
         "band": "5-12",
         "body": [
-          "Side by side, the year’s closest full moon is about 14% wider than its most distant one — a coin next to a very slightly larger coin. From memory, a month apart, you would struggle to call it. Brightness is the real difference: light grows with the area of the disc, so the closest full moons run around 30% brighter than the farthest. And the famous giant moon sitting on the horizon is a different thing entirely — <a href=\"/concepts/why-does-the-moon-change-shape/\">the phase is real</a>, but the horizon-hugeness is an illusion your brain adds at any distance."
+          "Compare photos side by side, and the closest full moon of the year is about 14% wider than the farthest one. In the sky, with nothing to compare it with, that is very hard to notice. It can also look up to about 30% brighter than the farthest one.",
+          "What about the huge Moon you sometimes see near the horizon? That is a trick your brain plays, and it can happen with any full moon. The Moon’s <a href=\"/concepts/why-does-the-moon-change-shape/\">changing shape</a> is real, but this change in size is not."
         ]
       },
       {
-        "heading": "A coincidence of two cycles",
+        "heading": "Two cycles that line up",
         "band": "5-12",
         "body": [
-          "The Moon passes its closest point every single orbit, so a supermoon is not a rare approach — it is a coincidence of timing, full phase and closest approach landing together. The cycle of phases (about 29.5 days) runs slightly longer than the orbit’s own close-far cycle, so the full moon slowly slides around the ellipse, and roughly every fourteen months a run of two or three full moons lands near the close end."
+          "The Moon’s path is slightly oval, so it reaches a closest point on every trip. A supermoon happens when a full moon comes near that point.",
+          "The two don’t keep the same time. Full moons are about 29.5 days apart, but the Moon reaches its closest point about every 27.6 days. They line up about every fourteen months, and then we often get two or three supermoons in a row."
         ]
       },
       {
-        "heading": "The tides notice more than you do",
+        "heading": "Bigger tides too",
         "band": "deeper",
         "body": [
-          "The Moon’s tide-raising grip strengthens faster with closeness than its brightness does. A full moon is already a <a href=\"/concepts/what-is-a-spring-tide/\">spring-tide</a> alignment; a full moon at perigee stacks the two, and those “perigean spring tides” run measurably higher — they are the king tides that make coastal news. If flood warnings follow a supermoon by a day or two, that is the same coincidence of cycles, read from the beach."
+          "When the Moon is closer, it pulls harder on the ocean. Every full moon already brings a <a href=\"/concepts/what-is-a-spring-tide/\">spring tide</a>, which is a bigger tide than usual. If the Moon is also close, high tides rise higher still. People often call these king tides.",
+          "They can flood low streets near the coast, usually within a day or two of the supermoon."
         ]
       }
     ],
@@ -1058,21 +1075,24 @@
         "heading": "Why a month can fit two full moons",
         "band": "5-12",
         "body": [
-          "A calendar month is a container built for the Moon’s cycle — the word comes from “moon” — but built slightly too big, rounded up to 30 or 31 days. A container one or two days roomier than the thing it holds will occasionally hold the start of a second one. February is the exception in both directions: at 28 or 29 days it is shorter than the cycle itself, so it can never hold two full moons — and some Februaries hold none at all. When that happens, January and March can each go blue in the same year."
+          "Full moons come about every 29.5 days. Most months have 30 or 31 days. So if a full moon falls on the first or second day of a month, there may be time for another at the end.",
+          "February is too short to have two. Sometimes it has no full moon at all. When that happens, January and March can both have a blue moon."
         ]
       },
       {
-        "heading": "The older, stranger definition",
+        "heading": "The older meaning",
         "band": "5-12",
         "body": [
-          "The original almanac rule counted full moons per season: a season normally gets three, and in a season with four, the third was the blue moon. The simpler month-based rule spread from a mid-century magazine’s mistake and stuck. <a href=\"/moon/blue-moons/\">This site’s list</a> uses the monthly rule and says so on the page — a list that does not name its rule is presenting a choice as a fact."
+          "The older rule counts by season. Most seasons have three full moons. If a season has four, the third is called a blue moon.",
+          "The newer rule, two in one month, spread after a magazine made a mistake in 1946. Now most people use it. <a href=\"/moon/blue-moons/\">Our list of blue moons</a> uses the monthly rule."
         ]
       },
       {
         "heading": "Has the Moon ever actually been blue?",
         "band": "deeper",
         "body": [
-          "Rarely — and for none of these calendar reasons. After enormous volcanic eruptions or forest fires, ash particles of just the right size scatter red light and let blue through, and the Moon genuinely shows blue-grey: Krakatoa’s 1883 eruption tinted moons around the world for months. The phrase “once in a blue moon,” meaning almost never, is older than either calendar rule — the calendars borrowed the phrase, not the other way round."
+          "Hardly ever, and it has nothing to do with the calendar. Smoke or ash can make the Moon look blue if the tiny pieces are just the right size. It happened after the volcano Krakatoa erupted in 1883.",
+          "People say “once in a blue moon” to mean almost never."
         ]
       }
     ],
@@ -1120,31 +1140,33 @@
     "graphicAlt": "The Moon on its orbit around Earth, with its position relative to the Sun setting the current phase.",
     "sections": [
       {
-        "heading": "Why “first quarter” looks like a half",
+        "heading": "Why does “first quarter” look like a half?",
         "band": "5-12",
         "body": [
-          "At first quarter you see a half-lit disc, and the name is still right — it counts the orbit, not the light. The Moon is a quarter of the way around its lap when we see half its lit side. The names track the journey; the shapes track the lighting. Once you know that, “last quarter” stops being confusing too: three-quarters of the way around, the other half lit."
+          "At first quarter, half of the Moon’s face looks lit. So why is it called a quarter? The name tells you how far the Moon has gone around Earth, not how much is lit. At first quarter it has gone a quarter of the way around. At last quarter it has a quarter left to go."
         ]
       },
       {
         "heading": "How to read tonight’s moon",
         "band": "5-12",
         "body": [
-          "Two questions identify any phase: how much is lit, and which side is lit. Less than half is a crescent, more than half is gibbous. North of the equator, a moon lit on the right is waxing — heading toward full — and lit on the left is waning; south of the equator the two swap, because you are looking at the same Moon the other way up. <a href=\"/moon/near-me/\">Your town’s moon page</a> names tonight’s phase and the 30-day strip shows the whole run."
+          "Ask two questions. How much is lit? Less than half is a <strong>crescent</strong>. More than half is <strong>gibbous</strong>. Which side is lit? North of the tropics, light on the right means the Moon is <strong>waxing</strong>, or growing. Light on the left means it is <strong>waning</strong>, or shrinking. South of the tropics, it is the other way around.",
+          "<a href=\"/moon/near-me/\">Your town’s moon page</a> tells you tonight’s phase and shows the next 30 days."
         ]
       },
       {
-        "heading": "The same instant, the whole world over",
+        "heading": "Does everyone see the same phase?",
         "band": "5-12",
         "body": [
-          "The phase is the angle between the Sun and the Moon, so everyone on Earth sees the same phase at the same moment — there is no city where it is first quarter while another has full. What changes with where you stand is which way up the shape hangs, and when the Moon rises. That is why phase pages can be global while <a href=\"/concepts/why-does-moonrise-get-later/\">moonrise pages</a> have to know your town."
+          "Yes. Everyone on Earth sees the same phase at the same moment. But the Moon may look tilted or upside down compared with what someone far away sees. The time it rises is different too, so <a href=\"/concepts/why-does-moonrise-get-later/\">moonrise times</a> depend on where you live."
         ]
       },
       {
-        "heading": "Where the turning points really are",
+        "heading": "Where is the Moon at new and full?",
         "band": "deeper",
         "body": [
-          "New moon is not “no moon” — it is the Moon standing in the Sun’s direction, its lit half facing away from us, up all day and lost in the glare. Full is the opposite station, and it is the only night the Moon is up from sunset to sunrise. Scrub <a href=\"/sun-moon-earth-movement-simulator/\">the simulator</a> across a month and you can watch each name arrive as an angle, not as a picture on a calendar."
+          "At new moon, the Moon is still there. It is in the same direction as the Sun, and its lit side faces away from us. It is up during the day, hidden in the Sun’s glare.",
+          "At full moon, it is on the opposite side of the sky from the Sun, so it is up from about sunset to sunrise. Move <a href=\"/sun-moon-earth-movement-simulator/\">the simulator</a> through a month to watch each phase happen."
         ]
       }
     ],
@@ -1191,21 +1213,24 @@
         "heading": "Far is about us; dark is about the Sun",
         "band": "5-12",
         "body": [
-          "“Far side” names a fixed half of the Moon — the same terrain, always turned away from Earth. “Dark side” can only honestly name a moving half: wherever it is currently night, which sweeps right around the Moon every month the same way night sweeps around Earth every day. A fixed name and a moving name can’t be the same thing, and the phases prove it: every crescent you have ever seen is sunlight spilling onto the far side."
+          "The <strong>far side</strong> is the half of the Moon that always faces away from Earth. It never changes. The <strong>dark side</strong> is just the half where it is night, and that moves around the Moon all month.",
+          "So the far side gets just as much sunlight as the side we see. At new moon, the far side is fully lit!"
         ]
       },
       {
         "heading": "Why one side hides at all",
         "band": "5-12",
         "body": [
-          "The Moon spins exactly once per trip around us — not by coincidence, but because Earth’s gravity braked it into step over billions of years, which is <a href=\"/concepts/what-is-tidal-locking/\">tidal locking</a>. So one hemisphere faces us for good. Almost for good: the orbit’s slight ellipse and tilt let us peek a little around the edges — <a href=\"/concepts/what-is-libration/\">libration</a> — so about 59% of the Moon is visible from Earth over time."
+          "The Moon spins once in the time it takes to go around Earth once. So the same side always faces us. This is called <a href=\"/concepts/what-is-tidal-locking/\">tidal locking</a>. Earth’s gravity slowly caused it, long ago.",
+          "We can see a little more than half, because the Moon seems to rock back and forth. That rocking is called <a href=\"/concepts/what-is-libration/\">libration</a>. Over time we get to see about 59% of the Moon."
         ]
       },
       {
-        "heading": "What the far side is actually like",
+        "heading": "What is the far side like?",
         "band": "deeper",
         "body": [
-          "Different, not darker. It has almost none of the smooth dark lava plains that make the face we see look like a face — it is paler, more heavily cratered, with a thicker crust, and why the two halves differ so much is still an open question. It is also the quietest radio environment a telescope could ask for, shielded from every transmitter on Earth by 3,500 km of rock, which is why astronomers keep proposing observatories there. The first photographs came from Luna 3 in 1959; the first landing on the far side came sixty years later, in 2019."
+          "The side we see has large, smooth, dark areas made by old lava. The far side has very few. It is paler, has more craters and has a thicker crust. Scientists still want to know why the two sides are so different.",
+          "The Moon also blocks radio signals from Earth, so the far side would be a very quiet place for a radio telescope. The spacecraft Luna 3 took the first pictures of it in 1959. China’s Chang’e 4 made the first landing there in 2019."
         ]
       }
     ],
@@ -1226,7 +1251,7 @@
     "term": "Spring and neap tides",
     "shortAnswer": "Spring tides have a larger difference between high and low water. They occur around new and full moons, when the Sun, Earth and Moon line up. The name is unrelated to the season of spring.",
     "title": "What Is a Spring Tide?",
-    "description": "Spring tides are the bigger tides at new and full moon, when the Sun’s pull adds to the Moon’s; neap tides are the smaller ones at the quarters. Not the season.",
+    "description": "Spring tides are bigger tides that come at new moon and full moon. Neap tides are smaller ones in between. Find out why, and why they have nothing to do with the season.",
     "cluster": "questions",
     "hubUrls": [
       {
@@ -1247,28 +1272,29 @@
         "heading": "Twice a month, every month",
         "band": "5-12",
         "body": [
-          "Springs come at both new moon and full moon, because the tides do not care which side of Earth the Moon lines up on — a straight line is a straight line. So the rhythm is: springs, then about seven days later neaps, then springs again, riding the phases all month. It has run at that beat for as long as there has been an ocean."
+          "The Sun, Earth and Moon line up at new moon and again at full moon. So spring tides come twice in each cycle of the Moon, about two weeks apart. About a week after each one, there are smaller neap tides."
         ]
       },
       {
-        "heading": "Read this week’s tides off tonight’s moon",
+        "heading": "Can the Moon tell you about this week’s tides?",
         "band": "5-12",
         "body": [
-          "This is a genuinely usable trick: look at <a href=\"/moon/near-me/\">tonight’s phase</a>. Full or new, and the biggest ranges of the fortnight are landing within a day or two — the ocean lags the alignment slightly. Half-lit, and the week’s tides are at their tamest. Then check the real numbers against <a href=\"/tides/\">your station’s predictions</a>, which solve it properly instead of estimating from the phase."
+          "Yes, roughly. Look at <a href=\"/moon/near-me/\">tonight’s phase</a>. If the Moon is full or new, the biggest tides come within a day or two. If it is half lit, the tides are small. For real times and heights, check <a href=\"/tides/\">the tide chart for your beach</a>."
         ]
       },
       {
-        "heading": "Why some springs are king tides",
+        "heading": "What is a king tide?",
         "band": "5-12",
         "body": [
-          "Not all springs are equal. When the full or new moon also lands near the Moon’s closest approach to Earth — <a href=\"/concepts/what-is-a-supermoon/\">the supermoon coincidence</a> — the two effects stack, and those perigean spring tides are the ones that flood low streets and make the news as king tides."
+          "Sometimes a new or full moon happens when the Moon is also at its closest to Earth. That is when we get <a href=\"/concepts/what-is-a-supermoon/\">a supermoon</a>. The two effects add up, and high tides can be extra high. People often call these king tides, and they can flood low streets."
         ]
       },
       {
-        "heading": "What the angle looks like from above",
+        "heading": "Why the Moon matters more than the Sun",
         "band": "deeper",
         "body": [
-          "The whole story is one angle: Sun–Earth–Moon. At 0° and 180° the two tidal stretches align and add; at 90° the Moon’s high water sits on the Sun’s low water. The Sun’s contribution is a bit under half the Moon’s — enormous mass, but tides fall off with the cube of distance, and the Sun is four hundred times farther away. That cube law is also why the nearer, smaller Moon runs the show at all."
+          "When the Sun and Moon pull along the same line, their tides add together. When they pull at right angles, they partly cancel out.",
+          "The Sun is far heavier than the Moon, so why doesn’t it raise bigger tides? It is about 400 times farther away. For tides, distance matters even more than mass. The Sun’s effect is a bit less than half the Moon’s."
         ]
       }
     ],

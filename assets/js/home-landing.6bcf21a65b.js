@@ -424,7 +424,7 @@ function tiltJumps(TILT, capFn){
   setInterval(function(){ if(LIVE){ AT=Date.now(); show(); } },60000);
 }
 
-  tiltJumps(23.435387782713235, function(dec){ return (function allTiltCaption(dec) {
+  tiltJumps(23.435387986248934, function(dec){ return (function allTiltCaption(dec) {
   var head='The Sun is directly overhead at '+Math.abs(dec).toFixed(1)+'° '+(dec>=0?'north':'south')+'. ';
   return head+(Math.abs(dec)<0.6?'Day and night are approximately equal in length in most places.':'The '+(dec>=0?'Northern':'Southern')+' Hemisphere currently has longer days than nights.');
 })(dec); });
@@ -435,7 +435,7 @@ function tiltJumps(TILT, capFn){
   var cs=document.querySelectorAll('[data-wk-tz]');
   var sunline=document.getElementById('wk-sunline');
   var orbitNow=document.getElementById('wk-orbit-now');
-  var TILT=23.435387782713235;
+  var TILT=23.435387986248934;
   var seasonSun=function(dec,lon,laterDec){ return (function allSunCaption(dec, lon, laterDec, tilt) {
   var head='The Sun is directly overhead at <b>'+Math.abs(dec).toFixed(1)+'° '+(dec>=0?'N':'S')+', '+Math.abs(lon).toFixed(1)+'° '+(lon>=0?'E':'W')+'</b>. ';
   var state='Daylight is '+(laterDec>dec?'increasing':'decreasing')+' in the Northern Hemisphere as Earth moves around the Sun. ';
@@ -1114,13 +1114,12 @@ function orrNote(ms,lat,lon,name,live){
   place=place.charAt(0).toUpperCase()+place.slice(1);
   var lit=g.sunAlt>0;
   var edge=Math.abs(g.sunAlt)<8 ? ', close to the line where day meets night' : '';
-  return '<b>'+place+'</b> is the marker on the globe \u2014 on the '+(lit?'daylit':'night')+' half '+when+edge
-   + ', riding the dotted circle its spot traces as the Earth turns. '
-   + 'The moon is <b>'+Math.round(g.elong)+'\u00b0</b> from the sun in the sky '+(live===false?'then':'now')+', and that angle is the phase: '
-   + nm.charAt(0).toLowerCase()+nm.slice(1)+'. '
-   + 'You are looking down on the Earth from far above its orbit, from the '+(lat<0?'south':'north')+' \u2014 the side you are on \u2014 '
-   + 'with sunlight arriving from the top left, so the half of the Earth facing that way is the half having its day. '
-   + 'Sizes and distances are not to scale; the directions are.';
+  return 'The marker on the globe is <b>'+place+'</b>. It is on the '+(lit?'day':'night')+' side '+when+edge
+   + '. As Earth turns, it follows the dotted circle. '
+   + 'The angle between the Moon and the Sun is <b>'+Math.round(g.elong)+'\u00b0</b>, which gives us a '
+   + nm.charAt(0).toLowerCase()+nm.slice(1)+(/moon|quarter/i.test(nm)?'':' moon')+'. '
+   + 'You are looking down on Earth from far above the '+(lat<0?'south':'north')+', and sunlight comes from the top left. '
+   + 'Sizes and distances are not to scale, but the directions are real.';
 }
 
 /* ---- the instant being drawn -------------------------------------------

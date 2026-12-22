@@ -590,7 +590,7 @@ border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;color:v
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "timeandspace.science", "item": "https://timeandspace.science/"}, {"@type": "ListItem", "position": 2, "name": "Browser limitations", "item": "https://timeandspace.science/browser-limitations/"}]}</script>
 <meta name="robots" content="max-image-preview:large">
 
-<!-- build c96dcdacaa31 · generated 2026-12-22T08:01:14.408Z -->
+<!-- build 3e38093d8aca · generated 2026-12-22T08:06:59.723Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -824,40 +824,45 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 
   <div class="card">
     <h2>Browser throttling</h2>
-    <p>Browsers deliberately slow down JavaScript timers (<code>setTimeout</code>, <code>setInterval</code>) in tabs that aren't active, to save battery and CPU across all your open tabs. A timer asked to fire every second can be throttled to once every several seconds, or longer, once the tab is in the background. This is a built-in browser optimization, not a bug in the page — every website's timers are throttled the same way.</p>
+    <p>When you look at a different tab, your browser slows down the ones you can’t see. This saves battery. A timer that normally updates every second may update much less often. This happens on every website, and it is called <strong>throttling</strong>.</p>
   </div>
 
   <div class="card">
     <h2>Background tabs</h2>
-    <p>A "background tab" is any tab that isn't the one currently on screen — you switched to check email, opened another window, or your phone locked. Alarms and timers keep running in the background, but throttling (above) means the countdown display can lag, and on some browsers and devices the tab can be suspended or unloaded entirely to free up memory, especially if you have many tabs open or the device is low on RAM. If the tab itself is discarded, nothing further can fire until you switch back to it.</p>
+    <p>A <strong>background tab</strong> is a page that is open but not on your screen. Timers there usually keep going, but the numbers may lag behind. If your device runs low on memory, the browser may close the page to free up space. Then no alarm can ring until you open it again.</p>
   </div>
 
   <div class="card">
-    <h2>The Wake Lock API</h2>
-    <p>Wake Lock is a browser feature that can keep a device's screen from automatically turning off while a page is open — useful for a full-screen bedside alarm or a kitchen timer you want to glance at. It does <strong>not</strong> keep a background tab running at full speed, prevent the operating system from suspending the browser app entirely, override a phone's silent or Do Not Disturb mode, or work at all unless the tab stays in the foreground. It solves one narrow problem (the screen dimming) and nothing else.</p>
+    <h2>Keeping the screen on</h2>
+    <p>In full screen, our timers and alarm ask your device to keep its screen on. This is a browser feature called <strong>Wake Lock</strong>, and not every device allows it. It works only while the page is on your screen. It can’t turn up the sound or get past silent mode or Do Not Disturb.</p>
   </div>
 
   <div class="card">
-    <h2>Mobile OS behavior</h2>
-    <p>Phones and tablets are more aggressive than desktops about reclaiming resources from apps and tabs the person isn't actively looking at. iOS Safari can suspend a background tab's JavaScript within seconds of switching away, and reloads the page from scratch when you return — any in-progress alarm or timer state in that tab is gone. Android's behavior varies by manufacturer: many OEM battery managers apply their own, more aggressive restrictions on top of what Chrome or the OS already does, and can suspend a browser tab even while it's technically "open." None of this is specific to timeandspace.science — it applies to every site's browser-based timer.</p>
+    <h2>Phones and tablets</h2>
+    <p>Phones and tablets are stricter than computers. If you switch to another app or lock the screen, the browser may stop the page within seconds. An alarm on that page may not ring. This is how phones save power, and no website can change it.</p>
   </div>
 
   <div class="card">
-    <h2>Battery optimization</h2>
-    <p>Low Power Mode (iOS), Battery Saver (Android, Windows) and similar OS-level features reduce background CPU activity to extend battery life. A browser tab running a countdown is exactly the kind of background activity these features are designed to throttle. The tradeoff is deliberate on the OS's part — battery life over background timing precision — and there's no setting on timeandspace.science's side that can override it.</p>
+    <h2>Battery saver</h2>
+    <p>Low Power Mode on an iPhone, or Battery Saver on Android and Windows, limits what pages can do in the background. If a timer matters, turn this off or plug your device in, and keep the page on your screen.</p>
   </div>
 
   <div class="card">
-    <h2>Why browser timing cannot be guaranteed</h2>
-    <p>Web browsers were never designed as real-time systems. JavaScript's timing functions are explicitly <em>best-effort</em>: the spec allows the browser to delay a scheduled callback for throttling, other work on the page, or system load, and every browser and OS combination applies its own additional layer of power-saving behavior on top of that. Combine that with a phone that can lock, sleep, suspend the tab, or kill the browser app outright, and there's no way for any website — this one included — to promise that a background timer will fire at the exact millisecond, or fire at all, if the device has gone to sleep in the meantime.</p>
-    <p>Keeping the tab open and on screen (or using full-screen bedside mode for the alarm) avoids almost all of this, because an active, visible tab isn't throttled the same way a background one is.</p>
+    <h2>What you can do</h2>
+    <ul>
+      <li>Keep the timer or alarm page open and on your screen.</li>
+      <li>Turn the sound up, and turn off silent mode.</li>
+      <li>Plug your device in.</li>
+      <li>Test the alarm before you rely on it.</li>
+    </ul>
+    <p>Even then, a website can’t promise that an alarm will ring at the exact moment. Your browser and device always have the final say.</p>
   </div>
 
   <div class="card">
-    <h2>Use a dedicated device for anything critical</h2>
-    <p>timeandspace.science is built for convenience — a quick timer while cooking, an alarm for a nap, a stopwatch for a workout, a countdown to share. For anything where missing the moment has real consequences — waking up for a flight, a medication reminder, a safety-critical alert — use a purpose-built alarm clock, your phone's native (non-browser) alarm app, or another dedicated device designed to run reliably while your screen is off and your browser is asleep. Those tools are built to work outside the constraints described on this page; a browser tab fundamentally is not.</p>
-    <p class="hint">Planning to leave the alarm's full-screen bedside mode open overnight? That's a screen hardware question, not a timing one — see <a href="/alarm-clock/warnings/">screen warnings</a> for burn-in risk and manufacturer guidance.</p>
-    <p class="hint">This page describes the behaviour. <a href="/methodology/browser-timing/">How accurate is a browser timer?</a> measures it — setInterval drift, tick error under CPU load, and the four-millisecond floor under nested timeouts — and is explicit about the three behaviours on this page that could not be measured.</p>
+    <h2>For anything important, use a real alarm</h2>
+    <p>Our tools are great for cooking, games and class activities. But if you need to wake up for a flight or remember medicine, use the alarm app on your phone or a real alarm clock. Those are made to ring even when the screen is off.</p>
+    <p class="hint">Leaving the bedside clock on all night? Read the <a href="/alarm-clock/warnings/">screen warnings</a> first.</p>
+    <p class="hint">Want to see the tests? Read <a href="/methodology/browser-timing/">how accurate is a browser timer?</a></p>
   </div>
   <p class="footer"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/about/">About</a></p>
   <p class="footer copyright">© 2026 Time and Space Science. All rights reserved.</p>

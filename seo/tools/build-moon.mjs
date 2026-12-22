@@ -885,10 +885,10 @@ ${rows}
 
   const faq = [
     ["When is the next full moon?", `${utcDate(nextFull)} at ${utcTime(nextFull)} UTC. The page converts that to your own time zone when it loads.`],
-    ["Why do full moons have names?", "The names in common use — Wolf, Snow, Worm, Pink and so on — come from traditional North American and European almanac calendars that tracked the year by moons rather than months. They are folklore, not astronomy, and different sources use slightly different lists."],
-    ["What is a Harvest Moon?", "The full moon falling closest to the September equinox. That is usually September's, but roughly one year in three it lands in October instead — and then October's usual name, the Hunter's Moon, shifts to the following full moon. This calendar works it out from the actual equinox rather than assuming September."],
-    ["What is a Blue Moon?", "In the definition in general use today, the second full moon in a single calendar month. It happens about every two and a half years, because a 29.5-day cycle fits inside most months with a few days to spare. An older, seasonal definition instead calls the third of four full moons in one season a blue moon. Neither has anything to do with colour."],
-    ["What is a supermoon?", `An informal term for a full moon that happens near the moon's closest approach to Earth, so it looks slightly larger and brighter. There is no official definition; this calendar flags full moons within ${SUPERMOON_KM_TEXT}, the threshold this site names and uses everywhere.`],
+    ["Why do full moons have names?", "Long before phones and wall calendars, people kept track of the year by its moons. Many of these names come from Native American and European traditions. The Wolf Moon, for example, is in January. Different places use different names."],
+    ["What is a Harvest Moon?", "It is the full moon closest to the September equinox. Usually that is in September, but about one year in three it is in October. The next full moon after it is called the Hunter's Moon."],
+    ["What is a Blue Moon?", "Usually, it is the second full moon in one calendar month. It happens about every two and a half years. It does not look blue. An older rule uses the name for the third full moon in a season that has four."],
+    ["What is a supermoon?", `It is a full moon that is close to Earth, so it looks a little bigger and brighter. There is no official rule for how close. This calendar counts full moons closer than ${SUPERMOON_KM_TEXT}.`],
   ];
 
   const html = `<!DOCTYPE html>
@@ -914,13 +914,13 @@ ${years.map(section).join("\n")}
   <div class="card tool-about">
     <h2>About these names</h2>
     <p>The month names are the ones almanacs have published for generations — <strong>Wolf</strong> in January, <strong>Snow</strong> in February, <strong>Worm</strong> in March, and so on. They are traditional, not astronomical, and lists differ between sources.</p>
-    <p>Two names are not fixed to a month at all. The <strong>Harvest Moon</strong> is whichever full moon falls nearest the September equinox, which puts it in October about one year in three — and when it does, the <strong>Hunter's Moon</strong> moves along to the next one. This calendar computes that from the equinox rather than assuming it.</p>
-    <p><strong>Supermoon</strong> has no formal definition. It describes a full moon happening near perigee, the moon's closest point to Earth, which makes it look a little bigger and brighter than average. The flag here uses the ${SUPERMOON_KM_TEXT} threshold Fred Espenak used (about 90% of perigee), the same rule as <a href="/moon/supermoons/">the supermoon list</a>; the distance for every full moon is in the table so you can judge for yourself.</p>
+    <p>Two names can move. The <strong>Harvest Moon</strong> is the full moon closest to the September equinox. About one year in three, that is in October. Then the next full moon is the <strong>Hunter’s Moon</strong>.</p>
+    <p>A <strong>supermoon</strong> is a full moon that is close to Earth, so it looks a little bigger and brighter. There is no official rule. Here it means closer than ${SUPERMOON_KM_TEXT}, the same as on <a href="/moon/supermoons/">the supermoon list</a>.</p>
   </div>
 
   <div class="card tool-about">
     <h2>Full moons and the tides</h2>
-    <p>A full moon lines the sun and moon up with the Earth, which tends to produce the largest difference between high and low water — a <strong>spring tide</strong>. When a full moon coincides with the moon's closest approach, coastal areas can see some of the highest predicted tides of the year. Local conditions still govern what actually happens at a given beach, so check a real prediction: <a href="/tides/">tide times and charts</a>.</p>
+    <p>At full moon, the Sun, Earth and Moon line up, and tides are bigger than usual. This is called a <strong>spring tide</strong>. If the Moon is also close to Earth, the tides can be bigger still. To see what will happen at a beach near you, check the <a href="/tides/">tide times and charts</a>.</p>
   </div>
 
   <div class="card">

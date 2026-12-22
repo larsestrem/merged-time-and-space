@@ -217,10 +217,9 @@ export function tideNote(slug) {
      work: the reader can see the angle. No claim about today's range — that is
      what the linked predictions are for, and the shore's own shape moves it
      more than the sky does. */
-  const why = "That angle sets the tides, too. The moon does most of the pulling and the sun about half as much, "
-    + "so when the two line up — new moon and full moon — their pulls add and the tide runs to its biggest (spring tides); "
-    + "when they sit square on at the quarters the pulls fight and it runs to its smallest (neaps). "
-    + "The coast follows a day or two behind, and the shape of the shore matters as much as the sky does.";
+  const why = "This angle changes the tides too. When the Sun and Moon line up, at new moon and full moon, "
+    + "they pull together and make bigger tides, called spring tides. At the quarter moons their pulls partly cancel, "
+    + "so tides are smaller. These are neap tides. The biggest ones come a day or two after the Moon lines up.";
   return `<p class="hint orr-tide">${why}${st
     ? ` <a href="${ref.tide}">Predicted tide times for ${esc(st.name)}${st.st ? `, ${esc(st.st)}` : ""} &rarr;</a>`
     : ""}</p>

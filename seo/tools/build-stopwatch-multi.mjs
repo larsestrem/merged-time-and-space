@@ -73,23 +73,17 @@ const SWATCH_HTML = SWATCHES.map(([n, c]) =>
 
 const FAQ = [
   ["How many stopwatches can I run at once?",
-    `${MAX_DESK} on a computer and ${MAX_MOB} on a phone. Each one keeps its own name, its own colour, its own elapsed time and its own laps, and they run completely independently — starting one does not touch the others. If you only need one, the single stopwatch has more per-session tools.`],
+    `Up to ${MAX_DESK} on a computer and ${MAX_MOB} on a phone. Each one works on its own.`],
   ["Why only three on a phone?",
-    `Because a phone showing ${MAX_DESK} cards shows ${MAX_DESK} read-outs too small to glance at, and glancing is the whole job. If you want them anyway — a phone held sideways, or a tablet the page has guessed wrong about — the layout button switches between the wide and narrow views and stays where you put it. Switching to the narrow view never stops or deletes a watch; it tells you how many fit and leaves your clocks running.`],
+    `So the numbers stay big enough to read. If you turn your phone sideways, or use a tablet, the layout button lets you switch to the wide view and fit ${MAX_DESK}. Switching never stops or deletes a stopwatch.`],
   ["Do they all have to start together?",
-    "No, and that is the point — each card has its own Start. There is also a Start all button for a race where everyone goes on the same gun, and pressing it starts every stopped watch at the same instant rather than one after another."],
-  ["Can I name them?",
-    "Yes — open the palette button to the left of the name and type, or just tap the name itself. Lane 3, Kettle, Group B, whatever you are actually timing. The names are saved with the session and appear in the exported file."],
-  ["Can I give each stopwatch its own colour?",
-    "Yes. The palette button on each card sets its background colour: eight presets, or a custom picker for any colour at all, so a card can match a team kit, a lane rope or the paint on a wall. Colours are saved with the session, and there is a No colour option to put a card back to plain."],
+    "No. Each one has its own Start button. For a race, press Start all and they begin at the same moment."],
+  ["Can I name them and change their colors?",
+    "Yes. Press the palette button next to the name. The names and colors are saved, and the names also appear in the file you download."],
   ["Are my times saved if I close the tab?",
-    "Yes. Every watch, its name, its colour and its laps are stored on your device. A watch that was running when you closed the tab is still running when you come back, and it will read the full wall-clock time since you pressed Start — the gap is counted, not skipped. Stop a watch before closing if you do not want that. Reset all clears the times; the names and colours stay."],
-  ["Can I export them all at once?",
-    "Yes — CSV writes one file with a row per stopwatch: its name, then a column for each lap, then its total time. Six watches are six rows you can read down, and if nobody took a lap the file is simply each name and its time. Share does the same thing as a picture — one column per watch, in that watch's colour."],
-  ["What are the exported files called?",
-    "The date and time you saved them, then the names of the cards you renamed: 2026-08-08-1615-lane-3-lane-4.csv. A board you did not rename falls back to stopwatch-times. That way a folder of exports sorts itself into the order you took them and no two ever overwrite each other."],
-  ["Is it accurate enough for a race?",
-    "For training, a classroom or a kitchen, comfortably. It is not calibrated timing equipment and is not suitable for official results — displayed precision varies by device, and a background tab updates less often. The measured behaviour is on the browser timing page."],
+    "Yes, on this device. A stopwatch that was running keeps counting while you are away. Press Stop before you leave if you don't want that. Reset all clears the times but keeps the names and colors."],
+  ["Can I save all the results at once?",
+    "Yes. CSV saves a spreadsheet file with one row for each stopwatch: its name, each lap and the total time. Share saves a picture of the results instead."],
 ];
 
 const html = `<!DOCTYPE html>
@@ -98,14 +92,14 @@ const html = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multiple Stopwatches — Run Up to 6 at Once</title>
-<meta name="description" content="Run up to six independent stopwatches at the same time, each with its own name, colour and laps. Free, no sign-up, and every session exports to one CSV.">
+<meta name="description" content="Run up to six independent stopwatches at the same time, each with its own name, color and laps. Free, no sign-up, and every session exports to one CSV.">
 <link rel="canonical" href="${SITE}${PATH}">
 <meta property="og:title" content="Multiple Stopwatches — Run Up to 6 at Once">
-<meta property="og:description" content="Six independent stopwatches on one screen, each with its own name, colour and lap list — for lanes, groups, stations or heats.">
+<meta property="og:description" content="Six independent stopwatches on one screen, each with its own name, color and lap list — for lanes, groups, stations or heats.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">${breadcrumbLD(SITE, [{ name: "Time and Space Science", url: "/" }, { name: "Stopwatch", url: "/stopwatch/" }, { name: "Multiple", url: PATH }])}</script>
-${appLd({ name: "Multiple Stopwatches", url: `${SITE}${PATH}`, description: "Run up to six independent stopwatches at once, each with its own name, colour and laps." })}
+${appLd({ name: "Multiple Stopwatches", url: `${SITE}${PATH}`, description: "Run up to six independent stopwatches at once, each with its own name, color and laps." })}
 ${faqLd(FAQ)}
 ${GA_SNIPPET}
 </head>
@@ -127,33 +121,35 @@ ${GA_SNIPPET}
       <button class="btn secondary" id="ms-view" type="button" title="Switch between the wide and narrow layouts">Mobile view</button>
       <button class="btn secondary sw-fsbtn" id="ms-fs" type="button" aria-label="Full screen" title="Full screen">${FS_ICON}</button>
     </div>
-    <p class="hint ms-cap">Each stopwatch runs on its own — <strong>Start all</strong> is for a common gun. The palette button on each card sets that card's <strong>name and colour</strong>, so you can tell six cards apart at a glance. ${MAX_DESK} fit the wide layout and ${MAX_MOB} the narrow one; the layout button switches between them. Everything is saved on this device. <strong>CSV</strong> writes one row per stopwatch — name, a column per lap, then the total — and <strong>Share</strong> saves the same board as an image; both files are named for the date, the time and the cards you renamed. Keyboard: <kbd>Space</kbd> start/stop all · <kbd>R</kbd> reset all · <kbd>F</kbd> full screen.</p>
+    <p class="hint ms-cap"><strong>Start all</strong> starts every stopwatch at the same moment. Or press Start on each one when you need it. ${MAX_DESK} fit the wide layout and ${MAX_MOB} the narrow one. Your times are saved on this device.</p>
+    <p class="hint ms-cap">Keyboard: <kbd>Space</kbd> start/stop all · <kbd>R</kbd> reset all · <kbd>F</kbd> full screen.</p>
   </div>
 
   <div class="card tool-about">
-    <h2>When six beat one</h2>
-    <p>A single stopwatch answers "how long did that take". Six answer "which of these was quicker", and that is a different question with a different shape: the times only mean something next to each other. Each card here keeps its own laps, so you can take a split on lane 2 without touching lane 3, and the export puts them in one file — a row per stopwatch, a column per lap — so the comparison survives the trip into a spreadsheet.</p>
+    <h2>When to use more than one</h2>
+    <p>Use one stopwatch to find out how long something took. Use several to find out <strong>which was quickest</strong>. Each one keeps its own laps, so you can time one runner without changing another.</p>
     <p class="bullets">
-      <em>Swimming and track.</em> One watch per lane or per athlete, named and coloured, with splits taken independently.<br>
+      <em>Swimming and track.</em> One watch per lane or per athlete, named and colored, with splits taken independently.<br>
       <em>Classroom stations.</em> One per group, so you can see which station is running long without stopping the others.<br>
       <em>Cooking.</em> Several things that went in at different times and come out at different times.<br>
       <em>Interviews and debates.</em> One watch per speaker, so total speaking time is a number rather than a guess.<br>
       <em>Lab work.</em> Parallel reactions started a minute apart, each with its own elapsed clock.
     </p>
-    <p>Timing one thing? The <a href="/stopwatch/">single stopwatch</a> does more per session — fastest and slowest lap highlighting, a +/- column against the previous lap, a start delay, and a choice of display precision.</p>
+    <p>Timing just one thing? The <a href="/stopwatch/">single stopwatch</a> also shows your fastest and slowest laps, and can wait a few seconds before it starts.</p>
   </div>
 
   <div class="card tool-about">
-    <h2>Naming and colouring the cards</h2>
-    <p>Six dark cards in a grid are six identical dark cards, and "which one is lane 3?" is a question you should never have to ask in the middle of timing something. The <strong>palette button</strong> to the left of each name opens that card's settings: a <strong>name</strong> and a <strong>colour</strong>.</p>
-    <p>Eight preset colours cover most of what people actually match to — a team kit, a lane rope, the coloured card on a group's table — and the custom picker beside them takes any colour at all, so a card can be the exact shade of a shirt or a paint tin. Pick <strong>No colour</strong> to put a card back to plain. Names and colours are saved on your device with the rest of the session, and <strong>Reset all</strong> clears the times without clearing them.</p>
-    <p class="hint">The colour tints the card behind the display rather than flooding it: the read-out is a lit LED panel on a dark screen, and a pastel card would take the digits down with it. Colour is a label, not a status — a running card is still the one with the bright border.</p>
+    <h2>Names and colors</h2>
+    <p>Press the <strong>palette button</strong> next to a stopwatch’s name. Give it a name, like “Lane 3” or “Blue team”, and choose a color. Then you can tell them apart from across the room.</p>
+    <p>There are eight colors to choose from, or you can pick any color you like. <strong>No color</strong> puts it back to plain. <strong>Reset all</strong> clears the times but keeps the names and colors.</p>
+    <p><strong>Share</strong> saves a picture of the results. <strong>CSV</strong> saves a file you can open in a spreadsheet, with one row for each stopwatch.</p>
+    <p class="hint">The stopwatch with the bright border is the one that is running.</p>
   </div>
 
   <div class="card tool-about">
-    <h2>What it can't do</h2>
-    <p>These are browser stopwatches, and the limits are the browser's. A running stopwatch measures <strong>wall-clock time</strong>: it is the difference between the moment you pressed Start and the moment you are looking at it, so it keeps counting in a background tab and it keeps counting through a closed tab or a sleeping laptop. Come back the next morning and a watch you left running will read the whole night, because the whole night is what elapsed. Stop it before you close the tab if that is not what you want. Displayed precision varies by device.</p>
-    <p>Good enough for training, a classroom or a kitchen. Not calibrated equipment, and not suitable for official results. What a browser timer actually does, measured rather than described: <a href="/methodology/browser-timing/">how accurate is a browser timer?</a></p>
+    <h2>Good to know</h2>
+    <p>A running stopwatch keeps counting, even if you close the page. If you leave it running and come back tomorrow, it will show the whole night. Press Stop first if you don’t want that.</p>
+    <p>It is fine for practice, games and class activities, but not for official results. See <a href="/methodology/browser-timing/">how accurate a browser timer is</a>.</p>
   </div>
 
   <div class="card tool-faq">
@@ -309,17 +305,17 @@ ${SEG_JS}
     el.innerHTML=
       '<button class="mt-x" type="button" aria-label="Remove this stopwatch">&times;</button>'+
       '<div class="mt-head">'+
-        '<button class="ms-tintbtn" type="button" aria-expanded="false" aria-label="Name and colour" title="Name and colour">${ico("palette")}</button>'+
+        '<button class="ms-tintbtn" type="button" aria-expanded="false" aria-label="Name and color" title="Name and color">${ico("palette")}</button>'+
         '<button class="mt-name ms-name" type="button" title="Rename"></button>'+
         '<span class="mt-sep">\\u2013</span><button class="mt-reset-link" type="button">Reset</button></div>'+
       '<div class="ms-panel" hidden>'+
         '<label class="ms-field"><span>Name</span><input type="text" class="ms-panel-name" maxlength="24" placeholder="Lane 3"></label>'+
-        '<p class="ms-field-lab">Card colour</p>'+
+        '<p class="ms-field-lab">Card color</p>'+
         '<div class="ms-swatches">'+
-          '<button type="button" class="ms-sw ms-sw-none" data-c="" title="No colour" aria-label="No colour" aria-pressed="false"></button>'+
+          '<button type="button" class="ms-sw ms-sw-none" data-c="" title="No color" aria-label="No color" aria-pressed="false"></button>'+
           '${SWATCH_HTML}'+
         '</div>'+
-        '<label class="ms-field ms-custom"><span>Any other colour</span><input type="color" class="ms-panel-col" value="#3b82f6"></label>'+
+        '<label class="ms-field ms-custom"><span>Any other color</span><input type="color" class="ms-panel-col" value="#3b82f6"></label>'+
         '<button class="btn secondary ms-panel-done" type="button">Done</button>'+
       '</div>'+
       '<div class="mt-row"><div class="mt-disp seg-screen" role="timer" aria-live="off"></div>'+

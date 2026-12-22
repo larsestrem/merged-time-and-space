@@ -817,9 +817,10 @@ function pageHtml({ title, desc, canonicalPath, h1, sub, presetSeconds, browse, 
      than sitting between the tool and the lists people came to browse. */
   const aboutCard = `  <div class="card tool-about">
     <h2>${aboutTitle || "How it works"}</h2>
-    ${illus}${about || `<p>Type hours, minutes and seconds — or tap a preset — and press <strong>Start</strong>. The timer keeps counting while you use another tab, and the tab title shows the time remaining. When it reaches zero it sounds an alarm, as long as the page is still open and your browser allows audio. Browser power-saving and background-tab restrictions may delay updates or prevent the alarm, so keep the page visible for anything important — see <a href="/browser-limitations/">browser timing limitations</a> for why. <strong>Pause</strong> and resume anytime, or <strong>Reset</strong> to start over. <kbd>Space</kbd> starts/pauses. On a computer, <strong>Pop out</strong> puts the countdown into a small window that floats above your other apps, so you can watch it while you work in something else (Chrome and Edge).</p>
+    ${illus}${about || `<p>Choose a time and press <strong>Start</strong>. An alarm sounds when it reaches zero. You can <strong>Pause</strong> and carry on, or <strong>Reset</strong> to start again. The <kbd>Space</kbd> key also starts and pauses.</p>
+    <p><strong>Keep this page open and on screen</strong> if the alarm matters. Phones and browsers can slow down or stop pages you are not looking at. <a href="/browser-limitations/">Find out why</a>. On a computer, <strong>Pop out</strong> keeps the countdown on top of your other windows (Chrome and Edge).</p>
     <p>Need to time how long something takes? Use the <a href="/stopwatch/">online stopwatch with lap times</a>.</p>
-    <p>Teaching? Full screen fills a projector, <strong>Projector mode</strong> in the menu raises the contrast for the back row, and <kbd>Space</kbd> starts and pauses without hunting for a button. If you have built a lesson around a timed activity, <a href="/classroom/">we develop lesson plans with teachers</a> and publish them free.</p>`}
+    <p>Using a projector? Go full screen, and turn on <strong>Projector mode</strong> in the menu so people at the back can read it.</p>`}
   </div>`;
 
   /* Social/preview images. The wide 1200×630 dial card (ogImage) is the primary
@@ -924,12 +925,15 @@ write("timer", pageHtml({
      beyond Escape — so a teacher following the instructions pressed Space and
      either got nothing or activated whatever button had focus. This card
      describes the board that is actually on the page. */
-  about: `<p>Press <strong>＋ Add timer</strong> for each timer you want — up to three — then set each one's hours, minutes and seconds and press its own <strong>Start</strong>. They run independently: starting one does not touch the others, and each rings its own alarm when it reaches zero. <strong>Pause</strong> holds a timer where it is and <strong>Resume</strong> picks it up from there; <strong>Reset</strong>, beside the timer's name, puts it back to its full length, and the × removes it. Tap the speaker on a timer to choose its sound and check your volume before you rely on it.</p>
-    <p><strong>Hide</strong> clears everything but the timers themselves — this text, the buttons beside it and every panel down the page — and grows the read-out to fill the space it frees. It is the view for a kitchen counter or a desk you glance at, and unlike full screen it survives a scroll. Press <strong>Show</strong> to bring it all back. With one timer running the digits take the whole width, so turning a phone sideways makes them bigger again with nothing to switch.</p>
-    <p>The timers keep counting while you use another tab in most modern browsers, and the tab title shows the least time left; the alarm sounds when the page is still active and your browser permits audio. Background-tab power saving can delay updates or prevent the alarm, so keep the page visible for anything that matters — <a href="/browser-limitations/">why that happens</a>, and <a href="/methodology/browser-timing/">what a browser timer actually does, measured</a>.</p>
-    <p>The arrows button goes full screen (<kbd>Esc</kbd> leaves it). On a computer, <strong>Pop out</strong> floats the whole board above your other apps (Chrome and Edge). There are no other keyboard shortcuts on this page — the single-length timers, like the <a href="/timer/5-minutes/">5-minute timer</a>, add <kbd>Space</kbd> to start and pause.</p>
-    <p>Timing how long something takes? Use the <a href="/stopwatch/">online stopwatch with lap times</a>, or <a href="/stopwatch/multiple/">up to six stopwatches at once</a>. Already know the start and end times and just need the gap between them? Try the <a href="/time-difference-calculator/">time difference calculator</a> — it can set a timer for the result.</p>
-    <p>Teaching? Full screen fills a projector, <strong>Projector mode</strong> in the menu raises the contrast for the back row, and <kbd>Space</kbd> starts and pauses without hunting for a button. If you have built a lesson around a timed activity, <a href="/classroom/">we develop lesson plans with teachers</a> and publish them free.</p>`,
+  about: `<ol>
+      <li>Set the hours, minutes and seconds.</li>
+      <li>Press <strong>Start</strong>. An alarm rings when the time is up.</li>
+      <li>Need another? Press <strong>＋ Add timer</strong>. You can run up to three, and each one works on its own.</li>
+    </ol>
+    <p><strong>Pause</strong> stops a timer and <strong>Resume</strong> carries on. <strong>Reset</strong> puts back the full time, and × removes the timer. Tap the speaker to choose a sound, and test it before you rely on it.</p>
+    <p><strong>Hide</strong> clears away everything except the timers and makes the numbers bigger. The arrows button fills the screen, and <kbd>Esc</kbd> closes it. On a computer, <strong>Pop out</strong> keeps the timers on top of your other windows (Chrome and Edge).</p>
+    <p><strong>Keep this page open and on screen</strong> if the alarm matters. Phones and browsers can slow down or stop pages you are not looking at. <a href="/browser-limitations/">Find out why</a>.</p>
+    <p>Want to see how long something takes? Use the <a href="/stopwatch/">stopwatch</a>, or <a href="/stopwatch/multiple/">time several things at once</a>. To find the time between two clock times, try the <a href="/time-difference-calculator/">time difference calculator</a>.</p>`,
   browse: `<div class="card"><h2>Popular timer lengths</h2><div class="timer-presets" style="margin-top:6px">${hubPresetLinks}</div></div>
 
   <div class="card"><h2>Timers for a purpose</h2><div class="timer-presets" style="margin-top:6px">${useCaseChips}</div></div>

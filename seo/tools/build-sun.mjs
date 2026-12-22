@@ -241,7 +241,7 @@ function goldMoonCard(ssr) {
       <span class="sun-moon-ico" id="sun-moon-ico" aria-hidden="true">${g.moonSvg || ""}</span>
       <span class="sun-moon-txt">Tonight's moon: <b id="sun-moon-name">${esc(g.moonName)}</b>, <b id="sun-moon-pct">${esc(g.moonPct)}</b> lit — rises <b id="sun-moon-rise">${esc(g.moonRise)}</b>, sets <b id="sun-moon-set">${esc(g.moonSet)}</b>. <a href="${esc(g.moonUrl)}">Moonrise, moonset &amp; the phase calendar &rarr;</a></span>
     </div>
-    <p class="hint" id="sun-twi-note">The three twilights are just how far the sun is below the horizon: civil to −6° (bright enough to read outside), nautical to −12° (the horizon is still visible at sea), astronomical to −18° (true darkness for stargazing). Golden hour is the warm, low-angle light photographers love, when the sun sits between −4° and +6°; blue hour is the deep-blue band just beyond it, from −6° to −4°. A dash means the sun never gets that low here on this date.</p>
+    <p class="hint" id="sun-twi-note"><a href="/concepts/what-is-twilight/">Twilight</a> is the light we get when the Sun is just below the horizon. It has three stages. In <strong>civil</strong> twilight (down to 6° below) you can still see well outside. In <strong>nautical</strong> twilight (to 12°) sailors can still see the horizon. In <strong>astronomical</strong> twilight (to 18°) the sky is almost fully dark. <strong>Golden hour</strong> is the warm light when the Sun is low, and <strong>blue hour</strong> is the deep blue light close to it. A dash means the Sun does not get that low on this date.</p>
   </div>
 `;
 }
@@ -1685,7 +1685,7 @@ ${sunNowCard(null, orreryFigure(), orreryCaption(), tideNote(null) + simLink({})
   const popularSun = POPULAR_SUN_SLUGS.map((sl) => SUN_CITIES.find((c) => c.slug === sl)).filter(Boolean);
   const mlPath = "/sun/near-me/";
   const mlFaq = [
-    ["How do I get sunrise and sunset for my location?", "Allow location access and this page computes today's sunrise, sunset, first light, last light, solar noon and day length for your exact spot — plus a 24-hour sun dial and the next 7 days. Everything is worked out on your device from your coordinates, so it's always current. If you'd rather not share your location, pick one of the popular cities below or search any city."],
+    ["How do I get sunrise and sunset for my location?", "Allow location access, and this page works out today's sunrise, sunset, twilight and day length for where you are, plus the next 7 days. Your location is used on your device. If you don't want to share it, search for a city or choose one below."],
     ["Is it my exact location's sunrise and sunset?", "Yes — when you allow location access the times are calculated for your precise latitude and longitude, so they're accurate to about a minute. Sunrise and sunset shift by a few minutes over even a short distance, so your exact spot gives the best answer."],
     ["Do I have to share my location?", "No. If you skip or deny the location prompt, use the search or tap a popular city — every city page shows the same sunrise, sunset, twilight, day length and yearly trend. You can also add your city with the ＋ button and it appears on your saved list across the site."],
     ["Is this free? Do I need an account?", "Completely free, no sign-up. It runs entirely in your browser and works on any phone, tablet or computer."],

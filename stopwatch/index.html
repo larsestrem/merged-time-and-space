@@ -885,7 +885,7 @@ h2:has(> .sun-hdate){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 <meta name="robots" content="max-image-preview:large">
 
 
-<!-- build c96dcdacaa31 · generated 2026-12-22T08:01:14.408Z -->
+<!-- build 3e38093d8aca · generated 2026-12-22T08:06:59.723Z -->
 <script>try{if(localStorage.getItem("ac_pj")==="1")document.documentElement.classList.add("pj")}catch(e){}</script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=4fefad3286"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/earth.4fefad3286.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/earth.4fefad3286.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Time and Space Science">
@@ -1232,9 +1232,9 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
     <details class="sw-help">
       <summary>Full stopwatch instructions</summary>
       <p class="hint sw-cap"><strong>Start</strong> begins the clock and <strong>Stop</strong> pauses it. Tap <strong>Lap</strong> to record a split without stopping — each lap shows its own time and the running total, newest first. With two or more laps the fastest is marked green and the slowest red, and the <strong>+/-</strong> column compares each lap with the one before it. <strong>Reset</strong> clears everything.</p>
-      <p class="hint sw-cap">Once the clock has run, <strong>Share</strong> renders the session as an image and <strong>CSV</strong> saves it for Excel, Google Sheets or Numbers — one row: the name, a column per lap, and the total. With no laps the file is just the name and the time. Both stay greyed until there is something to export, and both are named for the date and time you took them, so a folder of them sorts itself.</p>
+      <p class="hint sw-cap"><strong>Share</strong> saves your times as a picture. <strong>CSV</strong> saves a file for Excel, Google Sheets or Numbers, with your laps and the total time. You can use both once you have a time.</p>
       <p class="hint sw-cap"><strong>Add a stopwatch</strong> (the button above) opens the board that runs up to six at once, each with its own name, colour and laps. This page stays one stopwatch on purpose — it is the one with lap highlighting, the +/- column, the shareable image and a choice of precision.</p>
-      <p class="hint sw-cap">The gear icon beside the display holds three settings, remembered on your device: a <strong>delay</strong> before the clock starts (3, 5 or 10 seconds, to get into position), the <strong>display precision</strong> (hundredths, milliseconds or seconds only — seconds is the one to pick for a projector), and the <strong>interval type</strong> (Lap, Mile, Set, Round, Rep, Interval, Split or Speaker), which renames the intervals in the list and in the export.</p>
+      <p class="hint sw-cap">The gear icon opens three settings. <strong>Delay</strong> gives you 3, 5 or 10 seconds to get ready. <strong>Precision</strong> sets how many decimals you see. <strong>Interval type</strong> changes the word “Lap” to one that suits you, such as Mile, Set or Round.</p>
       <p class="hint sw-cap">The arrows button fills the screen. On a computer, <strong>Pop out</strong> opens the stopwatch in a small window that floats above your other apps — drag its edge to resize and the digits follow.</p>
       <p class="hint sw-cap">Keyboard: <kbd>Space</kbd> start/stop · <kbd>L</kbd> lap · <kbd>R</kbd> reset · <kbd>F</kbd> full screen.</p>
     </details>
@@ -1248,15 +1248,16 @@ try{on?localStorage.setItem("ac_pj","1"):localStorage.removeItem("ac_pj")}catch(
 
   <div class="card tool-about">
     <img class="sw-illus" src="/assets/img/stopwatch-480.webp" srcset="/assets/img/stopwatch-480.webp 480w, /assets/img/stopwatch-1x1.webp 1200w" sizes="240px" width="1200" height="1200" alt="The Time and Space Science online stopwatch after a three-mile run: 24:16.42 total, with mile splits of 8:10.24, 8:07.11 and 7:59.07 — the fastest lap highlighted green and the slowest red" loading="lazy" decoding="async">
-    <h2>What it is, and how far to trust it</h2>
-    <p>A stopwatch that runs entirely in your browser and counts to the hundredth of a second. Nothing to install, no account, and it keeps working on a phone with the screen on and no signal. What every button does is under <strong>Full stopwatch instructions</strong>, just above.</p>
+    <h2>About this stopwatch</h2>
+    <p>It works in your browser, so there is nothing to install and no account to make. It shows hundredths of a second. To find out what each button does, open <strong>Full stopwatch instructions</strong> above.</p>
     <p><strong>Your session is saved on your device.</strong> A running stopwatch keeps counting and your laps are still there if you refresh the page, close the tab or come back tomorrow — it measures the wall-clock time since you pressed Start, so the gap counts. <strong>Reset</strong> is what clears it.</p>
-    <p class="hint">Displayed precision depends on your device and browser, so this isn't suitable for official sports timing, scientific measurement, medical use, or anything needing calibrated equipment. The display can also update less often in a background tab — see <a href="/browser-limitations/">browser timing limitations</a>, or <a href="/methodology/browser-timing/">how accurate is a browser timer?</a> for the measured figures.</p>
+    <p class="hint">It is not suitable for official sports results, medical use or anything that needs tested equipment. Find out more about <a href="/browser-limitations/">browser timing limits</a> and <a href="/methodology/browser-timing/">how accurate a browser timer is</a>.</p>
   </div>
 
   <div class="card tool-about">
     <h2>Lap time vs. split time</h2>
-    <p>People use "lap" and "split" in slightly different ways, so here's how this stopwatch means them. A <strong>lap time</strong> is how long <em>one</em> segment took — the time since your last tap of Lap. The <strong>total</strong> (sometimes called the cumulative split) is the running time since you pressed Start. Tap Lap at the end of each rep, length or checkpoint and you'll build a list of individual lap times alongside the total, so you can compare segment to segment or read off the elapsed time at any checkpoint.</p>
+    <p>A <strong>lap time</strong> is how long <em>one</em> part took. The <strong>total</strong>, also called a split, is all the time since you pressed Start.</p>
+    <p>Imagine running three laps in 60, 65 and 62 seconds. Your lap times are 60, 65 and 62. Your totals are 60, 125 and 187. Press Lap at the end of each part to see both.</p>
   </div>
 
   <div class="card tool-about">

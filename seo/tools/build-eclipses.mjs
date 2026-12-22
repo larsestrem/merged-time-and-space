@@ -69,9 +69,9 @@ const mins = (m) => {
 
 const KIND_LABEL = { total: "Total lunar eclipse", partial: "Partial lunar eclipse", penumbral: "Penumbral lunar eclipse" };
 const KIND_ONE = {
-  total: "The moon passes entirely into the Earth's umbra — the dark core of the shadow — and turns a deep copper red.",
-  partial: "Part of the moon enters the Earth's umbra, taking a visible dark bite out of the disc; the rest stays in the fainter penumbra.",
-  penumbral: "The moon passes only through the penumbra, the soft outer shadow. The disc dims slightly on one side and never darkens sharply — the subtlest kind, and easy to miss.",
+  total: "The whole Moon goes into the darkest part of Earth's shadow, called the umbra. It turns a deep red.",
+  partial: "Only part of the Moon goes into the dark umbra. It looks as if something took a bite out of it.",
+  penumbral: "The Moon goes through only the faint outer part of the shadow, called the penumbra. It looks a little dimmer, and it is easy to miss.",
 };
 const slugFor = (e) => `${iso(e.maxMs)}-${e.kind}-lunar-eclipse`;
 
@@ -113,15 +113,15 @@ function regionFor(lon) {
 
 const FAQ = [
   ["What is a lunar eclipse?",
-    "The Earth passing directly between the sun and the moon, so the moon moves through the Earth's shadow. It can only happen at a full moon, and only when that full moon is near one of the two points where the moon's tilted orbit crosses the Earth's — which is why there are a handful a year rather than one a month."],
+    "It happens when Earth comes exactly between the Sun and the Moon, so the Moon passes through Earth's shadow. It can happen only at a full moon."],
   ["Why does the moon turn red?",
-    "The Earth's atmosphere bends some sunlight around the planet and into the shadow, and scatters the blue out of it on the way — the same physics that makes a sunset red. What reaches the moon during totality is the light of every sunrise and sunset on Earth at once."],
+    "Earth's air bends some sunlight into the shadow. The air scatters away most of the blue light, so mostly red light gets through. It is the same reason sunsets look red. During a total eclipse, the Moon is lit by all the sunrises and sunsets on Earth at once!"],
   ["Do I need a telescope, or eye protection?",
-    "Neither. A lunar eclipse is safe to look at with bare eyes — you are looking at the moon, not the sun — and binoculars help but nothing is required. This is the opposite of a solar eclipse, which is never safe to look at unaided."],
+    "No. A lunar eclipse is safe to watch with just your eyes, because you are looking at the Moon. Binoculars give you a closer view. A solar eclipse is different. Never look at the Sun without special eclipse glasses."],
   ["Will I be able to see it from where I live?",
-    "If the moon is above your horizon at the time, yes — a lunar eclipse is visible to the entire night side of the Earth at once, with no narrow path. Each eclipse page below converts the times to your own zone and tells you whether the moon is up for you."],
+    "Yes, if the Moon is up where you are when it happens. Everyone on the night side of Earth can see it at the same time. Open an eclipse below to see the times on your own clock and whether the Moon will be up."],
   ["Why are the times the same everywhere?",
-    "Because the shadow falls on the moon, not on you. The moon enters the umbra at one instant for the whole planet; only the clock reading differs, and only because your time zone does."],
+    "Because the shadow falls on the Moon, not on you. The Moon enters the shadow at one moment for everybody. Clocks in different time zones just show a different hour."],
   ["How are these dates worked out?",
     "They are computed, not listed — the same periodic-term method this site uses for the moon phases, extended to solve for the geometry of each eclipse. The method, and its limits, are set out on the methodology pages."],
 ];
@@ -340,9 +340,10 @@ if (isMain) writeFileSync(join(root, "moon", "eclipses", "index.html"), doc({
 ${yearBlocks}
 
   <div class="card tool-about">
-    <h2>Why they don't happen every month</h2>
-    <p>A lunar eclipse needs the sun, Earth and moon in a straight line, which sounds like every full moon — and would be, if the moon's orbit lay flat. It is tilted about five degrees, so most full moons pass above or below the Earth's shadow and nothing happens. Only when a full moon falls near one of the two points where the tilted orbit crosses the Earth's own orbital plane does the shadow actually reach it.</p>
-    <p>That is why they arrive in a rhythm rather than at random: a handful a year, clustered about six months apart, with total eclipses rarer than partial ones and partial rarer than penumbral.</p>
+    <h2>Why isn’t there an eclipse every month?</h2>
+    <p>There is a full moon every month, so why don’t we get an eclipse each time? The Moon’s path is tilted by about five degrees. Most full moons pass a little above or below Earth’s shadow and miss it.</p>
+    <p>About every six months, a full moon comes close to the right place. Then the shadow can reach it. <a href="/concepts/why-isnt-there-an-eclipse-every-month/">See the tilt in a picture</a>.</p>
+    <p>There are usually two or three lunar eclipses a year. Many of them are faint and easy to miss.</p>
   </div>
 
   <div class="card tool-about">
