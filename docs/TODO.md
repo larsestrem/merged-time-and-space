@@ -8,6 +8,8 @@ sports, holiday and celebrity pages, all removed in December 2026.
   purpose. Until then the privacy notice's buttons do not control Analytics.
 - Cloudflare: cache rule "HTML edge TTL 1h" should use the page's own cache header.
 - GitHub secret `REPORT_WEBHOOK` must be the Apps Script `/exec` address.
+- Update the daily news job's instructions so it runs step 13 of `daily-news.md`.
+  Then remove the 9 from the schedule in `.github/workflows/rebuild.yml`.
 
 ## Content
 - `/terms` and `/privacy` are long. Any rewrite needs the owner's review.

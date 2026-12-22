@@ -4919,9 +4919,9 @@ on in Cloudflare Zaraz and assigned to Google Analytics.
 
 
 
-## 2026-12-22: morning publish follows the news, banner centred
+## 2026-12-22: banner centred, morning publish to follow the news
 
-- The daily news job starts the first publish of the day, at about 4 a.m. Eastern, once its stories are on `main`. The 09:10 UTC slot in `rebuild.yml` is gone, so the total is still four a day.
+- The owner wants the daily news job to start the morning publish. Step 13 of `daily-news.md` is ready, but the job's own instructions still forbid it and only the owner can change them. Until then the 09:10 UTC slot in `rebuild.yml` stays; remove it afterwards so the total is four a day.
 - Why: GitHub runs scheduled jobs late. The 09:10 run on this day started at 11:29.
 - The sky banner above the logo is centred (`20a-skybar.css`).
 
