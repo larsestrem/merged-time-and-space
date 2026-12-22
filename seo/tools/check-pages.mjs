@@ -67,6 +67,18 @@ try {
     if (from.endsWith("*")) REDIR_PREFIX.push(from.slice(0, -1)); else RESOLVES.add(from);
   }
 } catch { /* no _redirects — then only on-disk paths resolve */ }
+
+/* CLOUDFLARE STOPS READING _redirects WITHOUT SAYING SO. It allows 100 dynamic
+ * rules, and counts every line after the first wildcard as dynamic, so one
+ * wildcard near the top once left some 280 rules dead: old addresses answered
+ * 404 in production while every local check passed. */
+{
+  const rules = readFileSync(join(root, "_redirects"), "utf8").split("\n").map((l) => l.trim().split(/\s+/)[0]).filter((f) => f && !f.startsWith("#"));
+  const wild = (f) => /\*|\/:/.test(f), first = rules.findIndex(wild);
+  const late = first < 0 ? [] : rules.slice(first).filter((f) => !wild(f));
+  if (late.length) { console.error(`✗ _redirects: ${late.length} exact rule(s) sit below the first wildcard, e.g. ${late[0]} — move them above it`); process.exit(1); }
+  if (rules.filter(wild).length > 100 || rules.length > 2000) { console.error("✗ _redirects: over Cloudflare's limit of 100 wildcard / 2,000 exact rules"); process.exit(1); }
+}
 /* Functions routes are served by code, not files. */
 REDIR_PREFIX.push("/api/");
 const resolves = (u) => RESOLVES.has(u) || RESOLVES.has(u.replace(/\/$/, "")) ||

@@ -43,35 +43,24 @@
 # latter. Mercury and Venus drop the "-and-moons": they have none. All nine were
 # indexed and sitemapped, so all nine 301, splat form included so any ?zoom= or
 # &date= link into them keeps resolving.
-/solar-system-simulator/mercury/*  /mercury-simulator/  301
 /solar-system-simulator/mercury  /mercury-simulator/  301
-/solar-system-simulator/venus/*  /venus-simulator/  301
 /solar-system-simulator/venus  /venus-simulator/  301
-/solar-system-simulator/earth/*  /earth-and-moon-simulator/  301
 /solar-system-simulator/earth  /earth-and-moon-simulator/  301
-/solar-system-simulator/mars/*  /mars-and-moons-simulator/  301
 /solar-system-simulator/mars  /mars-and-moons-simulator/  301
-/solar-system-simulator/jupiter/*  /jupiter-and-moons-simulator/  301
 /solar-system-simulator/jupiter  /jupiter-and-moons-simulator/  301
-/solar-system-simulator/saturn/*  /saturn-and-moons-simulator/  301
 /solar-system-simulator/saturn  /saturn-and-moons-simulator/  301
-/solar-system-simulator/uranus/*  /uranus-and-moons-simulator/  301
 /solar-system-simulator/uranus  /uranus-and-moons-simulator/  301
-/solar-system-simulator/neptune/*  /neptune-and-moons-simulator/  301
 /solar-system-simulator/neptune  /neptune-and-moons-simulator/  301
-/solar-system-simulator/pluto/*  /pluto-and-moons-simulator/  301
 /solar-system-simulator/pluto  /pluto-and-moons-simulator/  301
 
 # The Earth-around-the-sun view moved out from under the town simulator so it
 # can rank as its own page (seasons, tilt, the year) rather than as a sub-page
 # of "the sky from your town". Splat keeps ?tilt= share links resolving.
-/sun-moon-earth-movement-simulator/system/*  /earth-sun-moon-orbit-simulator/  301
 /sun-moon-earth-movement-simulator/system  /earth-sun-moon-orbit-simulator/  301
 
 # /rocket-launches/ became /rocket-launch-simulator/ when it gained a page per
 # destination — one page could only ever rank for one of "launch window to Mars",
 # "...to Jupiter", "...to Saturn". The splat keeps its ?to= share links working.
-/rocket-launches/*  /rocket-launch-simulator/  301
 /rocket-launches  /rocket-launch-simulator/  301
 
 # The two location tools moved to match /tides/near-me/, which does the same
@@ -80,9 +69,7 @@
 # old URLs were indexed and sitemapped, so both 301 rather than disappearing —
 # with and without the trailing slash, and the splat form so the shared
 # ?lat/lon links those pages generate keep resolving.
-/sun/my-location/*  /sun/near-me/  301
 /sun/my-location  /sun/near-me/  301
-/moon/anywhere/*  /moon/near-me/  301
 /moon/anywhere  /moon/near-me/  301
 
 # Anchorage was added to the curated city list after us-cities.json was last
@@ -91,26 +78,17 @@
 # and both were in the sitemap — a genuine split of the ranking signal, and the
 # only duplicate-title pair on the site. The -ak pages are no longer emitted;
 # these pass the equity from the indexed URLs to the surviving ones.
-/sun/anchorage-ak/*  /sun/anchorage/  301
-/moon/anchorage-ak/*  /moon/anchorage/  301
 
 # 301 redirects from the pre-restructure URLs (old hubs + old /<type>/<slug>/
 # event paths) to the new /<category>-countdowns/<slug>/ structure. Generated.
 # The SpaceX launch countdowns were retired (a per-pad "next launch" page has to
 # be refreshed every few days to stay true, and it wasn't worth the upkeep).
 # Send the four retired URLs to the astronomy hub rather than 404.
-/astronomy-countdowns/spacex-cape-canaveral/*  /  301
-/astronomy-countdowns/spacex-kennedy/*  /  301
-/astronomy-countdowns/spacex-vandenberg/*  /  301
-/astronomy-countdowns/starship-launch/*  /  301
 # The per-family child sitemaps were merged back into one /sitemap.xml.
-/sitemaps/*  /sitemap.xml  301
 # Custom countdown creation was retired; send old builder links to the countdown hub.
 /create/  /  301
 /create  /  301
-/create-custom-countdown/*  /  301
 # The alarm clock moved from /alarm/ to /alarm-clock/ (covers /alarm/about/ too).
-/alarm/*  /alarm-clock/:splat  301
 /alarm  /alarm-clock/  301
 # Retired the 12:00 PM "set alarm for" page (now an "Add a custom alarm" action).
 # The "escapism" work countdowns moved from flat /countdown-to-*/ names into
@@ -398,27 +376,18 @@
 # countdown category to the countdown hub, a birthday to the birthday hub.
 # The splat forms carry the query strings the old share links used.
 # ---------------------------------------------------------------------------
-/420-countdown/*  /  301
 /420-countdown  /  301
-/420-day-countdown/*  /  301
 /420-day-countdown  /  301
-/work/*  /  301
 /work  /  301
-/party-countdowns/*  /  301
 /party-countdowns  /  301
-/entertainment-countdowns/*  /  301
 /entertainment-countdowns  /  301
-/anniversary-countdowns/*  /  301
 /anniversary-countdowns  /  301
-/shopping-countdowns/*  /  301
 /shopping-countdowns  /  301
 
 # Commerce retired (August 2026): no affiliate links, nothing sold to a
 # classroom audience. The disclosure has nothing left to disclose, and the
 # paid-promotion pitch has no place on a site for kids.
-/affiliate-disclosure/*  /  301
 /affiliate-disclosure  /  301
-/promote-event/*  /  301
 /promote-event  /  301
 
 # AUGUST 2026: the classroom section narrowed from twenty-five pages to two.
@@ -445,22 +414,6 @@
 # …and the sixteen retired drafts each 301 to THE SAME CONTENT, archived at
 # /classroom/archive/<slug>/ (noindex, banner explaining what it is): a link
 # someone saved still lands on the lesson it named, not on a pitch page.
-/classroom/lessons/solar-system-grades-k-2/*  /classroom/archive/solar-system-grades-k-2/  301
-/classroom/lessons/solar-system-grades-5-6/*  /classroom/archive/solar-system-grades-5-6/  301
-/classroom/lessons/solar-system-grades-7-8/*  /classroom/archive/solar-system-grades-7-8/  301
-/classroom/lessons/solar-system-high-school/*  /classroom/archive/solar-system-high-school/  301
-/classroom/lessons/moon-phases-grades-k-2/*  /classroom/archive/moon-phases-grades-k-2/  301
-/classroom/lessons/moon-phases-grades-3-4/*  /classroom/archive/moon-phases-grades-3-4/  301
-/classroom/lessons/moon-phases-grades-5-6/*  /classroom/archive/moon-phases-grades-5-6/  301
-/classroom/lessons/moon-phases-grades-7-8/*  /classroom/archive/moon-phases-grades-7-8/  301
-/classroom/lessons/moon-phases-high-school/*  /classroom/archive/moon-phases-high-school/  301
-/classroom/lessons/seasons-grades-k-2/*  /classroom/archive/seasons-grades-k-2/  301
-/classroom/lessons/seasons-grades-3-4/*  /classroom/archive/seasons-grades-3-4/  301
-/classroom/lessons/seasons-grades-5-6/*  /classroom/archive/seasons-grades-5-6/  301
-/classroom/lessons/seasons-high-school/*  /classroom/archive/seasons-high-school/  301
-/classroom/lessons/earth-moon-sun-grades-5-6/*  /classroom/archive/earth-moon-sun-grades-5-6/  301
-/classroom/lessons/light-speed-grades-7-8/*  /classroom/archive/light-speed-grades-7-8/  301
-/classroom/lessons/leap-year-grades-5-6/*  /classroom/archive/leap-year-grades-5-6/  301
 # the archive folder itself is not a page
 /classroom/archive/  /classroom/  301
 /classroom/archive  /classroom/  301
@@ -491,6 +444,60 @@
 /holiday-countdowns/summer-solstice  /astronomy-countdowns/summer-solstice/  301
 /holiday-countdowns/winter-solstice/  /astronomy-countdowns/winter-solstice/  301
 /holiday-countdowns/winter-solstice  /astronomy-countdowns/winter-solstice/  301
+
+# ---- WILDCARDS, ALL OF THEM, LAST -------------------------------------------
+# Cloudflare Pages allows 2,000 exact rules and only 100 dynamic ones, and it
+# counts EVERY line after the first wildcard as dynamic. With wildcards mixed in
+# among the exact rules, everything past about line 130 was silently ignored and
+# those old addresses answered 404. Add an exact rule ABOVE this block, never
+# below it. check-pages.mjs fails the build if the order or the count slips.
+/solar-system-simulator/mercury/*  /mercury-simulator/  301
+/solar-system-simulator/venus/*  /venus-simulator/  301
+/solar-system-simulator/earth/*  /earth-and-moon-simulator/  301
+/solar-system-simulator/mars/*  /mars-and-moons-simulator/  301
+/solar-system-simulator/jupiter/*  /jupiter-and-moons-simulator/  301
+/solar-system-simulator/saturn/*  /saturn-and-moons-simulator/  301
+/solar-system-simulator/uranus/*  /uranus-and-moons-simulator/  301
+/solar-system-simulator/neptune/*  /neptune-and-moons-simulator/  301
+/solar-system-simulator/pluto/*  /pluto-and-moons-simulator/  301
+/sun-moon-earth-movement-simulator/system/*  /earth-sun-moon-orbit-simulator/  301
+/rocket-launches/*  /rocket-launch-simulator/  301
+/sun/my-location/*  /sun/near-me/  301
+/moon/anywhere/*  /moon/near-me/  301
+/sun/anchorage-ak/*  /sun/anchorage/  301
+/moon/anchorage-ak/*  /moon/anchorage/  301
+/astronomy-countdowns/spacex-cape-canaveral/*  /  301
+/astronomy-countdowns/spacex-kennedy/*  /  301
+/astronomy-countdowns/spacex-vandenberg/*  /  301
+/astronomy-countdowns/starship-launch/*  /  301
+/sitemaps/*  /sitemap.xml  301
+/create-custom-countdown/*  /  301
+/alarm/*  /alarm-clock/:splat  301
+/420-countdown/*  /  301
+/420-day-countdown/*  /  301
+/work/*  /  301
+/party-countdowns/*  /  301
+/entertainment-countdowns/*  /  301
+/anniversary-countdowns/*  /  301
+/shopping-countdowns/*  /  301
+/affiliate-disclosure/*  /  301
+/promote-event/*  /  301
+/classroom/lessons/solar-system-grades-k-2/*  /classroom/archive/solar-system-grades-k-2/  301
+/classroom/lessons/solar-system-grades-5-6/*  /classroom/archive/solar-system-grades-5-6/  301
+/classroom/lessons/solar-system-grades-7-8/*  /classroom/archive/solar-system-grades-7-8/  301
+/classroom/lessons/solar-system-high-school/*  /classroom/archive/solar-system-high-school/  301
+/classroom/lessons/moon-phases-grades-k-2/*  /classroom/archive/moon-phases-grades-k-2/  301
+/classroom/lessons/moon-phases-grades-3-4/*  /classroom/archive/moon-phases-grades-3-4/  301
+/classroom/lessons/moon-phases-grades-5-6/*  /classroom/archive/moon-phases-grades-5-6/  301
+/classroom/lessons/moon-phases-grades-7-8/*  /classroom/archive/moon-phases-grades-7-8/  301
+/classroom/lessons/moon-phases-high-school/*  /classroom/archive/moon-phases-high-school/  301
+/classroom/lessons/seasons-grades-k-2/*  /classroom/archive/seasons-grades-k-2/  301
+/classroom/lessons/seasons-grades-3-4/*  /classroom/archive/seasons-grades-3-4/  301
+/classroom/lessons/seasons-grades-5-6/*  /classroom/archive/seasons-grades-5-6/  301
+/classroom/lessons/seasons-high-school/*  /classroom/archive/seasons-high-school/  301
+/classroom/lessons/earth-moon-sun-grades-5-6/*  /classroom/archive/earth-moon-sun-grades-5-6/  301
+/classroom/lessons/light-speed-grades-7-8/*  /classroom/archive/light-speed-grades-7-8/  301
+/classroom/lessons/leap-year-grades-5-6/*  /classroom/archive/leap-year-grades-5-6/  301
 /birthday-countdowns/*  /  301
 /holiday-countdowns/*  /  301
 /graduation-countdowns/*  /  301
