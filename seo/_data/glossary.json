@@ -194,5 +194,33 @@
     "definition": "Spring tides have a larger tidal range near new and full Moon; neap tides have a smaller range near first and last quarter.",
     "href": "/concepts/what-is-a-spring-tide/",
     "label": "What is a spring tide?"
+  },
+  {
+    "slug": "comet",
+    "term": "Comet",
+    "definition": "A comet is a lump of ice, dust and rock that orbits the Sun. Near the Sun its ice turns to gas and it can grow a long tail.",
+    "href": "/solar-system-simulator/comets/",
+    "label": "Follow a comet"
+  },
+  {
+    "slug": "astronomical-unit",
+    "term": "Astronomical unit (AU)",
+    "definition": "One astronomical unit is about the average distance from Earth to the Sun, close to 150 million km (93 million miles). Astronomers use it to measure distances between planets.",
+    "href": "/solar-system-simulator/",
+    "label": "See the planets’ distances in AU"
+  },
+  {
+    "slug": "perihelion",
+    "term": "Perihelion",
+    "definition": "Perihelion is the point on an orbit that is closest to the Sun. A comet moves fastest there. The farthest point is called aphelion.",
+    "href": "/solar-system-simulator/comets/halley/",
+    "label": "Watch Halley’s Comet speed up at perihelion"
+  },
+  {
+    "slug": "meteor-shower",
+    "term": "Meteor shower",
+    "definition": "A meteor shower happens when Earth passes through a trail of dust in space. The bits of dust burn up high in the air and make streaks of light.",
+    "href": "/astronomy-countdowns/perseids/",
+    "label": "When are the Perseids?"
   }
 ]

@@ -143,6 +143,7 @@
     },
     {
       "type": "perseids-countdown",
+      "linkify": [{ "text": "comet called Swift-Tuttle", "url": "/solar-system-simulator/comets/swift-tuttle/" }],
       "slug": "",
       "label": "Perseid Meteor Shower",
       "name": "Perseid Meteor Shower {YEAR}",

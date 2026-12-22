@@ -483,6 +483,10 @@
       ],
       "findings": [
         {
+          "when": "October 2026",
+          "what": "Astronomers announced <a href='/2026-ed138-dwarf-planet/'>2026 ED138</a>, a large icy world that is farther out than Pluto is today. It may be a dwarf planet too."
+        },
+        {
           "when": "2022",
           "what": "Scientists worked out that the icy heart is under about ten million years old. That is very young for a world this small."
         },
@@ -572,7 +576,7 @@
       "findings": [
         {
           "when": "2025",
-          "what": "Comet 3I/ATLAS came from another star system, only the third such visitor ever seen. It passed closest to the Sun at the end of October. It is leaving and will not come back. You can follow it on its own page."
+          "what": "Comet 3I/ATLAS came from another star system, only the third such visitor ever seen. It passed closest to the Sun at the end of October. It is leaving and will not come back. You can <a href='/solar-system-simulator/comets/3i-atlas/'>follow its path</a>."
         },
         {
           "when": "2024",

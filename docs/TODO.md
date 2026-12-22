@@ -9,6 +9,8 @@ sports, holiday and celebrity pages, all removed in December 2026.
 - Cloudflare: cache rule "HTML edge TTL 1h" should use the page's own cache header.
 - GitHub secret `REPORT_WEBHOOK` must be the Apps Script `/exec` address.
 - What "AO discoveries" should mean on `/news/`.
+- Whether the daily news job should start the morning publish, since GitHub's
+  schedule sometimes skips a run.
 
 ## Content
 - `/terms` and `/privacy` are long. Any rewrite needs the owner's review.

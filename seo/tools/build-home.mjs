@@ -846,7 +846,7 @@ const PLANETS_CARD = `    <div class="tc tc-mini tc-sim" data-href="${PLANETS_PA
       <p class="home-simtxt">A picture and a couple of paragraphs for each one, in orbital order, with the asteroid belt where it actually sits and Pluto labelled for what it is — and a page for every one of them, turning on its own axis with its moons going round it.</p>
       <div class="tc-presets">
 ${["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"].map((sl, i) => `        <a class="chip" href="${planetPath(sl, i)}">${sl[0].toUpperCase() + sl.slice(1)}</a>`).join("")}
-        <a class="chip" href="/solar-system-simulator/asteroid-belt/">Asteroid belt</a><a class="chip" href="/solar-system-simulator/comets/">Comets</a>
+        <a class="chip" href="/solar-system-simulator/asteroid-belt/">Asteroid belt</a><a class="chip" href="/solar-system-simulator/comets/">Comets</a><a class="chip" href="/2026-ed138-dwarf-planet/">2026 ED138</a>
       </div>
       <a class="wk-all" href="${PLANETS_PATH}">All the planets, side by side →</a>
     </div>`;

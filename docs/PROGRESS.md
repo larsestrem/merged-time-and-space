@@ -4926,6 +4926,8 @@ on in Cloudflare Zaraz and assigned to Google Analytics.
 - Decision: 2026 ED138 is shown at 47 AU, from JPL; news stories say 46. Size is a range because nobody has measured it. Say "candidate" until the IAU decides.
 - Fixed: US readers saw kilometres in page text until they pressed the units button. `units.mjs` ran before the page had loaded.
 - Fixed: the link gate counted the sky banner, so a tide event would have stopped a publish.
+- Follow-up: the Perseids page links to its comet, Pluto and `/space/` link to 2026 ED138, and the glossary gained Comet, AU, Perihelion and Meteor shower.
+- GitHub skipped the 04:10 and 09:10 UTC scheduled publishes that day. The missed run was started by hand from the "Deploy to Cloudflare Pages" workflow.
 - Open: watch for a measured size, a spin and a name for 2026 ED138.
 
 ## 2026-07-09 — Tide chart card totally reimagined: the chart IS the control
