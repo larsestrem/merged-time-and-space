@@ -4941,7 +4941,13 @@ on in Cloudflare Zaraz and assigned to Google Analytics.
   DoubleClick and ga-audiences requests are gone. Leave it off.
 - The daily news job's instructions now start the morning publish, so the 09:10
   UTC slot is out of `rebuild.yml`: 04:10, 15:10, 22:10 plus the news job's own.
-**Open:** confirm the job's first self-started publish on 2026-12-23 (runs 08:21 UTC).
+- 2026-12-23: the job started its first publish on time, but the build failed: new
+  stories pushed page 2 to four links to one lesson (three allowed). The job fixed
+  the links and the 11:26 UTC scheduled run published them. `daily-news.md` step 10
+  now always runs the full build before pushing.
+- Added the Oregon king tides story (OPB, NOAA drawing) at the owner's request, and
+  told the job to look for more "happening now" stories like it.
+**Open:** confirm the 2026-12-24 morning publish goes live.
 
 ## 2026-12-22: banner centred, morning publish to follow the news
 

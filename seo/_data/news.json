@@ -2,6 +2,28 @@
   "_about": "Stories for /news/, added by node seo/tools/add-news.mjs. Titles link to the source; summaries are our own words written from the article; pictures are stored in assets/img/news/ with their credit. Rules are in seo/tools/news.mjs.",
   "items": [
     {
+      "id": "oregon-king-tides",
+      "date": "2026-12-21",
+      "title": "King tides return this week, but will Oregon see coastal flooding?",
+      "head": "The biggest full moon of 2026 brings extra-high tides to the Oregon coast",
+      "summary": "When the Sun, Moon and Earth line up, the Sun’s gravity gives the Moon’s pull on the ocean a boost. This week’s full moon is the biggest of 2026, so the tides could be the highest of the year. If a storm hits at high tide, roads by the sea could flood. People are asked to be careful near the water.",
+      "word": {
+        "term": "King tide",
+        "means": "an everyday name for an extra-high tide, when the Moon is full or new and close to Earth"
+      },
+      "learn": {
+        "href": "/concepts/what-is-a-supermoon/",
+        "label": "Why some full moons look bigger"
+      },
+      "url": "https://www.opb.org/article/2026/12/21/king-tides-return-this-week-but-will-oregon-see-coastal-flooding/",
+      "source": "Oregon Public Broadcasting",
+      "topic": "Tides and oceans",
+      "image": {
+        "alt": "Drawing of the Sun, Earth and full Moon in a line, with the Moon at the closest part of its orbit. Not to scale",
+        "credit": "NOAA"
+      }
+    },
+    {
       "id": "voyager-1-science-returns",
       "date": "2026-12-22",
       "title": "NASA’s Voyager 1 Returns Science Data to Earth Again",
