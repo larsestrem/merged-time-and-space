@@ -210,8 +210,8 @@
         "means": "a planet that orbits a star other than the Sun"
       },
       "learn": {
-        "href": "/concepts/how-are-the-planets-formed/",
-        "label": "How are planets formed?"
+        "href": "/planets/",
+        "label": "Meet the planets around our own Sun"
       },
       "url": "https://www.nasa.gov/blogs/scientific-balloons/2026/12/21/nasa-launches-first-balloon-of-2026-2027-antarctic-season/",
       "source": "NASA",
@@ -342,8 +342,8 @@
         "means": "a huge group of stars, gas and dust held together by gravity"
       },
       "learn": {
-        "href": "/concepts/how-does-an-orbit-work/",
-        "label": "How gravity holds things in orbit"
+        "href": "/concepts/how-are-the-planets-formed/",
+        "label": "How clouds of gas become stars and planets"
       },
       "url": "https://www.eso.org/public/news/eso2615/",
       "source": "ESO",
@@ -364,8 +364,8 @@
         "means": "a place where gravity is so strong that not even light can escape"
       },
       "learn": {
-        "href": "/concepts/how-does-an-orbit-work/",
-        "label": "How gravity holds things in orbit"
+        "href": "/planets/",
+        "label": "Meet the planets around our own star"
       },
       "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/",
       "source": "NASA",
@@ -584,8 +584,8 @@
         "means": "a star held close to another by gravity"
       },
       "learn": {
-        "href": "/concepts/how-does-an-orbit-work/",
-        "label": "How does an orbit work?"
+        "href": "/orbital-velocity-simulator/",
+        "label": "Explore how one object circles another"
       },
       "url": "https://www.eso.org/public/news/eso2611/",
       "source": "ESO",
