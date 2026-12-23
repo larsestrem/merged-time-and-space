@@ -2,6 +2,72 @@
   "_about": "Stories for /news/, added by node seo/tools/add-news.mjs. Titles link to the source; summaries are our own words written from the article; pictures are stored in assets/img/news/ with their credit. Rules are in seo/tools/news.mjs.",
   "items": [
     {
+      "id": "voyager-1-science-returns",
+      "date": "2026-12-22",
+      "title": "NASA’s Voyager 1 Returns Science Data to Earth Again",
+      "head": "Voyager 1, the farthest spacecraft from Earth, is sending science home again",
+      "summary": "Voyager 1 stopped sending its data on November 14. Notes about a similar problem 45 years ago helped engineers fix it. The spacecraft is so far away that a message takes a full day to get there, and the answer takes another day to come back.",
+      "word": {
+        "term": "Light-day",
+        "means": "the distance light travels in 24 hours, about 26 billion kilometers or 16 billion miles"
+      },
+      "learn": {
+        "href": "/solar-system-simulator/outer-planets/",
+        "label": "See the planets Voyager flew past"
+      },
+      "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
+      "source": "NASA",
+      "topic": "Spaceflight",
+      "image": {
+        "alt": "Artwork of a Voyager spacecraft with its big dish antenna, against purple and blue space",
+        "credit": "NASA/JPL-Caltech"
+      }
+    },
+    {
+      "id": "space-station-pump-spacewalk",
+      "date": "2026-12-22",
+      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+      "head": "How do astronauts fix a broken pump on the outside of the space station?",
+      "summary": "One of the space station’s two cooling loops shut down on December 21. NASA planned a spacewalk for December 24, when two astronauts would start swapping the broken pump for a spare. NASA says the crew is safe and the other loop is working.",
+      "word": {
+        "term": "Spacewalk",
+        "means": "a trip outside a spacecraft by an astronaut wearing a spacesuit"
+      },
+      "learn": {
+        "href": "/orbital-velocity-simulator/",
+        "label": "Find out how things stay in orbit"
+      },
+      "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+      "source": "NASA",
+      "topic": "Spaceflight",
+      "image": {
+        "alt": "An astronaut in a white spacesuit working outside the International Space Station",
+        "credit": "NASA"
+      }
+    },
+    {
+      "id": "roman-large-magellanic-cloud",
+      "date": "2026-12-22",
+      "title": "Space Out in the Large Magellanic Cloud",
+      "head": "A new space telescope takes a sparkling picture of a galaxy next door",
+      "summary": "The Roman Space Telescope took this picture of the Large Magellanic Cloud, a galaxy near our own Milky Way. Millions of stars fill the view. Some of them are packed into tight balls, and patches of gas glow between them.",
+      "word": {
+        "term": "Satellite galaxy",
+        "means": "a smaller galaxy that travels with a bigger one, held by the bigger one’s gravity"
+      },
+      "learn": {
+        "href": "/concepts/how-does-an-orbit-work/",
+        "label": "Find out how an orbit works"
+      },
+      "url": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
+      "source": "NASA",
+      "topic": "Galaxies",
+      "image": {
+        "alt": "Countless stars in the Large Magellanic Cloud, with glowing patches and tight balls of stars",
+        "credit": "NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard)"
+      }
+    },
+    {
       "id": "bepicolombo-two-orbiters",
       "date": "2026-12-10",
       "title": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
