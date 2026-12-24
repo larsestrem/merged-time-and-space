@@ -2,6 +2,50 @@
   "_about": "Stories for /news/, added by node seo/tools/add-news.mjs. Titles link to the source; summaries are our own words written from the article; pictures are stored in assets/img/news/ with their credit. Rules are in seo/tools/news.mjs.",
   "items": [
     {
+      "id": "curiosity-longest-mars-mission",
+      "date": "2026-12-23",
+      "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+      "head": "Curiosity is now the longest-working rover on Mars, and it took a selfie",
+      "summary": "The Curiosity rover has now worked on Mars for 5,112 Martian days, one more than the old record set by the Opportunity rover. To make this selfie, a camera on its robotic arm took 57 pictures from different spots. A second camera filled in the scenery at the top.",
+      "word": {
+        "term": "Sol",
+        "means": "a day on Mars, which lasts 24 hours and 39 minutes"
+      },
+      "learn": {
+        "href": "/planets/",
+        "label": "Compare the length of a day on each planet"
+      },
+      "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+      "source": "NASA",
+      "topic": "Planets",
+      "image": {
+        "alt": "The dusty Curiosity rover on rocky ground on Mars, with its camera mast raised and a hill behind it",
+        "credit": "NASA/JPL-Caltech/MSSS"
+      }
+    },
+    {
+      "id": "moonfall-hopping-drones",
+      "date": "2026-12-23",
+      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+      "head": "Three rocket-powered drones will hop across the Moon",
+      "summary": "NASA is building three drones to explore near the Moon’s South Pole, and plans to send them in 2028. Each one weighs 550 pounds and flies with six small rocket engines. They will hop from place to place while the Sun is up, looking at ground that astronauts and rovers cannot reach.",
+      "word": {
+        "term": "Lunar day",
+        "means": "the time from one sunrise to the next on the Moon, about 29 and a half Earth days"
+      },
+      "learn": {
+        "href": "/moon-simulator/",
+        "label": "See how sunlight moves across the Moon"
+      },
+      "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+      "source": "NASA",
+      "topic": "The Moon",
+      "image": {
+        "alt": "Artwork of a three-legged drone firing small rockets above the Moon’s cratered ground",
+        "credit": "NASA/JPL-Caltech"
+      }
+    },
+    {
       "id": "oregon-king-tides",
       "date": "2026-12-21",
       "title": "King tides return this week, but will Oregon see coastal flooding?",
