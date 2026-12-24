@@ -4947,7 +4947,7 @@ on in Cloudflare Zaraz and assigned to Google Analytics.
   now always runs the full build before pushing.
 - Added the Oregon king tides story (OPB, NOAA drawing) at the owner's request, and
   told the job to look for more "happening now" stories like it.
-**Open:** confirm the 2026-12-24 morning publish goes live.
+- 2026-12-24: the job started the morning publish itself and it went live at 08:31 UTC.
 
 ## 2026-12-22: banner centred, morning publish to follow the news
 
