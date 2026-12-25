@@ -2,6 +2,50 @@
   "_about": "Stories for /news/, added by node seo/tools/add-news.mjs. Titles link to the source; summaries are our own words written from the article; pictures are stored in assets/img/news/ with their credit. Rules are in seo/tools/news.mjs.",
   "items": [
     {
+      "id": "hubble-star-stripping-planet",
+      "date": "2026-12-24",
+      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+      "head": "A star is pulling the air off a young planet",
+      "summary": "A young planet about 140 light-years away is losing its gas to its own star. Scientists expected the gas to blow away from the star, but the Hubble telescope saw it streaming inward. They think the star’s magnetism catches the gas and guides it in, something never seen before.",
+      "word": {
+        "term": "Atmosphere",
+        "means": "the layer of gas around a planet"
+      },
+      "learn": {
+        "href": "/concepts/how-are-the-planets-formed/",
+        "label": "How are planets formed?"
+      },
+      "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+      "source": "NASA",
+      "topic": "Planets",
+      "image": {
+        "alt": "Artwork of a small planet trailing gray gas that curves away and streams into a glowing star",
+        "credit": "Artwork: NASA, ESA, Ralf Crawford (STScI)"
+      }
+    },
+    {
+      "id": "spacewalk-stuck-clamp",
+      "date": "2026-12-24",
+      "title": "Astronauts Complete First Spacewalk for Thermal Repairs",
+      "head": "A stuck clamp slowed down a space station repair",
+      "summary": "Two astronauts spent more than six hours outside the space station on December 24, working on a broken cooling pump. They took off two of its four fluid lines, but a clamp got stuck. Engineers on the ground are using the astronauts’ photos to plan another try.",
+      "word": {
+        "term": "Airlock",
+        "means": "a small room with two doors that lets astronauts go outside without letting the station’s air out"
+      },
+      "learn": {
+        "href": "/orbital-velocity-simulator/",
+        "label": "Find out what keeps the station in orbit"
+      },
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+      "source": "NASA",
+      "topic": "Spaceflight",
+      "image": {
+        "alt": "An astronaut in a white spacesuit holding a rail among the metal parts outside the space station",
+        "credit": "NASA+"
+      }
+    },
+    {
       "id": "curiosity-longest-mars-mission",
       "date": "2026-12-23",
       "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
