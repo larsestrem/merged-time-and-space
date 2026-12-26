@@ -2,6 +2,50 @@
   "_about": "Stories for /news/, added by node seo/tools/add-news.mjs. Titles link to the source; summaries are our own words written from the article; pictures are stored in assets/img/news/ with their credit. Rules are in seo/tools/news.mjs.",
   "items": [
     {
+      "id": "lake-magadi-colors",
+      "date": "2026-12-15",
+      "title": "Many Shades of Lake Magadi",
+      "head": "Why did this lake in Kenya turn bright red?",
+      "summary": "Lake Magadi in Kenya is very salty, and tiny living things that love salt grow in it. Many of them make pink, orange or red coloring, and there can be enough of them to color the whole lake. The colors change with the seasons as the water gets deeper or dries up.",
+      "word": {
+        "term": "Microorganism",
+        "means": "a living thing too small to see without a microscope"
+      },
+      "learn": {
+        "href": "/earth-tilt-sun-seasons/",
+        "label": "See why Earth has seasons"
+      },
+      "url": "https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/",
+      "source": "NASA",
+      "topic": "Earth",
+      "image": {
+        "alt": "Lake Magadi seen from space, with deep red water surrounded by dry brown land",
+        "credit": "NASA Earth Observatory / Lauren Dauphin"
+      }
+    },
+    {
+      "id": "europa-clipper-earth-flyby",
+      "date": "2026-12-09",
+      "title": "NASA’s Europa Clipper Snaps Earth Images on Way to Jupiter’s Icy Moon",
+      "head": "A spacecraft took Earth’s temperature on its way to Jupiter",
+      "summary": "Europa Clipper flew past Earth on December 3 and used our planet’s gravity to speed up. On the way it practiced with a camera that sees heat. When it reaches Jupiter in 2030, it will use that camera to look for warmer ice on the moon Europa, where water may be close to the surface.",
+      "word": {
+        "term": "Gravity assist",
+        "means": "a boost a spacecraft gets by flying close to a planet and using its gravity"
+      },
+      "learn": {
+        "href": "/jupiter-and-moons-simulator/",
+        "label": "Find Europa among Jupiter’s moons"
+      },
+      "url": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/",
+      "source": "NASA",
+      "topic": "Moons",
+      "image": {
+        "alt": "Two heat pictures of Earth, one in gray and white, one with red for warm areas and blue for cold",
+        "credit": "NASA/JPL-Caltech/ASU"
+      }
+    },
+    {
       "id": "hubble-star-stripping-planet",
       "date": "2026-12-24",
       "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
